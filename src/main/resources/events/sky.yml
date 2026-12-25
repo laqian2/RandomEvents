@@ -1,0 +1,357 @@
+# 天上經過的  Things that pass overhead
+# 每一種怎麼寫，看 docs/CUSTOMIZE.md     How to write one: docs/CUSTOMIZE.en.md
+# tell 是事後別人聊起時說的，see 是當下旁邊的人說的，missed 是沒人看到時說的
+# tell is said afterwards, see at the moment, missed when nobody was there
+
+meteors:
+  name: "流星夜 | Shooting stars"
+  type: meteor
+  size: big
+  weight: 14
+  when: [night]
+  notice: 300
+  minutes: 5~7
+  gap: 90~260
+  huge: 6
+  then: ["meteorite 1 55"]
+  variants:
+    few: {weight: 12}
+    shower: {weight: 5, gap: 24~70, minutes: 3~4}
+    slow: {weight: 4, gap: 160~320, huge: 45}
+    upward:
+      weight: 1
+      up: true
+      tell: ["{when}有幾顆流星是往上飛的。我沒喝酒。 | Some of the shooting stars went up {when}. I had not been drinking.", "往上飛的流星要怎麼許願？許完是不是要還？ | How do you wish on a star that falls up? Do you owe it one?"]
+  tell: ["{when}的流星你看到了嗎？我許了三個願，都一樣。 | Did you see the shooting stars {when}? I made three wishes. All the same one.", "{when}流星一直掉，我脖子到現在還痠。 | Stars kept falling {when}. My neck still hurts.", "我爺爺說每掉一顆就有一隻羊駝打噴嚏。{when}那麼多，牠們一定很慘。 | My grandfather says a llama sneezes for every falling star. {when} must have been awful for them."]
+  see: ["欸，那邊，快看！……又錯過了。 | There, look! ...missed it again.", "噓，我在許願。 | Shh, I am wishing."]
+  missed: ["{when}有流星，可惜大家都在睡。 | There were shooting stars {when}. Shame everyone was asleep."]
+
+whale:
+  name: "鯨魚過境 | A whale passing"
+  type: fly
+  size: big
+  weight: 10
+  when: [dusk, dawn]
+  notice: 420
+  units: ["whale 1"]
+  speed: 2.4
+  height: 15~24
+  aside: 14~30
+  width: 9
+  bend: 14
+  wave: 1.1
+  wave-length: 70
+  noise-after: 20
+  noise: ["minecraft:entity.happy_ghast.ambient 6 0.5 420~700", "minecraft:entity.dolphin.ambient_water 5 0.5 300~520"]
+  lean: 11
+  view: 2.4
+  variants:
+    alone: {weight: 10}
+    calf: {weight: 6, units: ["whale 1", "whale_calf 1 0.42 at 9 -3 -7"], tell: ["{when}那頭鯨魚帶著小的。小的一直往下看我們。 | The whale {when} had a little one with it. It kept looking down at us."]}
+    old: {weight: 4, units: ["whale_old 1 1.12"], speed: 1.9, tell: ["{when}那頭是老的，身上都長藤壺了。我爸小時候也看過牠。 | That was the old one {when}, covered in barnacles. My father saw it when he was small."]}
+    garden: {weight: 4, lean: 18, units: ["whale_garden 1"], tell: ["{when}那頭鯨魚背上有一棵樹。牠一定很久沒有潛水了。 | The whale {when} had a tree on its back. It cannot have dived in a while."]}
+    cranes: {weight: 2, units: ["whale 1", "crane 4 at 5 5 2", "crane_far 3 at -6 6 -3"]}
+  tell: ["{when}{dir}有鯨魚過去。我揮手，牠沒理我。 | A whale went by {dir} {when}. I waved. It ignored me.", "你有沒有聽到很低很低的聲音？{when}那個。不是我的肚子。 | Did you hear that very low sound {when}? It was not my stomach.", "鯨魚{when}經過的時候，我的羊駝一動也不敢動。 | My llama did not move a muscle when the whale passed {when}.", "{who} 說{when}看到鯨魚。這次我相信他。 | {who} says they saw a whale {when}. This time I believe them."]
+  see: ["……你先不要講話。抬頭。 | ...Do not talk. Look up.", "牠每次經過，我都覺得自己很小。 | I always feel small when it goes by."]
+  missed: ["{when}天上有很低的叫聲，出去看已經沒了。 | Something called from the sky {when}, very low. Gone by the time I looked."]
+
+cranes:
+  name: "紙鶴過境 | Paper cranes"
+  type: fly
+  size: big
+  weight: 12
+  when: [day, dawn, dusk]
+  notice: 260
+  speed: 5
+  height: 7~13
+  aside: 6~18
+  bend: 10
+  wave: 0.8
+  wave-length: 34
+  gap: 2.6
+  late: true
+  noise: ["minecraft:item.book.page_turn 1.6 1.3~1.8 12~40"]
+  view: 2.2
+  then: ["fallen_crane 1 60"]
+  variants:
+    wedge: {weight: 10, form: v, units: ["crane 7~9"]}
+    loose: {weight: 6, form: loose, units: ["crane 5", "crane_far 5~8"]}
+    pair: {weight: 3, form: line, late: false, units: ["crane 2"], tell: ["{when}只有兩隻紙鶴，飛得很近。不要打擾人家。 | Only two paper cranes {when}, flying close. Leave them be."]}
+    planes: {weight: 2, form: loose, units: ["paper_plane 9~13"], noise: ["minecraft:entity.phantom.flap 1.2 1.8 30~60"], tell: ["{when}飛過去一群紙飛機。有人作業沒交。 | A flock of paper planes {when}. Somebody did not hand in their homework."]}
+  tell: ["{when}有紙鶴飛過去，最後一隻一直跟不上，我幫牠加油。 | Paper cranes went over {when}. The last one kept falling behind. I cheered for it.", "紙鶴往{dir}去了。那邊大概有人在等信。 | The cranes went {dir}. Somebody there is waiting for a letter.", "不知道誰摺那麼多紙鶴。我一隻都摺不起來。 | Who folds that many cranes? I cannot manage one."]
+  see: ["數一下，又少一隻……喔，在後面。 | Count them. One is missing... oh, there it is.", "翅膀拍起來像翻書。 | It sounds like turning pages."]
+
+rays:
+  name: "夜裡的魟魚 | Manta rays at night"
+  type: fly
+  size: big
+  weight: 8
+  when: [night]
+  notice: 300
+  form: v
+  units: ["ray 3~5"]
+  gap: 6.5
+  speed: 3.2
+  height: 14~22
+  aside: 10~24
+  width: 8
+  bend: 16
+  wave: 1.4
+  wave-length: 60
+  noise: ["minecraft:entity.phantom.flap 3 0.5 90~160"]
+  lean: 10
+  light: 6
+  view: 2.2
+  tell: ["{when}星星一下不見一下又出來，抬頭才發現是魟魚。 | The stars kept going out {when}. It was manta rays.", "魟魚沒有聲音，你只會覺得頭上涼涼的。 | Rays make no sound. The top of your head just feels cool.", "{when}牠們排得很整齊，比我們商隊整齊。 | They kept a neat line {when}. Neater than any caravan."]
+  see: ["不要出聲，牠們會以為我們是海底。 | Quiet. They think we are the sea floor."]
+
+turtle:
+  name: "背著小島的烏龜 | The turtle with an island"
+  type: fly
+  size: big
+  weight: 6
+  when: [day, dusk]
+  notice: 420
+  units: ["turtle 1 1.25"]
+  speed: 1.8
+  height: 5~10
+  aside: 28~40
+  width: 9
+  bend: 10
+  wave: 0.9
+  wave-length: 60
+  noise: ["minecraft:entity.turtle.ambient_land 5 0.5 260~420", "minecraft:block.bell.use 2.5 1.4 700~1100"]
+  lean: 22
+  view: 2.4
+  tell: ["{when}那隻烏龜背上有間房子，燈還亮著。不知道房租多少。 | The turtle {when} had a house on its back with the light on. I wonder what the rent is.", "住在烏龜上面的人每天的窗景都不一樣。羨慕。 | People who live on a turtle get a new view every day. I envy them.", "我寫過信給烏龜上那戶人家，地址要一直改。 | I wrote to the people on the turtle once. The address keeps changing."]
+  see: ["有人在家嗎——！……沒聽到。 | Anyone home?! ...They cannot hear."]
+
+dragon:
+  name: "雲龍 | The cloud dragon"
+  type: fly
+  size: big
+  weight: 4
+  when: [dawn, night]
+  notice: 360
+  form: line
+  units: ["dragon_head 1", "dragon_body 3", "dragon_legs 1", "dragon_body 6", "dragon_legs 1", "dragon_body 5", "dragon_tail 1"]
+  gap: 2.35
+  scale: 1.5
+  speed: 5.5
+  pace: 10
+  height: 22~30
+  aside: 8~20
+  width: 8
+  bend: 24
+  wave: 3.2
+  wave-length: 30
+  nose: true
+  noise: ["minecraft:item.elytra.flying 1.6 0.6 200~240"]
+  light: 9
+  view: 2.4
+  tell: ["{when}有一片雲繞著飛。雲不會繞著飛。 | A cloud was flying in curves {when}. Clouds do not do that.", "看到雲龍不要指，不禮貌。我奶奶說的。 | Never point at the cloud dragon. It is rude. My grandmother told me.", "牠很長。{when}我講完一個笑話，尾巴才過去。 | It is long. I told a whole joke {when} before the tail went by."]
+  see: ["不要指！手放下來！ | Do not point! Hands down!"]
+
+airship:
+  name: "飛船路過 | An airship"
+  type: fly
+  size: big
+  weight: 9
+  when: [day, dusk, dawn]
+  notice: 340
+  units: ["airship 1"]
+  speed: 3.4
+  height: 8~15
+  aside: 20~34
+  width: 7
+  wave: 0.5
+  wave-length: 50
+  noise: ["minecraft:entity.minecart.inside 1.6 0.6 90~120", "minecraft:block.bell.use 4 0.8 500~800"]
+  lean: 7
+  view: 2.4
+  variants:
+    one: {weight: 10}
+    leaking: {weight: 3, trail: ["campfire_cosy_smoke 1 0.4 0.3 0.4 0.004"], speed: 2.6, tell: ["{when}那艘飛船在冒煙，船長還在揮手。 | The airship was smoking {when}. The captain was still waving."]}
+    rowing:
+      weight: 2
+      units: ["broken_boat 1 1.3"]
+      speed: 1.6
+      height: 8~12
+      noise: ["minecraft:entity.boat.paddle_water 2 0.9 55~65"]
+      tell: ["{when}有人在天上划船。飛船票很貴，我懂。 | Somebody was rowing across the sky {when}. Airship tickets are expensive. I understand."]
+  tell: ["{when}有艘飛船往{dir}去，敲了兩聲鐘。準時。 | An airship went {dir} {when} and rang twice. On time.", "我也想搭飛船，可是羊駝會暈船。 | I would love to take the airship, but my llama gets seasick.", "飛船那種東西，漏一次貨就賠光了。還是走路實在。 | One spilled cargo and an airship is ruined. Walking is honest work."]
+  see: ["那是{dir}來的班次。……我隨便講的。 | That is the usual service. ...I made that up."]
+
+balloons:
+  name: "熱氣球路過 | Hot air balloons"
+  type: fly
+  size: big
+  weight: 10
+  when: [day, dawn]
+  notice: 300
+  speed: 1.9
+  height: 7~17
+  aside: 16~32
+  gap: 13
+  bend: 12
+  wave: 1.6
+  wave-length: 70
+  noise: ["minecraft:item.firecharge.use 1.6 0.5 260~420"]
+  view: 2.4
+  variants:
+    one: {weight: 8, units: ["balloon 1"]}
+    many: {weight: 5, units: ["balloon 3~4", "balloon_patched 1"]}
+    patched: {weight: 4, units: ["balloon_patched 1"], height: 6~9, tell: ["{when}那顆補丁很多的熱氣球又來了。我每次都替他緊張。 | The patched balloon came by again {when}. I worry every time."]}
+  tell: ["{when}熱氣球上的人跟我揮手，我揮回去，他就越飄越遠了。 | The person in the balloon waved {when}. I waved back, and they drifted off.", "熱氣球不能轉彎，所以他們從來不遲到，因為沒有約。 | Balloons cannot steer, so they are never late. They make no plans."]
+  see: ["揮手揮手！他在看！ | Wave, wave! They are looking!"]
+
+sky_lanterns:
+  name: "天燈 | Sky lanterns"
+  type: fly
+  size: big
+  weight: 8
+  when: [night, dusk]
+  notice: 300
+  form: loose
+  units: ["sky_lantern 14~22"]
+  gap: 5
+  speed: 1.3
+  reach: 46
+  height: 4~8
+  rise: 0.35
+  aside: 14~30
+  bend: 8
+  wave: 0.7
+  wave-length: 24
+  view: 2.2
+  tell: ["{when}{dir}飄起來好多天燈。我撿過一個，上面寫「想要羊駝」。 | So many lanterns went up {dir} {when}. I found one once. It said \"I want a llama\".", "天燈飄遠了，看起來跟星星一樣。說不定星星就是這樣來的。 | Far enough off, a lantern looks like a star. Maybe that is where stars come from."]
+  see: ["不知道今天是誰的什麼日子。 | It must be somebody's special day."]
+
+rain_fish:
+  name: "在雨裡游泳的魚 | Fish swimming in the rain"
+  type: fly
+  size: small
+  weight: 14
+  when: [rain]
+  notice: 160
+  form: loose
+  units: ["fish 9~14"]
+  gap: 1.3
+  speed: 3
+  reach: 44
+  height: 2.5~6
+  aside: 4~12
+  bend: 14
+  wave: 0.9
+  wave-length: 14
+  pace: 10
+  noise: ["minecraft:entity.fish.swim 1 1.2 26~50"]
+  view: 1
+  variants:
+    fish: {weight: 10}
+    koi: {weight: 5, units: ["koi 5~8"], tell: ["{when}雨裡有錦鯉。看到錦鯉要許願，還是那是流星？ | Koi in the rain {when}. Do you wish on koi, or is that stars?"]}
+  tell: ["{when}雨下得夠大，魚就游上來了。 | It rained hard enough {when} that the fish swam up.", "下雨天不要在外面張嘴，會有魚。 | Do not open your mouth outside when it rains. Fish."]
+  see: ["雨停的時候牠們怎麼辦？……我也不知道。 | What do they do when it stops? ...No idea."]
+
+jellyfish:
+  name: "上岸的水母 | Drifting jellyfish"
+  type: fly
+  size: small
+  weight: 8
+  when: [night]
+  biomes: ["*ocean*", "*beach*", "*shore*", "river", "*swamp*"]
+  form: loose
+  units: ["jelly 4~7 0.7~1.2"]
+  gap: 3.6
+  speed: 1
+  reach: 30
+  height: 2.5~5
+  aside: 5~12
+  rise: 0.12
+  wave: 0.8
+  wave-length: 9
+  view: 1.4
+  tell: ["{when}水母又上岸散步了。不要摸。 | The jellyfish were out for a stroll {when}. Do not touch them.", "海太擠的時候，水母會飄出來透透氣。 | When the sea gets crowded, the jellyfish float out for some air."]
+
+geese:
+  name: "雁群 | Geese"
+  type: fly
+  size: small
+  weight: 14
+  when: [day, dawn, dusk]
+  form: v
+  units: ["goose 7~11"]
+  gap: 2.1
+  speed: 7
+  height: 14~24
+  aside: 0~16
+  late: true
+  view: 2
+  noise: ["minecraft:entity.parrot.ambient 3 0.5 26~60"]
+  variants:
+    south: {weight: 14}
+    chickens:
+      weight: 1
+      units: ["chicken_fly 7~9"]
+      height: 7~11
+      speed: 4
+      noise: ["minecraft:entity.chicken.ambient 3 0.9~1.2 18~40"]
+      tell: ["{when}飛過去的不是雁，是雞。牠們排得比雁還整齊。 | Those were not geese {when}. They were chickens, and in better formation."]
+      see: ["……那是雞吧？ | ...Are those chickens?"]
+  tell: ["雁往{dir}去了，要變天了。大概。 | The geese went {dir}. The weather will turn. Probably."]
+
+lost_kite:
+  name: "斷了線的風箏 | A runaway kite"
+  type: fly
+  size: small
+  weight: 7
+  when: [day]
+  units: ["kite 1 1.2"]
+  speed: 4
+  height: 6~12
+  aside: 4~12
+  bend: 14
+  wave: 2.2
+  wave-length: 26
+  reach: 64
+  noise: ["minecraft:item.elytra.flying 0.35 1.6 200"]
+  view: 1.8
+  then: ["kite_child 0 70"]
+  tell: ["{when}有個風箏自己飛走了，後面應該有個小孩在哭。 | A kite got away {when}. There must be a crying child somewhere behind it."]
+
+flying_things:
+  name: "不該在天上的東西 | Things that should not be up there"
+  type: fly
+  size: small
+  absurd: true
+  weight: 12
+  when: [day, dusk, dawn]
+  notice: 140
+  speed: 2.6
+  reach: 70
+  height: 6~11
+  aside: 6~14
+  bend: 10
+  wave: 0.8
+  wave-length: 24
+  view: 1.8
+  variants:
+    chair:
+      units: ["chair_fly 1 1.2"]
+      then: ["chair_landed 1 90"]
+      tell: ["{when}有張椅子飛過去，很認真地飛。 | A chair flew by {when}. It took it very seriously.", "那張椅子往{dir}去了。它大概有約。 | The chair went {dir}. It probably has an appointment."]
+      see: ["是椅子。對，我也看到了。 | It is a chair. Yes. I see it too."]
+    bed:
+      units: ["bed_fly 1 1.2"]
+      speed: 1.8
+      noise: ["minecraft:entity.fox.sleep 2.4 0.5 70~90"]
+      tell: ["{when}有張床飄過去，上面的人還在打呼。沒有人敢叫他。 | A bed floated by {when} with somebody snoring in it. Nobody dared wake him."]
+      see: ["噓。不要吵醒他，他會掉下來。 | Shh. Wake him and he falls."]
+    umbrella:
+      units: ["umbrella 1 1.3"]
+      tell: ["{when}一把傘自己飛走了。它終於受夠了。 | An umbrella flew off on its own {when}. It had finally had enough."]
+    umbrellas:
+      weight: 3
+      units: ["umbrella 6~9"]
+      gap: 3
+      tell: ["{when}一群雨傘往{dir}搬家。看來那邊要下雨。 | A flock of umbrellas moved {dir} {when}. Rain over there, I suppose."]

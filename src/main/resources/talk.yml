@@ -1,0 +1,28 @@
+# 其他插件的人物聊到最近發生的事時，除了每個事件自己寫的台詞，偶爾會用這些
+# Now and then the people from other plugins use these lines instead of an event's own
+# {name} 發生了什麼 {when} 什麼時候 {dir} 哪個方向 {who} 當時在場的玩家｜{name} what, {when} when, {dir} which way, {who} a player who was there
+# 文字寫成「中文 | English」  Texts are "Chinese | English"
+
+# 有人看到的  When somebody saw it
+seen:
+  - "聽說 {who} {when}也看到了，{name}。 | I hear {who} saw it too {when}. {name}."
+  - "{who} 說{when}那個{name}是他先發現的。大家都這樣說。 | {who} claims to have spotted it first {when}. They all do. {name}, that is."
+  - "{when}的{name}，你也在嗎？我怎麼沒看到你。 | {name}, {when}. Were you there? I did not see you."
+
+# 沒人看到的  When nobody did
+missed:
+  - "{when}好像有什麼從{dir}過去。沒有人相信我。 | Something went past {dir} {when}. Nobody believes me."
+  - "你{when}在睡覺吧？你錯過了{name}。 | You were asleep {when}, were you not? You missed it. {name}."
+
+# 旁邊的人接話  What the next person answers
+replies:
+  - "我也看到了！……好吧，我沒有。 | I saw it too! ...Fine, I did not."
+  - "你上次也這樣說。 | You said that last time."
+  - "真的假的？ | Really?"
+  - "少喝一點。 | Drink less."
+  - "我記得比那個更大。 | I remember it bigger."
+  - "噓，小聲一點，牠會聽到。 | Shh. It will hear you."
+  - "這個故事你昨天講的不一樣。 | That is not how you told it yesterday."
+  - "……所以你有沒有顧好貨？ | ...So did you watch the goods?"
+  - "我奶奶也看過一次。她說不要追。 | My grandmother saw it once. Do not chase it, she said."
+  - "嗯。先吃飯。 | Hm. Food first."

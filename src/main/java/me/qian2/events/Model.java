@@ -1,0 +1,212 @@
+package me.qian2.events;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Display;
+import org.bukkit.entity.ItemDisplay;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Transformation;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+
+/** 一個用展示實體拼成的東西：幾片方塊，加上會擺動的關節。面向 +z。 */
+final class Model {
+    /** 一片。kite 是把方塊壓成菱形薄片。 */
+    record Piece(String block, Vector3f at, Vector3f size, Quaternionf turn, boolean kite, boolean glow, int joint) {}
+
+    /** 會來回擺的關節，swing 是幅度（度），every 是幾 tick 擺一次。 */
+    record Joint(int parent, Vector3f pivot, Vector3f axis, float swing, float rest, int every, float phase) {}
+
+    final String id;
+    final List<Piece> pieces = new ArrayList<>();
+    final List<Joint> joints = new ArrayList<>();
+    final Map<String, List<String>> colors = new HashMap<>();
+    final int beat;
+
+    Model(String id, ConfigurationSection c) {
+        this.id = id;
+        beat = Math.max(2, Math.min(40, c == null ? 10 : c.getInt("beat", 10)));
+        if (c == null) return;
+        ConfigurationSection cs = c.getConfigurationSection("colors");
+        if (cs != null) for (String k : cs.getKeys(false)) {
+            List<String> l = cs.getStringList(k);
+            l.forEach(Model::check);
+            if (!l.isEmpty()) colors.put(k, l);
+        }
+        List<String> names = new ArrayList<>();
+        ConfigurationSection js = c.getConfigurationSection("joints");
+        if (js != null) for (String k : js.getKeys(false)) {
+            ConfigurationSection j = js.getConfigurationSection(k);
+            String up = j.getString("in");
+            int parent = up == null ? -1 : names.indexOf(up);
+            if (up != null && parent < 0) throw new IllegalArgumentException("joint " + up);
+            String a = j.getString("axis", "x");
+            joints.add(new Joint(parent, vec(j.getString("pivot", "0 0 0")), a.equals("x") ? new Vector3f(1, 0, 0) : a.equals("y") ? new Vector3f(0, 1, 0) : new Vector3f(0, 0, 1),
+                    (float) j.getDouble("swing"), (float) j.getDouble("rest"), Math.max(4, j.getInt("every", 40)), (float) j.getDouble("phase")));
+            names.add(k);
+        }
+        for (String s : c.getStringList("parts")) {
+            String[] p = s.split(";");
+            String block = p[0].trim();
+            if (block.startsWith("$")) {
+                if (!colors.containsKey(block.substring(1))) throw new IllegalArgumentException(block);
+            } else check(block);
+            Vector3f at = new Vector3f(), size = new Vector3f(1, 1, 1);
+            Quaternionf turn = new Quaternionf();
+            boolean kite = false, glow = false;
+            int joint = -1;
+            for (int i = 1; i < p.length; i++) {
+                String[] w = p[i].trim().split("\\s+", 2);
+                switch (w[0]) {
+                    case "at" -> at = vec(w[1]);
+                    case "size" -> size = vec(w[1]);
+                    case "turn" -> {
+                        Vector3f t = vec(w[1]);
+                        turn.rotateY(rad(t.y)).rotateX(rad(t.x)).rotateZ(rad(t.z));
+                    }
+                    case "kite" -> kite = true;
+                    case "glow" -> glow = true;
+                    case "on" -> {
+                        joint = names.indexOf(w[1].trim());
+                        if (joint < 0) throw new IllegalArgumentException("joint " + w[1]);
+                    }
+                    default -> throw new IllegalArgumentException(w[0]);
+                }
+            }
+            pieces.add(new Piece(block, at, size, turn, kite, glow, joint));
+        }
+        if (pieces.isEmpty()) throw new IllegalArgumentException("parts");
+    }
+
+    private static void check(String b) {
+        if (b.startsWith("item:") ? Material.matchMaterial(b.substring(5)) == null : data(b) == null) throw new IllegalArgumentException(b);
+    }
+
+    private static BlockData data(String b) {
+        try {
+            return Bukkit.createBlockData(b.toLowerCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    static Vector3f vec(String s) {
+        String[] p = s.trim().split("\\s+");
+        if (p.length != 3) throw new IllegalArgumentException(s);
+        return new Vector3f(Float.parseFloat(p[0]), Float.parseFloat(p[1]), Float.parseFloat(p[2]));
+    }
+
+    private static float rad(float d) { return (float) Math.toRadians(d); }
+
+    private static final Quaternionf NONE = new Quaternionf(), DIAMOND = new Quaternionf().rotateY((float) Math.PI / 4);
+
+    /** 擺在世界裡的一個。所有片都在同一個位置，靠各自的變形撐開，所以搬動只要一起傳送。 */
+    final class Puppet {
+        final List<Display> parts = new ArrayList<>();
+        private final float scale, offset;
+        private final Quaternionf tilt;
+        private int posed;
+        private final boolean grown;
+        Location at;
+
+        /** grow 是要不要從小慢慢長出來，遠處出現時比較不突兀。 */
+        Puppet(Location at, float scale, float view, boolean grow, float lean, int light, Random rng) {
+            tilt = lean == 0 ? null : new Quaternionf().rotateZ(rad(lean));
+            this.at = at.clone();
+            this.scale = scale;
+            grown = !grow;
+            offset = rng.nextFloat();
+            Map<String, String> picked = new HashMap<>();
+            colors.forEach((k, l) -> picked.put(k, l.get(rng.nextInt(l.size()))));
+            for (Piece p : pieces) {
+                String b = p.block.startsWith("$") ? picked.get(p.block.substring(1)) : p.block;
+                java.util.function.Consumer<Display> set = d -> {
+                    d.setPersistent(false);
+                    d.addScoreboardTag(Show.TAG);
+                    d.setViewRange(view);
+                    d.setTeleportDuration(0);
+                    if (p.glow) d.setBrightness(new Display.Brightness(15, 15));
+                    else if (light > 0) d.setBrightness(new Display.Brightness(light, 15));
+                    d.setTransformation(form(p, 0, grown ? 1 : 0.02f));
+                };
+                parts.add(b.startsWith("item:")
+                        ? at.getWorld().spawn(at, ItemDisplay.class, d -> { d.setItemStack(new ItemStack(Material.matchMaterial(b.substring(5)))); set.accept(d); })
+                        : at.getWorld().spawn(at, BlockDisplay.class, d -> { d.setBlock(data(b)); set.accept(d); }));
+            }
+        }
+
+        private Transformation form(Piece p, int t, float k) {
+            Vector3f c = new Vector3f(p.at);
+            Quaternionf q = new Quaternionf(p.turn);
+            for (int j = p.joint; j >= 0; j = joints.get(j).parent) {
+                Joint o = joints.get(j);
+                float a = rad(o.rest + o.swing * (float) Math.sin(2 * Math.PI * (t / (double) o.every + o.phase + offset)));
+                Quaternionf r = new Quaternionf().rotateAxis(a, o.axis);
+                c.sub(o.pivot).rotate(r).add(o.pivot);
+                q.premul(r);
+            }
+            if (tilt != null) {
+                c.rotate(tilt);
+                q.premul(tilt);
+            }
+            Vector3f size = new Vector3f(p.size);
+            if (p.kite) size.mul(0.70711f, 1, 0.70711f);
+            size.mul(scale * k);
+            c.mul(scale * k);
+            Quaternionf right = p.kite ? DIAMOND : NONE;
+            if (!p.block.startsWith("item:")) c.sub(new Vector3f(0.5f, 0.5f, 0.5f).rotate(right).mul(size).rotate(q));
+            return new Transformation(c, q, size, new Quaternionf(right));
+        }
+
+        /** 擺動關節。age 是出現後過了幾 tick；太早叫也沒關係，會等到下一拍。 */
+        void pose(int age) {
+            boolean first = !grown && posed == 0;
+            if (age < posed) return;
+            int take = first ? 40 : beat;
+            if (first || !joints.isEmpty()) for (int i = 0; i < parts.size(); i++) {
+                Piece p = pieces.get(i);
+                if (!first && p.joint < 0) continue;
+                shape(parts.get(i), form(p, age + take, 1), take);
+            }
+            posed = joints.isEmpty() ? Integer.MAX_VALUE : age + take;
+        }
+
+        /** 縮到不見。之後要自己 remove。 */
+        void shrink(int ticks) {
+            posed = Integer.MAX_VALUE;
+            for (int i = 0; i < parts.size(); i++) shape(parts.get(i), form(pieces.get(i), 0, 0.01f), ticks);
+        }
+
+        private void shape(Display d, Transformation t, int ticks) {
+            d.setInterpolationDuration(ticks);
+            d.setInterpolationDelay(0);
+            d.setTransformation(t);
+        }
+
+        void move(Location to, int ticks) {
+            at = to.clone();
+            for (Display d : parts) {
+                d.setTeleportDuration(Math.max(0, Math.min(59, ticks)));
+                d.teleport(to);
+            }
+        }
+
+        boolean alive() { return !parts.isEmpty() && parts.get(0).isValid(); }
+
+        void remove() {
+            for (Display d : parts) d.remove();
+            parts.clear();
+        }
+    }
+}

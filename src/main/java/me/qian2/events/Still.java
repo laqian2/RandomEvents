@@ -1,0 +1,75 @@
+package me.qian2.events;
+
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/** 放在地上的東西：有人來過的痕跡、掉下來的椅子、海市蜃樓。 */
+final class Still extends Show {
+    private final int until;
+    private final double vanish;
+    private final List<Noise.Puff> puffs = new ArrayList<>();
+    private final Hums hums;
+    private int leaving = -1;
+
+    static Still find(EventsPlugin plugin, Kind.Pick p, Player who) {
+        World w = who.getWorld();
+        Location me = who.getLocation();
+        List<String> on = p.list("spots");
+        double look = Math.toRadians(me.getYaw() + 90);
+        for (int i = 0; i < 50; i++) {
+            double a = p.yes("ahead") ? look + plugin.rng.nextDouble(-0.5, 0.5) : plugin.rng.nextDouble(Math.PI * 2), r = p.num("distance", 36, plugin.rng);
+            double x = Math.floor(me.getX() + Math.cos(a) * r) + 0.5, z = Math.floor(me.getZ() + Math.sin(a) * r) + 0.5;
+            if (!Ground.open(w, x, z, 3)) continue;
+            int y = Ground.top(w, x, z, true);
+            if (Math.abs(y - me.getY()) > 24 || !on.isEmpty() && !Kind.any(on, w.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z)).getType().name().toLowerCase(Locale.ROOT)) || on.isEmpty() && w.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z)).isLiquid()) continue;
+            // 先找看得到的地方，真的沒有才放在看不到的地方
+            if (!Ground.sees(who.getEyeLocation(), x, y + 1.6, z) && i < 44) continue;
+            Location l = new Location(w, x, y + 1, z);
+            l.setYaw(plugin.rng.nextFloat() * 360);
+            return new Still(plugin, p, l);
+        }
+        return null;
+    }
+
+    private Still(EventsPlugin plugin, Kind.Pick p, Location at) {
+        super(plugin, p, at);
+        until = (int) (num("minutes", 12) * 1200);
+        vanish = num("vanish", 0);
+        for (String s : p.list("particles")) puffs.add(Noise.Puff.of(s));
+        hums = new Hums(40);
+        for (String s : p.list("units")) {
+            String[] part = s.split(" at "), w = part[0].trim().split("\\s+");
+            Location l = at.clone();
+            if (part.length > 1) {
+                org.joml.Vector3f v = Model.vec(part[1]);
+                l.add(v.x, v.y, v.z);
+            }
+            put(w[0], l, num("scale", 1) * (w.length > 1 ? Kind.range(w[1], rng) : 1), vanish > 0);
+        }
+    }
+
+    @Override
+    boolean step() {
+        if (leaving >= 0) return (leaving -= 2) > 0;
+        for (Model.Puppet p : puppets) if (!p.alive()) return false;
+        else p.pose(age);
+        if (age % 20 != 0) return true;
+        List<Player> l = near(70);
+        hums.tick(center);
+        if (!puffs.isEmpty()) puffs.get(rng.nextInt(puffs.size())).show(center.clone().add(0, 0.6, 0), l, false);
+        double d = closest(center, near(160));
+        // 海市蜃樓：走近就散掉
+        if (vanish > 0 && d < vanish) {
+            for (Model.Puppet p : puppets) p.shrink(24);
+            Noise.Puff.of("cloud 14 1.6 0.7 1.6 0.01").show(center.clone().add(0, 1, 0), l, false);
+            leaving = 26;
+            return true;
+        }
+        return d < 110 && (age < until || d < 40 && age < until * 2);
+    }
+}

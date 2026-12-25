@@ -1,0 +1,64 @@
+# ==========================================
+#   世界日常  RandomEvents
+# ==========================================
+# 改完存檔，在遊戲裡打 /event reload 就好
+# Save the file, then type /event reload in game
+#
+# 改壞了？刪掉這個檔案再 reload，就會變回預設
+# Broke something? Delete this file and reload
+#
+# 世界自己在過日子：天上有東西飛過、路上有人趕路、籬笆上停著鳥。只能看、只能聽，不給獎勵
+# The world goes about its day: things fly over, people walk past, birds sit on fences. Only to see and hear, no rewards
+# 不改方塊、天氣、時間、生怪，也不碰村民和任何生物
+# It never changes blocks, weather, time or spawning, and never touches villagers or any other mob
+
+
+# 語言  Language
+# zh_tw 中文   en_us English
+language: zh_tw
+
+# 大場面平均一天幾次（遊戲裡的一天，20 分鐘）。0.6 就是大約五天三次
+# Big sights per in-game day (20 minutes). 0.6 means about three in five days
+big-per-day: 0.6
+
+# 路過的人和痕跡，平均一天幾次  Travellers and traces per in-game day
+road-per-day: 1.6
+
+# 身邊的小動靜，平均幾分鐘一次  Minutes between small things around you
+small-minutes: 2
+
+# 遠處的聲音，平均幾分鐘一次  Minutes between distant sounds
+sound-minutes: 4
+
+# 離譜的有多常出現（%），0 就是不要  How often (%) something absurd turns up, 0 for never
+absurd: 5
+
+# 不想要的事件，寫 /event list 看到的英文名字  Events you do not want, by the names in /event list
+# 例 Example:  never: [snail, dogs]
+never: []
+
+# 冷的地方會吐白氣  Breath shows in cold places
+cold-breath: true
+
+# 上岸後會滴水  Players drip after leaving water
+dripping: true
+
+# 商團的商人、路上奇遇的人、釣魚插件的漁夫，會聊到最近發生的事
+# Merchants from RandomCaravan, people from RandomEncounters and fishermen with RandomFishing talk about recent events
+# 不用更新那些插件，沒裝也沒關係  Those plugins need no update, and may be missing
+npc-talk: true
+
+# 只在這些世界有，留空就是所有主世界  Only in these worlds, empty for every overworld
+worlds: []
+
+# 有新版時怎麼辦  When a new version comes out
+# notify 通知管理員，打 /event update 才下載   auto 自動下載   never 不檢查
+# notify: tell admins, who can type /event update   auto: download by itself   never: do not check
+# 下載後重開伺服器才會換上  A downloaded update starts working after a restart
+updates: notify
+
+
+# 每個玩家可以打 /event sound 關掉自己聽到的聲音  Any player can type /event sound to turn the sounds off for themselves
+# 想加自己的事件？看 docs/CUSTOMIZE.md，或照著 events 資料夾裡的改   Your own events? See docs/CUSTOMIZE.en.md or copy one from the events folder
+# 想改東西的樣子？看 models.yml    想改 NPC 怎麼聊？看 talk.yml    想調更細？看 advanced.yml
+# Looks: models.yml    NPC talk: talk.yml    Finer control: advanced.yml

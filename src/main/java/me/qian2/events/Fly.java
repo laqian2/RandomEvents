@@ -1,0 +1,188 @@
+package me.qian2.events;
+
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+/** 從天上經過。整群走同一條路線，一秒才送一次位置，中間由玩家的電腦補順。 */
+final class Fly extends Show {
+    private static final class Unit {
+        final String model;
+        final double x, y, z, scale;
+        final boolean late;
+        Model.Puppet it;
+        boolean gone, fading;
+        Unit(String model, double x, double y, double z, double scale, boolean late) {
+            this.model = model;
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.scale = scale;
+            this.late = late;
+        }
+    }
+
+    private final double dx, dz, half, aside, base, speed, bend, wave, waves, rise, spin, sink;
+    private final Location from;
+    private final int pace;
+    private final boolean nose;
+    private final List<Unit> units = new ArrayList<>();
+    private final List<Noise.Puff> trail = new ArrayList<>();
+    private final Hums hums;
+    private final Location lead;
+
+    static Fly find(EventsPlugin plugin, Kind.Pick p, Player who) {
+        Random rng = plugin.rng;
+        World w = who.getWorld();
+        Location me = who.getLocation();
+        double half = Math.min(p.num("reach", 104, rng), (w.getViewDistance() - 1) * 16);
+        for (int i = 0; i < 6; i++) {
+            double a = rng.nextDouble(Math.PI * 2), aside = p.num("aside", 16, rng) * (rng.nextBoolean() ? 1 : -1), dx = Math.cos(a), dz = Math.sin(a), wide = p.num("width", 6, rng);
+            int top = me.getBlockY();
+            boolean water = p.yes("over-water");
+            for (double d = -half; d <= half; d += 8) for (int s = -1; s <= 1; s++) {
+                int y = Ground.top(w, me.getX() + dx * d - dz * (aside + s * wide), me.getZ() + dz * d + dx * (aside + s * wide), true);
+                if (y != Ground.NONE) top = Math.max(top, y);
+            }
+            // 山太高、有空島或高塔擋著，就換個方向
+            double base = top + p.num("height", 20, rng);
+            if (base > me.getY() + p.num("highest", 62, rng) || base > w.getMaxHeight() + 40) continue;
+            if (water && !w.getBlockAt((int) (me.getX() - dz * aside), w.getSeaLevel() - 1, (int) (me.getZ() + dx * aside)).isLiquid()) continue;
+            return new Fly(plugin, p, me, dx, dz, half, aside, water ? w.getSeaLevel() - 0.12 + p.num("height", 0, rng) : base);
+        }
+        return null;
+    }
+
+    private Fly(EventsPlugin plugin, Kind.Pick p, Location me, double dx, double dz, double half, double aside, double base) {
+        super(plugin, p, me.clone());
+        from = me.clone();
+        this.dx = dx;
+        this.dz = dz;
+        this.half = half;
+        this.aside = aside;
+        this.base = base;
+        speed = Math.max(0.02, num("speed", 4) / 20);
+        bend = num("bend", 6) * (rng.nextBoolean() ? 1 : -1);
+        wave = num("wave", 0.6);
+        waves = Math.max(4, num("wave-length", 40));
+        rise = num("rise", 0);
+        spin = num("spin", 0);
+        sink = num("sink", 0);
+        nose = p.yes("nose");
+        lean = (float) (-num("lean", 0) * Math.signum(aside));
+        pace = Math.max(4, Math.min(40, (int) num("pace", 20)));
+        for (String s : p.list("trail")) trail.add(Noise.Puff.of(s));
+        hums = new Hums((int) num("noise-after", 60));
+        double gap = num("gap", 2.5), scale = num("scale", 1);
+        String form = p.text("form", "loose");
+        int n = 0;
+        for (String s : p.list("units")) {
+            String[] part = s.split(" at ");
+            String[] w = part[0].trim().split("\\s+");
+            int count = w.length > 1 ? (int) Math.round(Kind.range(w[1], rng)) : 1;
+            double k = scale * (w.length > 2 ? Kind.range(w[2], rng) : 1);
+            if (part.length > 1) {
+                org.joml.Vector3f v = Model.vec(part[1]);
+                units.add(new Unit(w[0], v.x, v.y, v.z, k, false));
+                continue;
+            }
+            for (int i = 0; i < count; i++, n++) {
+                boolean late = p.yes("late") && i == count - 1 && count > 2;
+                double x, y, z;
+                switch (form) {
+                    case "v" -> {
+                        int row = (n + 1) / 2;
+                        x = (n % 2 == 0 ? 1 : -1) * row * gap;
+                        z = -row * gap * 0.9 + rng.nextDouble(-0.3, 0.3) * gap;
+                        y = rng.nextDouble(-0.25, 0.25) * gap;
+                    }
+                    case "line" -> {
+                        x = 0;
+                        y = 0;
+                        z = -n * gap;
+                    }
+                    default -> {
+                        double r = gap * Math.sqrt(n);
+                        x = Math.cos(n * 2.4) * r + rng.nextDouble(-0.4, 0.4) * gap;
+                        z = Math.sin(n * 2.4) * r * 1.4;
+                        y = rng.nextDouble(-0.6, 0.6) * gap;
+                    }
+                }
+                units.add(new Unit(w[0], x, y, z - (late ? gap * 5 : 0), k * rng.nextDouble(0.94, 1.06), late));
+            }
+        }
+        double front = units.stream().mapToDouble(u -> u.z).max().orElse(0);
+        lead = spot(front, units.get(0));
+    }
+
+    private Location spot(double d, Unit u) {
+        double turn = Math.sin(Math.PI * d / (2 * half)), side = aside + u.x + bend * turn, along = d - half;
+        double y = base + u.y + wave * Math.sin(2 * Math.PI * (d / waves)) + rise * d / speed / 20 - sink * turn;
+        double lean = bend * Math.PI / (2 * half) * Math.cos(Math.PI * d / (2 * half));
+        Location l = new Location(world, from.getX() + dx * along - dz * side, y, from.getZ() + dz * along + dx * side);
+        l.setYaw(Ground.yaw(dx - dz * lean, dz + dx * lean));
+        if (nose) l.setPitch((float) -Math.toDegrees(Math.atan(wave * 2 * Math.PI / waves * Math.cos(2 * Math.PI * d / waves) + rise / speed / 20)));
+        if (spin != 0) l.setYaw(l.getYaw() + (float) (spin * d / speed / 20));
+        return l;
+    }
+
+    @Override
+    Location trace() { return new Location(world, from.getX() + dx * half - dz * aside, base, from.getZ() + dz * half + dx * aside); }
+
+    private double done(Unit u, int t) {
+        double d = t * speed + u.z;
+        // 跟不上的那隻會慢慢追上來
+        return u.late ? d + Math.min(1, Math.max(0, d / half)) * num("gap", 2.5) * 3 : d;
+    }
+
+    @Override
+    boolean step() {
+        boolean any = false;
+        for (Unit u : units) {
+            if (u.gone) continue;
+            double d = done(u, age);
+            if (u.it == null) {
+                any = true;
+                if (d < 0) continue;
+                Location at = spot(d, u);
+                if (!Ground.loaded(world, at.getX(), at.getZ())) {
+                    if (d > half) u.gone = true;
+                    continue;
+                }
+                u.it = put(u.model, at, u.scale, true);
+                continue;
+            }
+            if (d > 2 * half || !u.it.alive()) {
+                drop(u.it);
+                u.gone = true;
+                continue;
+            }
+            any = true;
+            if (!u.fading && d > 2 * half - speed * 40) {
+                u.fading = true;
+                u.it.shrink(38);
+            }
+            u.it.pose(age);
+            if (age % pace == 0) {
+                Location to = spot(done(u, age + pace), u);
+                if (!Ground.loaded(world, to.getX(), to.getZ())) {
+                    drop(u.it);
+                    u.gone = true;
+                } else u.it.move(to, pace);
+            }
+        }
+        Location now = units.stream().filter(u -> u.it != null && !u.gone).map(u -> u.it.at).findFirst().orElse(null);
+        if (now != null) {
+            lead.setX(now.getX());
+            lead.setY(now.getY());
+            lead.setZ(now.getZ());
+            hums.tick(lead);
+            if (!trail.isEmpty() && age % 6 == 0) for (Unit u : units) if (u.it != null && !u.gone) for (Noise.Puff f : trail) f.show(u.it.at, near(110), true);
+        }
+        return any && !near(150).isEmpty();
+    }
+}

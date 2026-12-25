@@ -1,0 +1,127 @@
+# 有人來過的痕跡。只是擺著，不是真的方塊，過一陣子就會消失
+# Traces of somebody. They are only displays, not real blocks, and they go away after a while
+
+meteorite:
+  name: "涼掉的隕石 | A cold meteorite"
+  type: still
+  size: later
+  units: ["meteorite"]
+  distance: 26~40
+  particles: ["campfire_cosy_smoke 0 0 0.02 0 1", "smoke 2 0.3 0.2 0.3 0.01"]
+  noise: ["minecraft:block.lava.extinguish 0.5 0.6 160~300"]
+  tell: ["{when}那顆流星掉在{dir}，還溫溫的。我摸了一下，許願應該算數吧？ | That star came down {dir}. Still warm {when}. I touched it. That counts as a wish, surely?"]
+
+fallen_crane:
+  name: "落單的紙鶴 | A paper crane, resting"
+  type: still
+  size: later
+  when: [clear]
+  units: ["crane_still 0.8"]
+  distance: 14~26
+  view: 0.9
+  noise: ["minecraft:item.book.page_turn 0.6 1.7 100~260"]
+  tell: ["{dir}停著一隻紙鶴，翅膀摺到了。{when}我看牠還在休息。 | A paper crane is resting {dir} with a bent wing. It was still there {when}."]
+
+chair_landed:
+  name: "降落的椅子 | The chair, landed"
+  type: still
+  size: later
+  absurd: true
+  units: ["chair"]
+  distance: 16~30
+  then: ["chair_owner 1 90"]
+  tell: ["{dir}有張椅子站在草地上。它看起來很累。 | There is a chair standing in the grass {dir}. It looks tired."]
+
+lost_shoe:
+  name: "一隻鞋 | One shoe"
+  type: still
+  size: small
+  weight: 4
+  units: ["lost_shoe"]
+  distance: 12~24
+  view: 0.7
+  minutes: 5
+  tell: ["{dir}有一隻鞋。只有一隻。那個人現在走路是怎樣？ | There is a shoe {dir}. One shoe. How is that person walking now?"]
+
+picnic_left:
+  name: "剛走的野餐 | A picnic, just left"
+  type: still
+  size: road
+  weight: 8
+  when: [day]
+  units: ["picnic"]
+  distance: 28~46
+  minutes: 8
+  tell: ["{when}{dir}有野餐墊，東西吃一半，人不見了。應該是看到熊。 | There was a picnic {dir} {when}, half eaten, nobody about. They must have seen a bear."]
+
+warm_fire:
+  name: "剛熄的營火 | A fire, just out"
+  type: still
+  size: road
+  weight: 10
+  when: [dawn, day, dusk]
+  units: ["campfire_cold"]
+  distance: 28~46
+  minutes: 8
+  particles: ["campfire_cosy_smoke 0 0 0.03 0 1"]
+  noise: ["minecraft:block.campfire.crackle 0.5 0.7 60~160"]
+  tell: ["{when}{dir}的營火還是溫的，地上三個人的位子，只有兩個杯子。 | The fire {dir} was still warm {when}. Seats for three. Two cups."]
+
+washing_line:
+  name: "曬到一半的衣服 | Washing on a line"
+  type: still
+  size: road
+  weight: 7
+  when: [day]
+  units: ["laundry"]
+  distance: 28~44
+  minutes: 8
+  tell: ["{when}有人在{dir}曬衣服。荒郊野外的，水是從哪來的？ | Somebody hung out washing {dir} {when}. In the wild. Where did they get the water?"]
+
+fishing_spot:
+  name: "釣到一半的位子 | A half-used fishing spot"
+  type: still
+  size: road
+  weight: 9
+  when: [day, dusk, dawn]
+  biomes: ["river", "*beach*", "*swamp*", "*plains*"]
+  units: ["bucket_chair"]
+  distance: 24~42
+  minutes: 8
+  tell: ["{dir}有個位子，竿子還架著，人不知道去哪。{when}我幫他顧了一下，沒有魚。 | There is a seat {dir} with the rod still set and nobody in it. I kept watch {when}. No fish."]
+
+wrong_signs:
+  name: "兩邊都不對的路牌 | A signpost, wrong both ways"
+  type: still
+  size: road
+  weight: 6
+  units: ["sign_post"]
+  distance: 28~44
+  minutes: 8
+  tell: ["{dir}那個路牌兩邊都指錯。我{when}照著走，走回我家了。 | That signpost {dir} is wrong both ways. I followed it {when} and ended up at my own house."]
+
+snowman_still:
+  name: "沒有人堆的雪人 | A snowman nobody built"
+  type: still
+  size: road
+  weight: 14
+  when: [cold]
+  units: ["snowman_still"]
+  spots: ["snow*", "grass_block", "ice", "packed_ice"]
+  distance: 24~42
+  minutes: 9
+  then: ["snowman_walk 1 40"]
+  tell: ["{dir}有個雪人，附近一個腳印都沒有。{when}我就沒靠過去了。 | There is a snowman {dir} and not one footprint around it. I kept my distance {when}."]
+
+lone_door:
+  name: "荒野裡的門 | A door in the wild"
+  type: still
+  size: road
+  absurd: true
+  weight: 12
+  units: ["door_alone"]
+  distance: 24~40
+  minutes: 9
+  noise: ["minecraft:block.wooden_door.close 0.8 1 300~600", "minecraft:entity.villager.ambient 0.7 0.7 340~700"]
+  then: ["door_seeker 1 80"]
+  tell: ["{dir}有一扇門，後面什麼都沒有。{when}我敲了，裡面說「有人」。 | There is a door {dir} with nothing behind it. I knocked {when}. Somebody said \"occupied\"."]

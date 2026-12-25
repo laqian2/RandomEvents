@@ -1,0 +1,69 @@
+package me.qian2.events;
+
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
+import org.bukkit.Registry;
+import org.bukkit.SoundCategory;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
+
+/** 聲音和粒子。只送給附近的玩家，關掉聲音的人聽不到。直接送封包，不會觸發伏聆感測器。 */
+final class Noise {
+    private final EventsPlugin plugin;
+
+    Noise(EventsPlugin plugin) { this.plugin = plugin; }
+
+    /** 「聲音 音量 音高」，音量超過 1 會傳得更遠，一格音量 16 格。 */
+    void play(Location at, String s) {
+        String[] p = s.trim().split("\\s+");
+        play(at, p[0], p.length > 1 ? Kind.range(p[1], plugin.rng) : 1, p.length > 2 ? Kind.range(p[2], plugin.rng) : 1);
+    }
+
+    void play(Location at, String sound, double volume, double pitch) {
+        double r = Math.max(16, 16 * volume);
+        float loud = (float) (volume * plugin.advanced().getDouble("sound.volume", 1));
+        if (loud <= 0) return;
+        for (Player p : at.getWorld().getPlayers()) if (p.getLocation().distanceSquared(at) < r * r && !plugin.muted(p))
+            p.playSound(at, sound, SoundCategory.AMBIENT, loud, (float) Math.max(0.5, Math.min(2, pitch)));
+    }
+
+    static void check(String s) {
+        String[] p = s.trim().split("\\s+");
+        NamespacedKey k = NamespacedKey.fromString(p[0].toLowerCase(Locale.ROOT));
+        if (k == null || Registry.SOUNDS.get(k) == null) throw new IllegalArgumentException("sound " + p[0]);
+        for (int i = 1; i < p.length; i++) Kind.range(p[i], new Random());
+    }
+
+    /** 「粒子 數量 散開x y z 速度」，dust 寫成 dust:#rrggbb:大小，方塊粒子寫成 block:stone。 */
+    record Puff(Particle what, Object data, int count, double x, double y, double z, double speed) {
+        static Puff of(String s) {
+            String[] p = s.trim().split("\\s+"), n = p[0].split(":");
+            Particle what = Particle.valueOf(n[0].toUpperCase(Locale.ROOT));
+            Object data = null;
+            Class<?> t = what.getDataType();
+            if (t == Particle.DustOptions.class) data = new Particle.DustOptions(color(n[1]), n.length > 2 ? Float.parseFloat(n[2]) : 1);
+            else if (t == org.bukkit.Color.class) data = color(n[1]);
+            else if (t == org.bukkit.block.data.BlockData.class) data = org.bukkit.Bukkit.createBlockData(n[1]);
+            else if (t != Void.class) throw new IllegalArgumentException("particle " + p[0]);
+            double[] v = {1, 0, 0, 0, 0};
+            for (int i = 1; i < p.length && i <= 5; i++) v[i - 1] = Double.parseDouble(p[i]);
+            return new Puff(what, data, (int) v[0], v[1], v[2], v[3], v[4]);
+        }
+
+        private static org.bukkit.Color color(String hex) { return org.bukkit.Color.fromRGB(Integer.parseInt(hex.replace("#", ""), 16)); }
+
+        /** far 是要讓遠處的人也看得到。 */
+        void show(Location at, List<Player> to, boolean far) {
+            for (Player p : to) p.spawnParticle(what, at, count, x, y, z, speed, data, far);
+        }
+
+        /** 往一個方向飄。 */
+        void blow(Location at, List<Player> to, double dx, double dy, double dz) {
+            for (Player p : to) p.spawnParticle(what, at, 0, dx, dy, dz, 1, data, false);
+        }
+    }
+}

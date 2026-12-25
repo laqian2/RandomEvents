@@ -1,0 +1,284 @@
+# 地上經過的人和東西  People and things travelling past
+# 他們只是路過，靠近會打聲招呼，不能點、不能打，也不會踩到任何機關
+# They are only passing. They greet you if you come close, cannot be used or hit, and never trigger anything
+
+lamp_walker:
+  name: "提燈趕路的人 | Traveller with a lantern"
+  type: walk
+  size: road
+  weight: 16
+  when: [night, dusk]
+  units: ["walker_lamp 1"]
+  speed: 2.2
+  noise: ["minecraft:block.grass.step 0.5 0.9~1.1 8~12"]
+  speaker: "趕路的人 | Traveller"
+  say: ["晚安，前面的路還很遠。 | Good night. A long way to go yet.", "你也睡不著？ | Cannot sleep either?", "別擔心，我認得路。……大概。 | Do not worry, I know the way. ...Mostly."]
+  variants:
+    alone: {weight: 12}
+    two: {weight: 5, units: ["walker_lamp 1", "walker 1"]}
+    dog: {weight: 5, units: ["walker_lamp 1", "dog 1"], gap: 1.3}
+  tell: ["{when}有人提著燈往{dir}走。這麼晚了，還有人比我們忙。 | Somebody with a lantern went {dir} {when}. Busier than us, at that hour.", "提燈那個人每天晚上走一樣的路。沒人知道他去哪。 | The one with the lantern walks the same road every night. Nobody knows where to."]
+
+moving_house:
+  name: "搬家的一家人 | A family moving house"
+  type: walk
+  size: road
+  weight: 12
+  when: [day, dawn]
+  units: ["mover_wardrobe 1", "mover_table 1", "mover_plant 1", "child 1~2 0.68", "dog 1"]
+  gap: 2.2
+  speed: 1.6
+  noise: ["minecraft:block.wood.step 0.6 0.8~1 9~14", "minecraft:entity.wolf.ambient 1 1.2 160~300"]
+  speaker: "搬家的人 | The one moving"
+  say: ["借過借過，衣櫃看不到路。 | Coming through! The wardrobe cannot see.", "這附近哪裡採光好？ | Where do you get good light around here?", "我們是要搬去哪？……誰有帶地圖？ | Where are we moving to again? ...Who has the map?"]
+  tell: ["{when}有一家人搬家經過，衣櫃頂在頭上，裡面好像還有人。 | A family moved past {when} with a wardrobe on somebody's head. I think there was a person in it.", "頂著衣櫃的那家人往{dir}搬了，說這邊羊駝太多。 | The family with the wardrobe moved {dir}. Too many llamas here, they said."]
+  see: ["又搬？他們上個月才搬。 | Moving again? They moved last month."]
+
+shepherd:
+  name: "趕羊的人 | A shepherd"
+  type: walk
+  size: road
+  weight: 13
+  when: [day, dawn, dusk]
+  not-in: ["desert", "*badlands*"]
+  units: ["walker_pack 1", "sheep 4~6", "dog 1"]
+  gap: 1.7
+  speed: 1.5
+  noise: ["minecraft:entity.sheep.ambient 1.2 0.9~1.2 50~110", "minecraft:entity.wolf.ambient 1 1 200~360", "minecraft:block.grass.step 0.4 1 10~16"]
+  speaker: "趕羊的人 | Shepherd"
+  say: ["十一、十二……你一講話我又忘了。 | Eleven, twelve... now you have made me lose count.", "牠們認得路，我只是跟著。 | They know the way. I just follow."]
+  tell: ["趕羊的說他少一隻。{when}經過的時候我數，是多一隻。 | The shepherd says he is one short. I counted {when}. He is one over."]
+
+llama_man:
+  name: "遛羊駝的人 | Walking the llamas"
+  type: walk
+  size: road
+  weight: 11
+  when: [day, dusk, dawn]
+  units: ["walker 1", "llama_pack 2~4 0.95~1.05"]
+  gap: 2.4
+  speed: 1.7
+  noise: ["minecraft:entity.llama.ambient 1.2 0.9~1.1 90~180", "minecraft:entity.llama.step 0.6 1 9~13"]
+  speaker: "遛羊駝的人 | Llama walker"
+  say: ["小心，中間那隻會吐口水。 | Careful, the middle one spits.", "不是我在遛牠，是牠在遛我。 | I am not walking them. They are walking me."]
+  tell: ["{when}有人帶羊駝往{dir}走，每一隻都比我們的乖。 | Somebody took llamas {dir} {when}. Every one better behaved than ours."]
+
+postman:
+  name: "遲到的郵差 | The late postman"
+  type: walk
+  size: road
+  weight: 12
+  when: [day, dawn]
+  units: ["postman 1"]
+  speed: 4.2
+  noise: ["minecraft:block.gravel.step 0.7 1.1~1.3 5~7", "minecraft:item.book.page_turn 0.8 1.4 40~80"]
+  speaker: "郵差 | Postman"
+  say: ["沒有你的信！借過！ | Nothing for you! Coming through!", "遲到了遲到了，這封是去年的！ | Late, late! This one is from last year!"]
+  tell: ["{when}郵差用跑的，往{dir}去了。一定是把誰的信弄丟了。 | The postman was running {dir} {when}. He has lost somebody's letter.", "我三年前寄的信，郵差說「快了」。 | I posted a letter three years ago. The postman says \"soon\"."]
+
+woodcutter:
+  name: "背柴的人 | Carrying firewood"
+  type: walk
+  size: road
+  weight: 10
+  when: [dusk, day]
+  biomes: ["*forest*", "*taiga*", "*grove*", "*jungle*", "*meadow*", "*plains*", "*hills*"]
+  units: ["woodcutter 1~2"]
+  speed: 1.7
+  speaker: "背柴的人 | Woodcutter"
+  say: ["今晚會冷，多撿一點。 | It will be cold tonight. Gather plenty.", "肩膀喔……習慣了。 | My shoulders? ...You get used to it."]
+  tell: ["背柴的{when}說今晚會冷。他每天都這樣說。 | The woodcutter said {when} that it would be a cold night. He says so every day."]
+
+fisher_home:
+  name: "釣完魚回家的人 | Going home from fishing"
+  type: walk
+  size: road
+  weight: 10
+  when: [dusk, dawn]
+  units: ["fisher 1~2"]
+  speed: 1.8
+  noise: ["minecraft:entity.cod.flop 0.7 1 60~120", "minecraft:block.grass.step 0.5 1 9~13"]
+  speaker: "釣魚的人 | Angler"
+  say: ["今天很好，一條都沒有，但是很好。 | A good day. Not one fish, but a good day.", "桶子裡？水。 | In the bucket? Water."]
+  tell: ["{when}釣魚的回家了，說跑掉一條這麼大的。手比得比上次更開。 | The angler went home {when} and said a huge one got away. His hands were further apart than last time."]
+
+ladder_men:
+  name: "扛梯子的人 | Men with ladders"
+  type: walk
+  size: road
+  weight: 6
+  when: [day]
+  units: ["ladder_man 2"]
+  gap: 5
+  speed: 1.6
+  speaker: "扛梯子的人 | Man with a ladder"
+  say: ["你有沒有看到一棟很高的房子？……沒有喔。 | Have you seen a very tall house? ...No?", "轉彎的時候麻煩蹲下。 | Please duck when we turn."]
+  tell: ["{when}兩個人扛梯子往{dir}去，說要去修月亮。 | Two men with ladders went {dir} {when}. Off to mend the moon, they said."]
+
+children:
+  name: "放學的小孩 | Children on the way home"
+  type: walk
+  size: road
+  weight: 9
+  when: [day, dusk]
+  units: ["child 3~5 0.62~0.74"]
+  gap: 1.3
+  speed: 3
+  noise: ["minecraft:entity.villager.celebrate 0.8 1.7~2 60~140", "minecraft:block.grass.step 0.6 1.3 4~7"]
+  speaker: "小孩 | Child"
+  say: ["最後一個到的是苦力怕！ | Last one there is a creeper!", "你好高喔。 | You are really tall."]
+  tell: ["{when}一群小孩跑過去，說最後一個是苦力怕。結果真的炸了，是哭炸了。 | Children ran past {when}, shouting that the last one is a creeper. The last one did explode. Into tears."]
+
+ducks:
+  name: "過路的鴨子一家 | Ducks crossing"
+  type: walk
+  size: road
+  weight: 12
+  when: [day, dawn]
+  biomes: ["*plains*", "*forest*", "river", "*swamp*", "*meadow*", "*beach*", "*grove*"]
+  units: ["duck 1", "duckling 5~7"]
+  gap: 0.62
+  speed: 1.3
+  from: 22
+  keep: 5
+  pass: 7~10
+  view: 0.9
+  noise: ["minecraft:entity.parrot.ambient 0.8 0.8 40~80", "minecraft:entity.chicken.ambient 0.5 2 20~50"]
+  variants:
+    family: {weight: 10}
+    odd: {weight: 2, units: ["duck 1", "duckling 3", "chicken_fly 1 0.5", "duckling 2"], tell: ["{when}鴨子一家裡面混了一隻雞。大家都假裝沒看到。 | There was a chicken among the ducklings {when}. Everyone pretended not to notice."]}
+  tell: ["{when}鴨子一家過馬路，整個商隊停下來等牠們。 | A family of ducks crossed the road {when}. The whole caravan stopped for them."]
+  see: ["停！鴨子先過。 | Stop! Ducks first."]
+
+fox_road:
+  name: "叼著東西的狐狸 | A fox on an errand"
+  type: walk
+  size: road
+  weight: 8
+  when: [night, dusk, dawn]
+  biomes: ["*taiga*", "*forest*", "*grove*", "*snowy*", "*meadow*"]
+  units: ["fox 1"]
+  speed: 4.6
+  from: 28
+  view: 1
+  noise: ["minecraft:entity.fox.ambient 1 1 120~200"]
+  tell: ["{when}有隻狐狸跑過去，叼的是我的襪子。 | A fox ran by {when} with my sock in its mouth."]
+
+kite_child:
+  name: "追風箏的小孩 | Child chasing a kite"
+  type: walk
+  size: later
+  when: [day]
+  units: ["child 1 0.72"]
+  speed: 4
+  speaker: "小孩 | Child"
+  say: ["你有沒有看到我的風箏！有一條尾巴的！ | Have you seen my kite? It has a tail!", "它自己要走的！ | It wanted to leave!"]
+  tell: ["{when}有個小孩在追風箏，跑得比馬快。 | A child was chasing a kite {when}, faster than a horse."]
+
+band:
+  name: "走音的樂隊 | A marching band, out of tune"
+  type: walk
+  size: road
+  weight: 5
+  when: [day]
+  units: ["musician 1", "drummer 1", "musician 1", "drummer 1"]
+  gap: 1.8
+  speed: 1.8
+  noise: ["minecraft:block.note_block.trumpet 1.8 0.8~1.3 12~22", "minecraft:block.note_block.basedrum 1.6 0.9 20", "minecraft:block.note_block.snare 1.3 1 10~20"]
+  speaker: "吹喇叭的 | Horn player"
+  say: ["下一首！……我們只有這一首。 | Next song! ...We only have this one."]
+  tell: ["{when}樂隊往{dir}去了。謝天謝地。 | The band went {dir} {when}. Thank goodness.", "那個樂隊只會一首歌，還沒有人聽得出是哪一首。 | That band knows one song. Nobody has worked out which."]
+  see: ["喔不，他們又來了。 | Oh no. Them again."]
+
+king:
+  name: "國王出巡 | The king on tour"
+  type: walk
+  size: road
+  absurd: true
+  weight: 10
+  when: [day]
+  units: ["musician 2", "bearer 1", "litter 1", "bearer 1", "drummer 1"]
+  gap: 2
+  speed: 1.3
+  noise: ["minecraft:block.note_block.trumpet 2 1 40~60", "minecraft:entity.chicken.ambient 2 0.8 70~130", "minecraft:block.note_block.basedrum 1.6 0.8 20"]
+  speaker: "抬轎的 | Bearer"
+  say: ["陛下說：咕。 | His Majesty says: cluck.", "低頭低頭！陛下經過！ | Heads down! His Majesty is passing!"]
+  tell: ["{when}國王出巡，我低頭了。抬起來才發現是一隻雞。 | The king passed {when} and I bowed. Then I looked up and it was a chicken.", "我們國王雖然是雞，但是稅真的降了。 | Our king may be a chicken, but taxes did go down."]
+  see: ["快低頭！……不要笑。 | Bow, quick! ...Do not laugh."]
+
+scarecrow_home:
+  name: "下班的稻草人 | A scarecrow going home"
+  type: walk
+  size: road
+  absurd: true
+  weight: 10
+  when: [dusk, night]
+  units: ["scarecrow 1"]
+  speed: 1.7
+  noise: ["minecraft:block.grass.step 0.9 0.7 20"]
+  speaker: "稻草人 | Scarecrow"
+  say: ["今天站了一整天，腳都……我沒有腳。 | On my feet all day. Well. Foot.", "明天見。烏鴉也辛苦了。 | See you tomorrow. The crows work hard too."]
+  tell: ["{when}稻草人下班了，手上還提著公事包。 | The scarecrow finished work {when}. It had a briefcase."]
+
+snowman_walk:
+  name: "自己走路的雪人 | A snowman on the move"
+  type: walk
+  size: road
+  absurd: true
+  weight: 10
+  when: [cold]
+  units: ["snowman 1~2"]
+  speed: 1.3
+  noise: ["minecraft:block.snow.step 0.9 0.7 20"]
+  speaker: "雪人 | Snowman"
+  say: ["往北走比較安全。你懂的。 | Safer to head north. You know how it is."]
+  tell: ["{when}雪人自己往{dir}走了，沒有回頭。 | The snowman walked off {dir} {when} and did not look back."]
+
+snail:
+  name: "殼上有門的大蝸牛 | A snail with a front door"
+  type: walk
+  size: road
+  absurd: true
+  weight: 9
+  when: [day, dusk, rain, clear]
+  units: ["snail 1 1.3"]
+  speed: 0.6
+  from: 24
+  pass: 8~14
+  noise: ["minecraft:entity.slime.squish_small 1 0.5 60~90", "minecraft:block.wooden_door.open 1 1.2 500~900"]
+  tell: ["{when}那隻蝸牛的殼上有門，裡面燈亮著，還聞得到湯。 | The snail {when} had a door in its shell. The light was on and I could smell soup.", "蝸牛還在走。牠{when}就在那裡了。 | The snail is still going. It was right there {when}."]
+
+door_man:
+  name: "背著一扇門的人 | The man with a door"
+  type: walk
+  size: road
+  absurd: true
+  weight: 9
+  when: [day, dusk]
+  units: ["door_man 1"]
+  speed: 1.8
+  speaker: "背門的人 | Man with a door"
+  say: ["房子？房子還沒有，先有門。 | The house? No house yet. Door first.", "這樣我到哪裡都算在家門口。 | This way I am always on my own doorstep."]
+  tell: ["{when}有人背著一扇門走路。我敲了，他說請進。 | A man was walking with a door on his back {when}. I knocked. He said come in."]
+
+chair_owner:
+  name: "找椅子的人 | Looking for a chair"
+  type: walk
+  size: later
+  when: [day, dusk]
+  units: ["walker 1"]
+  speed: 2
+  keep: 4
+  speaker: "找椅子的人 | Looking for a chair"
+  say: ["不好意思，你有沒有看到一張椅子？它平常不會這樣。 | Excuse me, have you seen a chair? It does not usually do this.", "它是用飛的，應該很好認。 | It flies. It should be easy to spot."]
+  tell: ["{when}有人在找椅子，說它是用飛的。我說我看到了，他就哭了。 | A man was looking for his chair {when}. He said it flies. I said I had seen it, and he wept."]
+
+door_seeker:
+  name: "找門的人 | Looking for a door"
+  type: walk
+  size: later
+  when: [day]
+  units: ["walker_pack 1"]
+  speaker: "找門的人 | Looking for a door"
+  say: ["有人把我家的門放在野外，你有印象嗎？ | Somebody left my front door in the wild. Ring a bell?"]
+  tell: ["野外那扇門的主人{when}找過來了。他說鑰匙在門裡面。 | The owner of the door came by {when}. He says the key is inside it."]

@@ -1,0 +1,92 @@
+# 進階設定。文字都寫成「中文 | English」，照 config.yml 的 language 顯示其中一邊
+# Advanced settings. Texts are written "Chinese | English" and the language in config.yml picks one side
+
+# 整個伺服器同時最多幾件事、最多用幾片展示實體。越小越省
+# Most events at once on the whole server, and most display entities. Smaller is cheaper
+most-at-once: 6
+most-pieces: 160
+
+# 這麼多分鐘沒動，就當作在掛機，不為他發生任何事  Players still for this many minutes count as idle, and nothing happens for them
+idle-minutes: 3
+
+sound:
+  # 所有聲音的大小，0 就是全關  Loudness of everything, 0 for silence
+  volume: 1.0
+
+talk:
+  # 身上有這些標記的人物會聊天  People with these scoreboard tags talk
+  tags: [random_caravan, random_encounter]
+  # 右鍵他們之後聊起來的機會（%）  Chance (%) they bring something up when used
+  chance: 45
+  # 同一個玩家至少隔幾秒  At least this many seconds between two for the same player
+  quiet-seconds: 60
+  # 發生過的事記幾天（遊戲裡的天）  In-game days they remember
+  remember-days: 3
+
+# /event tour 每一個演幾秒  Seconds per event in /event tour
+tour-seconds: 18
+
+# 天然的地面，* 代表任何字。人和東西只會走在、放在這些上面  Natural ground, * matches anything. Travellers and traces only use these
+ground: [grass_block, dirt, coarse_dirt, podzol, rooted_dirt, mycelium, moss_block, pale_moss_block, sand, red_sand, gravel, sandstone, red_sandstone, stone, andesite, diorite, granite, tuff, calcite, deepslate, snow_block, snow, powder_snow, ice, packed_ice, mud, clay, "*terracotta", muddy_mangrove_roots]
+
+messages:
+  no-permission: "你沒有權限。 | You do not have permission."
+  players-only: "要在遊戲裡用。 | Use this in game."
+  sound-off: "聽不到世界日常的聲音了。再打一次就打開。 | You will no longer hear these sounds. Type it again to turn them on."
+  sound-on: "又聽得到了。 | You can hear them again."
+  list: "%s 種事件、%s 種變化。紫色的是離譜的 | %s events, %s variants. Purple ones are absurd"
+  size-big: "大場面 | Big sights"
+  size-road: "路過和痕跡 | Travellers and traces"
+  size-small: "小動靜 | Small things"
+  size-sound: "聲音 | Sounds"
+  size-later: "接著發生的 | What comes after"
+  come: "%s §8%s | %s §8%s"
+  no-such: "沒有這個，打 /event list 看有哪些。 | No such event. See /event list."
+  no-place: "「%s」在這附近沒有適合的地方。 | There is no good place nearby for \"%s\"."
+  tour: "接下來一個一個演給你看，共 %s 種。/event clear 可以停。 | Showing %s events one by one. /event clear stops it."
+  tour-done: "演完了。 | That was all of them."
+  today: "今天還排了 %s 件事 | %s things still planned today"
+  recent: "最近發生了 %s 件事 | %s recent events"
+  cleared: "收掉了 %s 件。 | Removed %s."
+  status: "正在發生 %s 件事，共 %s 片 | %s happening, %s pieces"
+  reloaded: "重新讀取好了：%s 種事件、%s 種變化。 | Reloaded: %s events, %s variants."
+  help-help: "看這些說明 | Show this help"
+  help-sound: "關掉或打開世界日常的聲音，只影響自己 | Turn these sounds off or on, only for you"
+  help-list: "看有哪些事件 | List every event"
+  help-come: "<事件> <變化> 馬上發生一個，不寫就隨機 | <event> <variant> make one happen now, random if left out"
+  help-tour: "一個一個演一遍，後面可以寫 big、road、small、sound 只看那一類 | Show them one by one. Add big, road, small or sound for only that sort"
+  help-today: "看今天還會發生什麼 | What is still planned today"
+  help-recent: "看最近發生過什麼、誰看到了 | What happened lately and who saw it"
+  help-clear: "馬上收掉全部 | Remove everything now"
+  help-status: "看現在正在發生什麼 | What is happening now"
+  help-reload: "重新讀取設定檔 | Reload the settings"
+  help-update: "檢查並下載新版 | Check for a new version and download it"
+  npc-merchant: "商人 | Merchant"
+  npc-fisher: "漁夫 | Fisherman"
+  npc-stranger: "路人 | Stranger"
+  when-now: "剛剛 | just now"
+  when-today-dawn: "今天清晨 | at dawn today"
+  when-today-day: "今天白天 | earlier today"
+  when-today-dusk: "今天傍晚 | at dusk today"
+  when-today-night: "今晚 | tonight"
+  when-yesterday-dawn: "昨天清晨 | at dawn yesterday"
+  when-yesterday-day: "昨天白天 | yesterday"
+  when-yesterday-dusk: "昨天傍晚 | at dusk yesterday"
+  when-yesterday-night: "昨晚 | last night"
+  when-before: "前幾天 | the other day"
+  dir-here: "這附近 | near here"
+  dir-0: "北邊 | to the north"
+  dir-1: "東北邊 | to the northeast"
+  dir-2: "東邊 | to the east"
+  dir-3: "東南邊 | to the southeast"
+  dir-4: "南邊 | to the south"
+  dir-5: "西南邊 | to the southwest"
+  dir-6: "西邊 | to the west"
+  dir-7: "西北邊 | to the northwest"
+  update-checking: "正在檢查新版…… | Checking for a new version..."
+  update-busy: "正在檢查，等一下。 | Already checking, one moment."
+  update-latest: "已經是最新版 %s。 | You have the newest version, %s."
+  update-found: "世界日常有新版 %s，打 /event update 下載。 | RandomEvents %s is out. Type /event update to download it."
+  update-ready: "新版 %s 下載好了，重開伺服器就會換上。 | Version %s is downloaded and will start after a restart."
+  update-server-old: "新版需要 Minecraft %s 以上。 | The new version needs Minecraft %s or later."
+  update-failed: "檢查更新失敗：%s | Could not check for updates: %s"

@@ -1,0 +1,223 @@
+# 跟著天氣和地方發生的  Things that follow the weather and the land
+# after-rain 是雨剛停的四分鐘內，before-rain 是快下雨前  after-rain is within four minutes of rain ending, before-rain just before it starts
+
+gust:
+  name: "下雨前的風 | The wind before rain"
+  type: air
+  size: small
+  weight: 14
+  when: [before-rain]
+  particles: ["tinted_leaves:#7c8a4a", "tinted_leaves:#8f8a52", "white_ash"]
+  over: air
+  beat: 2
+  count: 3
+  radius: 13
+  low: 1
+  high: 6
+  wind: 0.5
+  minutes: 0.7
+  noise: ["minecraft:item.elytra.flying 0.35 0.7 200"]
+  tell: ["{when}風一起來我就知道要下雨。其實是膝蓋先知道。 | I knew it would rain {when} as soon as the wind rose. My knee knew first."]
+
+washing_away:
+  name: "被風吹走的衣服 | Washing on the wind"
+  type: fly
+  size: small
+  weight: 16
+  when: [before-rain]
+  form: loose
+  units: ["shirt 2~3", "sock 1~3", "hat 1"]
+  gap: 2.4
+  speed: 6
+  reach: 56
+  height: 2~5
+  aside: 5~12
+  bend: 10
+  wave: 1.4
+  wave-length: 16
+  pace: 10
+  view: 1.4
+  noise: ["minecraft:entity.phantom.flap 0.8 1.6 30~60"]
+  then: ["washing_chase 0 80", "lost_shoe 1 40"]
+  tell: ["{when}起風，有人的衣服全飛了。襪子永遠只回來一隻。 | The wind took somebody's washing {when}. Only one sock ever comes back."]
+  see: ["那是誰的襯衫？ | Whose shirt is that?"]
+
+washing_chase:
+  name: "追衣服的人 | Chasing the washing"
+  type: walk
+  size: later
+  when: [clear, rain]
+  units: ["sweeper 1"]
+  speed: 4.4
+  speaker: "追衣服的人 | Chasing the washing"
+  say: ["站住！那件是新的！ | Stop! That one is new!", "有沒有看到一隻襪子？藍的！ | Seen a sock? A blue one!"]
+  tell: ["{when}有人拿掃把追襯衫，襯衫比較快。 | Somebody chased a shirt with a broom {when}. The shirt was faster."]
+
+rainbow:
+  name: "彩虹 | A rainbow"
+  type: arc
+  size: small
+  weight: 9
+  when: [after-rain, day]
+  notice: 260
+  minutes: 2~3
+  span: 42
+  bands: [orange_stained_glass, yellow_stained_glass, lime_stained_glass, light_blue_stained_glass]
+  tell: ["{when}有彩虹。我走過去，它就往後退。沒禮貌。 | There was a rainbow {when}. I walked towards it and it backed away. Rude.", "彩虹的盡頭{when}在{dir}。那邊什麼都沒有，我挖過了。 | The end of the rainbow was {dir} {when}. Nothing there. I dug."]
+  see: ["啊，彩虹！快許願。……不是這個喔？ | Oh, a rainbow! Make a wish. ...Wrong one?"]
+
+drip_after:
+  name: "樹還在滴水 | Trees still dripping"
+  type: air
+  size: small
+  weight: 16
+  when: [after-rain]
+  particles: ["falling_water"]
+  over: leaves
+  beat: 4
+  count: 7
+  radius: 15
+  minutes: 2.5
+  noise: ["minecraft:block.pointed_dripstone.drip_water 0.6 1.2~1.8 16~50"]
+
+frog_chorus:
+  name: "雨後的青蛙 | Frogs after rain"
+  type: sound
+  size: small
+  weight: 16
+  when: [after-rain]
+  shy: 7
+  distance: 14~22
+  repeat: 9~14
+  pause: 14~50
+  steps: ["0 minecraft:entity.frog.ambient 1.4 0.8~1.2", "9 minecraft:entity.frog.ambient 1 1.1~1.5"]
+  tell: ["{when}雨一停，青蛙就開會。吵了一個小時，沒有結論。 | The frogs held a meeting as soon as the rain stopped {when}. An hour of noise and no decision."]
+
+mist:
+  name: "水上的薄霧 | Mist on the water"
+  type: air
+  size: small
+  weight: 26
+  when: [dawn]
+  particles: ["cloud 1 1.2 0.05 1.2 0.004", "white_smoke 1 1 0.05 1 0.003"]
+  over: water
+  beat: 6
+  count: 5
+  radius: 22
+  low: 0
+  high: 0.5
+  minutes: 2.5
+
+ghost_ship:
+  name: "霧裡的船 | A ship in the mist"
+  type: fly
+  size: big
+  weight: 9
+  when: [dawn, dusk, night]
+  biomes: ["*ocean*", "*beach*", "*shore*"]
+  notice: 300
+  over-water: true
+  units: ["ship_far 1"]
+  height: 0
+  highest: 500
+  speed: 1.8
+  aside: 34~50
+  width: 4
+  wave: 0.12
+  wave-length: 14
+  reach: 80
+  trail: ["cloud 2 3 0.3 4 0.01"]
+  noise: ["minecraft:block.bell.use 4 0.6 170~260", "minecraft:entity.boat.paddle_water 2 0.6 60~100"]
+  view: 2.4
+  tell: ["{when}霧裡有船，敲了鐘，船上沒有人。……也可能是我沒戴眼鏡。 | There was a ship in the mist {when}. It rang its bell and nobody was aboard. ...Or I needed my glasses."]
+  see: ["那艘船上個月也經過。一樣的時間。 | That ship came by last month too. Same time."]
+
+snow_swirl:
+  name: "雪地上的小旋風 | Swirling snow"
+  type: air
+  size: small
+  weight: 16
+  when: [cold]
+  shape: whirl
+  particles: ["snowflake", "white_ash 2 0.1 0.1 0.1 0"]
+  distance: 14~22
+  count: 3
+  high: 3
+  minutes: 0.8
+
+dust_devil:
+  name: "沙塵小旋風 | A dust devil"
+  type: air
+  size: small
+  weight: 18
+  when: [hot, day]
+  biomes: ["desert", "*badlands*", "*savanna*"]
+  shape: whirl
+  particles: ["dust:#d8c892:1.6", "dust:#c9b57c:1.2", "falling_dust:sand"]
+  distance: 14~26
+  count: 5
+  high: 4
+  minutes: 1
+  noise: ["minecraft:item.elytra.flying 0.3 1.2 200"]
+  tell: ["{when}有個小旋風繞著我轉，把我的帽子還給我了。那不是我的帽子。 | A dust devil circled me {when} and gave me back my hat. It was not my hat."]
+
+mirage:
+  name: "海市蜃樓 | A mirage"
+  type: still
+  size: road
+  weight: 22
+  when: [hot, day]
+  biomes: ["desert", "*badlands*"]
+  units: ["oasis"]
+  spots: ["*sand", "*terracotta"]
+  ahead: true
+  distance: 44~60
+  vanish: 20
+  minutes: 5
+  view: 2
+  tell: ["{when}我看到綠洲，跑過去就沒了。連續三天，我還是會跑。 | I saw an oasis {when}. I ran and it was gone. Three days in a row. I still run."]
+  see: ["水！……算了，每次都這樣。 | Water! ...Never mind. It is always like this."]
+
+chimney_smoke:
+  name: "遠處的炊煙 | Smoke in the distance"
+  type: air
+  size: small
+  weight: 14
+  when: [dusk, dawn]
+  shape: column
+  particles: ["campfire_signal_smoke 0 0 0.07 0 1"]
+  distance: 46~60
+  beat: 12
+  minutes: 2.5
+  tell: ["{when}{dir}有炊煙。聞起來像馬鈴薯。 | Smoke went up {dir} {when}. It smelled of potatoes.", "我每次看到炊煙就餓。{when}也是。 | Chimney smoke always makes me hungry. {when} too."]
+
+petals:
+  name: "飄來的花瓣 | Petals on the breeze"
+  type: air
+  size: small
+  weight: 14
+  when: [day, dusk, dawn]
+  biomes: ["*cherry*", "*flower*", "*meadow*", "*grove*"]
+  particles: ["cherry_leaves"]
+  over: air
+  beat: 6
+  count: 2
+  radius: 12
+  low: 3
+  high: 8
+  minutes: 1.2
+
+autumn:
+  name: "一陣落葉 | Falling leaves"
+  type: air
+  size: small
+  weight: 14
+  when: [day, dusk]
+  biomes: ["*forest*", "*birch*", "*taiga*"]
+  particles: ["tinted_leaves:#9c7b3c", "tinted_leaves:#7a8745", "tinted_leaves:#a0693a"]
+  over: leaves
+  beat: 4
+  count: 6
+  radius: 15
+  minutes: 1.2
+  noise: ["minecraft:block.leaf_litter.step 0.5 0.8~1.2 30~70"]

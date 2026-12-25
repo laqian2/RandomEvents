@@ -1,0 +1,247 @@
+# 身邊的小東西，走近就跑  Small creatures nearby that flee when you come close
+# spots 是會停在哪些方塊上，寫在前面的優先  spots lists the blocks they settle on, first ones preferred
+
+sparrows:
+  name: "麻雀 | Sparrows"
+  type: perch
+  size: small
+  weight: 22
+  when: [day, dawn, dusk]
+  spots: ["*_fence", "*_wall", "*_stairs", "*_slab", "*hay_block", "farmland", "*_leaves", "grass_block", "dirt_path"]
+  units: ["sparrow 2~4"]
+  flies: sparrow_fly
+  shy: 6
+  distance: 17
+  view: 0.8
+  noise: ["minecraft:entity.parrot.ambient 0.5 1.7~2 40~110"]
+  startled: "minecraft:entity.parrot.fly 1 1.6"
+
+bluebirds:
+  name: "藍色小鳥 | Bluebirds"
+  type: perch
+  size: small
+  weight: 9
+  when: [day, dawn]
+  biomes: ["*forest*", "*grove*", "*meadow*", "*plains*", "*taiga*", "*garden*"]
+  spots: ["*_fence", "*_leaves"]
+  units: ["bluebird 1~2"]
+  flies: bluebird_fly
+  shy: 7
+  distance: 18
+  view: 0.8
+  noise: ["minecraft:block.note_block.flute 0.5 1.6~2 60~140"]
+  startled: "minecraft:entity.parrot.fly 0.9 1.8"
+  tell: ["{when}有隻藍色的鳥停在旁邊。聽說會帶來好運，我的貨還是沒賣掉。 | A bluebird sat next to me {when}. They bring luck, people say. I still sold nothing."]
+
+crows:
+  name: "烏鴉 | Crows"
+  type: perch
+  size: small
+  weight: 10
+  when: [day, dusk, dawn]
+  spots: ["farmland", "*_fence", "*_log", "*_leaves", "grass_block"]
+  units: ["crow 2~4"]
+  flies: crow_fly
+  shy: 8
+  distance: 22
+  view: 1
+  noise: ["minecraft:entity.parrot.ambient 1.2 0.5~0.6 70~160"]
+  startled: "minecraft:entity.parrot.fly 1.2 0.7"
+  tell: ["{when}烏鴉一直看我。我欠牠們什麼嗎？ | The crows kept staring at me {when}. Do I owe them something?"]
+
+gulls:
+  name: "海鷗 | Gulls"
+  type: perch
+  size: small
+  weight: 20
+  when: [day, dawn, dusk]
+  biomes: ["*beach*", "*ocean*", "*shore*"]
+  spots: ["*_fence", "*_slab", "sand", "gravel", "stone", "water"]
+  units: ["gull 2~5"]
+  flies: gull_fly
+  shy: 7
+  distance: 22
+  view: 1.1
+  noise: ["minecraft:entity.cat.ambient 1 1.8~2 60~130"]
+  startled: "minecraft:entity.phantom.flap 1 1.4"
+  tell: ["{when}海鷗把我的午餐叼走了。整份。 | A gull took my lunch {when}. All of it."]
+
+heron:
+  name: "白鷺 | A heron"
+  type: perch
+  size: small
+  weight: 14
+  when: [day, dawn, dusk]
+  biomes: ["river", "*swamp*", "*beach*", "*plains*", "*jungle*"]
+  spots: ["water", "mud", "sand"]
+  units: ["heron 1"]
+  flies: heron_fly
+  shy: 10
+  distance: 24
+  view: 1.2
+  startled: "minecraft:entity.phantom.flap 1.2 0.9"
+  tell: ["{when}那隻白鷺站了一整天沒動。我以為是擺設，結果飛走了。 | The heron did not move all day {when}. I took it for an ornament. Then it left."]
+
+duck_pond:
+  name: "水上的鴨子 | Ducks on the water"
+  type: perch
+  size: small
+  weight: 16
+  when: [day, dawn, dusk]
+  not-in: ["*frozen*"]
+  spots: ["water"]
+  units: ["duck 1~2", "duckling 0~4"]
+  swims: true
+  flee: dive
+  shy: 6
+  distance: 22
+  view: 0.9
+  noise: ["minecraft:entity.parrot.ambient 0.7 0.8 60~120", "minecraft:entity.generic.swim 0.4 1.5 50~90"]
+
+owl:
+  name: "貓頭鷹 | An owl"
+  type: perch
+  size: small
+  weight: 16
+  when: [night]
+  biomes: ["*forest*", "*taiga*", "*grove*", "*swamp*", "*jungle*", "*garden*"]
+  spots: ["*_leaves", "*_fence", "*_log"]
+  units: ["owl 1"]
+  flies: owl_fly
+  shy: 6
+  distance: 18
+  minutes: 3
+  noise: ["minecraft:block.note_block.flute 1.4 0.53 90~94", "minecraft:block.note_block.flute 1.2 0.5 180~260"]
+  tell: ["{when}貓頭鷹問了我一整晚「誰」。我也想知道。 | The owl asked me \"who\" all night {when}. I wonder too."]
+
+squirrel:
+  name: "松鼠 | A squirrel"
+  type: perch
+  size: small
+  weight: 14
+  when: [day, dawn, dusk]
+  biomes: ["*forest*", "*taiga*", "*grove*", "*garden*"]
+  spots: ["grass_block", "podzol", "coarse_dirt", "*_leaves"]
+  units: ["squirrel 1~2"]
+  flee: run
+  shy: 7
+  distance: 15
+  view: 0.8
+  noise: ["minecraft:entity.rabbit.ambient 0.6 1.8 60~120", "minecraft:entity.generic.eat 0.4 2 40~90"]
+
+hedgehog:
+  name: "刺蝟 | A hedgehog"
+  type: perch
+  size: small
+  weight: 9
+  when: [night, dusk]
+  biomes: ["*plains*", "*forest*", "*meadow*", "*grove*"]
+  spots: ["grass_block", "podzol", "dirt_path"]
+  units: ["hedgehog 1", "hedgehog 0~2 0.6"]
+  flee: run
+  shy: 5
+  distance: 12
+  view: 0.6
+  noise: ["minecraft:entity.fox.sniff 0.6 1.8 50~110"]
+
+mice:
+  name: "田鼠 | Field mice"
+  type: perch
+  size: small
+  weight: 9
+  when: [day, dusk, night]
+  spots: ["farmland", "*hay_block", "dirt_path", "grass_block"]
+  units: ["mouse 1~3"]
+  flee: run
+  shy: 5
+  distance: 11
+  view: 0.5
+  noise: ["minecraft:entity.bat.ambient 0.25 1.9 70~140"]
+
+crabs:
+  name: "螃蟹 | Crabs"
+  type: perch
+  size: small
+  weight: 18
+  when: [day, dusk, dawn, night]
+  biomes: ["*beach*", "*shore*", "*mangrove*"]
+  spots: ["sand", "gravel", "mud", "stone"]
+  units: ["crab 2~5 0.7~1.1"]
+  flee: run
+  shy: 5
+  distance: 13
+  view: 0.7
+  noise: ["minecraft:block.bone_block.step 0.4 2 30~80"]
+
+tiny_frogs:
+  name: "小青蛙 | Little frogs"
+  type: perch
+  size: small
+  weight: 10
+  when: [clear, rain]
+  biomes: ["*swamp*", "river", "*jungle*", "*forest*"]
+  spots: ["lily_pad", "mud", "grass_block", "moss_block"]
+  units: ["frog 1~3"]
+  flee: run
+  shy: 4
+  distance: 11
+  view: 0.6
+  noise: ["minecraft:entity.frog.ambient 0.7 1.4~1.7 50~110"]
+
+butterflies:
+  name: "蝴蝶 | Butterflies"
+  type: flutter
+  size: small
+  weight: 18
+  when: [day]
+  spots: ["*tulip", "dandelion", "poppy", "allium", "azure_bluet", "oxeye_daisy", "cornflower", "lily_of_the_valley", "blue_orchid", "pink_petals", "wildflowers", "sunflower", "lilac", "rose_bush", "peony", "*azalea*"]
+  units: ["butterfly 2~4"]
+  view: 0.6
+  minutes: 1.5~2.5
+
+dragonflies:
+  name: "蜻蜓 | Dragonflies"
+  type: flutter
+  size: small
+  weight: 14
+  when: [day, dusk]
+  spots: ["water", "lily_pad"]
+  units: ["dragonfly 2~4"]
+  pace: 8
+  roam: 3.4
+  low: 0.3
+  high: 1.6
+  view: 0.6
+
+moths:
+  name: "繞著燈飛的蛾 | Moths around a light"
+  type: flutter
+  size: small
+  weight: 14
+  when: [night]
+  spots: ["*lantern*", "*torch*", "*campfire*", "glowstone", "shroomlight", "*froglight", "sea_lantern"]
+  units: ["moth 2~4"]
+  pace: 6
+  roam: 0.9
+  low: -0.4
+  high: 0.9
+  view: 0.5
+  minutes: 2
+
+fireflies:
+  name: "螢火蟲 | Fireflies"
+  type: air
+  size: small
+  weight: 18
+  when: [night]
+  not-in: ["*snowy*", "*frozen*", "desert", "*badlands*", "ice_spikes"]
+  particles: ["firefly 1 0.3 0.3 0.3 0"]
+  over: ground
+  beat: 8
+  count: 3
+  radius: 18
+  low: 0.3
+  high: 2.6
+  minutes: 3~5
+  noise: ["minecraft:block.firefly_bush.idle 0.8 1 80~160"]
+  tell: ["{when}螢火蟲多到不用點燈，我省了一根火把。 | There were so many fireflies {when} that I saved a torch."]

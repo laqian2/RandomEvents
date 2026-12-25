@@ -1,0 +1,73 @@
+# 跟著現實日期的  Things that follow the real calendar
+# dates 寫「月-日」每年都有，「年-月-日」只有那年，用 ~ 連成一段。農曆的節日每年不同，要自己往後加
+# dates: "MM-dd" every year, "yyyy-MM-dd" once, ~ for a range. Lunar festivals move every year, so add later years yourself
+
+new_year:
+  name: "跨年煙火 | New Year fireworks"
+  type: air
+  size: big
+  weight: 60
+  when: [night, dusk]
+  dates: ["12-31~01-01", "2027-02-05~2027-02-07", "2028-01-25~2028-01-27"]
+  shape: burst
+  distance: 52~66
+  gap: 14~70
+  minutes: 4
+  particles: ["firework 70 0.1 0.1 0.1 0.28", "end_rod 50 0.1 0.1 0.1 0.24", "dust:#d9a441:3 60 3.4 3.4 3.4 0", "dust:#a85a48:3 60 3.4 3.4 3.4 0", "dust:#8fae9f:3 60 3.4 3.4 3.4 0"]
+  bang: ["minecraft:entity.firework_rocket.large_blast_far 6 0.8~1.2", "minecraft:entity.firework_rocket.twinkle_far 5 0.8~1.2"]
+  tell: ["{when}{dir}放煙火，我的羊駝躲在我後面。牠比我重。 | They let off fireworks {dir} {when}. My llama hid behind me. It weighs more than I do."]
+  see: ["新年快樂！……大概是吧，我沒帶日曆。 | Happy New Year! ...I think. I have no calendar."]
+
+lantern_festival:
+  name: "滿天的天燈 | A sky full of lanterns"
+  type: fly
+  size: big
+  weight: 60
+  when: [night, dusk]
+  dates: ["2027-02-19~2027-02-21", "2027-09-14~2027-09-16", "2028-02-08~2028-02-10", "2028-10-02~2028-10-04"]
+  form: loose
+  units: ["sky_lantern 34~44"]
+  gap: 4.6
+  speed: 1.4
+  reach: 56
+  height: 3~7
+  rise: 0.4
+  aside: 10~24
+  wave: 0.8
+  wave-length: 22
+  view: 2.4
+  tell: ["{when}天上全是燈，我找了很久才找到月亮。 | The sky was all lanterns {when}. It took me a while to find the moon."]
+
+sleigh:
+  name: "雪橇經過 | A sleigh passing"
+  type: fly
+  size: big
+  weight: 60
+  when: [night, dusk]
+  dates: ["12-23~12-26"]
+  units: ["reindeer 1 at 0.9 0 7.2", "reindeer 1 at -0.9 0 6.6", "reindeer 1 at 0.9 0 4.6", "reindeer 1 at -0.9 0 4", "sleigh 1 at 0 0 0"]
+  speed: 5
+  height: 10~16
+  aside: 8~18
+  bend: 14
+  wave: 1.2
+  wave-length: 40
+  nose: true
+  light: 9
+  view: 2.4
+  noise: ["minecraft:block.note_block.bell 2.6 1.4 7~9", "minecraft:block.note_block.bell 2.2 1.8 11~15"]
+  tell: ["{when}有雪橇從天上過去，掉了一張清單。上面有我的名字，旁邊寫「再看看」。 | A sleigh crossed the sky {when} and dropped a list. My name was on it. Beside it: \"we shall see\"."]
+  see: ["快裝睡！ | Quick, pretend to be asleep!"]
+
+winter_smoke:
+  name: "冬至的炊煙 | Midwinter cooking"
+  type: air
+  size: small
+  weight: 40
+  dates: ["12-21~12-22"]
+  shape: column
+  particles: ["campfire_signal_smoke 0 0 0.08 0 1"]
+  distance: 40~56
+  beat: 8
+  minutes: 4
+  tell: ["{when}每一家都在煮東西。沒有人請我進去，但是聞得到。 | Every house was cooking {when}. Nobody asked me in, but I could smell it."]

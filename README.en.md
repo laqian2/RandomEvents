@@ -1,0 +1,73 @@
+# RandomEvents
+
+[繁體中文](README.md) | **English**
+
+A Minecraft server plugin for Paper and Spigot 26.3
+
+[Download](https://github.com/laqian2/RandomEvents/raw/main/release/RandomEvents.jar) | [Report a problem](https://github.com/laqian2/RandomEvents/issues/new/choose)
+
+By qian2
+
+![Preview](docs/world.png)
+
+The world goes about its day. A whale swims overhead, a family moves house with a wardrobe on somebody's head, sparrows leave the fence as you walk up. No announcements, no quests, no rewards. Look down and you miss it.
+
+Everything uses vanilla mechanics, so players install nothing.
+
+## Features
+
+- **98 events, 124 variants**: in the sky, on the road, small creatures, distant sounds, and traces of people who just left
+- **Causes and effects**: wind rises before rain and takes somebody's washing, with somebody chasing it. Frogs and rainbows follow rain. A meteorite may turn up the day after shooting stars
+- **People remember**: merchants from [RandomCaravan](https://github.com/laqian2/RandomCaravan), people from [RandomEncounters](https://github.com/laqian2/RandomEncounters) and fishermen with [RandomFishing](https://github.com/laqian2/RandomFishing) talk about the last few days. None of them is required
+- **Real dates**: fireworks at New Year, lanterns at lunar festivals
+- **Absurd things are rare**: the king is a chicken
+
+## Vanilla stays vanilla
+
+- Blocks, weather, time, spawning, crops and trades are never changed, and villagers and mobs are never touched
+- Only display entities, particles and sounds: no collision, no pressure plates or tripwires, no sculk sensors, no mob cap
+- Chunks are never loaded, and nothing happens around idle players
+- Nothing is left behind after a restart, crash or disconnect
+
+## Install
+
+1. [Download RandomEvents.jar](https://github.com/laqian2/RandomEvents/raw/main/release/RandomEvents.jar) into the server's `plugins` folder
+2. Restart the server
+
+The default language is Traditional Chinese. For English, set `language` to `en_us` in `config.yml`.
+
+## Commands
+
+| Command | Use |
+| --- | --- |
+| `/event sound` | Turn these sounds off or on, only for you |
+
+Admins (permission `event.admin`, given to operators):
+
+| Command | Use |
+| --- | --- |
+| `/event list` | List every event |
+| `/event come [event] [variant]` | Make one happen now, with Tab completion |
+| `/event tour [sort]` | Show them one by one |
+| `/event today` | What is still planned today |
+| `/event recent` | What happened lately and who saw it |
+| `/event status`, `clear`, `reload`, `update` | What is on now, remove it, reload settings, update |
+
+## Files
+
+| File | Contents |
+| --- | --- |
+| `config.yml` | How often, how absurd, what to turn off. Usually all you need |
+| `events/` | Every event. Add your own |
+| `models.yml` | What things look like |
+| `talk.yml` | How people from other plugins bring things up |
+| `advanced.yml` | Limits, volume, messages |
+
+More: [all events (spoilers)](docs/EVENTS.en.md), [customizing](docs/CUSTOMIZE.en.md), [changelog](CHANGELOG.en.md)
+
+## For developers
+
+- `HappeningEvent` fires before each event and can be cancelled. `EventsApi` tells you what happened lately. See [customizing](docs/CUSTOMIZE.en.md#other-plugins)
+- To build, install JDK 25 and Maven and run `mvn package`
+
+License: [GPL v3](LICENSE)

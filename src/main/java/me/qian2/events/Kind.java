@@ -1,0 +1,149 @@
+package me.qian2.events;
+
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+
+/** 設定檔裡的一種事件，和它的各種變化。變化裡寫到的項目會蓋過外面的。 */
+final class Kind {
+    static final Set<String> TIMES = Set.of("dawn", "day", "dusk", "night"), WEATHERS = Set.of("clear", "rain", "thunder", "after-rain", "before-rain"), PLACES = Set.of("cave", "cold", "hot", "water");
+
+    /** 挑好變化的一次。 */
+    final class Pick {
+        final String variant;
+        private final ConfigurationSection v;
+
+        Pick(String variant) {
+            this.variant = variant;
+            v = variants.get(variant);
+        }
+
+        Kind kind() { return Kind.this; }
+
+        private ConfigurationSection has(String k) { return v != null && v.contains(k) ? v : base; }
+
+        String text(String k, String or) { return has(k).getString(k, or); }
+
+        boolean yes(String k) { return has(k).getBoolean(k); }
+
+        List<String> list(String k) {
+            ConfigurationSection c = has(k);
+            return c.isList(k) ? c.getStringList(k) : c.contains(k) ? List.of(String.valueOf(c.get(k))) : List.of();
+        }
+
+        /** 數字可以寫成「3」或「3~7」。 */
+        double num(String k, double or, Random rng) {
+            Object o = has(k).get(k);
+            return o == null ? or : range(String.valueOf(o), rng);
+        }
+    }
+
+    final String id, name, type, size;
+    final boolean absurd;
+    final double weight;
+    private final ConfigurationSection base;
+    private final Map<String, ConfigurationSection> variants = new LinkedHashMap<>();
+    private final Map<String, Double> odds = new LinkedHashMap<>();
+    private final List<String> when, biomes, notIn, dates;
+
+    Kind(String id, ConfigurationSection c) {
+        this.id = id;
+        base = c;
+        name = c.getString("name", id);
+        type = c.getString("type", "");
+        size = c.getString("size", "small");
+        if (!Set.of("big", "road", "small", "sound", "later").contains(size)) throw new IllegalArgumentException("size: " + size);
+        absurd = c.getBoolean("absurd");
+        weight = c.getDouble("weight", 10);
+        when = c.getStringList("when");
+        for (String w : when) if (!TIMES.contains(w) && !WEATHERS.contains(w) && !PLACES.contains(w)) throw new IllegalArgumentException("when: " + w);
+        biomes = c.getStringList("biomes");
+        notIn = c.getStringList("not-in");
+        dates = c.getStringList("dates");
+        ConfigurationSection vs = c.getConfigurationSection("variants");
+        if (vs != null) for (String k : vs.getKeys(false)) {
+            ConfigurationSection v = vs.getConfigurationSection(k);
+            if (v == null) throw new IllegalArgumentException("variants." + k);
+            variants.put(k, v);
+            odds.put(k, Math.max(0, v.getDouble("weight", 10)));
+        }
+    }
+
+    static double range(String s, Random rng) {
+        int i = s.indexOf('~');
+        if (i < 0) return Double.parseDouble(s.trim());
+        double a = Double.parseDouble(s.substring(0, i).trim()), b = Double.parseDouble(s.substring(i + 1).trim());
+        return b <= a ? a : rng.nextDouble(a, b);
+    }
+
+    Set<String> variants() { return variants.keySet(); }
+
+    Pick pick(String only, Random rng) {
+        if (variants.isEmpty()) return new Pick("");
+        if (only != null && variants.containsKey(only)) return new Pick(only);
+        double sum = odds.values().stream().mapToDouble(d -> d).sum(), at = rng.nextDouble() * Math.max(sum, 1e-9);
+        for (Map.Entry<String, Double> e : odds.entrySet()) if ((at -= e.getValue()) < 0) return new Pick(e.getKey());
+        return new Pick(variants.keySet().iterator().next());
+    }
+
+    static String time(World w) { return time(w.getTime()); }
+
+    static String time(long t) { return t < 1000 || t >= 22500 ? "dawn" : t < 11500 ? "day" : t < 13500 ? "dusk" : "night"; }
+
+    boolean cave() { return when.contains("cave"); }
+
+    /** 這個時間可以嗎。沒寫時間就是都可以。 */
+    boolean at(String time) { return when.stream().noneMatch(TIMES::contains) || when.contains(time); }
+
+    boolean today() {
+        if (dates.isEmpty()) return true;
+        String now = LocalDate.now().toString();
+        for (String d : dates) {
+            String[] p = d.split("~");
+            String from = p[0].trim(), to = p[p.length - 1].trim(), n = from.length() == 5 ? now.substring(5) : now;
+            if (from.compareTo(to) <= 0 ? n.compareTo(from) >= 0 && n.compareTo(to) <= 0 : n.compareTo(from) >= 0 || n.compareTo(to) <= 0) return true;
+        }
+        return false;
+    }
+
+    boolean needs(String token) { return when.contains(token); }
+
+    /** 只在某些地方才有的。 */
+    boolean local() { return !biomes.isEmpty() || when.contains("cold") || when.contains("hot"); }
+
+    /** 天氣和地方可以嗎。weather 是現在的天氣加上剛停、快下。 */
+    boolean fits(Location at, Set<String> weather) {
+        if (when.stream().anyMatch(WEATHERS::contains) ? when.stream().noneMatch(weather::contains) : weather.contains("rain") && !cave()) return false;
+        String b = at.getBlock().getBiome().getKey().getKey();
+        if (!biomes.isEmpty() && !any(biomes, b) || any(notIn, b)) return false;
+        double t = at.getBlock().getTemperature();
+        // 沙漠不下雨，雪地下的是雪
+        if ((when.contains("rain") && !when.contains("clear") || when.contains("after-rain") || when.contains("before-rain")) && (t < 0.15 || t > 0.95)) return false;
+        return (!when.contains("cold") || t < 0.15) && (!when.contains("hot") || t > 1.5);
+    }
+
+    static boolean any(List<String> patterns, String s) {
+        for (String p : patterns) if (s.matches(p.toLowerCase(Locale.ROOT).replace("*", ".*"))) return true;
+        return false;
+    }
+
+    List<String> lines(String variant, String key) {
+        List<String> out = new ArrayList<>(base.getStringList(key));
+        ConfigurationSection v = variants.get(variant);
+        // 變化自己有話要講，就先講自己的
+        if (v != null && v.contains(key)) out = v.getStringList(key);
+        return out;
+    }
+
+    /** 之後會接著發生什麼：「事件 幾天後 機率」。 */
+    List<String> then(String variant) { return lines(variant, "then"); }
+}

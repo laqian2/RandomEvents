@@ -1,0 +1,382 @@
+package me.qian2.events;
+
+import me.qian2.events.api.Happening;
+import me.qian2.events.api.HappeningEvent;
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.TextComponent;
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitTask;
+
+import java.io.File;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
+import java.util.Set;
+import java.util.logging.Level;
+
+/** 世界日常。只用展示實體、粒子和聲音，不碰方塊、生物、天氣和時間。 */
+public final class EventsPlugin extends JavaPlugin implements Listener {
+    /** 裝好後自己會生出來的事件檔。使用者刪掉的不會再長回來。 */
+    private static final String[] BUILT_IN = {"sky", "road", "small", "sounds", "weather", "traces", "days"};
+
+    final Random rng = new Random();
+    final List<Show> shows = new ArrayList<>();
+    final Noise noise = new Noise(this);
+    Library library;
+    Memory memory;
+    Director director;
+    Talk talk;
+    private Self self;
+    private YamlConfiguration advanced = new YamlConfiguration();
+    private Updates updates;
+    private AutoUpdate auto;
+    private BukkitTask ticking, touring;
+    private int beat;
+
+    @Override
+    public void onEnable() {
+        updates = new Updates(this);
+        auto = new AutoUpdate(this);
+        read();
+        memory = new Memory(this);
+        director = new Director(this);
+        talk = new Talk(this);
+        self = new Self(this);
+        for (World w : Bukkit.getWorlds()) for (Entity e : w.getEntities()) if (stray(e)) e.remove();
+        getServer().getPluginManager().registerEvents(this, this);
+        Bukkit.getScheduler().runTaskTimer(this, this::often, 200, 200);
+        Bukkit.getScheduler().runTaskTimer(this, () -> { if (!Bukkit.getOnlinePlayers().isEmpty()) self.tick(); }, 40, 40);
+        Bukkit.getScheduler().runTaskTimer(this, auto::check, 1200, 20L * 60 * 60 * 12);
+    }
+
+    @Override
+    public void onDisable() {
+        clear();
+        if (memory != null) memory.save(true);
+    }
+
+    private void read() {
+        for (String f : List.of("config.yml", "advanced.yml", "models.yml", "talk.yml")) updates.sync(f);
+        for (String f : BUILT_IN) {
+            String name = "events/" + f + ".yml";
+            boolean deleted = !new File(getDataFolder(), name).exists() && new File(getDataFolder(), ".defaults/" + name).exists();
+            if (!deleted) updates.sync(name);
+        }
+        updates.report();
+        reloadConfig();
+        advanced = new YamlConfiguration();
+        try {
+            advanced.load(new File(getDataFolder(), "advanced.yml"));
+        } catch (Exception e) {
+            getLogger().warning("advanced.yml 看不懂，這次先用預設值｜not valid, using defaults: " + e.getMessage());
+            advanced = YamlConfiguration.loadConfiguration(new InputStreamReader(getResource("advanced.yml"), StandardCharsets.UTF_8));
+        }
+        Text.load(getConfig().getString("language"), advanced.getConfigurationSection("messages"));
+        library = new Library(this);
+        library.load();
+        getLogger().info("事件 " + library.kinds.size() + " 種、變化 " + total() + " 種｜" + library.kinds.size() + " events, " + total() + " variants");
+    }
+
+    int total() {
+        int n = 0;
+        for (Kind k : library.kinds.values()) n += Math.max(1, k.variants().size());
+        return n;
+    }
+
+    YamlConfiguration advanced() { return advanced; }
+
+    org.bukkit.configuration.file.FileConfiguration settings() { return getConfig(); }
+
+    File file() { return getFile(); }
+
+    boolean muted(Player p) { return memory.muted.contains(p.getUniqueId()); }
+
+    void later(int ticks, Runnable r) { if (isEnabled()) Bukkit.getScheduler().runTaskLater(this, r, ticks); }
+
+    /** 看得到的玩家。旁觀和隱形的人不該被小鳥出賣。 */
+    static boolean shown(Player p) { return p.getGameMode() != GameMode.SPECTATOR && !p.isDead() && !p.hasPotionEffect(PotionEffectType.INVISIBILITY) && !p.isInvisible() && p.getMetadata("vanished").stream().noneMatch(m -> m.asBoolean()); }
+
+    boolean allowed(World w) {
+        List<String> l = getConfig().getStringList("worlds");
+        return l.isEmpty() ? w.getEnvironment() == World.Environment.NORMAL : l.contains(w.getName());
+    }
+
+    /** config.yml 的 never 清單可以關掉單一事件。 */
+    double weight(Kind k) { return getConfig().getStringList("never").contains(k.id) ? 0 : k.weight; }
+
+    // ==================== API ====================
+
+    public List<Happening> recent() {
+        memory.forget();
+        return List.copyOf(memory.past);
+    }
+
+    public String gossip(Location from) { return talk.line(from, null); }
+
+    // ==================== 開始和結束 ====================
+
+    private void often() {
+        if (Bukkit.getOnlinePlayers().isEmpty()) return;
+        try {
+            director.check();
+            if (++beat % 9 == 0) for (Player p : Bukkit.getOnlinePlayers()) if (rng.nextInt(3) == 0) talk.chat(p);
+        } catch (RuntimeException | LinkageError e) {
+            getLogger().log(Level.WARNING, "出錯了，請把這段貼給作者｜Please report this", e);
+        }
+        if (beat % 30 == 0) memory.save(false);
+    }
+
+    private int parts() {
+        int n = 0;
+        for (Show s : shows) n += s.parts();
+        return n;
+    }
+
+    /** 讓一件事在這個玩家附近發生。forced 是管理員叫的，不管上限。沒地方就是 null。 */
+    Show begin(Kind.Pick p, Player who, boolean forced) {
+        Kind k = p.kind();
+        if (!forced) {
+            if (shows.size() >= advanced.getInt("most-at-once", 6) || parts() > advanced.getInt("most-pieces", 160)) return null;
+            for (Show s : shows) {
+                if (k.size.equals("big") && s.pick.kind().size.equals("big")) return null;
+                if (s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 110 && (s.pick.kind().id.equals(k.id) || s.pick.kind().type.equals("sound") && k.type.equals("sound"))) return null;
+            }
+        }
+        List<String> seen = new ArrayList<>();
+        for (Player o : who.getWorld().getPlayers()) if (shown(o) && Show.flat(o.getLocation(), who.getLocation()) < 70) seen.add(o.getName());
+        Happening h = new Happening(k.id, p.variant, Text.pick(k.name), who.getLocation(), who.getWorld().getFullTime(), List.copyOf(seen));
+        HappeningEvent e = new HappeningEvent(h);
+        Bukkit.getPluginManager().callEvent(e);
+        if (e.isCancelled()) return null;
+        Show s;
+        try {
+            s = Show.open(this, p, who);
+        } catch (RuntimeException | LinkageError x) {
+            getLogger().log(Level.WARNING, k.id + " " + p.variant + " 開不了場｜could not start", x);
+            // 生到一半才壞的，馬上清掉
+            for (Entity q : who.getWorld().getNearbyEntities(who.getLocation(), 140, 200, 140)) if (stray(q)) q.remove();
+            return null;
+        }
+        if (s == null) return null;
+        shows.add(s);
+        director.did(k);
+        if (!k.lines(p.variant, "tell").isEmpty()) {
+            memory.add(new Happening(h.id(), h.variant(), h.name(), s.trace(), h.time(), h.seenBy()));
+            follow(p, who.getWorld());
+        }
+        if (ticking == null) ticking = Bukkit.getScheduler().runTaskTimer(this, this::tick, 2, 2);
+        later((int) Math.max(40, p.num("notice", 160, rng)), () -> { if (shows.contains(s)) talk.live(s); });
+        return s;
+    }
+
+    /** 排好後續：「事件 幾天後 機率」。 */
+    void follow(Kind.Pick p, World w) {
+        for (String s : p.kind().then(p.variant)) try {
+            String[] a = s.trim().split("\\s+");
+            if (rng.nextInt(100) < Integer.parseInt(a[2])) memory.add(new Memory.Later(a[0], w.getName(), w.getFullTime() / 24000 + Integer.parseInt(a[1])));
+        } catch (RuntimeException e) {
+            getLogger().warning(p.kind().id + " then 看不懂｜not valid: " + s);
+        }
+    }
+
+    private void tick() {
+        for (Show s : new ArrayList<>(shows)) {
+            boolean stay = false;
+            try {
+                stay = s.tick();
+            } catch (RuntimeException | LinkageError e) {
+                getLogger().log(Level.WARNING, s.pick.kind().id + " " + s.pick.variant + " 出錯，先收掉｜removed after an error", e);
+            }
+            if (!stay) {
+                s.end();
+                shows.remove(s);
+            }
+        }
+        if (shows.isEmpty() && ticking != null) {
+            ticking.cancel();
+            ticking = null;
+        }
+    }
+
+    void clear() {
+        for (Show s : shows) s.end();
+        shows.clear();
+        if (ticking != null) ticking.cancel();
+        ticking = null;
+    }
+
+    private void stop() {
+        if (touring != null) touring.cancel();
+        touring = null;
+    }
+
+    /** 有我們的標記，卻不屬於任何一件正在發生的事。 */
+    boolean stray(Entity e) {
+        if (!e.getScoreboardTags().contains(Show.TAG)) return false;
+        for (Show s : shows) if (s.owns(e)) return false;
+        return true;
+    }
+
+    // ==================== 事件 ====================
+
+    @EventHandler
+    public void load(EntitiesLoadEvent e) { for (Entity x : e.getEntities()) if (stray(x)) x.remove(); }
+
+    /** 不管對方有沒有取消這次點擊都聽，因為我們只是跟著講一句話。 */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void click(PlayerInteractEntityEvent e) { if (e.getHand() == EquipmentSlot.HAND) talk.clicked(e.getPlayer(), e.getRightClicked()); }
+
+    @EventHandler
+    public void join(PlayerJoinEvent e) {
+        Player p = e.getPlayer();
+        if (p.hasPermission("event.admin")) later(60, () -> { if (p.isOnline()) auto.greet(p); });
+    }
+
+    @EventHandler
+    public void quit(PlayerQuitEvent e) {
+        director.forget(e.getPlayer().getUniqueId());
+        talk.forget(e.getPlayer().getUniqueId());
+        self.forget(e.getPlayer().getUniqueId());
+    }
+
+    // ==================== 指令 ====================
+
+    private static final List<String> EVERYONE = List.of("help", "sound"), ADMIN = List.of("list", "come", "tour", "today", "recent", "clear", "status", "reload", "update");
+
+    @Override
+    public boolean onCommand(CommandSender s, Command c, String label, String[] a) {
+        String what = a.length == 0 ? "help" : a[0].toLowerCase(Locale.ROOT);
+        boolean admin = s.hasPermission("event.admin");
+        if (ADMIN.contains(what) && !admin) {
+            Text.send(s, "no-permission");
+            return true;
+        }
+        Player p = s instanceof Player x ? x : null;
+        if (p == null && List.of("sound", "come", "tour", "today").contains(what)) {
+            Text.send(s, "players-only");
+            return true;
+        }
+        switch (what) {
+            case "sound" -> Text.send(s, memory.mute(p.getUniqueId()) ? "sound-off" : "sound-on");
+            case "list" -> {
+                Text.send(s, "list", library.kinds.size(), total());
+                for (String size : List.of("big", "road", "small", "sound", "later")) {
+                    List<String> l = new ArrayList<>();
+                    for (Kind k : library.kinds.values()) if (k.size.equals(size)) l.add((k.absurd ? "§d" : "§f") + Text.pick(k.name) + "§8 " + k.id);
+                    if (!l.isEmpty()) s.sendMessage("§e" + Text.say("size-" + size) + "§7" + Text.colon() + String.join("§7" + Text.comma(), l));
+                }
+            }
+            case "come" -> come(p, a);
+            case "tour" -> tour(p, a);
+            case "today" -> {
+                List<Director.Due> l = director.today(p.getWorld());
+                Text.send(s, "today", l.size());
+                for (Director.Due d : l) s.sendMessage("§7- " + clock(d.at() % 24000) + " " + Text.pick(d.kind().name));
+            }
+            case "recent" -> {
+                memory.forget();
+                Text.send(s, "recent", memory.past.size());
+                for (Happening h : memory.past) s.sendMessage("§7- " + clock(h.time() % 24000) + " " + h.name() + " §8" + h.where().getBlockX() + " " + h.where().getBlockZ() + " " + String.join(" ", h.seenBy()));
+            }
+            case "clear" -> {
+                int n = shows.size();
+                stop();
+                clear();
+                Text.send(s, "cleared", n);
+            }
+            case "status" -> {
+                Text.send(s, "status", shows.size(), parts());
+                for (Show x : shows) s.sendMessage("§7- " + Text.pick(x.pick.kind().name) + " §8" + x.pick.variant + " " + x.center.getBlockX() + " " + x.center.getBlockY() + " " + x.center.getBlockZ() + " (" + x.parts() + ")");
+            }
+            case "reload" -> {
+                stop();
+                clear();
+                read();
+                director.replan();
+                Text.send(s, "reloaded", library.kinds.size(), total());
+            }
+            case "update" -> auto.now(s);
+            default -> {
+                for (String k : EVERYONE) help(s, k);
+                if (admin) for (String k : ADMIN) help(s, k);
+            }
+        }
+        return true;
+    }
+
+    private static String clock(long t) { return String.format(Locale.ROOT, "%02d:%02d", (t / 1000 + 6) % 24, t % 1000 * 60 / 1000); }
+
+    private void help(CommandSender s, String k) {
+        TextComponent t = new TextComponent(TextComponent.fromLegacyText("§e/event " + k + " §7" + Text.say("help-" + k)));
+        t.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/event " + k));
+        if (s instanceof Player p) p.spigot().sendMessage(t);
+        else s.sendMessage(t.toLegacyText());
+    }
+
+    private void come(Player p, String[] a) {
+        List<Kind> all = new ArrayList<>(library.kinds.values());
+        Kind k = a.length > 1 ? library.kinds.get(a[1].toLowerCase(Locale.ROOT)) : all.isEmpty() ? null : all.get(rng.nextInt(all.size()));
+        if (k == null || a.length > 2 && !k.variants().contains(a[2])) {
+            Text.send(p, "no-such");
+            return;
+        }
+        Show s = begin(k.pick(a.length > 2 ? a[2] : null, rng), p, true);
+        if (s == null) Text.send(p, "no-place", Text.pick(k.name));
+        else Text.send(p, "come", Text.pick(k.name), s.pick.variant);
+    }
+
+    /** 一個接一個全部演一遍，給管理員驗收用。 */
+    private void tour(Player p, String[] a) {
+        stop();
+        List<Kind> l = new ArrayList<>(library.kinds.values());
+        if (a.length > 1) l.removeIf(k -> !k.size.equals(a[1]));
+        int gap = Math.max(100, advanced.getInt("tour-seconds", 18) * 20);
+        Text.send(p, "tour", l.size());
+        touring = Bukkit.getScheduler().runTaskTimer(this, () -> {
+            if (l.isEmpty() || !p.isOnline()) {
+                stop();
+                if (p.isOnline()) Text.send(p, "tour-done");
+                return;
+            }
+            clear();
+            come(p, new String[]{"come", l.remove(0).id});
+        }, 1, gap);
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender s, Command c, String label, String[] a) {
+        Set<String> out = new HashSet<>();
+        boolean admin = s.hasPermission("event.admin");
+        if (a.length == 1) {
+            out.addAll(EVERYONE);
+            if (admin) out.addAll(ADMIN);
+        } else if (admin && a[0].equalsIgnoreCase("come")) {
+            if (a.length == 2) out.addAll(library.kinds.keySet());
+            else if (a.length == 3 && library.kinds.containsKey(a[1].toLowerCase(Locale.ROOT))) out.addAll(library.kinds.get(a[1].toLowerCase(Locale.ROOT)).variants());
+        } else if (admin && a[0].equalsIgnoreCase("tour") && a.length == 2) out.addAll(List.of("big", "road", "small", "sound", "later"));
+        String typed = a[a.length - 1].toLowerCase(Locale.ROOT);
+        return out.stream().filter(x -> x.startsWith(typed)).sorted().toList();
+    }
+}

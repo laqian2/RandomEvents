@@ -67,6 +67,15 @@ public class Driver extends JavaPlugin {
     case "far"->pl(a[1]).teleport(new Location(w,Double.parseDouble(a[2]),120,Double.parseDouble(a[3])));
     case "die"->pl(a[1]).setHealth(0);
     case "mem"->{ System.gc(); System.gc(); Runtime r=Runtime.getRuntime(); int e=0; for(World q:Bukkit.getWorlds()) e+=q.getEntities().size(); log("MEM "+(r.totalMemory()-r.freeMemory())/1048576+"MB entities="+e); }
+    case "run2"->{ // run2 玩家 地形 速度 次數 前方0或1：在載入好的範圍裡直直跑過去，算每件事有幾秒真的在眼前
+      Player p=pl(a[1]); Location o=spots.get(a[2]); double v=Double.parseDouble(a[3]); int n=Integer.parseInt(a[4]); boolean lead=a[5].equals("1"); quiet=true; Map<String,Object> kinds=(Map<String,Object>)get(get(plug(),"library"),"kinds"); Map<String,int[]> sum=new TreeMap<>();
+      Object per=((Map<?,?>)get(get(plug(),"director"),"people")).get(p.getUniqueId()); Field fx=per.getClass().getDeclaredField("vx"),fz=per.getClass().getDeclaredField("vz"); fx.setAccessible(true); fz.setAccessible(true);
+      for(String size:List.of("big","road","small")){ int[] q=new int[4]; sum.put(size,q); List<Object> ks=new ArrayList<>(); for(Object k:kinds.values()) if(get(k,"size").equals(size)&&!(boolean)call(k,"cave")&&!List.of("air","sound","meteor","arc").contains(get(k,"type"))) ks.add(k);
+        for(int i=0;i<n;i++){ Object k=ks.get(i%ks.size()); double g=new Random(i).nextDouble()*6.28,dx=Math.cos(g),dz=Math.sin(g); Location l=o.clone().add(-dx*100,0,-dz*100); l.setY(w.getHighestBlockYAt(l)+3); l.setYaw((float)Math.toDegrees(Math.atan2(-dx,dz))); p.teleport(l); fx.setDouble(per,lead?dx*v:0); fz.setDouble(per,lead?dz*v:0);
+          Object s=call(plug(),"begin",call(k,"pick",null,get(plug(),"rng")),p,true); q[0]++; if(s==null) continue; q[1]++; int seen=0;
+          for(int t=0;t<200/v*20;t+=2){ l.add(dx*v/10,0,dz*v/10); if(t%10==0){ l.setY(w.getHighestBlockYAt(l)+3); p.teleport(l);} if(!(boolean)call(s,"tick")) break; if(t%20!=0) continue; boolean see=false; for(Object u:(List<?>)get(s,"puppets")){ Location c=(Location)get(u,"at"); double ex=c.getX()-l.getX(),ez=c.getZ()-l.getZ(),d=Math.hypot(ex,ez); if(d<(size.equals("big")?110:size.equals("road")?45:26)&&(ex*dx+ez*dz)/Math.max(1,d)>.35&&(boolean)call(Class.forName("me.qian2.events.Ground",true,plug().getClass().getClassLoader()),"sees",l.clone().add(0,1.6,0),c.getX(),c.getY()+1,c.getZ())){ see=true; break; } } if(see) seen++; }
+          if(seen>=2) q[2]++; q[3]+=seen; call(s,"end"); shows().remove(s); } }
+      quiet=false; for(var e:sum.entrySet()) log(String.format("NOTICE lead=%s speed=%.1f %s started=%d/%d noticed=%d avgsecs=%.1f",lead,v,e.getKey(),e.getValue()[1],e.getValue()[0],e.getValue()[2],e.getValue()[3]/(double)Math.max(1,e.getValue()[1]))); }
     case "ms"->{ long[] t=((CraftServer)Bukkit.getServer()).getServer().getTickTimesNanos(); double q=0; for(long x:t) q+=x; log(String.format("MS avg=%.3f",q/t.length/1e6)); }
     default->log("?"); } }
   void sim(Player p,String only)throws Exception{ Map<String,Object> kinds=(Map<String,Object>)get(get(plug(),"library"),"kinds"); int ok=0,no=0; quiet=true;

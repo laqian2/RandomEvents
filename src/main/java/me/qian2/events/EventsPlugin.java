@@ -172,7 +172,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         if (e.isCancelled()) return null;
         Show s;
         try {
-            s = Show.open(this, p, who);
+            s = Show.open(this, p, director.stand(who, k.type));
         } catch (RuntimeException | LinkageError x) {
             getLogger().log(Level.WARNING, k.id + " " + p.variant + " 開不了場｜could not start", x);
             // 生到一半才壞的，馬上清掉

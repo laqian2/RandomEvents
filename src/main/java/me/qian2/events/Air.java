@@ -20,7 +20,7 @@ final class Air extends Show {
     private double way;
     private int next = 20;
 
-    static Air find(EventsPlugin plugin, Kind.Pick p, Player who) {
+    static Air find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         Location me = who.getLocation();
         String over = p.text("over", "ground");
         // 先看附近真的有沒有可以發生的地方

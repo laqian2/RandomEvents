@@ -26,7 +26,7 @@ final class Perch extends Show {
     private final Hums hums;
     private boolean off;
 
-    static Perch find(EventsPlugin plugin, Kind.Pick p, Player who) {
+    static Perch find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         World w = who.getWorld();
         Location me = who.getLocation();
         List<String> on = p.list("spots");

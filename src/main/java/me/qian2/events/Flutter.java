@@ -14,7 +14,7 @@ final class Flutter extends Show {
     private final int until, pace;
     private final double roam, low, high;
 
-    static Flutter find(EventsPlugin plugin, Kind.Pick p, Player who) {
+    static Flutter find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         World w = who.getWorld();
         Location me = who.getLocation();
         List<String> on = p.list("spots");

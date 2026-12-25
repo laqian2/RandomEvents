@@ -16,7 +16,7 @@ final class Still extends Show {
     private final Hums hums;
     private int leaving = -1;
 
-    static Still find(EventsPlugin plugin, Kind.Pick p, Player who) {
+    static Still find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         World w = who.getWorld();
         Location me = who.getLocation();
         List<String> on = p.list("spots");

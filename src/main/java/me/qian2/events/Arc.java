@@ -17,7 +17,7 @@ final class Arc extends Show {
     private final List<Transformation> thin = new ArrayList<>(), full = new ArrayList<>();
     private final int until;
 
-    static Arc find(EventsPlugin plugin, Kind.Pick p, Player who) {
+    static Arc find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         Location me = who.getLocation();
         double r = Math.min(84, (me.getWorld().getViewDistance() - 2) * 16);
         // 早上太陽在東邊，彩虹就在西邊

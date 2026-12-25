@@ -34,8 +34,9 @@ final class Fly extends Show {
     private final List<Noise.Puff> trail = new ArrayList<>();
     private final Hums hums;
     private final Location lead;
+    private int skip;
 
-    static Fly find(EventsPlugin plugin, Kind.Pick p, Player who) {
+    static Fly find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         Random rng = plugin.rng;
         World w = who.getWorld();
         Location me = who.getLocation();
@@ -52,7 +53,10 @@ final class Fly extends Show {
             double base = top + p.num("height", 20, rng);
             if (base > me.getY() + p.num("highest", 62, rng) || base > w.getMaxHeight() + 40) continue;
             if (water && !w.getBlockAt((int) (me.getX() - dz * aside), w.getSeaLevel() - 1, (int) (me.getZ() + dx * aside)).isLiquid()) continue;
-            return new Fly(plugin, p, me, dx, dz, half, aside, water ? w.getSeaLevel() - 0.12 + p.num("height", 0, rng) : base);
+            Fly f = new Fly(plugin, p, me, dx, dz, half, aside, water ? w.getSeaLevel() - 0.12 + p.num("height", 0, rng) : base);
+            // 對正在跑的人，從比較近的地方開始，不然等牠飛到，人已經走了
+            if (who.moving()) f.skip = (int) (Math.max(0, half - 52) / f.speed);
+            return f;
         }
         return null;
     }
@@ -134,7 +138,7 @@ final class Fly extends Show {
     Location trace() { return new Location(world, from.getX() + dx * half - dz * aside, base, from.getZ() + dz * half + dx * aside); }
 
     private double done(Unit u, int t) {
-        double d = t * speed + u.z;
+        double d = (t + skip) * speed + u.z;
         // 跟不上的那隻會慢慢追上來
         return u.late ? d + Math.min(1, Math.max(0, d / half)) * num("gap", 2.5) * 3 : d;
     }

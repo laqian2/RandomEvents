@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.0.1
+
+- While you run, ride or fly, events now happen on the way ahead instead of behind you
+- When you stand still, travellers start from closer by
+- More frequent by default: big sights about once a day, travellers about 3 times, small things every 1.5 minutes or so
+
 ## 1.0.0
 
 The first version.

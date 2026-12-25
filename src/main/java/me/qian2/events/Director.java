@@ -34,7 +34,8 @@ final class Director {
 
     private static final class Person {
         Location at;
-        long moved, small, sound;
+        long moved, small, sound, seen;
+        double vx, vz;
     }
 
     private final EventsPlugin plugin;
@@ -69,10 +70,22 @@ final class Director {
             });
             Location at = p.getLocation();
             if (x.at == null || x.at.getWorld() != at.getWorld() || x.at.distanceSquared(at) > 4 || Math.abs(x.at.getYaw() - at.getYaw()) > 12) x.moved = now;
+            // 這十秒平均往哪裡跑。傳送不算
+            double dt = (now - x.seen) / 1000.0;
+            boolean jumped = x.at == null || x.at.getWorld() != at.getWorld() || dt > 20 || Show.flat(x.at, at) > 40 * Math.max(1, dt);
+            x.vx = jumped ? 0 : (at.getX() - x.at.getX()) / Math.max(1, dt);
+            x.vz = jumped ? 0 : (at.getZ() - x.at.getZ()) / Math.max(1, dt);
+            x.seen = now;
             x.at = at;
             if (plugin.allowed(p.getWorld())) by.computeIfAbsent(p.getWorld(), w -> new ArrayList<>()).add(p);
         }
         for (Map.Entry<World, List<Player>> e : by.entrySet()) world(e.getKey(), e.getValue(), now);
+    }
+
+    /** 這種事要圍著哪一點安排：慢慢走過來的要抓遠一點。 */
+    Stand stand(Player p, String type) {
+        Person x = people.get(p.getUniqueId());
+        return x == null ? Stand.of(p, 0, 0, 0) : Stand.of(p, x.vx, x.vz, type.equals("walk") || type.equals("still") ? 8 : 6);
     }
 
     /** 沒在掛機。 */

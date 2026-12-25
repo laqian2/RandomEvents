@@ -15,7 +15,7 @@ final class Meteors extends Show {
     private final List<Star> sent = new ArrayList<>();
     private int next = 40;
 
-    Meteors(EventsPlugin plugin, Kind.Pick p, Player who) {
+    Meteors(EventsPlugin plugin, Kind.Pick p, Stand who) {
         super(plugin, p, who.getLocation());
         until = (int) (num("minutes", 5) * 1200);
     }

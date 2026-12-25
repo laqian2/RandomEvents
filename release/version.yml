@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.0.0'
+version: '1.0.1'
 needs: '26.3'
-sha256: a94278c6b2ab986a8ad1ead0de40180c710780c8a00d93c357684dc2873651c5
+sha256: d49da18c900ad571ba8f685fdf9fe4f913347d350ae3a368b818217da5856344
 notes:
-  zh: ["第一版：98 種事件、124 種變化", 商團、奇遇和釣魚插件的人會聊到最近發生的事]
-  en: ["The first version: 98 events, 124 variants", "People from the caravan, encounters and fishing plugins talk about recent events"]
+  zh: [跑步或飛行時事情會發生在前面的路上, 路過的人從比較近的地方走過來, 預設頻率調高]
+  en: [Events happen ahead of you while you move, Travellers start from closer by, More frequent by default]

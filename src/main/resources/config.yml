@@ -17,15 +17,15 @@
 # zh_tw 中文   en_us English
 language: zh_tw
 
-# 大場面平均一天幾次（遊戲裡的一天，20 分鐘）。0.6 就是大約五天三次
-# Big sights per in-game day (20 minutes). 0.6 means about three in five days
-big-per-day: 0.6
+# 大場面平均一天幾次（遊戲裡的一天，20 分鐘）。1 就是大約一天一次
+# Big sights per in-game day (20 minutes). 1 means about once a day
+big-per-day: 1
 
 # 路過的人和痕跡，平均一天幾次  Travellers and traces per in-game day
-road-per-day: 1.6
+road-per-day: 3
 
 # 身邊的小動靜，平均幾分鐘一次  Minutes between small things around you
-small-minutes: 2
+small-minutes: 1.5
 
 # 遠處的聲音，平均幾分鐘一次  Minutes between distant sounds
 sound-minutes: 4

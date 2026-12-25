@@ -159,7 +159,7 @@ fox_road:
   biomes: ["*taiga*", "*forest*", "*grove*", "*snowy*", "*meadow*"]
   units: ["fox 1"]
   speed: 4.6
-  from: 28
+  from: 24
   view: 1
   noise: ["minecraft:entity.fox.ambient 1 1 120~200"]
   tell: ["{when}有隻狐狸跑過去，叼的是我的襪子。 | A fox ran by {when} with my sock in its mouth."]

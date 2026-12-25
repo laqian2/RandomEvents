@@ -16,7 +16,7 @@ final class Far extends Show {
     private int round, start, next, pause;
     private boolean over;
 
-    static Far find(EventsPlugin plugin, Kind.Pick p, Player who) {
+    static Far find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         Location l = place(plugin, p, who.getLocation());
         return l == null ? null : new Far(plugin, p, l);
     }

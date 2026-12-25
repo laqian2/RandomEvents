@@ -119,7 +119,7 @@ abstract class Show {
     // ==================== 開場 ====================
 
     /** 找地方開場。沒有適合的地方就是 null。 */
-    static Show open(EventsPlugin plugin, Kind.Pick p, Player who) {
+    static Show open(EventsPlugin plugin, Kind.Pick p, Stand who) {
         return switch (p.kind().type) {
             case "fly" -> Fly.find(plugin, p, who);
             case "meteor" -> new Meteors(plugin, p, who);

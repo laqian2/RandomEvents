@@ -32,19 +32,22 @@ final class Walk extends Show {
     private boolean said;
     private int more, leaving = -1;
 
-    static Walk find(EventsPlugin plugin, Kind.Pick p, Player who) {
+    static Walk find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         World w = who.getWorld();
         Location me = who.getLocation();
-        double from = p.num("from", 40, plugin.rng), keep = p.num("keep", 7, plugin.rng), look = Math.toRadians(me.getYaw() + 90);
+        double from = p.num("from", 32, plugin.rng), keep = p.num("keep", 7, plugin.rng), look = Math.toRadians(who.face() + 90);
+        // 還沒跑到的地方，近一點開始也不會被看到冒出來
+        if (who.moving()) from = Math.min(from, 20);
         List<Location> best = null;
         double most = 0;
         Location eye = who.getEyeLocation();
         for (int i = 0; i < 30 && most < 0.85; i++) {
-            // 盡量從背後開始走，不要突然出現在眼前
-            double a = look + Math.PI + plugin.rng.nextDouble(-1.9, 1.9), r = from + plugin.rng.nextDouble(12);
+            // 從哪一邊來都可以，但不要在眼前冒出來
+            double a = look + plugin.rng.nextDouble(-Math.PI, Math.PI), r = from + plugin.rng.nextDouble(10);
             double x = me.getX() + Math.cos(a) * r, z = me.getZ() + Math.sin(a) * r;
             // 朝著從旁邊擦過去的方向走
             double h = a + (plugin.rng.nextBoolean() ? 1 : -1) * (Math.PI - Math.asin(Math.min(0.9, p.num("pass", keep + 3 + plugin.rng.nextDouble(9), plugin.rng) / r)));
+            if (!who.moving() && i < 22 && Math.cos(a - look) > 0.5 && Ground.sees(eye, x, Ground.top(w, x, z, false) + 2.3, z)) continue;
             List<Location> l = go(w, x, z, h, 96, me, keep);
             if (l.size() < 34) continue;
             // 挑看得到的路線：看得到的比例，越近越好
@@ -52,7 +55,7 @@ final class Walk extends Show {
             for (int j = 0; j < l.size(); j += 5) {
                 Location q = l.get(j);
                 double d = flat(q, me);
-                if (d < 44 && Ground.sees(eye, q.getX(), q.getY() + 1.3, q.getZ())) score += d < 24 ? 2 : 1;
+                if (d < 44 && Ground.sees(eye, q.getX(), q.getY() + 1.3, q.getZ())) score += (d < 24 ? 2 : 1) * (1.2 - 0.5 * j / l.size());
             }
             score /= Math.min(l.size(), 80) / 5.0;
             if (score > most) {

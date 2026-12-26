@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.5.0'
+version: '1.5.1'
 needs: '26.3'
-sha256: eb0bac3204ea9c8683ea6712cb3f33f39a322848cc1f7f7c3d6d6cb81554d4d0
+sha256: 12eac644dbfcc6e9b96291b08fd3a2c5ff3736bcb4186479bbcdeaa0aa0624e4
 notes:
-  zh: ["東西不再突然冒在眼前", "大風的葉子不再瞬移", "遠處的聲音和噴嚏不再一直重複"]
-  en: ["Things no longer pop up in front of you", "Leaves in the wind no longer jump back", "Distant sounds and sneezes no longer repeat over and over"]
+  zh: ["鴨子真的泡在水裡了，走路的也有腳", "拿掉極光和終界的光幕"]
+  en: ["Ducks sit in the water now, and have feet on land", "Removed the aurora and the veil in the End"]

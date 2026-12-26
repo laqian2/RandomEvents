@@ -211,6 +211,7 @@ def dt(m): q = m.j('wag', (0, .62, -.4), 'y', swing=36, every=12); m.box('$fur',
 beast('dog', '狗 Dog', '$fur', '$fur', (.32, .32, .8), .34, None, dh, beat=6, every=12, extra=dt, fur=['brown_terracotta', 'light_gray_terracotta', 'smooth_sandstone', 'black_terracotta'])
 def duck(id, a, note, k=1, chick=False):
     m = M(id, 10, note); q = m.j('waddle', (0, 0, 0), 'z', swing=8, every=20); m.box(a, (0, .2*k, 0), (.26*k, .22*k, .42*k), on=q); m.box(a if chick else 'green_terracotta', (0, .42*k, .18*k), (.17*k, .22*k, .17*k), on=q); m.box('orange_terracotta', (0, .4*k, .31*k), (.12*k, .05*k, .12*k), on=q)
+    for s in S: m.box('orange_terracotta', (s*.07*k, .05*k, 0), (.03*k, .1*k, .03*k), on=q); m.box('orange_terracotta', (s*.07*k, .012*k, .04*k), (.08*k, .024*k, .12*k), on=q)
     if not chick: m.box('white_terracotta', (0, .3*k, .15*k), (.2*k, .05*k, .2*k), on=q); m.box('white_terracotta', (0, .28*k, -.24*k), (.14*k, .08*k, .1*k), on=q)
 duck('duck', 'brown_terracotta', '鴨子 Duck', 1.2); duck('duckling', 'yellow_terracotta', '小鴨 Duckling', .62, True)
 m = M('snail', 20, '很大的蝸牛 Very large snail'); f = m.j('stretch', (0, .2, .6), 'x', swing=8, every=80); m.box('smooth_sandstone', (0, .2, 0), (.8, .36, 3)); m.box('smooth_sandstone', (0, .6, 1.3), (.6, .7, .6), on=f)
@@ -326,11 +327,6 @@ bit('leaf', '被風吹走的葉子 Leaf', '$leaf', .16, .3, leaf=['yellow_terrac
 bit('petal', '花瓣 Petal', '$petal', .13, .18, petal=['pink_concrete_powder', 'white_wool', 'pink_wool'])
 m = M('fluff', 10, '蒲公英的絮 Dandelion fluff'); f = m.j('nod', (0, .1, 0), 'x', swing=24, every=60); m.box('brown_terracotta', (0, 0, 0), (.02, .05, .02), on=f); m.box('white_wool', (0, .08, 0), (.012, .12, .012), on=f); [m.kite('white_wool', (0, .15, 0), (.16, .008, .035), (0, a, 0), on=f) for a in (0, 60, 120)]
 m = M('tumbleweed', 6, '風滾草 Tumbleweed'); f = m.j('roll', (0, .36, 0), 'x', swing=170, every=50); [m.box('dead_bush', (0, .36, 0), (.9, .9, .9), t, on=f) for t in ((0, 0, 0), (90, 30, 0), (0, 40, 90))]
-m = M('aurora', 20, '極光 Aurora')
-for c, (off, up, n) in enumerate(((0, 0, 11), (12, 6, 9))):
-    for i in range(n):
-        z = (i-(n-1)/2)*5; a = i*.75+c*2; x = off+math.sin(a)*4; q = m.j(f'c{c}{i}', (x, up, z), 'y', swing=6, rest=math.degrees(math.atan(math.cos(a)*3/5)), every=260, phase=-i*.09); h = 13+math.sin(i*1.7+c)*4
-        m.box('green_stained_glass', (x, up+1.5, z), (.08, 1.8, 5.7), on=q, glow=True); m.box('ice', (x, up+2.4+h/2, z), (.08, h, 5.7), on=q, glow=True)
 
 # ---------- 地獄 ----------
 ASH = ['gray_wool', 'gray_terracotta', 'cyan_terracotta']
@@ -423,11 +419,6 @@ bug('chorus_moth', '$wing', 'black_terracotta', 1.3, '紫頌蛾 Chorus moth', 12
 m = M('float_stone', 20, '浮著的石頭 Floating stone'); f = m.j('spin', (0, 0, 0), 'y', swing=60, every=400); m.box('end_stone', (0, 0, 0), (.44, .3, .38), (12, 20, 8), on=f); m.box('end_stone', (.1, .1, .04), (.26, .26, .28), (30, 50, 10), on=f)
 m = M('luggage', note='等船的行李 Luggage, waiting for a ship'); m.box('brown_terracotta', (0, .34, 0), (1.1, .66, .42)); m.box('packed_mud', (0, .34, 0), (.1, .68, .44)); [m.box('gold_block', (x, .5, .22), (.09, .12, .03)) for x in (-.3, .3)]; m.box('stripped_dark_oak_wood', (0, .73, 0), (.34, .05, .06)); m.box('red_terracotta', (.75, .24, .3), (.6, .46, .34), (0, 34, 0)); m.box('brown_wool', (-.1, .74, .02), (.5, .06, .46), (0, 10, 0))
 m.box('stripped_spruce_log', (-1.1, .95, -.2), (.12, 1.9, .12)); m.box('oak_planks', (-1.1, 1.72, -.12), (.9, .5, .07)); m.box('light_blue_terracotta', (-1.1, 1.72, -.08), (.4, .16, .03)); m.box('white_terracotta', (-.98, 1.86, -.08), (.05, .2, .03)); m.box('lantern', (-.75, 1.2, .1), (.6, .6, .6), glow=True); m.box('red_terracotta', (.3, .98, .0), (.07, .9, .07), (0, 0, 62)); m.box('white_concrete', (.9, .5, .36), (.14, .01, .2), (0, 34, 0))
-m = M('veil', 20, '終界的光幕 Veil over the void')
-for c, (off, up, n) in enumerate(((0, 0, 10), (13, 7, 8))):
-    for i in range(n):
-        z = (i-(n-1)/2)*5.4; a = i*.7+c*2.3; x = off+math.sin(a)*4.4; q = m.j(f'c{c}{i}', (x, up, z), 'y', swing=6, rest=math.degrees(math.atan(math.cos(a)*3/5.4)), every=300, phase=-i*.08); h = 12+math.sin(i*1.5+c)*4
-        m.box('magenta_stained_glass', (x, up+1.2, z), (.08, 1.4, 6), on=q, glow=True); m.box('purple_stained_glass', (x, up+2+h/2, z), (.08, h, 6), on=q, glow=True)
 
 o = open('src/main/resources/models.yml', 'w')
 o.write('''# 每個東西長什麼樣子，用方塊拼的  What things look like, built from blocks

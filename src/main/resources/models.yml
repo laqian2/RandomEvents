@@ -1047,6 +1047,10 @@ duck:  # 鴨子 Duck
     - "brown_terracotta; at 0 0.24 0; size 0.312 0.264 0.504; on waddle"
     - "green_terracotta; at 0 0.504 0.216; size 0.204 0.264 0.204; on waddle"
     - "orange_terracotta; at 0 0.48 0.372; size 0.144 0.06 0.144; on waddle"
+    - "orange_terracotta; at -0.084 0.06 0; size 0.036 0.12 0.036; on waddle"
+    - "orange_terracotta; at -0.084 0.014 0.048; size 0.096 0.029 0.144; on waddle"
+    - "orange_terracotta; at 0.084 0.06 0; size 0.036 0.12 0.036; on waddle"
+    - "orange_terracotta; at 0.084 0.014 0.048; size 0.096 0.029 0.144; on waddle"
     - "white_terracotta; at 0 0.36 0.18; size 0.24 0.06 0.24; on waddle"
     - "white_terracotta; at 0 0.336 -0.288; size 0.168 0.096 0.12; on waddle"
 
@@ -1058,6 +1062,10 @@ duckling:  # 小鴨 Duckling
     - "yellow_terracotta; at 0 0.124 0; size 0.161 0.136 0.26; on waddle"
     - "yellow_terracotta; at 0 0.26 0.112; size 0.105 0.136 0.105; on waddle"
     - "orange_terracotta; at 0 0.248 0.192; size 0.074 0.031 0.074; on waddle"
+    - "orange_terracotta; at -0.043 0.031 0; size 0.019 0.062 0.019; on waddle"
+    - "orange_terracotta; at -0.043 0.007 0.025; size 0.05 0.015 0.074; on waddle"
+    - "orange_terracotta; at 0.043 0.031 0; size 0.019 0.062 0.019; on waddle"
+    - "orange_terracotta; at 0.043 0.007 0.025; size 0.05 0.015 0.074; on waddle"
 
 snail:  # 很大的蝸牛 Very large snail
   beat: 20
@@ -1990,71 +1998,6 @@ tumbleweed:  # 風滾草 Tumbleweed
     - "dead_bush; at 0 0.36 0; size 0.9 0.9 0.9; turn 90 30 0; on roll"
     - "dead_bush; at 0 0.36 0; size 0.9 0.9 0.9; turn 0 40 90; on roll"
 
-aurora:  # 極光 Aurora
-  beat: 20
-  joints:
-    c00: {pivot: "0 0 -25", axis: "y", swing: 6, rest: 30.964, every: 260}
-    c01: {pivot: "2.727 0 -20", axis: "y", swing: 6, rest: 23.702, every: 260, phase: -0.09}
-    c02: {pivot: "3.99 0 -15", axis: "y", swing: 6, rest: 2.43, every: 260, phase: -0.18}
-    c03: {pivot: "3.112 0 -10", axis: "y", swing: 6, rest: -20.652, every: 260, phase: -0.27}
-    c04: {pivot: "0.564 0 -5", axis: "y", swing: 6, rest: -30.71, every: 260, phase: -0.36}
-    c05: {pivot: "-2.286 0 0", axis: "y", swing: 6, rest: -26.213, every: 260, phase: -0.45}
-    c06: {pivot: "-3.91 0 5", axis: "y", swing: 6, rest: -7.208, every: 260, phase: -0.54}
-    c07: {pivot: "-3.436 0 10", axis: "y", swing: 6, rest: 17.08, every: 260, phase: -0.63}
-    c08: {pivot: "-1.118 0 15", axis: "y", swing: 6, rest: 29.946, every: 260, phase: -0.72}
-    c09: {pivot: "1.8 0 20", axis: "y", swing: 6, rest: 28.183, every: 260, phase: -0.81}
-    c010: {pivot: "3.752 0 25", axis: "y", swing: 6, rest: 11.749, every: 260, phase: -0.9}
-    c10: {pivot: "15.637 6 -20", axis: "y", swing: 6, rest: -14.019, every: 260}
-    c11: {pivot: "13.527 6 -15", axis: "y", swing: 6, rest: -29.012, every: 260, phase: -0.09}
-    c12: {pivot: "10.597 6 -10", axis: "y", swing: 6, rest: -29.331, every: 260, phase: -0.18}
-    c13: {pivot: "8.42 6 -5", axis: "y", swing: 6, rest: -14.984, every: 260, phase: -0.27}
-    c14: {pivot: "8.164 6 0", axis: "y", swing: 6, rest: 9.659, every: 260, phase: -0.36}
-    c15: {pivot: "9.967 6 5", axis: "y", swing: 6, rest: 27.326, every: 260, phase: -0.45}
-    c16: {pivot: "12.86 6 10", axis: "y", swing: 6, rest: 30.368, every: 260, phase: -0.54}
-    c17: {pivot: "15.292 6 15", axis: "y", swing: 6, rest: 18.817, every: 260, phase: -0.63}
-    c18: {pivot: "15.957 6 20", axis: "y", swing: 6, rest: -4.989, every: 260, phase: -0.72}
-  parts:
-    - "green_stained_glass; at 0 1.5 -25; size 0.08 1.8 5.7; glow; on c00"
-    - "ice; at 0 8.9 -25; size 0.08 13 5.7; glow; on c00"
-    - "green_stained_glass; at 2.727 1.5 -20; size 0.08 1.8 5.7; glow; on c01"
-    - "ice; at 2.727 10.883 -20; size 0.08 16.967 5.7; glow; on c01"
-    - "green_stained_glass; at 3.99 1.5 -15; size 0.08 1.8 5.7; glow; on c02"
-    - "ice; at 3.99 8.389 -15; size 0.08 11.978 5.7; glow; on c02"
-    - "green_stained_glass; at 3.112 1.5 -10; size 0.08 1.8 5.7; glow; on c03"
-    - "ice; at 3.112 7.048 -10; size 0.08 9.297 5.7; glow; on c03"
-    - "green_stained_glass; at 0.564 1.5 -5; size 0.08 1.8 5.7; glow; on c04"
-    - "ice; at 0.564 9.888 -5; size 0.08 14.976 5.7; glow; on c04"
-    - "green_stained_glass; at -2.286 1.5 0; size 0.08 1.8 5.7; glow; on c05"
-    - "ice; at -2.286 10.497 0; size 0.08 16.194 5.7; glow; on c05"
-    - "green_stained_glass; at -3.91 1.5 5; size 0.08 1.8 5.7; glow; on c06"
-    - "ice; at -3.91 7.5 5; size 0.08 10.201 5.7; glow; on c06"
-    - "green_stained_glass; at -3.436 1.5 10; size 0.08 1.8 5.7; glow; on c07"
-    - "ice; at -3.436 7.664 10; size 0.08 10.527 5.7; glow; on c07"
-    - "green_stained_glass; at -1.118 1.5 15; size 0.08 1.8 5.7; glow; on c08"
-    - "ice; at -1.118 10.618 15; size 0.08 16.437 5.7; glow; on c08"
-    - "green_stained_glass; at 1.8 1.5 20; size 0.08 1.8 5.7; glow; on c09"
-    - "ice; at 1.8 9.693 20; size 0.08 14.587 5.7; glow; on c09"
-    - "green_stained_glass; at 3.752 1.5 25; size 0.08 1.8 5.7; glow; on c010"
-    - "ice; at 3.752 6.977 25; size 0.08 9.154 5.7; glow; on c010"
-    - "green_stained_glass; at 15.637 7.5 -20; size 0.08 1.8 5.7; glow; on c10"
-    - "ice; at 15.637 16.583 -20; size 0.08 16.366 5.7; glow; on c10"
-    - "green_stained_glass; at 13.527 7.5 -15; size 0.08 1.8 5.7; glow; on c11"
-    - "ice; at 13.527 15.755 -15; size 0.08 14.71 5.7; glow; on c11"
-    - "green_stained_glass; at 10.597 7.5 -10; size 0.08 1.8 5.7; glow; on c12"
-    - "ice; at 10.597 12.997 -10; size 0.08 9.194 5.7; glow; on c12"
-    - "green_stained_glass; at 8.42 7.5 -5; size 0.08 1.8 5.7; glow; on c13"
-    - "ice; at 8.42 14.536 -5; size 0.08 12.271 5.7; glow; on c13"
-    - "green_stained_glass; at 8.164 7.5 0; size 0.08 1.8 5.7; glow; on c14"
-    - "ice; at 8.164 16.897 0; size 0.08 16.994 5.7; glow; on c14"
-    - "green_stained_glass; at 9.967 7.5 5; size 0.08 1.8 5.7; glow; on c15"
-    - "ice; at 9.967 14.75 5; size 0.08 12.699 5.7; glow; on c15"
-    - "green_stained_glass; at 12.86 7.5 10; size 0.08 1.8 5.7; glow; on c16"
-    - "ice; at 12.86 12.942 10; size 0.08 9.083 5.7; glow; on c16"
-    - "green_stained_glass; at 15.292 7.5 15; size 0.08 1.8 5.7; glow; on c17"
-    - "ice; at 15.292 15.555 15; size 0.08 14.31 5.7; glow; on c17"
-    - "green_stained_glass; at 15.957 7.5 20; size 0.08 1.8 5.7; glow; on c18"
-    - "ice; at 15.957 16.69 20; size 0.08 16.579 5.7; glow; on c18"
-
 lava_serpent_head:  # 岩漿大蛇的頭 Lava serpent, head
   beat: 20
   joints:
@@ -2764,62 +2707,3 @@ luggage:  # 等船的行李 Luggage, waiting for a ship
     - "lantern; at -0.75 1.2 0.1; size 0.6 0.6 0.6; glow"
     - "red_terracotta; at 0.3 0.98 0; size 0.07 0.9 0.07; turn 0 0 62"
     - "white_concrete; at 0.9 0.5 0.36; size 0.14 0.01 0.2; turn 0 34 0"
-
-veil:  # 終界的光幕 Veil over the void
-  beat: 20
-  joints:
-    c00: {pivot: "0 0 -24.3", axis: "y", swing: 6, rest: 29.055, every: 300}
-    c01: {pivot: "2.835 0 -18.9", axis: "y", swing: 6, rest: 23.021, every: 300, phase: -0.08}
-    c02: {pivot: "4.336 0 -13.5", axis: "y", swing: 6, rest: 5.394, every: 300, phase: -0.16}
-    c03: {pivot: "3.798 0 -8.1", axis: "y", swing: 6, rest: -15.667, every: 300, phase: -0.24}
-    c04: {pivot: "1.474 0 -2.7", axis: "y", swing: 6, rest: -27.63, every: 300, phase: -0.32}
-    c05: {pivot: "-1.543 0 2.7", axis: "y", swing: 6, rest: -27.486, every: 300, phase: -0.4}
-    c06: {pivot: "-3.835 0 8.1", axis: "y", swing: 6, rest: -15.236, every: 300, phase: -0.48}
-    c07: {pivot: "-4.323 0 13.5", axis: "y", swing: 6, rest: 5.916, every: 300, phase: -0.56}
-    c08: {pivot: "-2.778 0 18.9", axis: "y", swing: 6, rest: 23.31, every: 300, phase: -0.64}
-    c09: {pivot: "0.074 0 24.3", axis: "y", swing: 6, rest: 29.051, every: 300, phase: -0.72}
-    c10: {pivot: "16.281 7 -18.9", axis: "y", swing: 6, rest: -20.312, every: 300}
-    c11: {pivot: "13.621 7 -13.5", axis: "y", swing: 6, rest: -28.811, every: 300, phase: -0.08}
-    c12: {pivot: "10.669 7 -8.1", axis: "y", swing: 6, rest: -25.228, every: 300, phase: -0.16}
-    c13: {pivot: "8.813 7 -2.7", axis: "y", swing: 6, rest: -9.689, every: 300, phase: -0.24}
-    c14: {pivot: "8.926 7 2.7", axis: "y", swing: 6, rest: 11.859, every: 300, phase: -0.32}
-    c15: {pivot: "10.956 7 8.1", axis: "y", swing: 6, rest: 26.195, every: 300, phase: -0.4}
-    c16: {pivot: "13.947 7 13.5", axis: "y", swing: 6, rest: 28.482, every: 300, phase: -0.48}
-    c17: {pivot: "16.492 7 18.9", axis: "y", swing: 6, rest: 18.674, every: 300, phase: -0.56}
-  parts:
-    - "magenta_stained_glass; at 0 1.2 -24.3; size 0.08 1.4 6; glow; on c00"
-    - "purple_stained_glass; at 0 8 -24.3; size 0.08 12 6; glow; on c00"
-    - "magenta_stained_glass; at 2.835 1.2 -18.9; size 0.08 1.4 6; glow; on c01"
-    - "purple_stained_glass; at 2.835 9.995 -18.9; size 0.08 15.99 6; glow; on c01"
-    - "magenta_stained_glass; at 4.336 1.2 -13.5; size 0.08 1.4 6; glow; on c02"
-    - "purple_stained_glass; at 4.336 8.282 -13.5; size 0.08 12.564 6; glow; on c02"
-    - "magenta_stained_glass; at 3.798 1.2 -8.1; size 0.08 1.4 6; glow; on c03"
-    - "purple_stained_glass; at 3.798 6.045 -8.1; size 0.08 8.09 6; glow; on c03"
-    - "magenta_stained_glass; at 1.474 1.2 -2.7; size 0.08 1.4 6; glow; on c04"
-    - "purple_stained_glass; at 1.474 7.441 -2.7; size 0.08 10.882 6; glow; on c04"
-    - "magenta_stained_glass; at -1.543 1.2 2.7; size 0.08 1.4 6; glow; on c05"
-    - "purple_stained_glass; at -1.543 9.876 2.7; size 0.08 15.752 6; glow; on c05"
-    - "magenta_stained_glass; at -3.835 1.2 8.1; size 0.08 1.4 6; glow; on c06"
-    - "purple_stained_glass; at -3.835 8.824 8.1; size 0.08 13.648 6; glow; on c06"
-    - "magenta_stained_glass; at -4.323 1.2 13.5; size 0.08 1.4 6; glow; on c07"
-    - "purple_stained_glass; at -4.323 6.241 13.5; size 0.08 8.481 6; glow; on c07"
-    - "magenta_stained_glass; at -2.778 1.2 18.9; size 0.08 1.4 6; glow; on c08"
-    - "purple_stained_glass; at -2.778 6.927 18.9; size 0.08 9.854 6; glow; on c08"
-    - "magenta_stained_glass; at 0.074 1.2 24.3; size 0.08 1.4 6; glow; on c09"
-    - "purple_stained_glass; at 0.074 9.608 24.3; size 0.08 15.215 6; glow; on c09"
-    - "magenta_stained_glass; at 16.281 8.2 -18.9; size 0.08 1.4 6; glow; on c10"
-    - "purple_stained_glass; at 16.281 16.683 -18.9; size 0.08 15.366 6; glow; on c10"
-    - "magenta_stained_glass; at 13.621 8.2 -13.5; size 0.08 1.4 6; glow; on c11"
-    - "purple_stained_glass; at 13.621 16.197 -13.5; size 0.08 14.394 6; glow; on c11"
-    - "magenta_stained_glass; at 10.669 8.2 -8.1; size 0.08 1.4 6; glow; on c12"
-    - "purple_stained_glass; at 10.669 13.486 -8.1; size 0.08 8.973 6; glow; on c12"
-    - "magenta_stained_glass; at 8.813 8.2 -2.7; size 0.08 1.4 6; glow; on c13"
-    - "purple_stained_glass; at 8.813 13.589 -2.7; size 0.08 9.178 6; glow; on c13"
-    - "magenta_stained_glass; at 8.926 8.2 2.7; size 0.08 1.4 6; glow; on c14"
-    - "purple_stained_glass; at 8.926 16.314 2.7; size 0.08 14.628 6; glow; on c14"
-    - "magenta_stained_glass; at 10.956 8.2 8.1; size 0.08 1.4 6; glow; on c15"
-    - "purple_stained_glass; at 10.956 16.597 8.1; size 0.08 15.194 6; glow; on c15"
-    - "magenta_stained_glass; at 13.947 8.2 13.5; size 0.08 1.4 6; glow; on c16"
-    - "purple_stained_glass; at 13.947 13.912 13.5; size 0.08 9.824 6; glow; on c16"
-    - "magenta_stained_glass; at 16.492 8.2 18.9; size 0.08 1.4 6; glow; on c17"
-    - "purple_stained_glass; at 16.492 13.249 18.9; size 0.08 8.498 6; glow; on c17"

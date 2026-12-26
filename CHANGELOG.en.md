@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.5.1
+
+- Fixed: ducks hovered above the water. They now sit in it, and lower where the water runs lower
+- Fixed: the ducks crossing the road floated too, as they had no feet. Now they do
+- Removed the aurora and the veil in the End. Built from glass, they never looked right
+
 ## 1.5.0
 
 - Things no longer pop up in front of you. Anything that stands on the ground only appears where nobody can see it: behind you, a hill or a tree. With no such spot, it does not happen this time

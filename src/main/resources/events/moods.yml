@@ -111,30 +111,6 @@ snowstorm:
   tell: ["{when}風雪大到我跟一棵樹聊了十分鐘才發現。 | The snow blew so hard {when} that I spoke to a tree for ten minutes before noticing."]
   see: ["靠近一點走，不要走散。 | Stay close. Do not get lost."]
 
-aurora:
-  name: "極光 | The aurora"
-  type: fly
-  size: weather
-  weight: 22
-  when: [night, cold]
-  notice: 300
-  units: ["aurora 1 1.4"]
-  reach: 16
-  speed: 0.16
-  pace: 40
-  height: 26~34
-  highest: 75
-  aside: 44~58
-  width: 8
-  bend: 3
-  wave: 1
-  wave-length: 30
-  view: 2.4
-  noise-after: 80
-  noise: ["minecraft:block.amethyst_block.chime 2.4 0.5~0.7 160~320"]
-  tell: ["{when}天上有光在飄，綠綠的。我們沒有人講話，連羊駝也沒有。 | Green light drifted across the sky {when}. Nobody spoke. Not even the llamas.", "聽說極光是狐狸尾巴掃到雪。{when}那隻一定很大。 | They say the aurora is a fox sweeping snow with its tail. A big one, {when}."]
-  see: ["把火弄小一點，看上面。 | Turn the fire down. Look up."]
-
 glowing_sea:
   name: "夜光海 | A glowing sea"
   type: air

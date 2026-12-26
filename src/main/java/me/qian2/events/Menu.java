@@ -16,7 +16,7 @@ final class Menu {
     /** 挑過的圖示。新加的事件不用寫在這裡，會自己從造型裡挑；想指定就在事件裡寫 icon。 */
     private static final Map<String, String> ICONS = Chest.table("""
             new_year=firework_rocket lantern_festival=lantern sleigh=red_wool winter_smoke=campfire
-            wind_forest=oak_leaves wind_plains=short_grass wind_petals=pink_petals wind_sea=nautilus_shell sandstorm=sand snowstorm=snow_block aurora=amethyst_cluster glowing_sea=glow_ink_sac sun_motes=glowstone_dust
+            wind_forest=oak_leaves wind_plains=short_grass wind_petals=pink_petals wind_sea=nautilus_shell sandstorm=sand snowstorm=snow_block glowing_sea=glow_ink_sac sun_motes=glowstone_dust
             diamond_dust=diamond forest_fog=cobweb sunshower=sunflower far_thunder=lightning_rod
             lamp_walker=torch moving_house=chest shepherd=wheat llama_man=lead postman=paper woodcutter=oak_log fisher_home=fishing_rod ladder_men=ladder children=cookie ducks=lily_pad fox_road=sweet_berries kite_child=string
             band=jukebox king=golden_helmet scarecrow_home=hay_block snowman_walk=carved_pumpkin snail=turtle_scute door_man=oak_door chair_owner=oak_stairs 
@@ -33,7 +33,7 @@ final class Menu {
             lava_serpent=lava_bucket lava_ferry=warped_fungus_on_a_stick ash_walkers=soul_lantern gold_sneak=raw_gold_block shroom_family=crimson_fungus giant_ribs=bone_block 
             cinder_birds=gunpowder ember_moths=shroomlight basalt_crabs=polished_basalt lava_fish=magma_cream bone_drum=crimson_stem bone_horn=goat_horn ash_fall=light_gray_concrete_powder hot_wind=blaze_powder soul_drift=soul_sand spore_night=warped_fungus
             void_ship=purpur_stairs void_angler=end_stone light_fish=pearlescent_froglight surveyor=spyglass chorus_walkers=chorus_flower luggage=bundle stone_mites=end_stone_bricks chorus_moths=chorus_fruit float_stones=popped_chorus_fruit
-            stargazer=music_disc_stal wind_chime=amethyst_shard star_dust=end_rod void_wind=ender_pearl veil=purple_stained_glass
+            stargazer=music_disc_stal wind_chime=amethyst_shard star_dust=end_rod void_wind=ender_pearl
             """);
 
     private final EventsPlugin plugin;

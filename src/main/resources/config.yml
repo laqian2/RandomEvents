@@ -34,8 +34,8 @@ sound-minutes: 4
 # Hear the outside faintly while indoors, such as a piano or dogs at night, or frogs after rain. Clearer near a window
 indoors-sounds: true
 
-# 氣氛像大風、極光、光塵，平均幾分鐘一次。不會真的改天氣
-# Minutes between moods such as strong wind, aurora or drifting light. The real weather never changes
+# 氣氛像大風、風雪、光塵，平均幾分鐘一次。不會真的改天氣
+# Minutes between moods such as strong wind, blowing snow or drifting light. The real weather never changes
 weather-minutes: 7
 
 # 離譜的有多常出現（%），0 就是不要  How often (%) something absurd turns up, 0 for never

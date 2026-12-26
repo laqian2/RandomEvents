@@ -170,8 +170,14 @@ final class Ground {
         return false;
     }
 
+    /** 水面多高，流動的水比較低。 */
+    private static double water(Block b) {
+        int n = b.getBlockData() instanceof org.bukkit.block.data.Levelled l ? l.getLevel() : 0;
+        return n >= 8 ? 1 : (8 - n) / 9.0;
+    }
+
     /** 方塊真正的頂端，柵欄、半磚、水面都對。 */
-    static double surface(Block b) { return b.isLiquid() ? b.getY() + 0.88 : b.isPassable() ? b.getY() + 1 : b.getBoundingBox().getMaxY(); }
+    static double surface(Block b) { return b.isLiquid() ? b.getY() + water(b) : b.isPassable() ? b.getY() + 1 : b.getBoundingBox().getMaxY(); }
 
     static float yaw(double dx, double dz) { return (float) Math.toDegrees(Math.atan2(-dx, dz)); }
 }

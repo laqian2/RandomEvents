@@ -83,6 +83,9 @@ final class Perch extends Show {
             for (int j = 0; j < n && i < spots.size(); j++, i++) {
                 One o = new One();
                 o.home = spots.get(i).clone();
+                Model shape = plugin.library.models.get(w[0]);
+                // 浮在水上的，肚子要泡在水裡
+                if (pick.yes("swims") && shape != null) o.home.subtract(0, shape.tall * k * 0.33, 0);
                 o.home.setYaw(rng.nextFloat() * 360);
                 String wings = p.text("flies", null);
                 if (wings == null) o.it = put(w[0], o.home, k * rng.nextDouble(0.92, 1.08), true);
@@ -163,7 +166,9 @@ final class Perch extends Show {
         if (pick.yes("swims")) {
             double r = Math.toRadians(to.getYaw() + 90), n = 0.9;
             Location t = to.clone().add(Math.cos(r) * n, 0, Math.sin(r) * n);
-            if (world.getBlockAt(t.getBlockX(), (int) Math.floor(to.getY() - 0.3), t.getBlockZ()).isLiquid()) {
+            Block here = world.getBlockAt(to.getBlockX(), (int) Math.floor(center.getY() - 0.05), to.getBlockZ()), next = world.getBlockAt(t.getBlockX(), here.getY(), t.getBlockZ());
+            // 只在同一個水面上游，上面也不能有東西
+            if (next.isLiquid() && next.getRelative(0, 1, 0).isEmpty() && Math.abs(Ground.surface(next) - Ground.surface(here)) < 0.05) {
                 to = t;
                 o.home = t;
             }

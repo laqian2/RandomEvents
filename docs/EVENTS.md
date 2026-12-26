@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 130 種、159 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 128 種、157 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -138,7 +138,6 @@
 海風 ◈ | 白天、傍晚、清晨、晚上 | 1 | `/event come wind_sea`
 沙塵暴 ◈ | 白天、傍晚、清晨、晚上、下雨 | 1 | `/event come sandstorm`
 風雪 | 雪地 | 1 | `/event come snowstorm`
-極光 | 晚上、雪地 | 1 | `/event come aurora`
 夜光海 ◈ | 晚上 | 1 | `/event come glowing_sea`
 森林裡的光塵 ◈ | 白天、清晨 | 1 | `/event come sun_motes`
 鑽石塵 | 雪地、清晨、白天 | 1 | `/event come diamond_dust`
@@ -151,7 +150,6 @@
 孢子霧 ◈ | 地獄 | 1 | `/event come spore_night`
 星塵 | 終界 | 1 | `/event come star_dust`
 虛空的風 | 終界 | 1 | `/event come void_wind`
-虛空的光幕 | 終界 | 1 | `/event come veil`
 
 ## 接著發生的
 

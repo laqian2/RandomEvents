@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-130 events, 159 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+128 events, 157 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -138,7 +138,6 @@ A storm of petals ◈ | day, dusk, dawn, night | 1 | `/event come wind_petals`
 A wind off the sea ◈ | day, dusk, dawn, night | 1 | `/event come wind_sea`
 A sandstorm ◈ | day, dusk, dawn, night, rain | 1 | `/event come sandstorm`
 Blowing snow | cold places | 1 | `/event come snowstorm`
-The aurora | night, cold places | 1 | `/event come aurora`
 A glowing sea ◈ | night | 1 | `/event come glowing_sea`
 Light drifting in the woods ◈ | day, dawn | 1 | `/event come sun_motes`
 Diamond dust | cold places, dawn, day | 1 | `/event come diamond_dust`
@@ -151,7 +150,6 @@ Drifting souls ◈ | the Nether | 1 | `/event come soul_drift`
 A haze of spores ◈ | the Nether | 1 | `/event come spore_night`
 Star dust | the End | 1 | `/event come star_dust`
 A wind off the void | the End | 1 | `/event come void_wind`
-A veil over the void | the End | 1 | `/event come veil`
 
 ## What comes after
 

@@ -35,6 +35,7 @@ final class Model {
     final int beat;
     /** 大概多大、中心多高，退場時的煙要照這個大小。 */
     private float span, middle;
+    float tall;
 
     Model(String id, ConfigurationSection c) {
         this.id = id;
@@ -97,6 +98,7 @@ final class Model {
             span = Math.max(span, (float) Math.hypot(p.at.x, p.at.z) + r);
         }
         middle = (low + high) / 2;
+        tall = high;
     }
 
     private static void check(String b) {

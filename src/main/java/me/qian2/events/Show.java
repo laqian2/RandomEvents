@@ -37,7 +37,71 @@ abstract class Show {
     /** 每 2 tick 一次，回傳還要不要繼續。 */
     final boolean tick() {
         age += 2;
-        return step();
+        Ground.level(center.getY());
+        if (bowing >= 0) return (bowing -= 2) > 0;
+        // 等的時候有人又走回來，就接著演
+        if (step()) {
+            // 有些每秒才檢查一次，連續好一陣子都說要演才算數
+            if (++steady > 12) since = -1;
+            return true;
+        }
+        steady = 0;
+        if (since < 0) since = age;
+        // 戲演完了。有人在看就先不收，等他轉頭或走遠；真的等太久才慢慢淡掉
+        List<Model.Puppet> left = standing();
+        if (left.isEmpty() || world.getPlayers().stream().noneMatch(p -> p.getLocation().distanceSquared(center) < 160 * 160)) return false;
+        if (patient() && age - since < 1800) {
+            for (Model.Puppet p : left) p.pose(age);
+            if (age % 10 != 0 || watched()) return true;
+        }
+        leave();
+        return bowing > 0;
+    }
+
+    private int bowing = -1, since = -1, steady;
+
+    /** 演完後可以停在原地等人移開視線的。會移動的不行，停在半空中更怪。 */
+    boolean patient() { return true; }
+
+    private List<Model.Puppet> standing() {
+        List<Model.Puppet> l = new ArrayList<>();
+        for (Model.Puppet p : puppets) if (!p.faded && p.alive()) l.add(p);
+        return l;
+    }
+
+    /** 有沒有人正看著。先看方向，再看有沒有被擋住。 */
+    boolean watched() {
+        List<Model.Puppet> l = standing();
+        for (Player p : world.getPlayers()) {
+            Location eye = p.getEyeLocation();
+            if (l.isEmpty() || eye.distanceSquared(l.get(0).at) > 130 * 130) continue;
+            org.bukkit.util.Vector look = eye.getDirection();
+            for (int i = 0; i < l.size(); i += Math.max(1, l.size() / 5)) {
+                Location to = l.get(i).middle();
+                double d = to.distance(eye);
+                if (d < 3 || look.dot(to.toVector().subtract(eye.toVector())) / d > 0.5 && Ground.sees(eye, to.getX(), to.getY(), to.getZ())) return true;
+            }
+        }
+        return false;
+    }
+
+    /** 慢慢縮小，加一點煙，然後收掉。 */
+    void leave() {
+        if (bowing >= 0) return;
+        List<Model.Puppet> l = standing();
+        for (Model.Puppet p : l) fade(p, 24, l.size());
+        bowing = l.isEmpty() ? 0 : 26;
+    }
+
+    /** many 是一起消失的有幾個，煙會分著用。 */
+    void fade(Model.Puppet p, int ticks, int many) {
+        p.shrink(ticks);
+        String s = pick.text("poof", world.getEnvironment() == World.Environment.NETHER ? "smoke" : world.getEnvironment() == World.Environment.THE_END ? "end_rod" : "white_smoke");
+        if (s.equals("none")) return;
+        Noise.Puff f = Noise.Puff.of(s);
+        double r = p.span();
+        int n = (int) Math.max(2, Math.min(24, Math.min(r * 5, 90.0 / many)));
+        new Noise.Puff(f.what(), f.data(), n, r * 0.35, r * 0.25, r * 0.35, 0.01).show(p.middle(), near(120), true);
     }
 
     abstract boolean step();

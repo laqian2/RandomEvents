@@ -105,7 +105,7 @@ final class Talk {
         plugin.memory.forget();
         Set<String> heard = to == null ? Set.of() : told.computeIfAbsent(to.getUniqueId(), k -> new HashSet<>());
         List<Happening> l = new ArrayList<>();
-        for (Happening h : plugin.memory.past) if (h.where().getWorld() == from.getWorld() && !heard.contains(h.id() + h.time())) l.add(h);
+        for (Happening h : plugin.memory.past) if ((h.where().getWorld() == from.getWorld() || !h.seenBy().isEmpty()) && !heard.contains(h.id() + h.time())) l.add(h);
         while (!l.isEmpty()) {
             // 越新的越容易被提起
             Happening h = l.remove((int) (Math.pow(plugin.rng.nextDouble(), 2) * l.size()));
@@ -114,7 +114,8 @@ final class Talk {
             List<String> can = new ArrayList<>();
             for (String s : k.lines(h.variant(), h.seenBy().isEmpty() && !k.lines(h.variant(), "missed").isEmpty() ? "missed" : "tell")) can.add(s);
             if (can.isEmpty()) continue;
-            if (Show.flat(from, h.where()) < 40 && can.stream().anyMatch(s -> !s.contains("{dir}"))) can.removeIf(s -> s.contains("{dir}"));
+            boolean here = h.where().getWorld() == from.getWorld();
+            if (here && Show.flat(from, h.where()) < 40 && can.stream().anyMatch(s -> !s.contains("{dir}"))) can.removeIf(s -> s.contains("{dir}"));
             if (!k.type.equals("sound") && plugin.rng.nextInt(4) == 0) can.addAll(plugin.library.talk.getStringList(h.seenBy().isEmpty() ? "missed" : "seen"));
             String who = h.seenBy().stream().filter(n -> to == null || !n.equals(to.getName())).findAny().orElse(null);
             if (who == null) can.removeIf(s -> s.contains("{who}"));
@@ -126,7 +127,7 @@ final class Talk {
     }
 
     private String when(Happening h) {
-        long now = h.where().getWorld().getFullTime(), ago = now - h.time();
+        long now = Kind.clock(h.where().getWorld()), ago = now - h.time();
         if (ago < 1500) return Text.say("when-now");
         String part = Kind.time(h.time() % 24000);
         // 半夜之後還算是「昨晚」
@@ -135,6 +136,7 @@ final class Talk {
     }
 
     private static String direction(Location from, Location to) {
+        if (from.getWorld() != to.getWorld()) return Text.say(switch (to.getWorld().getEnvironment()) { case NETHER -> "dir-nether"; case THE_END -> "dir-end"; default -> "dir-over"; });
         if (Show.flat(from, to) < 40) return Text.say("dir-here");
         return Text.say("dir-" + Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(to.getX() - from.getX(), -(to.getZ() - from.getZ()))) / 45), 8));
     }

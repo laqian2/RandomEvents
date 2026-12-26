@@ -39,7 +39,7 @@ import java.util.logging.Level;
 /** 世界日常。只用展示實體、粒子和聲音，不碰方塊、生物、天氣和時間。 */
 public final class EventsPlugin extends JavaPlugin implements Listener {
     /** 裝好後自己會生出來的事件檔。使用者刪掉的不會再長回來。 */
-    private static final String[] BUILT_IN = {"sky", "road", "small", "sounds", "weather", "moods", "traces", "days"};
+    private static final String[] BUILT_IN = {"sky", "road", "small", "sounds", "weather", "moods", "traces", "days", "nether", "end"};
 
     final Random rng = new Random();
     final List<Show> shows = new ArrayList<>();
@@ -122,7 +122,8 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
 
     boolean allowed(World w) {
         List<String> l = getConfig().getStringList("worlds");
-        return l.isEmpty() ? w.getEnvironment() == World.Environment.NORMAL : l.contains(w.getName());
+        if (!l.isEmpty()) return l.contains(w.getName());
+        return w.getEnvironment() == World.Environment.NORMAL || w.getEnvironment() != World.Environment.CUSTOM && getConfig().getBoolean("nether-and-end", true);
     }
 
     /** config.yml 的 never 清單可以關掉單一事件。 */
@@ -159,6 +160,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     /** 讓一件事在這個玩家附近發生。forced 是管理員叫的，不管上限。沒地方就是 null。 */
     Show begin(Kind.Pick p, Player who, boolean forced) {
         Kind k = p.kind();
+        if (!k.belongs(who.getWorld())) return null;
         if (!forced) {
             if (shows.size() >= advanced.getInt("most-at-once", 6) || parts() > advanced.getInt("most-pieces", 160)) return null;
             for (Show s : shows) {
@@ -169,13 +171,15 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         }
         List<String> seen = new ArrayList<>();
         for (Player o : who.getWorld().getPlayers()) if (shown(o) && Show.flat(o.getLocation(), who.getLocation()) < 70) seen.add(o.getName());
-        Happening h = new Happening(k.id, p.variant, Text.pick(k.name), who.getLocation(), who.getWorld().getFullTime(), List.copyOf(seen));
+        Happening h = new Happening(k.id, p.variant, Text.pick(k.name), who.getLocation(), Kind.clock(who.getWorld()), List.copyOf(seen));
         HappeningEvent e = new HappeningEvent(h);
         Bukkit.getPluginManager().callEvent(e);
         if (e.isCancelled()) return null;
         Show s;
         try {
-            s = Show.open(this, p, director.stand(who, k.type));
+            Stand from = director.stand(who, k.type);
+            Ground.level(from.at().getY());
+            s = Show.open(this, p, from);
         } catch (RuntimeException | LinkageError x) {
             getLogger().log(Level.WARNING, k.id + " " + p.variant + " 開不了場｜could not start", x);
             // 生到一半才壞的，馬上清掉
@@ -198,7 +202,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     void follow(Kind.Pick p, World w) {
         for (String s : p.kind().then(p.variant)) try {
             String[] a = s.trim().split("\\s+");
-            if (rng.nextInt(100) < Integer.parseInt(a[2])) memory.add(new Memory.Later(a[0], w.getName(), w.getFullTime() / 24000 + Integer.parseInt(a[1])));
+            if (rng.nextInt(100) < Integer.parseInt(a[2])) memory.add(new Memory.Later(a[0], w.getName(), Kind.clock(w) / 24000 + Integer.parseInt(a[1])));
         } catch (RuntimeException e) {
             getLogger().warning(p.kind().id + " then 看不懂｜not valid: " + s);
         }
@@ -222,6 +226,9 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             ticking = null;
         }
     }
+
+    /** 全部慢慢淡掉。clear 是馬上收，關機和重新讀取用。 */
+    void fade() { for (Show s : shows) s.leave(); }
 
     void clear() {
         for (Show s : shows) s.end();
@@ -312,7 +319,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             case "clear" -> {
                 int n = shows.size();
                 stop();
-                clear();
+                fade();
                 Text.send(s, "cleared", n);
             }
             case "status" -> {
@@ -361,13 +368,15 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
 
     void come(Player p, String[] a) {
         List<Kind> all = new ArrayList<>(library.kinds.values());
+        all.removeIf(x -> !x.belongs(p.getWorld()));
         Kind k = a.length > 1 ? library.kinds.get(a[1].toLowerCase(Locale.ROOT)) : all.isEmpty() ? null : all.get(rng.nextInt(all.size()));
         if (k == null || a.length > 2 && !k.variants().contains(a[2])) {
             Text.send(p, "no-such");
             return;
         }
         Show s = begin(k.pick(a.length > 2 ? a[2] : null, rng), p, true);
-        if (s == null) Text.send(p, "no-place", Text.pick(k.name));
+        if (!k.belongs(p.getWorld())) Text.send(p, k.needs("nether") ? "only-nether" : k.needs("end") ? "only-end" : "only-overworld", Text.pick(k.name));
+        else if (s == null) Text.send(p, "no-place", Text.pick(k.name));
         else Text.send(p, "come", Text.pick(k.name), s.pick.variant);
     }
 
@@ -375,6 +384,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     private void tour(Player p, String[] a) {
         stop();
         List<Kind> l = new ArrayList<>(library.kinds.values());
+        l.removeIf(k -> !k.belongs(p.getWorld()));
         if (a.length > 1) l.removeIf(k -> !k.size.equals(a[1]));
         int gap = Math.max(100, advanced.getInt("tour-seconds", 18) * 20);
         Text.send(p, "tour", l.size());
@@ -384,7 +394,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
                 if (p.isOnline()) Text.send(p, "tour-done");
                 return;
             }
-            clear();
+            fade();
             come(p, new String[]{"come", l.remove(0).id});
         }, 1, gap);
     }

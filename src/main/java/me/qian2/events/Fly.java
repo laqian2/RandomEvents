@@ -16,6 +16,7 @@ final class Fly extends Show {
         final boolean late;
         Model.Puppet it;
         boolean gone, fading;
+        int last = Integer.MAX_VALUE;
         Unit(String model, double x, double y, double z, double scale, boolean late) {
             this.model = model;
             this.x = x;
@@ -41,11 +42,14 @@ final class Fly extends Show {
         World w = who.getWorld();
         Location me = who.getLocation();
         double half = Math.min(p.num("reach", 104, rng), (w.getViewDistance() - 1) * 16);
-        for (int i = 0; i < 6; i++) {
+        boolean nether = Ground.nether(w);
+        if (nether) half = Math.min(half, 64);
+        for (int i = 0; i < (nether ? 60 : 6); i++) {
             double a = rng.nextDouble(Math.PI * 2), aside = p.num("aside", 16, rng) * (rng.nextBoolean() ? 1 : -1), dx = Math.cos(a), dz = Math.sin(a), wide = p.num("width", 6, rng);
             int top = me.getBlockY();
             boolean water = p.yes("over-water");
-            for (double d = -half; d <= half; d += 8) for (int s = -1; s <= 1; s++) {
+            // 地獄裡在岩漿上走的，高度就是岩漿面，不用量地形
+            if (!nether || !water) for (double d = -half; d <= half; d += 8) for (int s = -1; s <= 1; s++) {
                 int y = Ground.top(w, me.getX() + dx * d - dz * (aside + s * wide), me.getZ() + dz * d + dx * (aside + s * wide), true);
                 if (y != Ground.NONE) top = Math.max(top, y);
             }
@@ -53,12 +57,24 @@ final class Fly extends Show {
             double base = top + p.num("height", 20, rng);
             if (base > me.getY() + p.num("highest", 62, rng) || base > w.getMaxHeight() + 40) continue;
             if (water && !w.getBlockAt((int) (me.getX() - dz * aside), w.getSeaLevel() - 1, (int) (me.getZ() + dx * aside)).isLiquid()) continue;
+            if (nether && !clear(w, me, dx, dz, aside, half, water ? w.getSeaLevel() + 1 : base, water)) continue;
             Fly f = new Fly(plugin, p, me, dx, dz, half, aside, water ? w.getSeaLevel() - 0.12 + p.num("height", 0, rng) : base);
             // 對正在跑的人，從比較近的地方開始，不然等牠飛到，人已經走了
             if (who.moving()) f.skip = (int) (Math.max(0, half - 52) / f.speed);
             return f;
         }
         return null;
+    }
+
+    /** 地獄裡到處是岩壁，整條路線都要是空的；在岩漿裡游的，底下要一路都是岩漿。 */
+    private static boolean clear(World w, Location me, double dx, double dz, double aside, double half, double y, boolean lava) {
+        int bad = 0, all = 0;
+        for (double d = -half; d <= half; d += 4, all++) {
+            double x = me.getX() + dx * d - dz * aside, z = me.getZ() + dz * d + dx * aside;
+            int bx = (int) Math.floor(x), by = (int) Math.floor(y), bz = (int) Math.floor(z);
+            if (!Ground.loaded(w, x, z) || w.getType(bx, by, bz).isSolid() || w.getType(bx, by + 2, bz).isSolid() || lava && w.getType(bx, w.getSeaLevel() - 1, bz) != org.bukkit.Material.LAVA) bad++;
+        }
+        return bad <= all * 0.12;
     }
 
     private Fly(EventsPlugin plugin, Kind.Pick p, Location me, double dx, double dz, double half, double aside, double base) {
@@ -160,7 +176,7 @@ final class Fly extends Show {
                 u.it = put(u.model, at, u.scale, true);
                 continue;
             }
-            if (d > 2 * half || !u.it.alive()) {
+            if (d > 2 * half || age >= u.last || !u.it.alive()) {
                 drop(u.it);
                 u.gone = true;
                 continue;
@@ -168,15 +184,18 @@ final class Fly extends Show {
             any = true;
             if (!u.fading && d > 2 * half - speed * 40) {
                 u.fading = true;
-                u.it.shrink(38);
+                fade(u.it, 38, units.size());
             }
             u.it.pose(age);
             if (age % pace == 0) {
                 Location to = spot(done(u, age + pace), u);
-                if (!Ground.loaded(world, to.getX(), to.getZ())) {
-                    drop(u.it);
-                    u.gone = true;
-                } else u.it.move(to, pace);
+                if (Ground.loaded(world, to.getX(), to.getZ())) u.it.move(to, pace);
+                else if (u.last == Integer.MAX_VALUE) {
+                    // 前面沒載入，過不去，就在這裡淡掉
+                    if (!u.fading) fade(u.it, 18, units.size());
+                    u.fading = true;
+                    u.last = age + 20;
+                }
             }
         }
         Location now = units.stream().filter(u -> u.it != null && !u.gone).map(u -> u.it.at).findFirst().orElse(null);
@@ -189,4 +208,7 @@ final class Fly extends Show {
         }
         return any && !near(150).isEmpty();
     }
+
+    @Override
+    boolean patient() { return false; }
 }

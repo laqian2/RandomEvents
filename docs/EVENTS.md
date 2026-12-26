@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 111 種、137 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 143 種、172 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -21,6 +21,10 @@
 跨年煙火 | 晚上、傍晚、12-31~01-01 | 1 | `/event come new_year`
 滿天的天燈 | 晚上、傍晚、2027-02-19~2027-02-21 | 1 | `/event come lantern_festival`
 雪橇經過 | 晚上、傍晚、12-23~12-26 | 1 | `/event come sleigh`
+岩漿裡的大蛇 | 地獄 | 1 | `/event come lava_serpent`
+虛空上的帆船 | 終界 | 1 | `/event come void_ship`
+浮石上釣魚的人 | 終界 | 1 | `/event come void_angler`
+光魚群 | 終界 | 1 | `/event come light_fish`
 
 ## 路過和痕跡
 
@@ -51,6 +55,16 @@
 兩邊都不對的路牌 | 都可以 | 1 | `/event come wrong_signs`
 沒有人堆的雪人 | 雪地 | 1 | `/event come snowman_still`
 荒野裡的門 ★ | 都可以 | 1 | `/event come lone_door`
+岩漿上的渡船 | 地獄 | 1 | `/event come lava_ferry`
+灰衣人 | 地獄 | 1 | `/event come ash_walkers`
+偷搬金子的人 | 地獄 | 1 | `/event come gold_sneak`
+搬家的蕈菇 ◈ | 地獄 | 3 | `/event come shroom_family`
+燒剩的營地 | 地獄 | 1 | `/event come burnt_camp`
+很大的骨頭 ◈ | 地獄 | 1 | `/event come giant_ribs`
+賣冰水的攤子 ★ | 地獄 | 1 | `/event come ice_stand`
+量終界的人 | 終界 | 1 | `/event come surveyor`
+散步的紫頌樹 | 終界 | 1 | `/event come chorus_walkers`
+等船的行李 | 終界 | 1 | `/event come luggage`
 
 ## 小動靜
 
@@ -91,6 +105,13 @@
 一陣落葉 ◈ | 白天、傍晚 | 1 | `/event come autumn`
 一隻鞋 | 都可以 | 1 | `/event come lost_shoe`
 冬至的炊煙 | 12-21~12-22 | 1 | `/event come winter_smoke`
+灰燼鳥 | 地獄 | 1 | `/event come cinder_birds`
+餘燼蛾 | 地獄 | 1 | `/event come ember_moths`
+玄武岩螃蟹 ◈ | 地獄 | 1 | `/event come basalt_crabs`
+岩漿裡跳的魚 | 地獄 | 1 | `/event come lava_fish`
+石頭小蟲 | 終界 | 1 | `/event come stone_mites`
+紫頌蛾 | 終界 | 1 | `/event come chorus_moths`
+浮起來的小石頭 | 終界 | 1 | `/event come float_stones`
 
 ## 聲音
 
@@ -113,6 +134,10 @@
 滴水的回音 | 山洞 | 1 | `/event come cave_drip`
 別人的十字鎬 | 山洞 | 1 | `/event come cave_miner`
 開過去的礦車 | 山洞 | 1 | `/event come cave_cart`
+遠處的鼓聲 | 地獄 | 1 | `/event come bone_drum`
+骨號角 | 地獄 | 1 | `/event come bone_horn`
+看星星的人 | 終界 | 2 | `/event come stargazer`
+沒有風的風鈴 | 終界 | 1 | `/event come wind_chime`
 
 ## 天氣和氣氛
 
@@ -132,6 +157,13 @@
 林間的霧 ◈ | 清晨、傍晚、晚上 | 1 | `/event come forest_fog`
 太陽雨 ◈ | 白天 | 1 | `/event come sunshower`
 遠方的悶雷 | 傍晚、晚上 | 1 | `/event come far_thunder`
+落灰 ◈ | 地獄 | 1 | `/event come ash_fall`
+熱風 | 地獄 | 1 | `/event come hot_wind`
+飄起來的靈魂 ◈ | 地獄 | 1 | `/event come soul_drift`
+孢子霧 ◈ | 地獄 | 1 | `/event come spore_night`
+星塵 | 終界 | 1 | `/event come star_dust`
+虛空的風 | 終界 | 1 | `/event come void_wind`
+虛空的光幕 | 終界 | 1 | `/event come veil`
 
 ## 接著發生的
 

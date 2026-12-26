@@ -29,10 +29,12 @@ my_dogs:
 | `type` | 種類，看下面 |
 | `size` | 多久一次照哪一類算：`big` `road` `small` `sound` `weather`，`later` 是只會接在別的事件後面 |
 | `weight` | 同類裡的比重 |
-| `when` | `dawn` `day` `dusk` `night`、`clear` `rain` `thunder` `before-rain` `after-rain`、`cave` `cold` `hot`。沒寫天氣就是不下雨才有 |
+| `when` | `dawn` `day` `dusk` `night`、`clear` `rain` `thunder` `before-rain` `after-rain`、`cave` `cold` `hot`、`nether` `end`。沒寫天氣就是不下雨才有，寫了 `nether` 或 `end` 就只在那個世界 |
 | `biomes`、`not-in` | 只在、不在哪些生態域，`*` 代表任何字 |
 | `dates` | 現實的日期，`12-24~12-26` |
 | `absurd` | 算離譜的 |
+| `indoors` | 聲音在屋裡聽不聽得到。沒寫的話，有 `units` 的就聽得到 |
+| `poof` | 淡掉時冒什麼粒子，`none` 就不冒 |
 | `units` | 出現什麼：`模型 數量 大小` |
 | `variants` | 變化，裡面寫到的會蓋過外面的 |
 | `then` | 接著發生：`事件 幾天後 機率` |

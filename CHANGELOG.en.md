@@ -2,6 +2,16 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.4.0
+
+- Nothing pops out of sight any more. Nothing leaves while somebody is looking, and when it must go, it fades with a little smoke. Travellers keep walking for as long as you watch
+- 18 events only for the Nether: a serpent in the lava, a stone ferry, grey walkers, fungi on the move, a bone drum, a hot wind, drifting souls and more
+- 14 events only for the End: a ship on the void, somebody fishing off a drifting rock, a shoal of light, chorus trees out walking, a stargazer, star dust and more
+- Indoors at night you faintly hear the piano and the dogs outside, and the frogs after rain. Clearer near a window
+- Underground bases no longer hear pickaxes, dripping or minecarts. Enough built blocks around you count as a home
+- Outside sounds are muffled by walls
+- New settings `nether-and-end` and `indoors-sounds`, and in advanced.yml `sound.indoors`, `built-count`, `built` and `ground-nether-end`
+
 ## 1.3.0
 
 - New test chest for admins: type `/event menu`, pick an event by category, left-click to make it happen now, right-click to pick a variant

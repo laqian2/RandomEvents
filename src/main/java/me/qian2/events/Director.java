@@ -58,7 +58,7 @@ final class Director {
         checked = now;
         // 200 tick 應該是 10 秒。伺服器忙就先讓開
         slow = took > 10_900 && took < 120_000;
-        if (took > 13_000 && took < 120_000 && !plugin.shows.isEmpty()) plugin.clear();
+        if (took > 13_000 && took < 120_000) plugin.fade();
         Map<World, List<Player>> by = new HashMap<>();
         for (Player p : plugin.getServer().getOnlinePlayers()) {
             Person x = people.computeIfAbsent(p.getUniqueId(), k -> {
@@ -97,15 +97,19 @@ final class Director {
 
     private void world(World w, List<Player> all, long now) {
         Day d = days.computeIfAbsent(w.getUID(), k -> new Day());
-        long t = w.getFullTime();
-        List<Player> out = new ArrayList<>();
-        for (Player p : all) if (awake(p, now) && Ground.outside(p.getLocation())) out.add(p);
+        long t = Kind.clock(w);
+        List<Player> out = new ArrayList<>(), in = new ArrayList<>();
+        for (Player p : all) if (awake(p, now)) {
+            if (Ground.outside(p.getLocation())) out.add(p);
+            else if (homely(p.getLocation())) in.add(p);
+        }
         // 天氣的因果：快下雨先起風，雨停了才有後續
-        boolean wet = w.hasStorm();
+        boolean wet = sky(w).contains("rain");
         if (d.wet && !wet) {
             d.dried = now;
             for (Player p : apart(out, 90)) plugin.later(100 + plugin.rng.nextInt(200), () -> weather(p, "after-rain", 2));
-        } else if (!wet && now - d.gusted > 600_000 && soon(w)) {
+            for (Player p : apart(in, 90)) plugin.later(100 + plugin.rng.nextInt(200), () -> weather(p, "after-rain", 1));
+        } else if (!wet && now - d.gusted > 600_000 && sky(w).contains("before-rain")) {
             d.gusted = now;
             for (Player p : apart(out, 90)) weather(p, "before-rain", 1);
         }
@@ -119,7 +123,7 @@ final class Director {
             if (day != d.number) {
                 long before = d.number;
                 for (Due x : d.dues) missed(w, x, all, x.at);
-                plan(d, day, t % 24000, before < 0);
+                plan(w, d, day, t % 24000, before < 0);
             }
             for (Due x : new ArrayList<>(d.dues)) {
                 if (x.at > t) continue;
@@ -151,6 +155,8 @@ final class Director {
     private boolean soon(World w) { return !w.hasStorm() && w.getClearWeatherDuration() <= 0 && w.getWeatherDuration() > 0 && w.getWeatherDuration() < 1500; }
 
     Set<String> sky(World w) {
+        // 地獄和終界沒有天氣
+        if (w.getEnvironment() != World.Environment.NORMAL && w.getEnvironment() != World.Environment.CUSTOM) return Set.of("clear");
         Set<String> s = new HashSet<>();
         if (w.hasStorm()) s.add(w.isThundering() ? "thunder" : "rain");
         if (w.hasStorm()) s.add("rain");
@@ -163,7 +169,7 @@ final class Director {
         return s;
     }
 
-    private void plan(Day d, long day, long from, boolean first) {
+    private void plan(World w, Day d, long day, long from, boolean first) {
         d.number = day;
         d.dues.clear();
         for (String s : List.of("big", "road")) {
@@ -173,7 +179,7 @@ final class Director {
             for (int i = 0; i < Math.min(20, count); i++) for (int t = 0; t < 30; t++) {
                 long at = plugin.rng.nextInt(24000);
                 if (at < from + 200) continue;
-                Kind k = choose(s, null, Kind.time(at), Set.of("clear"));
+                Kind k = choose(w, s, null, Kind.time(at), Set.of("clear"));
                 if (k == null || d.dues.stream().anyMatch(x -> x.kind == k)) continue;
                 d.dues.add(new Due(k, day * 24000 + at, 0));
                 break;
@@ -206,15 +212,17 @@ final class Director {
         if (slow) return false;
         for (Player p : shuffled(out)) {
             if (k.fits(p.getLocation(), sky(p.getWorld())) && k.at(Kind.time(p.getWorld())) && plugin.begin(k.pick(null, plugin.rng), p, false) != null) return true;
-            Kind other = choose(k.size, p, Kind.time(p.getWorld()), sky(p.getWorld()));
-            if (other != null && plugin.begin(other.pick(null, plugin.rng), p, false) != null) return true;
+            for (int i = 0; i < 3; i++) {
+                Kind other = choose(p.getWorld(), k.size, p, Kind.time(p.getWorld()), sky(p.getWorld()));
+                if (other != null && plugin.begin(other.pick(null, plugin.rng), p, false) != null) return true;
+            }
         }
         return false;
     }
 
     private void begin(String size, List<Player> out) {
-        for (Player p : shuffled(out)) {
-            Kind k = choose(size, p, Kind.time(p.getWorld()), sky(p.getWorld()));
+        for (Player p : shuffled(out)) for (int i = 0; i < 3; i++) {
+            Kind k = choose(p.getWorld(), size, p, Kind.time(p.getWorld()), sky(p.getWorld()));
             if (k != null && plugin.begin(k.pick(null, plugin.rng), p, false) != null) return;
         }
     }
@@ -222,7 +230,8 @@ final class Director {
     private void weather(Player p, String which, int most) {
         if (!p.isOnline() || slow || !plugin.allowed(p.getWorld())) return;
         List<Kind> l = new ArrayList<>();
-        for (Kind k : plugin.library.kinds.values()) if (k.needs(which) && k.fits(p.getLocation(), Set.of("clear", which)) && k.at(Kind.time(p.getWorld())) && plugin.weight(k) > 0) l.add(k);
+        boolean open = Ground.outside(p.getLocation());
+        for (Kind k : plugin.library.kinds.values()) if (k.needs(which) && (k.indoors || open) && k.fits(p.getLocation(), Set.of("clear", which)) && k.at(Kind.time(p.getWorld())) && plugin.weight(k) > 0) l.add(k);
         java.util.Collections.shuffle(l, plugin.rng);
         for (Kind k : l) if (most > 0 && plugin.begin(k.pick(null, plugin.rng), p, false) != null) most--;
     }
@@ -231,9 +240,13 @@ final class Director {
         double minutes = Math.max(0.2, often(size + "-minutes", size.equals("weather") ? 8 : 3));
         long wait = (long) (minutes * 60_000 * plugin.rng.nextDouble(0.5, 1.5));
         Location me = p.getLocation();
-        boolean cave = Ground.deep(me), ok = false;
-        if (!slow && (cave || Ground.outside(me))) for (int i = 0; i < 4 && !ok; i++) {
-            Kind k = choose(size, p, Kind.time(p.getWorld()), sky(p.getWorld()));
+        Set<String> sky = sky(p.getWorld());
+        // 地底的基地不是山洞，不會有別人在旁邊挖礦
+        boolean cave = Ground.deep(me) && !Ground.settled(me, plugin.advanced().getInt("built-count", 45)), ok = false;
+        // 在屋裡，天色暗了或雨剛停，聽得到外面
+        boolean in = size.equals("sound") && homely(me) && (sky.contains("after-rain") || !Kind.time(p.getWorld()).equals("day"));
+        if (!slow && (cave || in || Ground.outside(me))) for (int i = 0; i < 4 && !ok; i++) {
+            Kind k = choose(p.getWorld(), size, p, Kind.time(p.getWorld()), sky);
             ok = k != null && plugin.begin(k.pick(null, plugin.rng), p, false) != null;
         }
         if (!ok) wait = Math.min(wait, 40_000);
@@ -246,15 +259,17 @@ final class Director {
         }
     }
 
+    private boolean homely(Location l) { return plugin.getConfig().getBoolean("indoors-sounds", true) && Ground.indoors(l); }
+
     /** 先決定離不離譜，再照權重抽。最近出現過的先跳過。 */
-    private Kind choose(String size, Player p, String time, Set<String> sky) {
-        boolean cave = p != null && Ground.deep(p.getLocation());
+    private Kind choose(World w, String size, Player p, String time, Set<String> sky) {
+        boolean cave = p != null && Ground.deep(p.getLocation()), in = p != null && !cave && Ground.indoors(p.getLocation());
         for (int round = 0; round < 2; round++) {
             boolean absurd = round == 0 && plugin.rng.nextDouble() * 100 < often("absurd", 5);
             List<Kind> l = new ArrayList<>();
             double sum = 0;
             for (Kind k : plugin.library.kinds.values()) {
-                if (!k.size.equals(size) || k.absurd != absurd || plugin.weight(k) <= 0 || k.cave() != cave || !k.today() || !k.at(time) || recent.contains(k.id) || p != null && !k.fits(p.getLocation(), sky)) continue;
+                if ((in ? !k.indoors || time.equals("day") && !k.needs("after-rain") : !k.size.equals(size)) || k.absurd != absurd || plugin.weight(k) <= 0 || k.cave() != cave || !k.belongs(w) || !k.today() || !k.at(time) || recent.contains(k.id) || p != null && !k.fits(p.getLocation(), sky)) continue;
                 l.add(k);
                 sum += plugin.weight(k);
             }

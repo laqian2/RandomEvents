@@ -29,10 +29,12 @@ To show who makes a sound, write `units` as `model count size at x y z face degr
 | `type` | The sort of event, see below |
 | `size` | Which rate it follows: `big` `road` `small` `sound` `weather`. `later` only happens after another event |
 | `weight` | Share within its size |
-| `when` | `dawn` `day` `dusk` `night`, `clear` `rain` `thunder` `before-rain` `after-rain`, `cave` `cold` `hot`. Without weather it needs a dry sky |
+| `when` | `dawn` `day` `dusk` `night`, `clear` `rain` `thunder` `before-rain` `after-rain`, `cave` `cold` `hot`, `nether` `end`. Without weather it needs a dry sky, and `nether` or `end` keep it in that dimension |
 | `biomes`, `not-in` | Only here, never here. `*` matches anything |
 | `dates` | Real dates, `12-24~12-26` |
 | `absurd` | Counts as absurd |
+| `indoors` | Whether a sound is heard inside. Left out, those with `units` are |
+| `poof` | The particle shown while it fades, `none` for nothing |
 | `units` | What appears: `model count size` |
 | `variants` | Variants. Keys inside replace the outer ones |
 | `then` | What follows: `event days chance` |

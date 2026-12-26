@@ -81,6 +81,7 @@ frog_chorus:
   name: "雨後的青蛙 | Frogs after rain"
   type: sound
   size: small
+  indoors: true
   units: ["frog 3~5"]
   view: 0.7
   weight: 16

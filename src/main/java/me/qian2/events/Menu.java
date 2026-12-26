@@ -30,6 +30,10 @@ final class Menu {
             snowman_still=snowball lone_door=spruce_door
             gust=dead_bush washing_away=leather_chestplate washing_chase=leather_leggings rainbow=yellow_stained_glass drip_after=water_bucket frog_chorus=ochre_froglight mist=white_stained_glass ghost_ship=pale_oak_boat
             snow_swirl=snow dust_devil=sandstone mirage=glass chimney_smoke=brick petals=cherry_leaves autumn=leaf_litter
+            lava_serpent=lava_bucket lava_ferry=warped_fungus_on_a_stick ash_walkers=soul_lantern gold_sneak=raw_gold_block shroom_family=crimson_fungus burnt_camp=soul_campfire giant_ribs=bone_block ice_stand=packed_ice
+            cinder_birds=gunpowder ember_moths=shroomlight basalt_crabs=polished_basalt lava_fish=magma_cream bone_drum=crimson_stem bone_horn=goat_horn ash_fall=light_gray_concrete_powder hot_wind=blaze_powder soul_drift=soul_sand spore_night=warped_fungus
+            void_ship=purpur_stairs void_angler=end_stone light_fish=pearlescent_froglight surveyor=spyglass chorus_walkers=chorus_flower luggage=bundle stone_mites=end_stone_bricks chorus_moths=chorus_fruit float_stones=popped_chorus_fruit
+            stargazer=music_disc_stal wind_chime=amethyst_shard star_dust=end_rod void_wind=ender_pearl veil=purple_stained_glass
             """);
 
     private final EventsPlugin plugin;
@@ -109,7 +113,7 @@ final class Menu {
     /** 左鍵馬上發生，有好幾種變化的可以右鍵挑。 */
     private Chest.Slot kind(Player p, Kind k) {
         List<String> all = List.copyOf(k.variants());
-        return Chest.act(owner, () -> look(k, Text.pick(k.name), k.absurd ? Text.say("menu-absurd") : "", all.size() > 1 ? Text.say("menu-variants", all.size()) : "", "§8" + k.id), () -> plugin.come(p, new String[]{"come", k.id}),
+        return Chest.act(owner, () -> look(k, Text.pick(k.name), k.absurd ? Text.say("menu-absurd") : "", k.needs("nether") ? Text.say("menu-nether") : k.needs("end") ? Text.say("menu-end") : "", all.size() > 1 ? Text.say("menu-variants", all.size()) : "", "§8" + k.id), () -> plugin.come(p, new String[]{"come", k.id}),
                 all.size() < 2 ? null : x -> {
                     List<Chest.Slot> l = new ArrayList<>();
                     for (String v : all) l.add(Chest.act(owner, () -> look(k, v, "§8" + k.id + " " + v), () -> plugin.come(x, new String[]{"come", k.id, v}), null));

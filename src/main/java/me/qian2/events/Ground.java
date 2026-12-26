@@ -14,19 +14,50 @@ import java.util.Set;
 /** 只看已經載入的區塊，從不為了找地方去載入。 */
 final class Ground {
     static final int NONE = Integer.MIN_VALUE;
-    private static final Set<Material> WILD = EnumSet.noneOf(Material.class);
+    private static final Set<Material> WILD = EnumSet.noneOf(Material.class), BUILT = EnumSet.noneOf(Material.class);
 
     private Ground() {}
 
-    static void load(List<String> patterns) {
-        WILD.clear();
-        for (Material m : Material.values()) if (!m.isLegacy() && m.isBlock() && Kind.any(patterns, m.name().toLowerCase(Locale.ROOT))) WILD.add(m);
+    static void load(List<String> wild, List<String> built) {
+        fill(WILD, wild);
+        fill(BUILT, built);
+    }
+
+    private static void fill(Set<Material> to, List<String> patterns) {
+        to.clear();
+        for (Material m : Material.values()) if (!m.isLegacy() && m.isBlock() && Kind.any(patterns, m.name().toLowerCase(Locale.ROOT))) to.add(m);
+    }
+
+    /** 地獄的頂端是一整片屋頂，不能用「最高的方塊」，要從這個高度附近往下找地面。開場和每一步之前由外面設好。 */
+    private static int level = 64, up = 8, down = 26;
+
+    static void level(double y) { level(y, 8, 26); }
+
+    static void level(double y, int above, int below) {
+        level = (int) Math.floor(y);
+        up = above;
+        down = below;
+    }
+
+    static boolean nether(World w) { return w.getEnvironment() == World.Environment.NETHER; }
+
+    /** 上面有三格空間的地面，岩漿也算。 */
+    private static int floor(World w, int x, int z) {
+        int free = 0;
+        for (int y = Math.min(level + up, w.getMinHeight() + w.getLogicalHeight() - 1), end = Math.max(level - down, w.getMinHeight()); y >= end; y--) {
+            Material m = w.getType(x, y, z);
+            if (!m.isSolid() && m != Material.LAVA && m != Material.WATER) free++;
+            else if (free >= 3) return y;
+            else free = 0;
+        }
+        return NONE;
     }
 
     static boolean loaded(World w, double x, double z) { return w.isChunkLoaded((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4); }
 
     /** 最高的方塊，不算樹葉。沒載入就是 NONE。 */
     static int top(World w, double x, double z, boolean leaves) {
+        if (nether(w)) return loaded(w, x, z) ? floor(w, (int) Math.floor(x), (int) Math.floor(z)) : NONE;
         return loaded(w, x, z) ? w.getHighestBlockYAt((int) Math.floor(x), (int) Math.floor(z), leaves ? HeightMap.MOTION_BLOCKING : HeightMap.MOTION_BLOCKING_NO_LEAVES) : NONE;
     }
 
@@ -61,6 +92,10 @@ final class Ground {
         int n = (int) (Math.hypot(dx, dz) / 1.5);
         for (int i = 1; i < n; i++) {
             double k = i / (double) n, px = eye.getX() + dx * k, pz = eye.getZ() + dz * k, py = eye.getY() + dy * k;
+            if (nether(w)) {
+                if (!loaded(w, px, pz) || w.getType((int) Math.floor(px), (int) Math.floor(py), (int) Math.floor(pz)).isOccluding()) return false;
+                continue;
+            }
             int t = top(w, px, pz, true);
             if (t == NONE) return false;
             // 樹冠底下是空的，看得穿；地面和牆看不穿
@@ -70,9 +105,51 @@ final class Ground {
     }
 
     /** 站在露天的地方。 */
-    static boolean outside(Location l) { return l.getBlock().getLightFromSky() >= 9 && l.getY() > l.getWorld().getSeaLevel() - 12; }
+    static boolean outside(Location l) {
+        return switch (l.getWorld().getEnvironment()) {
+            case NETHER -> roomy(l);
+            case THE_END -> top(l.getWorld(), l.getX(), l.getZ(), true) <= l.getY() + 2;
+            default -> bright(l);
+        };
+    }
 
-    static boolean deep(Location l) { return l.getBlock().getLightFromSky() == 0 && l.getY() < l.getWorld().getSeaLevel() - 8; }
+    /** 地獄沒有天空，頭上和四周夠空曠就算在外面。走道和房子裡不算。 */
+    private static boolean roomy(Location l) {
+        World w = l.getWorld();
+        int x = l.getBlockX(), y = l.getBlockY() + 1, z = l.getBlockZ(), wide = 0;
+        for (int i = 1; i <= 6; i++) if (w.getType(x, y + i, z).isSolid()) return false;
+        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+            boolean free = true;
+            for (int i = 2; i <= 8 && free; i += 2) free = loaded(w, x + d[0] * i, z + d[1] * i) && !w.getType(x + d[0] * i, y + 1, z + d[1] * i).isSolid();
+            if (free) wide++;
+        }
+        return wide >= 2;
+    }
+
+    private static boolean normal(Location l) { return l.getWorld().getEnvironment() != World.Environment.NETHER && l.getWorld().getEnvironment() != World.Environment.THE_END; }
+
+    private static boolean bright(Location l) { return l.getBlock().getLightFromSky() >= 9 && l.getY() > l.getWorld().getSeaLevel() - 12; }
+
+    static boolean deep(Location l) { return normal(l) && l.getBlock().getLightFromSky() == 0 && l.getY() < l.getWorld().getSeaLevel() - 8; }
+
+    /** 在屋裡：照不太到天光，但離地面不遠。 */
+    static boolean indoors(Location l) {
+        if (!normal(l) || outside(l) || l.getY() <= l.getWorld().getSeaLevel() - 12) return false;
+        int y = top(l.getWorld(), l.getX(), l.getZ(), true);
+        return y != NONE && y - l.getY() <= 24;
+    }
+
+    /** 周圍有不少人造的方塊，是有人住的地方，不是山洞。數到夠了就停。 */
+    static boolean settled(Location l, int enough) {
+        if (enough <= 0) return false;
+        World w = l.getWorld();
+        int n = 0, x = l.getBlockX(), y = l.getBlockY(), z = l.getBlockZ();
+        for (int i = -7; i <= 7; i++) for (int j = -7; j <= 7; j++) {
+            if (!loaded(w, x + i, z + j)) continue;
+            for (int k = -2; k <= 4; k++) if (BUILT.contains(w.getType(x + i, y + k, z + j)) && ++n >= enough) return true;
+        }
+        return false;
+    }
 
     /** 方塊真正的頂端，柵欄、半磚、水面都對。 */
     static double surface(Block b) { return b.isLiquid() ? b.getY() + 0.88 : b.isPassable() ? b.getY() + 1 : b.getBoundingBox().getMaxY(); }

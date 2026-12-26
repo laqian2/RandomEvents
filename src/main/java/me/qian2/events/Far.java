@@ -16,7 +16,6 @@ final class Far extends Show {
     private int round, start, next;
     private final boolean seen;
     private boolean over, hush;
-    private int leaving = -1;
 
     static Far find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         Location l = place(plugin, p, who.getLocation());
@@ -74,7 +73,6 @@ final class Far extends Show {
 
     @Override
     boolean step() {
-        if (leaving >= 0) return (leaving -= 2) > 0;
         List<Player> l = near(120);
         double close = age % 10 == 0 ? closest(center, l) : 1e9;
         if (seen) {
@@ -83,7 +81,7 @@ final class Far extends Show {
             if (!hush) for (Model.Puppet p : puppets) p.pose(age);
             if (age % 10 == 0) {
                 greet(l, 7);
-                if (over && (close > 34 || age > 20 * 60 * 10) || l.isEmpty()) return leave();
+                if (over && (close > 34 || age > 20 * 60 * 10) || l.isEmpty()) return false;
                 // 怕生的：有人站在旁邊就停，走開再重來
                 if (shy > 0 && hush != close < (hush ? shy + 3 : shy)) {
                     hush = !hush;
@@ -119,10 +117,4 @@ final class Far extends Show {
     }
 
     private Location ear() { return center.clone().add(0, seen ? 1 : 0, 0); }
-
-    private boolean leave() {
-        for (Model.Puppet p : puppets) p.shrink(18);
-        leaving = 22;
-        return true;
-    }
 }

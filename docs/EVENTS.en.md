@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-111 events, 137 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+143 events, 172 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -21,6 +21,10 @@ A ship in the mist ◈ | dawn, dusk, night | 1 | `/event come ghost_ship`
 New Year fireworks | night, dusk, 12-31~01-01 | 1 | `/event come new_year`
 A sky full of lanterns | night, dusk, 2027-02-19~2027-02-21 | 1 | `/event come lantern_festival`
 A sleigh passing | night, dusk, 12-23~12-26 | 1 | `/event come sleigh`
+A serpent in the lava | the Nether | 1 | `/event come lava_serpent`
+A ship on the void | the End | 1 | `/event come void_ship`
+Fishing off a drifting rock | the End | 1 | `/event come void_angler`
+A shoal of light | the End | 1 | `/event come light_fish`
 
 ## Travellers and traces
 
@@ -51,6 +55,16 @@ A half-used fishing spot ◈ | day, dusk, dawn | 1 | `/event come fishing_spot`
 A signpost, wrong both ways | any time | 1 | `/event come wrong_signs`
 A snowman nobody built | cold places | 1 | `/event come snowman_still`
 A door in the wild ★ | any time | 1 | `/event come lone_door`
+A ferry on the lava | the Nether | 1 | `/event come lava_ferry`
+The grey walkers | the Nether | 1 | `/event come ash_walkers`
+Somebody moving gold | the Nether | 1 | `/event come gold_sneak`
+Fungi on the move ◈ | the Nether | 3 | `/event come shroom_family`
+A burnt camp | the Nether | 1 | `/event come burnt_camp`
+Very large bones ◈ | the Nether | 1 | `/event come giant_ribs`
+An iced drinks stall ★ | the Nether | 1 | `/event come ice_stand`
+Measuring the End | the End | 1 | `/event come surveyor`
+Chorus trees out walking | the End | 1 | `/event come chorus_walkers`
+Luggage, waiting | the End | 1 | `/event come luggage`
 
 ## Small things
 
@@ -91,6 +105,13 @@ Petals on the breeze ◈ | day, dusk, dawn | 1 | `/event come petals`
 Falling leaves ◈ | day, dusk | 1 | `/event come autumn`
 One shoe | any time | 1 | `/event come lost_shoe`
 Midwinter cooking | 12-21~12-22 | 1 | `/event come winter_smoke`
+Cinder birds | the Nether | 1 | `/event come cinder_birds`
+Ember moths | the Nether | 1 | `/event come ember_moths`
+Basalt crabs ◈ | the Nether | 1 | `/event come basalt_crabs`
+Fish leaping from the lava | the Nether | 1 | `/event come lava_fish`
+Stone mites | the End | 1 | `/event come stone_mites`
+Chorus moths | the End | 1 | `/event come chorus_moths`
+Pebbles that float | the End | 1 | `/event come float_stones`
 
 ## Sounds
 
@@ -113,6 +134,10 @@ Knocking from below ★ | any time | 1 | `/event come knock`
 Dripping echoes | caves | 1 | `/event come cave_drip`
 Somebody else's pickaxe | caves | 1 | `/event come cave_miner`
 A passing minecart | caves | 1 | `/event come cave_cart`
+Drums in the distance | the Nether | 1 | `/event come bone_drum`
+A bone horn | the Nether | 1 | `/event come bone_horn`
+The stargazer | the End | 2 | `/event come stargazer`
+Chimes with no wind | the End | 1 | `/event come wind_chime`
 
 ## Weather and moods
 
@@ -132,6 +157,13 @@ Diamond dust | cold places, dawn, day | 1 | `/event come diamond_dust`
 Fog between the trees ◈ | dawn, dusk, night | 1 | `/event come forest_fog`
 A sunshower ◈ | day | 1 | `/event come sunshower`
 Thunder far away | dusk, night | 1 | `/event come far_thunder`
+Falling ash ◈ | the Nether | 1 | `/event come ash_fall`
+A hot wind | the Nether | 1 | `/event come hot_wind`
+Drifting souls ◈ | the Nether | 1 | `/event come soul_drift`
+A haze of spores ◈ | the Nether | 1 | `/event come spore_night`
+Star dust | the End | 1 | `/event come star_dust`
+A wind off the void | the End | 1 | `/event come void_wind`
+A veil over the void | the End | 1 | `/event come veil`
 
 ## What comes after
 

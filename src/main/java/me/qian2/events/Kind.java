@@ -15,7 +15,7 @@ import java.util.Set;
 
 /** 設定檔裡的一種事件，和它的各種變化。變化裡寫到的項目會蓋過外面的。 */
 final class Kind {
-    static final Set<String> TIMES = Set.of("dawn", "day", "dusk", "night"), WEATHERS = Set.of("clear", "rain", "thunder", "after-rain", "before-rain"), PLACES = Set.of("cave", "cold", "hot", "water");
+    static final Set<String> TIMES = Set.of("dawn", "day", "dusk", "night"), WEATHERS = Set.of("clear", "rain", "thunder", "after-rain", "before-rain"), PLACES = Set.of("cave", "cold", "hot", "water", "nether", "end");
 
     /** 挑好變化的一次。 */
     final class Pick {
@@ -48,7 +48,7 @@ final class Kind {
     }
 
     final String id, name, type, size;
-    final boolean absurd;
+    final boolean absurd, indoors;
     /** 測試箱子裡的圖示，沒寫是 null。 */
     final org.bukkit.Material icon;
     final double weight;
@@ -66,6 +66,8 @@ final class Kind {
         if (!EventsPlugin.SIZES.contains(size)) throw new IllegalArgumentException("size: " + size);
         absurd = c.getBoolean("absurd");
         icon = org.bukkit.Material.matchMaterial(c.getString("icon", ""));
+        // 在屋裡也聽得到的。沒寫就是：遠處的、走過去真的有東西的聲音
+        indoors = type.equals("sound") && c.getBoolean("indoors", size.equals("sound") && c.contains("units"));
         weight = c.getDouble("weight", 10);
         when = c.getStringList("when");
         for (String w : when) if (!TIMES.contains(w) && !WEATHERS.contains(w) && !PLACES.contains(w)) throw new IllegalArgumentException("when: " + w);
@@ -98,9 +100,24 @@ final class Kind {
         return new Pick(variants.keySet().iterator().next());
     }
 
-    static String time(World w) { return time(w.getTime()); }
+    /** 地獄和終界沒有日夜，那邊的時鐘可能是停的，一律看第一個主世界的。 */
+    static long clock(World w) {
+        boolean own = w.getEnvironment() != World.Environment.NETHER && w.getEnvironment() != World.Environment.THE_END;
+        return (own ? w : org.bukkit.Bukkit.getWorlds().get(0)).getFullTime();
+    }
+
+    static String time(World w) { return time(clock(w) % 24000); }
 
     static String time(long t) { return t < 1000 || t >= 22500 ? "dawn" : t < 11500 ? "day" : t < 13500 ? "dusk" : "night"; }
+
+    /** 這種事屬於哪個世界。沒寫就是主世界。 */
+    boolean belongs(World w) {
+        return switch (w.getEnvironment()) {
+            case NETHER -> when.contains("nether");
+            case THE_END -> when.contains("end");
+            default -> !when.contains("nether") && !when.contains("end");
+        };
+    }
 
     boolean cave() { return when.contains("cave"); }
 
@@ -125,6 +142,7 @@ final class Kind {
 
     /** 天氣和地方可以嗎。weather 是現在的天氣加上剛停、快下。 */
     boolean fits(Location at, Set<String> weather) {
+        if (!belongs(at.getWorld())) return false;
         if (when.stream().anyMatch(WEATHERS::contains) ? when.stream().noneMatch(weather::contains) : weather.contains("rain") && !cave()) return false;
         String b = at.getBlock().getBiome().getKey().getKey();
         if (!biomes.isEmpty() && !any(biomes, b) || any(notIn, b)) return false;

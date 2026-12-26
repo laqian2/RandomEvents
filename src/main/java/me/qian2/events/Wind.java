@@ -66,10 +66,13 @@ final class Wind extends Show {
             for (Model.Puppet p : puppets) {
                 if (!p.alive()) return false;
                 double along = (p.at.getX() - center.getX()) * Math.cos(way) + (p.at.getZ() - center.getZ()) * Math.sin(way);
-                if (along > wide || flat(p.at, center) > wide * 2) {
+                // 飛遠的先縮小，下一拍再從上風處長出來
+                if (p.faded) {
                     p.move(upwind(-wide), 0);
+                    p.grow(age, PACE);
                     continue;
                 }
+                if (along > wide || flat(p.at, center) > wide * 2) p.shrink(PACE - 2);
                 double go = speed * (0.35 + f) * PACE / 20 * rng.nextDouble(0.8, 1.2), side = rng.nextDouble(-0.7, 0.7);
                 Location to = p.at.clone().add(Math.cos(way) * go - Math.sin(way) * side, 0, Math.sin(way) * go + Math.cos(way) * side);
                 lift(to, p.at.getY() + rng.nextDouble(-0.9, 0.75) + (p.at.getY() > center.getY() + high ? -0.6 : 0));
@@ -98,4 +101,7 @@ final class Wind extends Show {
         }
         return !l.isEmpty();
     }
+
+    @Override
+    boolean patient() { return false; }
 }

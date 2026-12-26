@@ -5,7 +5,6 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -21,7 +20,7 @@ final class Flutter extends Show {
         for (int i = 0; i < 120; i++) {
             double a = plugin.rng.nextDouble(Math.PI * 2), r = plugin.rng.nextDouble(3, 15);
             int x = (int) Math.floor(me.getX() + Math.cos(a) * r), z = (int) Math.floor(me.getZ() + Math.sin(a) * r), y = Ground.top(w, x, z, true);
-            if (y == Ground.NONE || Math.abs(y - me.getY()) > 9) continue;
+            if (y == Ground.NONE || Math.abs(y - me.getY()) > (w.getEnvironment() == World.Environment.THE_END ? 24 : 9)) continue;
             for (Block b : List.of(w.getBlockAt(x, y + 1, z), w.getBlockAt(x, y, z))) if (Kind.any(on, b.getType().name().toLowerCase(Locale.ROOT)))
                 return new Flutter(plugin, p, new Location(w, x + 0.5, y + 1, z + 0.5));
         }
@@ -56,7 +55,11 @@ final class Flutter extends Show {
             to.setYaw(Ground.yaw(to.getX() - p.at.getX(), to.getZ() - p.at.getZ()));
             p.move(to, pace);
         }
-        if (age == until) for (Model.Puppet p : new ArrayList<>(puppets)) p.shrink(16);
-        return age < until + 18 && !near(40).isEmpty();
+        // 時間到了，等沒人看著再走
+        if (age > until && (age > until + 1800 || age % 10 == 0 && !watched())) return false;
+        return !near(40).isEmpty();
     }
+
+    @Override
+    boolean patient() { return false; }
 }

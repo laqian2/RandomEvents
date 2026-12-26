@@ -1,0 +1,244 @@
+# 只有終界才有的。when 寫了 end 就只在那裡發生
+# Only in the End. end in when keeps them there
+
+void_ship:
+  name: "虛空上的帆船 | A ship on the void"
+  type: fly
+  size: big
+  weight: 13
+  when: [end]
+  notice: 300
+  units: ["void_ship 1"]
+  speed: 2.6
+  height: 5~13
+  aside: 20~36
+  width: 5
+  bend: 10
+  wave: 0.7
+  wave-length: 46
+  view: 2.2
+  noise-after: 40
+  noise: ["minecraft:block.wood.step 2.6 0.5 60~120", "minecraft:block.bell.resonate 3 0.6 300~460", "minecraft:entity.phantom.flap 2 0.6 80~160"]
+  poof: "end_rod"
+  then: ["luggage 0 60"]
+  tell: ["終界有船。沒有海，就是有船。{when}我揮手，船上的燈閃了兩下。 | There are ships in the End. No sea, just ships. I waved {when}, and the lamp on board blinked twice.", "那艘船{when}往更遠的地方去了。更遠的地方還有什麼？ | The ship headed further out {when}. What is there, further out?"]
+  see: ["它在找碼頭。這裡沒有碼頭。 | It is looking for a harbour. There is none here."]
+
+void_angler:
+  name: "浮石上釣魚的人 | Fishing off a drifting rock"
+  type: fly
+  size: big
+  weight: 11
+  when: [end]
+  notice: 260
+  units: ["void_angler 1"]
+  reach: 46
+  speed: 1
+  pace: 30
+  height: 5~8
+  aside: 11~20
+  width: 4
+  bend: 4
+  wave: 0.4
+  wave-length: 24
+  spin: 0.8
+  view: 1.7
+  noise: ["minecraft:entity.fishing_bobber.retrieve 1.6 0.7 160~300", "minecraft:block.amethyst_block.chime 1.4 0.6 120~240"]
+  tell: ["{when}終界有個人坐在石頭上釣魚，線一直往下放，沒有底。他說重點是坐著。 | Somebody sat fishing off a rock in the End {when}. The line went down and down. The point, he said, is the sitting."]
+  see: ["不要問他釣到什麼。 | Do not ask what he has caught."]
+
+light_fish:
+  name: "光魚群 | A shoal of light"
+  type: fly
+  size: big
+  weight: 13
+  when: [end]
+  notice: 200
+  form: loose
+  gap: 1.5
+  units: ["light_fish 16~22 0.9~1.4"]
+  speed: 4.6
+  height: 3~9
+  aside: 6~20
+  bend: 14
+  wave: 1.8
+  wave-length: 26
+  nose: true
+  pace: 10
+  view: 1.8
+  noise-after: 10
+  noise: ["minecraft:block.amethyst_block.chime 1.8 1.2~1.8 14~40", "minecraft:entity.dolphin.ambient_water 1.4 1.6 160~300"]
+  tell: ["終界的魚會發光，而且不用水。{when}整群從我頭上過去。 | The fish in the End glow, and need no water. A whole shoal went over my head {when}."]
+
+surveyor:
+  name: "量終界的人 | Measuring the End"
+  type: walk
+  size: road
+  weight: 13
+  when: [end]
+  units: ["surveyor 1"]
+  speed: 1.7
+  noise: ["minecraft:block.stone.step 0.6 0.9 9~14", "minecraft:item.spyglass.use 1 1 120~240"]
+  speaker: "量東西的人 | Surveyor"
+  say: ["四萬零一、四萬零二……你剛剛說什麼？……一、二。 | Forty thousand and one, forty thousand and two... pardon? ...One, two.", "地圖上這裡寫「就這樣」。 | The map says \"that is all\" here."]
+  tell: ["{when}有人在終界量地，量到邊了又走回來重量。他覺得它變大了。 | Somebody was measuring the End {when}. He reached the edge and started again. He thinks it has grown."]
+
+chorus_walkers:
+  name: "散步的紫頌樹 | Chorus trees out walking"
+  type: walk
+  size: road
+  weight: 14
+  when: [end]
+  units: ["chorus_walker 1", "chorus_small 1~3"]
+  gap: 2
+  speed: 1
+  noise: ["minecraft:block.chorus_flower.grow 0.8 0.7~1 50~110", "minecraft:block.wood.step 0.5 1.4 12~20"]
+  tell: ["終界的紫頌樹會自己散步，小的跟在後面。{when}有一棵走太慢，大的停下來等牠。 | The chorus trees in the End go for walks, little ones behind. One was slow {when}, and the big one waited."]
+
+luggage:
+  name: "等船的行李 | Luggage, waiting"
+  type: still
+  size: road
+  weight: 8
+  when: [end]
+  units: ["luggage"]
+  distance: 12~28
+  noise: ["minecraft:block.lantern.step 0.6 0.7 120~240"]
+  tell: ["{when}終界的路牌旁邊放著行李，牌子上寫下一班船的時間，寫的是「快了」。 | There was luggage by a signpost in the End {when}. The board gave the time of the next ship. It said \"soon\"."]
+
+stone_mites:
+  name: "石頭小蟲 | Stone mites"
+  type: perch
+  size: small
+  weight: 18
+  when: [end]
+  spots: ["end_stone"]
+  units: ["stone_mite 3~6 0.8~1.2"]
+  flee: run
+  shy: 4
+  distance: 13
+  view: 0.6
+  noise: ["minecraft:block.stone.step 0.4 1.9 12~34"]
+
+chorus_moths:
+  name: "紫頌蛾 | Chorus moths"
+  type: flutter
+  size: small
+  weight: 20
+  when: [end]
+  spots: ["chorus_plant", "chorus_flower"]
+  units: ["chorus_moth 4~7"]
+  roam: 3
+  low: 0.6
+  high: 4
+  pace: 18
+  light: 11
+  view: 0.7
+
+float_stones:
+  name: "浮起來的小石頭 | Pebbles that float"
+  type: flutter
+  size: small
+  weight: 17
+  when: [end]
+  spots: ["end_stone"]
+  units: ["float_stone 5~8"]
+  scale: 0.5~1.1
+  roam: 2.6
+  low: 0.4
+  high: 2.4
+  pace: 56
+  minutes: 1.5~2.5
+  view: 0.8
+  tell: ["{when}終界地上的小石頭自己浮起來，過一下又放下。像在喘氣。 | The pebbles in the End lifted off the ground {when}, then settled again. Like breathing."]
+
+stargazer:
+  name: "看星星的人 | The stargazer"
+  type: sound
+  size: sound
+  weight: 14
+  when: [end]
+  units: ["stargazer face 40"]
+  view: 1.3
+  speaker: "看星星的人 | Stargazer"
+  say: ["這裡看出去沒有星星。所以我自己畫。 | There are no stars out there. So I draw my own.", "你往那邊看……對，什麼都沒有。很漂亮吧？ | Look that way... yes, nothing at all. Beautiful, is it not?"]
+  shy: 0
+  repeat: 2
+  pause: 90~150
+  distance: 24~38
+  variants:
+    slow: {tune: "minecraft:block.note_block.chime 2.2 9 : 4 . 11 . 16 . . 14 . 11 . . 7 . 11 . 18 . . . 16 . . ."}
+    falling: {tune: "minecraft:block.note_block.chime 2.2 8 : 19 16 11 . 18 14 11 . 16 12 9 . 14 11 7 . . . 4+11 . . ."}
+  tell: ["終界有個人帶著望遠鏡和音樂盒，{when}還在那裡。他說等久了就會有星星。 | Somebody sits in the End with a telescope and a music box. Still there {when}. Wait long enough, he says, and stars will come."]
+
+wind_chime:
+  name: "沒有風的風鈴 | Chimes with no wind"
+  type: sound
+  size: sound
+  weight: 13
+  when: [end]
+  units: ["wind_chime"]
+  view: 1.2
+  shy: 0
+  distance: 18~32
+  repeat: 5~8
+  pause: 40~90
+  steps: ["0 minecraft:block.amethyst_block.chime 2 0.7", "7 minecraft:block.amethyst_block.chime 1.8 0.94", "12 minecraft:block.amethyst_block.chime 1.8 1.05", "26 minecraft:block.amethyst_block.chime 1.6 1.4", "31 minecraft:block.amethyst_block.resonate 1.2 0.7"]
+  tell: ["終界掛了一串風鈴，{when}一直響。那邊沒有風。 | Somebody hung chimes in the End. They rang and rang {when}. There is no wind there."]
+
+star_dust:
+  name: "星塵 | Star dust"
+  type: air
+  size: weather
+  weight: 16
+  when: [end]
+  over: air
+  particles: ["end_rod 1 0.3 0.3 0.3 0.01", "white_ash 2 1 1 1 0"]
+  count: 2
+  beat: 6
+  radius: 15
+  low: 0
+  high: 7
+  minutes: 2~4
+  noise: ["minecraft:block.amethyst_block.chime 0.6 1.4~1.9 60~140"]
+  tell: ["{when}終界飄著亮亮的灰，落在手上是溫的。 | Bright dust drifted through the End {when}. It was warm in the hand."]
+
+void_wind:
+  name: "虛空的風 | A wind off the void"
+  type: wind
+  size: weather
+  weight: 13
+  when: [end]
+  units: ["float_stone 4 0.4~0.7", "petal 7~10 1~1.4"]
+  particles: ["portal", "white_ash 2 1 1 1 0"]
+  count: 2
+  speed: 5
+  high: 5
+  minutes: 1.5~3
+  view: 0.8
+  noise: ["minecraft:entity.breeze.whirl 0.25 0.5 70~130", "minecraft:item.elytra.flying 0.2 0.5 190~230", "minecraft:block.amethyst_block.resonate 0.5 0.5 160~300"]
+  tell: ["{when}終界起風了，從下面吹上來的。下面明明什麼都沒有。 | A wind got up in the End {when}, from below. There is nothing below."]
+
+veil:
+  name: "虛空的光幕 | A veil over the void"
+  type: fly
+  size: weather
+  weight: 15
+  when: [end]
+  notice: 300
+  units: ["veil 1 1.3"]
+  reach: 16
+  speed: 0.16
+  pace: 40
+  height: 16~26
+  highest: 75
+  aside: 42~56
+  width: 8
+  bend: 3
+  wave: 1
+  wave-length: 30
+  view: 2.4
+  noise-after: 80
+  noise: ["minecraft:block.amethyst_block.resonate 2 0.5 160~320"]
+  tell: ["{when}終界的邊邊亮了起來，紫色的，像有人在後面開門。 | The edge of the End lit up {when}, all purple, as if somebody opened a door behind it."]
+  see: ["門後面有人嗎？ | Is somebody there?"]

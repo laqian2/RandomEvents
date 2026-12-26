@@ -12,6 +12,8 @@ idle-minutes: 3
 sound:
   # 所有聲音的大小，0 就是全關  Loudness of everything, 0 for silence
   volume: 1.0
+  # 在屋裡聽外面的聲音，剩下幾成。1 就是跟外面一樣  How much of an outside sound is left indoors, 1 for the same as outside
+  indoors: 0.5
 
 talk:
   # 身上有這些標記的人物會聊天  People with these scoreboard tags talk
@@ -29,6 +31,14 @@ tour-seconds: 18
 # 天然的地面，* 代表任何字。人和東西只會走在、放在這些上面  Natural ground, * matches anything. Travellers and traces only use these
 ground: [grass_block, dirt, coarse_dirt, podzol, rooted_dirt, mycelium, moss_block, pale_moss_block, sand, red_sand, gravel, sandstone, red_sandstone, stone, andesite, diorite, granite, tuff, calcite, deepslate, snow_block, snow, powder_snow, ice, packed_ice, mud, clay, "*terracotta", muddy_mangrove_roots]
 
+# 人造的方塊。地底下周圍有這麼多個，就當作有人住的基地，不會有山洞的聲音。built-count 寫 0 就不檢查
+# Built blocks. Underground, this many around a player make it a home rather than a cave, so cave sounds stay away. 0 for never
+built-count: 45
+built: ["*_planks", "*_stairs", "*_slab", "*bricks", "*_wall", "*_door", "*_trapdoor", "*_wool", "*_carpet", "*_bed", "*concrete", "*glass", "*glass_pane", "*shelf", "*chest", "*barrel", "*shulker_box", "*furnace", smoker, crafting_table, hopper, dropper, dispenser, observer, piston, sticky_piston, redstone_block, redstone_lamp, redstone_wire, repeater, comparator, slime_block, honey_block, smooth_stone, "smooth_*stone", "smooth_quartz*", "polished_*", "cut_*", "chiseled_*", "stripped_*", "*lantern", iron_block, gold_block, diamond_block, emerald_block, copper_block, quartz_block, scaffolding, beacon, farmland]
+
+# 地獄和終界的天然地面  Natural ground in the Nether and the End
+ground-nether-end: [netherrack, crimson_nylium, warped_nylium, soul_sand, soul_soil, basalt, smooth_basalt, blackstone, magma_block, nether_wart_block, warped_wart_block, nether_gold_ore, nether_quartz_ore, gilded_blackstone, end_stone]
+
 messages:
   menu-title: "測試箱子 | Test chest"
   menu-how: "怎麼用 | How it works"
@@ -41,6 +51,8 @@ messages:
   menu-none: "找不到「%s」 | Nothing called %s"
   menu-random: "隨機來一個 | Something random"
   menu-absurd: "離譜的 | Absurd"
+  menu-nether: "只在地獄 | Only in the Nether"
+  menu-end: "只在終界 | Only in the End"
   menu-left: "左鍵：馬上發生 | Left-click: make it happen now"
   menu-right: "右鍵：挑變化 | Right-click: pick a variant"
   menu-variants: "%d 種變化 | %d variants"
@@ -60,6 +72,9 @@ messages:
   come: "%s §8%s | %s §8%s"
   no-such: "沒有這個，打 /event list 看有哪些。 | No such event. See /event list."
   no-place: "「%s」在這附近沒有適合的地方。 | There is no good place nearby for \"%s\"."
+  only-nether: "「%s」只在地獄裡才有。 | \"%s\" only happens in the Nether."
+  only-end: "「%s」只在終界才有。 | \"%s\" only happens in the End."
+  only-overworld: "「%s」只在主世界才有。 | \"%s\" only happens in the Overworld."
   tour: "接下來一個一個演給你看，共 %s 種。/event clear 可以停。 | Showing %s events one by one. /event clear stops it."
   tour-done: "演完了。 | That was all of them."
   today: "今天還排了 %s 件事 | %s things still planned today"
@@ -94,6 +109,9 @@ messages:
   when-yesterday-night: "昨晚 | last night"
   when-before: "前幾天 | the other day"
   dir-here: "這附近 | near here"
+  dir-nether: "地獄那邊 | in the Nether"
+  dir-end: "終界那邊 | in the End"
+  dir-over: "地面上 | up in the Overworld"
   dir-0: "北邊 | to the north"
   dir-1: "東北邊 | to the northeast"
   dir-2: "東邊 | to the east"

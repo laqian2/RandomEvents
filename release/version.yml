@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.3.0'
+version: '1.4.0'
 needs: '26.3'
-sha256: 17502b617cbdc6930e1fe5969d85a2112100b8f540ef7a5670321d035a9738e6
+sha256: 592a53dd529506167c270b2b21d1e365b2730b23e3125b1b4612b0f8fe05fa42
 notes:
-  zh: ["管理員測試箱子：/event menu，點了馬上發生", "新增的內容 reload 後會自己出現在箱子裡"]
-  en: ["Test chest for admins: /event menu, click to make it happen", "Anything you add shows up in it after a reload"]
+  zh: ["東西不會在你眼前突然消失", "地獄 18 種、終界 14 種專屬事件", "晚上在屋裡隱約聽得到外面，地底基地不再有別人的十字鎬"]
+  en: ["Nothing vanishes in front of you any more", "18 events for the Nether and 14 for the End", "Hear the outside faintly at night, and no more pickaxes in underground bases"]

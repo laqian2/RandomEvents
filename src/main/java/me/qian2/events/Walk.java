@@ -29,7 +29,7 @@ final class Walk extends Show {
     private final Hums hums;
     private final List<Noise.Puff> trail = new ArrayList<>();
     private double gone;
-    private int more, leaving = -1;
+    private int more;
 
     static Walk find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         World w = who.getWorld();
@@ -47,8 +47,10 @@ final class Walk extends Show {
             // 朝著從旁邊擦過去的方向走
             double h = a + (plugin.rng.nextBoolean() ? 1 : -1) * (Math.PI - Math.asin(Math.min(0.9, p.num("pass", keep + 3 + plugin.rng.nextDouble(9), plugin.rng) / r)));
             if (!who.moving() && i < 22 && Math.cos(a - look) > 0.5 && Ground.sees(eye, x, Ground.top(w, x, z, false) + 2.3, z)) continue;
+            Ground.level(me.getY());
             List<Location> l = go(w, x, z, h, 96, me, keep);
-            if (l.size() < 34) continue;
+            Ground.level(me.getY());
+            if (l.size() < (Ground.nether(w) ? 20 : 34)) continue;
             // 挑看得到的路線：看得到的比例，越近越好
             double score = 0;
             for (int j = 0; j < l.size(); j += 5) {
@@ -74,6 +76,7 @@ final class Walk extends Show {
             boolean ok = false;
             for (double t : TURNS) {
                 double b = h + Math.toRadians(t), nx = x + Math.cos(b), nz = z + Math.sin(b);
+                Ground.level(y, 4, 2);
                 int ny = Ground.top(w, nx, nz, false);
                 if (ny == Ground.NONE || Math.abs(ny - y) > 1 || !fine(w, nx, ny, nz)) continue;
                 if (me != null && Math.hypot(nx - me.getX(), nz - me.getZ()) < keep && Math.hypot(nx - me.getX(), nz - me.getZ()) < Math.hypot(x - me.getX(), z - me.getZ())) continue;
@@ -126,7 +129,6 @@ final class Walk extends Show {
 
     @Override
     boolean step() {
-        if (leaving >= 0) return (leaving -= 2) > 0;
         for (One o : all) o.it.pose(age);
         if (age % BEAT == 0) {
             gone += speed * BEAT;
@@ -146,18 +148,20 @@ final class Walk extends Show {
         double end = path.size() - 1 + all.get(all.size() - 1).back;
         if (gone < path.size() - 2) return !l.isEmpty() && age < 20 * 60 * 6;
         // 走到底了還有人在看，就再往前走一段
-        if (more < 4 && closest(center, l) < 46) {
+        if (more < 14 && (more < 4 && closest(center, l) < 46 || watched())) {
             more++;
             Location e = path.get(path.size() - 1);
-            List<Location> next = go(world, e.getX(), e.getZ(), Math.toRadians(e.getYaw() + 90), 48, null, 0);
-            if (next.size() > 10) {
+            for (int t : new int[]{0, 50, -50, 100, -100, 180}) {
+                Ground.level(e.getY());
+                List<Location> next = go(world, e.getX(), e.getZ(), Math.toRadians(e.getYaw() + 90 + t), 48, null, 0);
+                if (next.size() <= 10) continue;
                 path.addAll(next.subList(1, next.size()));
                 return true;
             }
         }
-        if (gone < end && closest(center, l) > 30) return true;
-        for (One o : all) o.it.shrink(18);
-        leaving = 22;
-        return true;
+        return gone < end && closest(center, l) > 30;
     }
+
+    @Override
+    boolean patient() { return false; }
 }

@@ -2,6 +2,7 @@
 # Sounds from far away. units is what is really there when you walk up
 # shy 是多近會停下來，0 就是不怕人。沒有 units 的，走近就停
 # shy is how close makes them stop, 0 for never. Without units the sound simply stops
+# indoors 是人在屋裡也聽得到嗎，沒寫的話，有 units 的就會  indoors is whether people inside hear it. Left out, those with units are
 # tune：「樂器 音量 幾 tick 一個音 : 音符」，數字是半音（12 是原本的音高），. 是休息，+ 是一起彈
 # tune: "sound volume ticks-per-note : notes". Numbers are semitones (12 is normal pitch), . is a rest, + plays together
 
@@ -178,6 +179,7 @@ crickets:
   name: "蟋蟀 | Crickets"
   type: sound
   size: sound
+  indoors: false
   units: ["cricket 1~3"]
   room: 1
   view: 0.4
@@ -209,6 +211,7 @@ sneeze:
   name: "有人打噴嚏 | Somebody sneezed"
   type: sound
   size: sound
+  indoors: false
   units: ["bush_person"]
   room: 1
   speaker: "草叢 | The bush"

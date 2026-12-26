@@ -31,7 +31,9 @@ final class Library {
 
     void load() {
         File dir = plugin.getDataFolder();
-        Ground.load(plugin.advanced().getStringList("ground"));
+        List<String> wild = new ArrayList<>(plugin.advanced().getStringList("ground"));
+        wild.addAll(plugin.advanced().getStringList("ground-nether-end"));
+        Ground.load(wild, plugin.advanced().getStringList("built"));
         YamlConfiguration m = open(new File(dir, "models.yml"));
         for (String id : m.getKeys(false)) try {
             models.put(id, new Model(id, m.getConfigurationSection(id)));
@@ -77,6 +79,7 @@ final class Library {
                 Noise.check(w[0] + " " + w[1]);
                 Integer.parseInt(w[2]);
             }
+            if (!p.text("poof", "none").equals("none")) Noise.Puff.of(p.text("poof", ""));
             for (String n : p.list("particles")) Noise.Puff.of(n);
             for (String n : p.list("trail")) Noise.Puff.of(n);
         }

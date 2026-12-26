@@ -27,6 +27,7 @@ final class Meteors extends Show {
                 s.it.move(s.to, s.gone - s.go - 4);
                 sent.add(s);
             }
+            if (!s.it.faded && age >= s.gone - 8) s.it.shrink(8);
             if (age >= s.gone) {
                 drop(s.it);
                 stars.remove(s);

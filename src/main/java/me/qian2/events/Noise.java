@@ -28,7 +28,24 @@ final class Noise {
         float loud = (float) (volume * plugin.advanced().getDouble("sound.volume", 1));
         if (loud <= 0) return;
         for (Player p : at.getWorld().getPlayers()) if (p.getLocation().distanceSquared(at) < r * r && !plugin.muted(p))
-            p.playSound(at, sound, SoundCategory.AMBIENT, loud, (float) Math.max(0.5, Math.min(2, pitch)));
+            p.playSound(at, sound, SoundCategory.AMBIENT, muffled(p, at, loud), (float) Math.max(0.5, Math.min(2, pitch)));
+    }
+
+    /** 人在屋裡、聲音在外面，就隔著牆變小。越靠近窗邊、門口越清楚。 */
+    private float muffled(Player p, Location at, float loud) {
+        Location me = p.getEyeLocation();
+        int sky = me.getBlock().getLightFromSky();
+        if (sky >= 9 || !Ground.loaded(at.getWorld(), at.getX(), at.getZ()) || at.getBlock().getLightFromSky() < 9) return loud;
+        double least = Math.max(0, Math.min(1, plugin.advanced().getDouble("sound.indoors", 0.5)));
+        return hushed(loud, me.distance(at), least + (1 - least) * sky / 9);
+    }
+
+    /** 音量超過 1 是傳得更遠，不是更大聲，直接乘會變成完全聽不到。所以先算聽起來多大，再換回音量。 */
+    static float hushed(double loud, double far, double share) {
+        double heard = Math.min(loud, 1) * (1 - far / (16 * Math.max(loud, 1))) * share;
+        if (heard <= 0) return 0;
+        double v = far / (16 * (1 - heard));
+        return (float) (v >= 1 ? v : heard / (1 - far / 16));
     }
 
     /** 只給一個人聽。 */

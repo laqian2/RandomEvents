@@ -16,6 +16,7 @@ final class Arc extends Show {
     private final List<BlockDisplay> all = new ArrayList<>();
     private final List<Transformation> thin = new ArrayList<>(), full = new ArrayList<>();
     private final int until;
+    private int end = -1;
 
     static Arc find(EventsPlugin plugin, Kind.Pick p, Stand who) {
         Location me = who.getLocation();
@@ -71,8 +72,18 @@ final class Arc extends Show {
     @Override
     boolean step() {
         if (age == 6) go(full, 240);
-        if (age == until / 2 * 2) go(thin, 240);
-        return age < until + 244 && !near(90).isEmpty();
+        if (end < 0 && (age >= until || near(110).isEmpty())) {
+            end = age + (age >= until ? 244 : 64);
+            go(thin, end - age - 4);
+        }
+        return end < 0 || age < end;
+    }
+
+    @Override
+    void leave() {
+        if (end >= 0 && end - age < 30) return;
+        end = age + 24;
+        go(thin, 20);
     }
 
     @Override

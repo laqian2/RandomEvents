@@ -2,10 +2,10 @@
 """產生 docs/EVENTS.md 和 .en.md。事件有變就重跑"""
 import yaml, glob, os
 R = os.path.dirname(os.path.abspath(__file__))+'/../'; E = {}
-for f in ('sky', 'road', 'small', 'sounds', 'weather', 'moods', 'traces', 'days'): E.update(yaml.safe_load(open(f'{R}src/main/resources/events/{f}.yml')))
+for f in ('sky', 'road', 'small', 'sounds', 'weather', 'moods', 'traces', 'days', 'nether', 'end'): E.update(yaml.safe_load(open(f'{R}src/main/resources/events/{f}.yml')))
 p = lambda s, i: (s.split('|')+[s])[i].strip()
 Z = {'big': ('大場面', 'Big sights'), 'road': ('路過和痕跡', 'Travellers and traces'), 'small': ('小動靜', 'Small things'), 'sound': ('聲音', 'Sounds'), 'weather': ('天氣和氣氛', 'Weather and moods'), 'later': ('接著發生的', 'What comes after')}
-W = {'day': ('白天', 'day'), 'night': ('晚上', 'night'), 'dusk': ('傍晚', 'dusk'), 'dawn': ('清晨', 'dawn'), 'rain': ('下雨', 'rain'), 'after-rain': ('雨剛停', 'after rain'), 'before-rain': ('快下雨', 'before rain'), 'cave': ('山洞', 'caves'), 'cold': ('雪地', 'cold places'), 'hot': ('炎熱的地方', 'hot places')}
+W = {'day': ('白天', 'day'), 'night': ('晚上', 'night'), 'dusk': ('傍晚', 'dusk'), 'dawn': ('清晨', 'dawn'), 'rain': ('下雨', 'rain'), 'after-rain': ('雨剛停', 'after rain'), 'before-rain': ('快下雨', 'before rain'), 'cave': ('山洞', 'caves'), 'nether': ('地獄', 'the Nether'), 'end': ('終界', 'the End'), 'cold': ('雪地', 'cold places'), 'hot': ('炎熱的地方', 'hot places')}
 n = sum(max(1, len(e.get('variants', {}))) for e in E.values())
 for i, (file, head, link) in enumerate((('EVENTS.md', '# 事件總表', '**繁體中文** | [English](EVENTS.en.md)'), ('EVENTS.en.md', '# All events', '[繁體中文](EVENTS.md) | **English**'))):
     L = [head, '', link, '', f'共 {len(E)} 種、{n} 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。' if i == 0 else f'{len(E)} events, {n} variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.', '']

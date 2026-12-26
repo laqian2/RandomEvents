@@ -332,6 +332,103 @@ for c, (off, up, n) in enumerate(((0, 0, 11), (12, 6, 9))):
         z = (i-(n-1)/2)*5; a = i*.75+c*2; x = off+math.sin(a)*4; q = m.j(f'c{c}{i}', (x, up, z), 'y', swing=6, rest=math.degrees(math.atan(math.cos(a)*3/5)), every=260, phase=-i*.09); h = 13+math.sin(i*1.7+c)*4
         m.box('green_stained_glass', (x, up+1.5, z), (.08, 1.8, 5.7), on=q, glow=True); m.box('ice', (x, up+2.4+h/2, z), (.08, h, 5.7), on=q, glow=True)
 
+# ---------- 地獄 ----------
+ASH = ['gray_wool', 'gray_terracotta', 'cyan_terracotta']
+m = M('lava_serpent_head', 20, '岩漿大蛇的頭 Lava serpent, head'); j = m.j('jaw', (0, -.3, .3), 'x', swing=7, rest=9, every=90)
+m.box('blackstone', (0, .1, .1), (2, 1.3, 2.2)); m.box('blackstone', (0, .02, 1.7), (1.5, .9, 1.7)); m.box('basalt', (0, .02, 2.7), (1.05, .62, .7)); m.box('blackstone', (0, -.62, 1.2), (1.35, .36, 2.5), on=j); m.box('magma_block', (0, -.38, 1.1), (1.2, .16, 2.3), on=j, glow=True); m.box('basalt', (0, .84, -.1), (1.1, .34, 1.9), (6, 0, 0))
+for s in S:
+    m.box('shroomlight', (s*.98, .28, .85), (.1, .2, .42), (0, s*10, 0), glow=True); m.box('basalt', (s*.95, .5, .8), (.3, .2, .9), (0, s*10, -s*14))
+    m.kite('basalt', (s*.75, 1.15, -1.3), (.5, .3, 2.4), (24, s*14, 0)); m.kite('blackstone', (s*1.3, .1, -1.1), (.4, .3, 1.8), (0, s*26, 0))
+def seg(id, k, note, tail=False):
+    m = M(id, 20, note); m.box('blackstone', (0, 0, 0), (1.9*k, 1.5*k, 3.2)); m.box('basalt', (0, .62*k, 0), (1.3*k, .6*k, 3)); m.box('magma_block', (0, -.1*k, 0), (2*k, .22*k, 2.5), glow=True); m.kite('basalt', (0, 1.25*k, -.2), (1.5*k, .2, 2.1), (-16, 0, 90))
+    for s in S: m.box('basalt', (s*.86*k, .3*k, .5), (.36*k, .55*k, 1.3), (0, -s*7, 0))
+seg('lava_serpent_body', 1.1, '岩漿大蛇的身體 Lava serpent, body'); seg('lava_serpent_thin', .74, '岩漿大蛇細的一節 Lava serpent, thinner')
+m = M('lava_serpent_tail', 20, '岩漿大蛇的尾巴 Lava serpent, tail'); m.box('blackstone', (0, 0, .5), (.85, .7, 2.4)); m.box('basalt', (0, 0, -1), (.5, .45, 1.6)); m.kite('basalt', (0, .1, -2.2), (2, .16, 2.6), (0, 0, 90)); m.box('magma_block', (0, 0, .5), (.92, .12, 1.8), glow=True)
+m = F('lava_ferry', '岩漿上的渡船人 Ferryman on the lava', 10); m.colors['cloth'] = ASH; m.colors['cape'] = ['black_wool', 'gray_wool']
+b, l, r_ = folk(m, sit=False, hat='hood', arm=(-86, -64), move=(14, 14), every=60, ph=0, lean=6)
+m.box('blackstone', (0, -.12, .9), (1.7, .28, 4)); [m.box('polished_basalt[axis=z]', (s*.86, .16, .9), (.2, .42, 4.2)) for s in S]; m.box('blackstone', (0, .1, 3.2), (1.15, .5, .8), (-16, 0, 0)); m.box('polished_basalt', (0, .9, 3.45), (.16, 1.9, .16), (12, 0, 0)); m.box('polished_basalt', (0, 1.75, 3.3), (.12, .12, .7)); m.box('soul_lantern', (0, 1.42, 3.06), (.7, .7, .7), glow=True)
+m.box('basalt', (0, .1, -1.2), (1.3, .5, .5), (14, 0, 0)); q = m.j('pole', (.42, 1.2, .5), 'x', swing=10, rest=-16, every=60); m.box('polished_basalt', (.42, .75, .5), (.09, 3.6, .09), on=q); m.box('barrel', (-.3, .3, 2.1), (.6, .6, .6), (0, 20, 0)); m.box('brown_wool', (.35, .22, 2.2), (.6, .4, .5), (0, -14, 0))
+def soul(m, b): q = m.j('lamp', (.3, 1.2, .34), 'x', swing=12, every=20, on=b); m.box('polished_basalt', (.3, 1.2, .5), (.05, .05, .7), on=b); m.box('soul_lantern', (.3, .92, .8), (.62, .62, .62), on=q, glow=True)
+for id, ex, note in (('ash_walker_lamp', soul, '提著靈魂燈的灰衣人 Grey walker with a soul lantern'), ('ash_walker', None, '灰衣人 Grey walker')):
+    m = person(id, note, ex, hat='hood', cloth=ASH); m.colors['cape'] = ['gray_wool', 'light_gray_wool', 'black_wool']; m.colors['pants'] = ['black_terracotta', 'gray_terracotta']
+def sack(m, b):
+    m.box('brown_wool', (0, 1.5, -.62), (.95, 1.05, .8), (10, 0, 0), on=b); m.box('brown_wool', (0, 1.4, -.62), (1.1, .7, .95), (10, 0, 0), on=b)
+    [m.box('gold_block', (x, 2.02+y, -.72+z), (q, q, q), (t, t*2, 0), on=b) for x, y, z, q, t in ((-.22, .04, .1, .3, 20), (.18, .08, -.06, .34, 50), (.02, .02, .22, .22, 10), (-.05, .2, -.1, .22, 33))]; m.box('gold_block', (.5, 1.2, -.3), (.1, .3, .2), on=b)
+person('gold_sneak', '背著一大袋金子的人 Carrying a sack of gold', sack, hat='hood')
+def shroom(id, cap, stem, k, note):
+    m = M(id, 10, note); b = m.j('sway', (0, .3*k, 0), 'z', swing=9, every=20)
+    for s in S: q = m.j('leg'+'LR'[s < 0], (s*.17*k, .36*k, 0), 'x', swing=s*34, every=20); m.box(stem, (s*.17*k, .17*k, .03*k), (.2*k, .34*k, .28*k), on=q)
+    m.box(stem, (0, .78*k, 0), (.56*k, .95*k, .56*k), on=b); m.box(cap, (0, 1.5*k, 0), (1.62*k, .5*k, 1.62*k), on=b); m.box(cap, (0, 1.42*k, 0), (1.9*k, .3*k, 1.3*k), on=b); m.box(cap, (0, 1.42*k, 0), (1.3*k, .3*k, 1.9*k), on=b); m.box(cap, (0, 1.86*k, 0), (1.05*k, .36*k, 1.05*k), on=b)
+    [m.box('shroomlight', (x*k, y*k, z*k), (.26*k, .2*k, .26*k), on=b, glow=True) for x, y, z in ((.5, 1.7, .52), (-.6, 1.68, .3), (.1, 2, -.28))]; [m.box('shroomlight', (s*.14*k, .92*k, .285*k), (.09*k, .16*k, .03*k), on=b, glow=True) for s in S]
+shroom('shroom_red', 'nether_wart_block', 'crimson_stem', .8, '會走路的緋紅蕈菇 Walking crimson fungus'); shroom('shroom_blue', 'warped_wart_block', 'warped_stem', .8, '會走路的扭曲蕈菇 Walking warped fungus')
+sitter('cinder_bird', 'gray_concrete_powder', '灰燼鳥 Cinder bird', .5, 'magma_block', 'black_terracotta', .1); flier('cinder_bird_fly', 'gray_concrete_powder', 'black_concrete_powder', '飛走的灰燼鳥 Cinder bird in flight', .55, 10, belly='magma_block')
+bug('ember_moth', '$wing', 'black_terracotta', 1.2, '餘燼蛾 Ember moth', wing=['shroomlight', 'orange_terracotta', 'yellow_terracotta', 'red_nether_bricks'])
+m = M('basalt_crab', 6, '玄武岩螃蟹 Basalt crab'); m.box('basalt', (0, .2, 0), (.56, .2, .4)); m.box('blackstone', (0, .32, -.03), (.42, .14, .3)); m.box('magma_block', (0, .19, .02), (.58, .06, .4), glow=True); [m.box('shroomlight', (s*.11, .38, .17), (.06, .1, .06), glow=True) for s in S]
+for s in S: q = m.j('claw'+'LR'[s < 0], (s*.3, .2, .15), 'x', swing=26, rest=-20, every=30, phase=.25*s); m.box('blackstone', (s*.4, .24, .36), (.2, .16, .3), on=q); [m.box('basalt', (s*.36, .08, z), (.22, .09, .08), (0, 0, -s*24)) for z in (-.14, 0, .14)]
+fish('lava_fish', '$scale', 'shroomlight', '岩漿魚 Lava fish', scale=['red_nether_bricks', 'orange_terracotta', 'gilded_blackstone'])
+m = F('bone_drummer', '敲骨頭鼓的人 Playing a bone drum', 6); m.colors['cloth'] = ASH; folk(m, hat='hood', arm=(-62, -62), move=(24, 24), every=20, lean=8); m.box('basalt', (0, .2, -.05), (1, .42, .7), (0, 12, 0))
+m.box('crimson_stem', (0, .44, 1.02), (.92, .86, .92)); m.box('crimson_stem', (0, .44, 1.02), (.74, .86, 1.08)); m.box('smooth_sandstone', (0, .9, 1.02), (.98, .08, .98)); m.box('bone_block', (0, .74, 1.02), (1.04, .08, 1.04)); [m.box('bone_block', (s*.34, .92, .5), (.06, .06, .5), (24, 0, 0)) for s in S]
+m.box('blackstone', (1.3, .16, .5), (.7, .32, .7), (0, 30, 0)); m.box('soul_lantern', (1.3, .62, .5), (.7, .7, .7), (0, 30, 0), glow=True)
+m = F('horn_blower', '吹骨號角的人 Blowing a bone horn', 10); m.colors['cloth'] = ASH; b, l, r_ = folk(m, sit=False, hat='hood', arm=(-108, -100), move=(4, 4), every=60, lean=-6)
+for i, (y, z, w, t) in enumerate(((1.62, .5, .16, -8), (1.66, .95, .24, -16), (1.84, 1.42, .34, -34), (2.16, 1.78, .46, -52))): m.box('bone_block[axis=z]', (0, y, z), (w, w, .58), (t, 0, 0), on=b)
+m.box('black_concrete', (0, 2.36, 1.93), (.34, .34, .04), (-52, 0, 0), on=b); m.box('basalt', (0, 1.72, .98), (.28, .3, .08), (-16, 0, 0), on=b); [m.box('blackstone', (x, .12, z), (.6, .26, .5), (0, t, 0)) for x, z, t in ((-.8, .3, 20), (.7, -.4, 50))]
+m = M('burnt_camp', note='燒剩的營地 A burnt camp'); m.box('soul_campfire[lit=false]', (0, .5, 0), (1, 1, 1)); m.box('cauldron', (.1, .75, 0), (.6, .5, .6), (0, 20, 12))
+for i, (x, z, t, h) in enumerate(((-1.7, -1.1, 12, 1.7), (-1.6, 1, -8, 1), (1.6, -1.2, 16, .7))): m.box('stripped_dark_oak_wood', (x, h/2, z), (.12, h, .12), (t, 0, -t))
+m.box('gray_wool', (-1.75, .62, -.1), (.06, .9, 1.8), (8, 0, 14)); m.box('black_wool', (-1.3, .05, .1), (1.2, .06, 1.7), (0, 8, 0)); m.box('coal_block', (.9, .05, -1), (.7, .1, .5), (0, 30, 0)); m.box('item:bread', (.9, .06, .9), (.45, .45, .45), (90, 20, 0)); m.box('barrel', (1.5, .3, .3), (.6, .6, .6), (0, 0, 84))
+m = M('giant_ribs', note='半埋的大骨頭 Half-buried bones')
+for i in range(6): m.box('bone_block[axis=z]', (math.sin(i*.5)*.2, .28+math.sin(i*.55)*.3, 4-i*1.65), (.85-.05*i, .7-.03*i, 1.35), (math.cos(i*.55)*8, i*3, 0))
+def bone(m, p, q, w): dx, dy = q[0]-p[0], q[1]-p[1]; m.box('bone_block', ((p[0]+q[0])/2, (p[1]+q[1])/2, (p[2]+q[2])/2), (w, math.hypot(dx, dy)+w*.5, w), (0, 0, math.degrees(math.atan2(-dx, dy))))
+for i, (z, k) in enumerate(((3.2, .92), (1.6, 1.06), (0, 1), (-1.6, .78))):
+    for s in S:
+        if (i, s) == (2, 1): bone(m, (.3, .4, z), (1.5*k, 1*k, z), .36); m.box('bone_block[axis=x]', (3, .14, z+.5), (1.7, .3, .32), (0, 24, 0)); continue
+        bone(m, (s*.3, .4, z), (s*1.7*k, 1.1*k, z), .38); bone(m, (s*1.7*k, 1.1*k, z), (s*2*k, 2.5*k, z), .34); bone(m, (s*2*k, 2.5*k, z), (s*1.35*k, 3.5*k, z), .28); bone(m, (s*1.35*k, 3.5*k, z), (s*.5*k, 3.9*k, z), .2)
+m.box('soul_soil', (0, .02, .6), (3.4, .24, 5.4), (0, 8, 0)); m.box('soul_sand', (-1.6, .02, 2.6), (1.6, .3, 1.5), (0, 30, 0))
+m = M('ice_stand', note='賣冰水的攤子，沒有人 Iced drinks, nobody there'); [m.box('stripped_warped_stem', (a*.8, .45 if b > 0 else 1.05, b*.36), (.1, .9 if b > 0 else 2.1, .1)) for a in S for b in S]; m.box('warped_planks', (0, .92, 0), (1.9, .1, 1)); m.box('warped_planks', (0, .5, .4), (1.7, .5, .06))
+for i in range(5): m.box('white_wool' if i % 2 else 'light_blue_terracotta', (-.8+i*.4, 2, 0), (.4, .06, 1.3), (22, 0, 0))
+m.box('packed_ice', (-.45, 1.2, 0), (.5, .46, .5), (0, 16, 0)); m.box('packed_ice', (-.35, 1.52, .04), (.28, .22, .28), (0, 40, 0)); [m.box('light_blue_stained_glass', (x, 1.1, z), (.16, .26, .16)) for x, z in ((.25, .15), (.5, -.1), (.68, .2))]; m.box('red_terracotta', (.28, 1.28, .15), (.03, .3, .03), (0, 0, -14)); m.box('oak_planks', (.1, .5, .46), (.8, .3, .04), (0, 0, 4))
+bit('cinder', '飄著的火星 Drifting cinder', '$c', .11, .16, c=['shroomlight', 'magma_block', 'gray_concrete_powder', 'black_concrete_powder', 'gray_concrete_powder'])
+
+# ---------- 終界 ----------
+m = M('void_ship', 20, '虛空上的帆船 Ship sailing the void'); f = m.j('roll', (0, 0, 0), 'z', swing=3, every=180)
+for y, w, h, z in ((.4, 3.2, 1, 8.6), (-.45, 2.6, .9, 7.6), (-1.15, 1.5, .7, 6)): m.box('purpur_block', (0, y, -.2), (w, h, z), on=f)
+m.box('purpur_block', (0, .75, 4.7), (2.1, 1.2, 1.8), on=f); m.box('purpur_pillar[axis=z]', (0, 1.5, 6.3), (.22, .22, 3), (-18, 0, 0), on=f); m.box('end_stone_bricks', (0, .98, .2), (2.9, .14, 7.6), on=f); m.box('purpur_block', (0, 1.75, -3.5), (3.1, 1.6, 2), on=f); m.box('end_stone_bricks', (0, 2.62, -3.5), (3.3, .16, 2.2), on=f)
+for s in S: m.box('end_stone_bricks', (s*1.6, 1.15, .6), (.14, .4, 6.6), on=f); m.box('pearlescent_froglight', (s*.75, 1.85, -4.53), (.55, .6, .06), on=f, glow=True)
+for k, (z, h) in enumerate(((2.1, 7.6), (-1.5, 9))):
+    m.box('purpur_pillar', (0, h/2+1, z), (.28, h, .28), on=f); q = m.j(f'sail{k}', (0, h*.6+1, z), 'x', swing=3, rest=-3, every=130, phase=k*.2, on=f)
+    m.box('$sail', (0, h*.52+1, z+.42), (5, h*.42, .1), on=q); m.box('$sail', (0, h*.5+1, z+.56), (3.6, h*.32, .1), on=q); m.box('$sail', (0, h*.86+1, z+.36), (3.3, h*.2, .1), on=q); m.box('purpur_pillar[axis=x]', (0, h*.74+1, z+.2), (5.4, .16, .16), on=f); m.box('end_rod', (0, h+1.4, z), (1, 1, 1), on=f, glow=True)
+m.colors['sail'] = ['white_wool', 'light_gray_wool', 'magenta_terracotta']; m.box('soul_lantern', (0, 3.3, -4.4), (.9, .9, .9), on=f, glow=True)
+m = F('void_angler', '坐在浮石上釣魚的人 Angler on a drifting rock', 20); b, l, r_ = folk(m, hat='straw', arm=(-60, -46), move=(5, 3), every=80, lean=6)
+m.box('end_stone', (0, -.5, -.75), (4.2, 1, 3)); m.box('end_stone', (-.3, -.5, -.9), (3, 1, 4)); m.box('end_stone', (-.2, -1.4, -.9), (2.9, 1, 2.4)); m.box('end_stone', (-.35, -2.2, -1), (1.7, .9, 1.4)); m.box('end_stone', (-.45, -2.9, -1.05), (.8, .8, .7), (0, 24, 0)); m.box('end_stone', (1.3, .16, -1.6), (.9, .5, .8), (0, 30, 0))
+m.box('stripped_oak_wood', (.36, 1.3, 1.15), (.05, .05, 2.4), (-26, 0, 0), on=b); m.box('white_wool', (.36, -1.1, 2.24), (.016, 5.8, .016)); m.box('red_terracotta', (.36, -4, 2.24), (.12, .16, .12))
+m.box('purpur_pillar', (-1.35, .8, -1.7), (.24, 1.7, .24), (0, 0, 5)); m.box('purpur_pillar[axis=x]', (-1.75, 1.5, -1.7), (.8, .2, .2)); m.box('chorus_flower', (-1.42, 1.95, -1.7), (.75, .75, .75)); m.box('chorus_flower', (-2.15, 1.75, -1.7), (.55, .55, .55)); m.box('barrel', (.95, .26, .1), (.5, .5, .5)); m.box('lantern', (1.3, .72, -1.6), (.7, .7, .7), glow=True)
+m = M('light_fish', 6, '發光的小魚 Fish of light'); f = m.j('tail', (0, 0, -.25), 'y', swing=30, every=14); m.kite('pearlescent_froglight', (0, 0, .1), (.22, .34, 1), glow=True); m.kite('$fin', (0, 0, -.5), (.44, .05, .5), (0, 0, 90), on=f, glow=True); m.colors['fin'] = ['magenta_stained_glass', 'purple_stained_glass', 'pearlescent_froglight']
+def chorus(id, k, note):
+    m = M(id, 14, note); b = m.j('sway', (0, .4*k, 0), 'z', swing=5, every=56)
+    for i, (x, z) in enumerate(((.3, .3), (-.3, .3), (.3, -.3), (-.3, -.3))): q = m.j(f'leg{i}', (x*k*.6, .7*k, z*k*.6), 'x', swing=20 if i in (0, 3) else -20, every=28); m.box('purpur_pillar', (x*k*.95, .36*k, z*k*.95), (.17*k, .86*k, .17*k), (-z*75, 0, x*75), on=q)
+    m.box('purpur_pillar', (0, 1.5*k, 0), (.42*k, 1.8*k, .42*k), on=b)
+    for s, y, h, l in ((1, 2, .8, 1), (-1, 1.45, 1, .9)): m.box('purpur_pillar[axis=x]', (s*l*.5*k, y*k, 0), (l*k, .32*k, .32*k), on=b); m.box('purpur_pillar', (s*l*k, (y+h/2)*k, 0), (.32*k, h*k, .32*k), on=b); m.box('chorus_flower', (s*l*k, (y+h+.25)*k, 0), (.72*k, .72*k, .72*k), on=b)
+    m.box('chorus_flower', (0, 2.7*k, 0), (.8*k, .8*k, .8*k), on=b); [m.box('black_concrete', (s*.11*k, 1.3*k, .22*k), (.07*k, .14*k, .02*k), on=b) for s in S]
+chorus('chorus_walker', 1, '會走路的紫頌樹 Walking chorus tree'); chorus('chorus_small', .5, '小紫頌樹 Little chorus tree')
+def survey(m, b): pack(m, b); m.box('stripped_birch_wood', (.36, 1.5, .1), (.07, 2.9, .07), (6, 0, 0), on=b); [m.box('red_terracotta', (.36, .5+i*.55, .0+i*.06), (.09, .24, .09), (6, 0, 0), on=b) for i in range(5)]; m.box('white_concrete', (-.1, 1.22, .46), (.62, .03, .46), (28, 0, 0), on=b)
+person('surveyor', '量終界的人 Measuring the End', survey, hat='straw')
+m = F('stargazer', '看星星的人 Stargazer', 10); b, l, r_ = folk(m, hat='cap', arm=(-96, -30), move=(3, 5), every=70, lean=-6); m.box('end_stone_bricks', (0, .2, -.08), (1, .42, .74))
+q = m.j('scope', (.1, 1.5, .85), 'y', swing=12, every=300); m.box('waxed_cut_copper', (.1, 1.62, 1.05), (.2, .2, 1.1), (-32, 0, 0), on=q); m.box('waxed_copper_block', (.1, 2, 1.65), (.28, .28, .4), (-32, 0, 0), on=q); m.box('gold_block', (.1, 1.3, .55), (.13, .13, .24), (-32, 0, 0), on=q); m.box('light_blue_stained_glass', (.1, 2.11, 1.83), (.22, .22, .03), (-32, 0, 0), on=q)
+[m.box('stripped_dark_oak_wood', (.1+math.sin(t)*.32, .74, .95+math.cos(t)*.32), (.06, 1.56, .06), (-24*math.cos(t), 0, 24*math.sin(t))) for t in (.4, 2.5, 4.6)]; m.box('white_concrete', (-.9, .03, .5), (.8, .03, .6), (0, 20, 0)); m.box('item:book', (-.95, .08, 0), (.5, .5, .5), (90, 30, 0)); m.box('music_box' if 0 else 'dark_oak_planks', (-.85, .16, 1.1), (.4, .3, .32), (0, -16, 0)); m.box('candle[lit=true,candles=3]', (.9, .5, .2), (1, 1, 1), glow=True)
+m = M('wind_chime', 10, '沒有風的風鈴 Chimes with no wind'); [m.box('purpur_pillar', (s*1, 1.4, 0), (.18, 2.8, .18)) for s in S]; m.box('purpur_pillar[axis=x]', (0, 2.8, 0), (2.6, .2, .2)); [m.box('end_stone_bricks', (s*1, .12, 0), (.5, .26, .5)) for s in S]
+for i, (x, h) in enumerate(((-.62, .9), (-.31, 1.2), (0, 1.5), (.31, 1.15), (.62, .8))): q = m.j(f'c{i}', (x, 2.72, 0), 'x', swing=13, every=64+i*7, phase=i*.17); m.box('white_wool', (x, 2.55, 0), (.02, .34, .02), on=q); m.box('amethyst_block', (x, 2.38-h/2, 0), (.13, h, .13), on=q)
+m = M('stone_mite', 6, '石頭小蟲 Stone mite'); m.box('end_stone', (0, .13, -.03), (.28, .2, .34)); m.box('end_stone', (0, .22, -.05), (.2, .12, .24)); m.box('purpur_block', (0, .11, .19), (.18, .13, .1)); [m.box('pearlescent_froglight', (s*.05, .14, .245), (.04, .04, .01), glow=True) for s in S]
+for i, z in enumerate((-.12, 0, .12)):
+    for s in S: q = m.j(f'l{i}'+'LR'[s < 0], (s*.12, .1, z), 'y', swing=20, every=12, phase=i*.33); m.box('purpur_pillar', (s*.2, .05, z), (.16, .04, .04), (0, 0, -s*24), on=q)
+bug('chorus_moth', '$wing', 'black_terracotta', 1.3, '紫頌蛾 Chorus moth', 12, wing=['magenta_terracotta', 'purple_wool', 'pearlescent_froglight', 'purpur_block'])
+m = M('float_stone', 20, '浮著的石頭 Floating stone'); f = m.j('spin', (0, 0, 0), 'y', swing=60, every=400); m.box('end_stone', (0, 0, 0), (.44, .3, .38), (12, 20, 8), on=f); m.box('end_stone', (.1, .1, .04), (.26, .26, .28), (30, 50, 10), on=f)
+m = M('luggage', note='等船的行李 Luggage, waiting for a ship'); m.box('brown_terracotta', (0, .34, 0), (1.1, .66, .42)); m.box('packed_mud', (0, .34, 0), (.1, .68, .44)); [m.box('gold_block', (x, .5, .22), (.09, .12, .03)) for x in (-.3, .3)]; m.box('stripped_dark_oak_wood', (0, .73, 0), (.34, .05, .06)); m.box('red_terracotta', (.75, .24, .3), (.6, .46, .34), (0, 34, 0)); m.box('brown_wool', (-.1, .74, .02), (.5, .06, .46), (0, 10, 0))
+m.box('stripped_spruce_log', (-1.1, .95, -.2), (.12, 1.9, .12)); m.box('oak_planks', (-1.1, 1.72, -.12), (.9, .5, .07)); m.box('light_blue_terracotta', (-1.1, 1.72, -.08), (.4, .16, .03)); m.box('white_terracotta', (-.98, 1.86, -.08), (.05, .2, .03)); m.box('lantern', (-.75, 1.2, .1), (.6, .6, .6), glow=True); m.box('red_terracotta', (.3, .98, .0), (.07, .9, .07), (0, 0, 62)); m.box('white_concrete', (.9, .5, .36), (.14, .01, .2), (0, 34, 0))
+m = M('veil', 20, '終界的光幕 Veil over the void')
+for c, (off, up, n) in enumerate(((0, 0, 10), (13, 7, 8))):
+    for i in range(n):
+        z = (i-(n-1)/2)*5.4; a = i*.7+c*2.3; x = off+math.sin(a)*4.4; q = m.j(f'c{c}{i}', (x, up, z), 'y', swing=6, rest=math.degrees(math.atan(math.cos(a)*3/5.4)), every=300, phase=-i*.08); h = 12+math.sin(i*1.5+c)*4
+        m.box('magenta_stained_glass', (x, up+1.2, z), (.08, 1.4, 6), on=q, glow=True); m.box('purple_stained_glass', (x, up+2+h/2, z), (.08, h, 6), on=q, glow=True)
+
 o = open('src/main/resources/models.yml', 'w')
 o.write('''# 每個東西長什麼樣子，用方塊拼的  What things look like, built from blocks
 # 每一片寫成：方塊; at 左右 上下 前後; size 寬 高 長; turn 轉幾度（x y z）; kite 壓成菱形; glow 自己發亮; on 哪個關節

@@ -30,6 +30,10 @@ small-minutes: 1.5
 # 遠處的聲音，平均幾分鐘一次  Minutes between distant sounds
 sound-minutes: 4
 
+# 在屋裡也隱約聽得到外面的聲音，像晚上的琴聲、狗叫、雨後的蛙鳴。越靠近窗邊越清楚
+# Hear the outside faintly while indoors, such as a piano or dogs at night, or frogs after rain. Clearer near a window
+indoors-sounds: true
+
 # 氣氛像大風、極光、光塵，平均幾分鐘一次。不會真的改天氣
 # Minutes between moods such as strong wind, aurora or drifting light. The real weather never changes
 weather-minutes: 7
@@ -52,7 +56,10 @@ dripping: true
 # 不用更新那些插件，沒裝也沒關係  Those plugins need no update, and may be missing
 npc-talk: true
 
-# 只在這些世界有，留空就是所有主世界  Only in these worlds, empty for every overworld
+# 地獄和終界也有自己的事  The Nether and the End have events of their own
+nether-and-end: true
+
+# 只在這些世界有，留空就是全部  Only in these worlds, empty for all of them
 worlds: []
 
 # 有新版時怎麼辦  When a new version comes out

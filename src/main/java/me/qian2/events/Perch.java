@@ -154,6 +154,17 @@ final class Perch extends Show {
         }
     }
 
+    /** 先縮小、冒一點煙，下一次才真的收掉。 */
+    private void gone(One o) {
+        if (!o.it.faded) {
+            fade(o.it, 12, 1);
+            o.gone = age + 14;
+        } else {
+            drop(o.it);
+            o.it = null;
+        }
+    }
+
     private void away(One o) {
         String flies = pick.text("flies", null);
         double k = num("scale", 1);
@@ -171,26 +182,17 @@ final class Perch extends Show {
         to.setYaw(Ground.yaw(o.ax, o.az));
         to.setPitch(0);
         if (flee.equals("fly")) {
-            if (o.hops >= 4 || !Ground.loaded(world, to.getX() + o.ax * 7, to.getZ() + o.az * 7)) {
-                drop(o.it);
-                o.it = null;
+            if (o.hops >= 7 || !Ground.loaded(world, to.getX() + o.ax * 7, to.getZ() + o.az * 7)) {
+                gone(o);
                 return;
             }
             to.add(o.ax * 7, 3.4 + rng.nextDouble(), o.az * 7);
             o.it.move(to, 16);
-            if (o.hops == 3) o.it.shrink(15);
             o.gone = age + 16;
         } else if (flee.equals("run")) {
             int y = Ground.top(world, to.getX() + o.ax * 2.4, to.getZ() + o.az * 2.4, false);
-            if (o.hops >= 6 || y == Ground.NONE || Math.abs(y + 1 - to.getY()) > 1.5) {
-                if (o.hops < 90) {
-                    o.it.shrink(6);
-                    o.hops = 90;
-                    o.gone = age + 8;
-                } else {
-                    drop(o.it);
-                    o.it = null;
-                }
+            if (o.hops >= 13 || y == Ground.NONE || Math.abs(y + 1 - to.getY()) > 1.5) {
+                gone(o);
                 return;
             }
             to.add(o.ax * 2.4, 0, o.az * 2.4);
@@ -205,6 +207,7 @@ final class Perch extends Show {
             }
             to.add(o.ax * 0.4, -0.9, o.az * 0.4);
             to.setPitch(40);
+            o.it.shrink(9);
             o.it.move(to, 8);
             plugin.noise.play(o.it.at, "minecraft:entity.fishing_bobber.splash 0.5 1.2~1.6");
             Noise.Puff.of("splash 12 0.2 0.1 0.2 0").show(o.home, near(40), false);

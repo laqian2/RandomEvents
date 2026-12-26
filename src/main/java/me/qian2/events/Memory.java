@@ -77,7 +77,7 @@ final class Memory {
 
     void forget() {
         int days = Math.max(1, plugin.advanced().getInt("talk.remember-days", 3));
-        if (past.removeIf(h -> h.where().getWorld() == null || h.where().getWorld().getFullTime() - h.time() > days * 24000L || h.time() > h.where().getWorld().getFullTime() + 100)) changed = true;
+        if (past.removeIf(h -> h.where().getWorld() == null || Kind.clock(h.where().getWorld()) - h.time() > days * 24000L || h.time() > Kind.clock(h.where().getWorld()) + 100)) changed = true;
     }
 
     void save(boolean now) {

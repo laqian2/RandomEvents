@@ -33,6 +33,8 @@ final class Model {
     final List<Joint> joints = new ArrayList<>();
     final Map<String, List<String>> colors = new HashMap<>();
     final int beat;
+    /** 大概多大、中心多高，退場時的煙要照這個大小。 */
+    private float span, middle;
 
     Model(String id, ConfigurationSection c) {
         this.id = id;
@@ -87,6 +89,14 @@ final class Model {
             pieces.add(new Piece(block, at, size, turn, kite, glow, joint));
         }
         if (pieces.isEmpty()) throw new IllegalArgumentException("parts");
+        float low = 1e9f, high = -1e9f;
+        for (Piece p : pieces) {
+            float r = Math.max(p.size.x, Math.max(p.size.y, p.size.z)) / 2;
+            low = Math.min(low, p.at.y - p.size.y / 2);
+            high = Math.max(high, p.at.y + p.size.y / 2);
+            span = Math.max(span, (float) Math.hypot(p.at.x, p.at.z) + r);
+        }
+        middle = (low + high) / 2;
     }
 
     private static void check(String b) {
@@ -119,6 +129,8 @@ final class Model {
         private int posed;
         private final boolean grown;
         Location at;
+        /** 正在縮小或已經縮到看不見。 */
+        boolean faded;
 
         /** grow 是要不要從小慢慢長出來，遠處出現時比較不突兀。 */
         Puppet(Location at, float scale, float view, boolean grow, float lean, int light, Random rng) {
@@ -185,8 +197,20 @@ final class Model {
         /** 縮到不見。之後要自己 remove。 */
         void shrink(int ticks) {
             posed = Integer.MAX_VALUE;
+            faded = true;
             for (int i = 0; i < parts.size(); i++) shape(parts.get(i), form(pieces.get(i), 0, 0.01f), ticks);
         }
+
+        /** 縮掉之後再長回來。 */
+        void grow(int age, int ticks) {
+            faded = false;
+            for (int i = 0; i < parts.size(); i++) shape(parts.get(i), form(pieces.get(i), age + ticks, 1), ticks);
+            posed = joints.isEmpty() ? Integer.MAX_VALUE : age + ticks;
+        }
+
+        double span() { return span * scale; }
+
+        Location middle() { return at.clone().add(0, middle * scale, 0); }
 
         private void shape(Display d, Transformation t, int ticks) {
             d.setInterpolationDuration(ticks);

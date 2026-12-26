@@ -52,7 +52,7 @@ Admins (permission `event.admin`, given to operators):
 | `/event tour [sort]` | Show them one by one |
 | `/event today` | What is still planned today |
 | `/event recent` | What happened lately and who saw it |
-| `/event status`, `clear`, `reload`, `update` | What is on now, remove it, reload settings, update |
+| `/event status`, `clear`, `reload`, `update` | What is on now, remove it, reload settings, update every Random plugin (add `only` for just this one) |
 
 ## Files
 

@@ -318,7 +318,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
                 director.replan();
                 Text.send(s, "reloaded", library.kinds.size(), total());
             }
-            case "update" -> auto.now(s);
+            case "update" -> auto.all(s, a);
             default -> {
                 for (String k : EVERYONE) help(s, k);
                 if (admin) for (String k : ADMIN) help(s, k);

@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.2.0
+
+- `/event update` now checks and downloads every installed Random plugin at once. `/event update only` does just this one
+- Before a download is used, the Minecraft and Java it needs are checked. If this server is too old, the current version stays and you are told what is missing
+- If an even newer version comes out before you restart, that one is downloaded instead
+
 ## 1.1.1
 
 - Fireflies are back to the number, frequency and length they had in 1.0

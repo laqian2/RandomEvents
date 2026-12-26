@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.6.0'
+version: '1.7.0'
 needs: '26.3'
-sha256: a2306bb0e5d972d14795682ca0f3c872108e99f6a6e3794b33c6755c0785ff9a
+sha256: 12725695b40dcf4da34c06b20d3107ae7439275ce8689bb656967f816536fb8e
 notes:
-  zh: ["天燈和煙火不用等節日，平常晚上就看得到", "節日當天每晚一定有一次大場面"]
-  en: ["Sky lanterns and fireworks on ordinary nights too", "On a festival the big sight is sure to happen every night"]
+  zh: ["放水燈、滿月的聚會、提燈上山、迎親隊伍、晨昏的鐘聲", "地獄的靈魂船和終界的光環", "拿掉地底會嚇到人的聲音"]
+  en: ["Water lanterns, a full moon gathering, lanterns up the hill, a wedding and a bell at dawn and dusk", "Boats of souls in the Nether and a ring over the void", "No more underground sounds that startle you"]

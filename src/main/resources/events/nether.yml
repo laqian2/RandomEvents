@@ -290,3 +290,25 @@ spore_night:
   biomes: ["crimson_forest", "warped_forest"]
   particles: ["crimson_spore 5 2 1.5 2 0", "warped_spore 5 2 1.5 2 0"]
   tell: ["{when}地獄的森林起了一陣孢子霧。我打噴嚏，整片森林回我一聲「保重」。 | A haze of spores rose in the Nether woods {when}. I sneezed. The whole forest said bless you."]
+
+soul_boats:
+  name: "靈魂船 | Boats of souls"
+  type: drift
+  size: big
+  weight: 14
+  when: [nether]
+  icon: soul_campfire
+  notice: 400
+  units: ["soul_boat 6~8 0.95~1.15", "soul_boat_flame 4~6 0.95~1.15"]
+  gap: 3
+  spread: 3
+  faces: true
+  speed: 0.8
+  from: 34
+  keep: 5
+  pass: 7~18
+  poof: "soul_fire_flame"
+  view: 1.4
+  noise: ["minecraft:particle.soul_escape 1.6 0.5~0.8 50~110", "minecraft:block.note_block.bell 1.1 0.5 160~240", "minecraft:block.lava.pop 0.8 0.6 50~100"]
+  tell: ["{when}地獄的岩漿上漂過一排藍火的小船，沒有人划。我把帽子拿下來，站到最後一艘過去。 | A row of little boats with blue flames drifted over the lava {when}. Nobody was rowing. I took off my hat until the last had gone.", "靈魂船會載誰，要看有沒有人還記得。{when}那一排很長，很好。 | Who gets a boat depends on who is remembered. The row was long {when}. That is good."]
+  see: ["不要揮手，點頭就好。 | Do not wave. A nod will do."]

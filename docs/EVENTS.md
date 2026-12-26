@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 128 種、158 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 130 種、160 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -17,15 +17,22 @@
 飛船路過 | 白天、傍晚、清晨 | 3 | `/event come airship`
 熱氣球路過 | 白天、清晨 | 3 | `/event come balloons`
 天燈 | 晚上、傍晚 | 2 | `/event come sky_lanterns`
+放水燈 | 晚上、傍晚 | 1 | `/event come water_lanterns`
+滿月的聚會 | 晚上、滿月 | 1 | `/event come moon_gathering`
+提燈上山 | 晚上、傍晚 | 1 | `/event come lantern_climb`
 有人在放煙火 | 晚上、傍晚 | 1 | `/event come fireworks`
+迎親隊伍 | 白天、傍晚 | 1 | `/event come wedding`
 霧裡的船 ◈ | 清晨、傍晚、晚上 | 1 | `/event come ghost_ship`
 跨年煙火 | 晚上、傍晚、12-31~01-01 | 1 | `/event come new_year`
 滿天的天燈 | 晚上、傍晚、2027-02-19~2027-02-21 | 1 | `/event come lantern_festival`
+中元的水燈 | 晚上、傍晚、2027-08-15~2027-08-17 | 1 | `/event come ghost_festival`
 雪橇經過 | 晚上、傍晚、12-23~12-26 | 1 | `/event come sleigh`
 岩漿裡的大蛇 | 地獄 | 1 | `/event come lava_serpent`
+靈魂船 | 地獄 | 1 | `/event come soul_boats`
 虛空上的帆船 | 終界 | 1 | `/event come void_ship`
 浮石上釣魚的人 | 終界 | 1 | `/event come void_angler`
 光魚群 | 終界 | 1 | `/event come light_fish`
+虛空的光環 | 終界 | 1 | `/event come halo`
 
 ## 路過和痕跡
 
@@ -83,8 +90,6 @@
 蜻蜓 | 白天、傍晚 | 1 | `/event come dragonflies`
 繞著燈飛的蛾 | 晚上 | 1 | `/event come moths`
 螢火蟲 | 晚上 | 1 | `/event come fireflies`
-滾下來的小石頭 | 山洞 | 1 | `/event come cave_pebbles`
-地底有人在哼歌 ★ | 山洞 | 1 | `/event come cave_song`
 被風吹走的衣服 | 快下雨 | 1 | `/event come washing_away`
 彩虹 | 雨剛停、白天 | 1 | `/event come rainbow`
 樹還在滴水 | 雨剛停 | 1 | `/event come drip_after`
@@ -112,16 +117,13 @@
 遠方的琴聲 | 晚上、傍晚 | 4 | `/event come piano`
 山谷裡的笛聲 | 白天、清晨、傍晚 | 2 | `/event come flute`
 不知道哪來的音樂盒 | 晚上 | 1 | `/event come music_box`
+晨昏的鐘聲 | 清晨、傍晚 | 1 | `/event come temple_bell`
 遠處的狗叫 | 晚上、傍晚 | 1 | `/event come dogs`
 公雞叫 | 清晨 | 1 | `/event come rooster`
 啄木鳥 ◈ | 白天、清晨 | 1 | `/event come woodpecker`
 蟋蟀 ◈ | 晚上、傍晚 | 1 | `/event come crickets`
 狼嚎 ◈ | 晚上 | 1 | `/event come wolves`
 有人打噴嚏 ★ | 都可以 | 1 | `/event come sneeze`
-地底有人敲門 ★ | 都可以 | 1 | `/event come knock`
-滴水的回音 | 山洞 | 1 | `/event come cave_drip`
-別人的十字鎬 | 山洞 | 1 | `/event come cave_miner`
-開過去的礦車 | 山洞 | 1 | `/event come cave_cart`
 遠處的鼓聲 | 地獄 | 1 | `/event come bone_drum`
 骨號角 | 地獄 | 1 | `/event come bone_horn`
 看星星的人 | 終界 | 2 | `/event come stargazer`

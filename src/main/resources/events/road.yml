@@ -190,6 +190,27 @@ band:
   tell: ["{when}樂隊往{dir}去了。謝天謝地。 | The band went {dir} {when}. Thank goodness.", "那個樂隊只會一首歌，還沒有人聽得出是哪一首。 | That band knows one song. Nobody has worked out which."]
   see: ["喔不，他們又來了。 | Oh no. Them again."]
 
+wedding:
+  name: "迎親隊伍 | A wedding procession"
+  type: walk
+  size: big
+  weight: 11
+  when: [day, dusk]
+  icon: red_banner
+  notice: 300
+  units: ["wedding_lamp 2", "wedding_piper 2", "wedding_drummer 1", "wedding_groom 1", "bearer 1", "sedan 1", "bearer 1", "wedding_chest 1"]
+  gap: 2.3
+  speed: 1.4
+  view: 1.5
+  trail: ["cherry_leaves 2 1.2 0.6 1.2 0", "cherry_leaves 1 2 0.8 2 0"]
+  tune: "minecraft:block.note_block.trumpet 1.7 4 : 14 . 14 16 19 . 16 . 14 16 12 . 9 . . . 12 . 12 14 16 . 14 12 9 12 7 . 9 . . . 19 . 21 19 16 . 19 . 14 16 14 12 9 . 12 . 14 . 12 9 7 . 9 12 14 . . . . . . ."
+  pause: 30
+  noise: ["minecraft:block.note_block.basedrum 1.5 0.9 16", "minecraft:block.note_block.hat 1 0.8 8", "minecraft:entity.horse.ambient 0.8 1 260~420"]
+  speaker: "迎親的人 | Wedding guest"
+  say: ["借過借過！吉時要到了！ | Make way! The hour is nearly here!", "一起走嘛，反正菜多。 | Walk with us. There is plenty of food.", "新郎從昨天就沒說過話，緊張的。 | The groom has not spoken since yesterday. Nerves."]
+  tell: ["{when}有人娶親，嗩吶吹到{dir}都聽得到。轎子裡面在笑。 | There was a wedding {when}. You could hear the pipes all the way {dir}. Somebody was laughing inside the sedan.", "{when}迎親的往{dir}走，塞了一把糖給我的羊駝。牠現在每天都在等下一對。 | A wedding passed {dir} {when} and gave my llama sweets. It has been waiting for the next one ever since."]
+  see: ["恭喜恭喜！ | Congratulations!"]
+
 king:
   name: "國王出巡 | The king on tour"
   type: walk

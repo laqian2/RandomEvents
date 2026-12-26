@@ -230,6 +230,75 @@ sky_lanterns:
     some: {weight: 6}
     full: {weight: 4, units: ["sky_lantern 32~42"], gap: 4.6, reach: 54, aside: 10~24, tell: ["{when}天上全是燈，我找了很久才找到月亮。 | The sky was all lanterns {when}. It took me a while to find the moon.", "{when}有人放了一整片天燈。我問是什麼節日，他說沒有，就是想起一個人。 | Somebody filled the sky with lanterns {when}. I asked what day it was. No day, they said. They were only thinking of someone."]}
 
+water_lanterns:
+  name: "放水燈 | Lanterns on the water"
+  type: drift
+  size: big
+  weight: 16
+  when: [night, dusk]
+  icon: lily_pad
+  notice: 400
+  units: ["lotus_lamp 9~13 0.9~1.2", "paper_lamp 6~9 0.9~1.15"]
+  gap: 2.2
+  spread: 2.4
+  speed: 0.8
+  from: 34
+  keep: 4
+  pass: 6~14
+  poof: none
+  light: 9
+  view: 1.4
+  noise: ["minecraft:block.water.ambient 0.5 0.9~1.1 90~160", "minecraft:block.amethyst_block.chime 0.7 0.7~1 140~260"]
+  tell: ["{when}水上漂過去一長串燈，我站著看到最後一盞。沒有人說話。 | A long line of lanterns drifted down the water {when}. I stood until the last one passed. Nobody spoke.", "水燈往{dir}漂走了。放燈的人說，漂得越遠，那個人聽得越清楚。 | The lanterns drifted {dir}. The further they go, the better that person hears you. So I am told."]
+  see: ["噓。讓它們過去。 | Hush. Let them pass."]
+  missed: ["{when}有人放水燈，早上只剩一盞卡在石頭邊，還亮著。 | Somebody floated lanterns {when}. By morning one was left against a rock, still lit."]
+
+moon_gathering:
+  name: "滿月的聚會 | A gathering under the full moon"
+  type: perch
+  size: big
+  weight: 10
+  when: [night, full-moon]
+  not-in: ["*desert*", "*ocean*", "*badlands*"]
+  icon: rabbit_foot
+  notice: 300
+  spots: ["grass_block", "podzol", "moss_block", "snow_block", "dirt", "coarse_dirt"]
+  units: ["moon_deer 1", "moon_doe 1", "moon_fox 2~3", "moon_hare 4~5 0.9~1.15"]
+  ring: 3.4
+  distance: 34
+  shy: 8
+  flee: run
+  minutes: 6
+  light: 8
+  view: 1
+  particles: ["end_rod 1 1 0.05 1 0.012", "end_rod 1 0.4 0.05 0.4 0.02", "white_ash 3 1.6 0.8 1.6 0"]
+  noise: ["minecraft:block.amethyst_block.resonate 0.7 0.6 160~280", "minecraft:entity.fox.ambient 0.35 0.7 300~500", "minecraft:block.amethyst_block.chime 0.6 0.6~0.9 80~150"]
+  startled: "minecraft:entity.rabbit.jump 0.8 1"
+  tell: ["滿月那晚，狐狸和兔子坐在一起看月亮，誰也沒吃誰。{when}我親眼看到的。 | On the full moon the foxes and the hares sat together and nobody ate anybody. I saw it {when}.", "{when}森林裡圍了一圈動物，抬著頭。我退了三步，也抬頭看了一下。 | There was a ring of animals in the woods {when}, all looking up. I took three steps back and looked up too."]
+  missed: ["{when}滿月，草地上早上多了一圈壓平的草。 | It was a full moon {when}. In the morning there was a ring of flattened grass."]
+
+lantern_climb:
+  name: "提燈上山 | Lanterns up the hill"
+  type: walk
+  size: big
+  weight: 12
+  when: [night, dusk]
+  icon: soul_lantern
+  notice: 400
+  units: ["hill_bell 1", "hill_lamp 8~11"]
+  gap: 2.3
+  speed: 1.25
+  from: 34
+  keep: 9
+  pass: 12~22
+  climb: true
+  view: 1.7
+  noise: ["minecraft:block.note_block.bell 1.6 0.6 78~82", "minecraft:block.gravel.step 0.5 0.7~0.9 9~15"]
+  speaker: "提燈的人 | One of them"
+  say: ["…… | ...", "上面看得比較遠。 | You can see further from up there.", "每年走一次。去年他還走在我前面。 | We walk it once a year. Last year he was in front of me."]
+  tell: ["{when}有一排人提著燈往山上走，遠遠看像一條會發光的線。 | A line of people climbed the hill with lanterns {when}. From far off it looked like a glowing thread.", "提燈上山的人從來不說去做什麼。{when}我問了，他把燈借我提了一段。 | They never say what they climb for. I asked {when}, and he let me carry the lantern for a while."]
+  see: ["讓路，小聲一點。 | Make way. Softly."]
+
 fireworks:
   name: "有人在放煙火 | Somebody's fireworks"
   type: air

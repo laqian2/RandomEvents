@@ -44,6 +44,27 @@ lantern_festival:
   view: 2.4
   tell: ["{when}天上全是燈，我找了很久才找到月亮。 | The sky was all lanterns {when}. It took me a while to find the moon."]
 
+ghost_festival:
+  name: "中元的水燈 | Lanterns for those who left"
+  type: drift
+  size: big
+  weight: 60
+  when: [night, dusk]
+  dates: ["2027-08-15~2027-08-17", "2028-09-02~2028-09-04"]
+  icon: lily_pad
+  units: ["lotus_lamp 14~17 0.9~1.2", "paper_lamp 9~12 0.9~1.15"]
+  gap: 1.7
+  spread: 3.2
+  speed: 0.8
+  from: 34
+  keep: 4
+  pass: 6~14
+  poof: none
+  light: 9
+  view: 1.4
+  noise: ["minecraft:block.water.ambient 0.5 0.9~1.1 90~160", "minecraft:block.note_block.bell 1 0.5 120~200"]
+  tell: ["{when}水上全是燈。每一盞都有名字，寫在下面，只有水看得到。 | The water was all lanterns {when}. Each has a name underneath, where only the water can read it."]
+
 sleigh:
   name: "雪橇經過 | A sleigh passing"
   type: fly

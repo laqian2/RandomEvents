@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-128 events, 158 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+130 events, 160 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -17,15 +17,22 @@ The cloud dragon | dawn, night | 1 | `/event come dragon`
 An airship | day, dusk, dawn | 3 | `/event come airship`
 Hot air balloons | day, dawn | 3 | `/event come balloons`
 Sky lanterns | night, dusk | 2 | `/event come sky_lanterns`
+Lanterns on the water | night, dusk | 1 | `/event come water_lanterns`
+A gathering under the full moon | night, a full moon | 1 | `/event come moon_gathering`
+Lanterns up the hill | night, dusk | 1 | `/event come lantern_climb`
 Somebody's fireworks | night, dusk | 1 | `/event come fireworks`
+A wedding procession | day, dusk | 1 | `/event come wedding`
 A ship in the mist ◈ | dawn, dusk, night | 1 | `/event come ghost_ship`
 New Year fireworks | night, dusk, 12-31~01-01 | 1 | `/event come new_year`
 A sky full of lanterns | night, dusk, 2027-02-19~2027-02-21 | 1 | `/event come lantern_festival`
+Lanterns for those who left | night, dusk, 2027-08-15~2027-08-17 | 1 | `/event come ghost_festival`
 A sleigh passing | night, dusk, 12-23~12-26 | 1 | `/event come sleigh`
 A serpent in the lava | the Nether | 1 | `/event come lava_serpent`
+Boats of souls | the Nether | 1 | `/event come soul_boats`
 A ship on the void | the End | 1 | `/event come void_ship`
 Fishing off a drifting rock | the End | 1 | `/event come void_angler`
 A shoal of light | the End | 1 | `/event come light_fish`
+A ring over the void | the End | 1 | `/event come halo`
 
 ## Travellers and traces
 
@@ -83,8 +90,6 @@ Butterflies | day | 1 | `/event come butterflies`
 Dragonflies | day, dusk | 1 | `/event come dragonflies`
 Moths around a light | night | 1 | `/event come moths`
 Fireflies | night | 1 | `/event come fireflies`
-Falling pebbles | caves | 1 | `/event come cave_pebbles`
-Humming in the dark ★ | caves | 1 | `/event come cave_song`
 Washing on the wind | before rain | 1 | `/event come washing_away`
 A rainbow | after rain, day | 1 | `/event come rainbow`
 Trees still dripping | after rain | 1 | `/event come drip_after`
@@ -112,16 +117,13 @@ Event | When | Variants | Command
 A distant piano | night, dusk | 4 | `/event come piano`
 A flute across the valley | day, dawn, dusk | 2 | `/event come flute`
 A music box somewhere | night | 1 | `/event come music_box`
+The bell at dawn and dusk | dawn, dusk | 1 | `/event come temple_bell`
 Dogs in the distance | night, dusk | 1 | `/event come dogs`
 A rooster | dawn | 1 | `/event come rooster`
 A woodpecker ◈ | day, dawn | 1 | `/event come woodpecker`
 Crickets ◈ | night, dusk | 1 | `/event come crickets`
 Howling ◈ | night | 1 | `/event come wolves`
 Somebody sneezed ★ | any time | 1 | `/event come sneeze`
-Knocking from below ★ | any time | 1 | `/event come knock`
-Dripping echoes | caves | 1 | `/event come cave_drip`
-Somebody else's pickaxe | caves | 1 | `/event come cave_miner`
-A passing minecart | caves | 1 | `/event come cave_cart`
 Drums in the distance | the Nether | 1 | `/event come bone_drum`
 A bone horn | the Nether | 1 | `/event come bone_horn`
 The stargazer | the End | 2 | `/event come stargazer`

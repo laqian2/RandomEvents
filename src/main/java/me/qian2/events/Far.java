@@ -4,16 +4,14 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import java.util.List;
-import java.util.Locale;
 
 /** 遠處傳來的聲音。寫了 units 的，走過去真的看得到是誰；沒寫的只能是看不到也合理的，像石頭裡面。 */
 final class Far extends Show {
-    private record Beat(int at, String sound) {}
 
     private final java.util.ArrayList<Beat> score = new java.util.ArrayList<>();
     private final int rounds;
     private final double shy, lasts;
-    private int round, start, next;
+    private int round, start, next, ended;
     private final boolean seen;
     private boolean over, hush;
 
@@ -64,15 +62,7 @@ final class Far extends Show {
             String[] w = s.trim().split("\\s+", 2);
             score.add(new Beat((int) Kind.range(w[0], rng), w[1]));
         }
-        else {
-            // 「樂器 音量 幾 tick 一個音 : 音 音 . 音」，數字是半音，. 是休息
-            String[] h = tune.split(":(?=[^:]*$)"), w = h[0].trim().split("\\s+");
-            int step = Integer.parseInt(w[2]), at0 = 0;
-            for (String n : h[1].trim().split("\\s+")) {
-                if (!n.equals(".")) for (String c : n.split("\\+")) score.add(new Beat(at0, String.format(Locale.ROOT, "%s %s %.4f", w[0], w[1], Math.pow(2, (Integer.parseInt(c) - 12) / 12.0))));
-                at0 += step + (rng.nextInt(6) == 0 ? 1 : 0);
-            }
-        }
+        else score.addAll(tune(tune));
         start = 10;
     }
 
@@ -86,7 +76,8 @@ final class Far extends Show {
             if (!hush) for (Model.Puppet p : puppets) p.pose(age);
             if (age % 10 == 0) {
                 greet(l, 7);
-                if (over && (close > 34 || age > 20 * 60 * 10) || l.isEmpty()) return false;
+                // 聲音停了，人還會多待一分鐘，讓聽到才走過來的人看得到
+                if (over && (close > 34 && (close > 80 || age - ended > 1200) || age > 20 * 60 * 10) || l.isEmpty()) return false;
                 // 怕生的：有人站在旁邊就停，走開再重來
                 if (shy > 0 && hush != close < (hush ? shy + 3 : shy)) {
                     hush = !hush;
@@ -99,15 +90,15 @@ final class Far extends Show {
             if (over || l.isEmpty()) return false;
             if (age % 10 == 0 && close < shy) return false;
         }
-        while (next < score.size() && age - start >= score.get(next).at) {
+        while (next < score.size() && age - start >= score.get(next).at()) {
             // 彈琴的人偶爾彈錯，會停一下從頭來
             if (pick.yes("mistakes") && next > 3 && rng.nextInt(40) == 0) {
-                plugin.noise.play(ear(), score.get(next).sound.split(" ")[0], 2, 0.62);
+                plugin.noise.play(ear(), score.get(next).sound().split(" ")[0], 2, 0.62);
                 next = 0;
                 start = age + 34;
                 return true;
             }
-            plugin.noise.play(ear(), score.get(next++).sound);
+            plugin.noise.play(ear(), score.get(next++).sound());
         }
         if (next >= score.size()) {
             next = 0;
@@ -116,6 +107,7 @@ final class Far extends Show {
             if (++round >= rounds && !(seen && age < 20 * lasts && closest(center, l) < 60)) {
                 for (String s : pick.list("finish")) plugin.noise.play(ear(), s);
                 over = true;
+                ended = age;
             }
         }
         return true;

@@ -218,3 +218,29 @@ void_wind:
   view: 0.8
   noise: ["minecraft:entity.breeze.whirl 0.25 0.5 70~130", "minecraft:item.elytra.flying 0.2 0.5 190~230", "minecraft:block.amethyst_block.resonate 0.5 0.5 160~300"]
   tell: ["{when}終界起風了，從下面吹上來的。下面明明什麼都沒有。 | A wind got up in the End {when}, from below. There is nothing below."]
+
+halo:
+  name: "虛空的光環 | A ring over the void"
+  type: fly
+  size: big
+  weight: 13
+  when: [end]
+  icon: end_crystal
+  notice: 300
+  form: ring
+  ring: 9
+  turn: 7
+  tilt: 26
+  units: ["ring_stone 13~15", "ring_light 8~10"]
+  reach: 13
+  speed: 0.28
+  pace: 20
+  height: 9~14
+  aside: 24~32
+  wave: 0.3
+  view: 2
+  poof: end_rod
+  noise-after: 20
+  noise: ["minecraft:block.beacon.ambient 2 0.5 90~120", "minecraft:block.amethyst_block.resonate 1.8 0.5~0.7 100~180", "minecraft:block.note_block.chime 1.4 0.5 160~240"]
+  tell: ["{when}終界有一圈石頭在虛空上轉，轉完就散了，各走各的。我覺得它們是約好的。 | A ring of stones turned over the void {when}, then broke up and went their own ways. I think they had arranged it.", "那個光環不是門。{when}有人試過了，他說比較像鐘。 | That ring is not a door. Somebody tried {when}. More like a clock, he said."]
+  see: ["它們在數什麼？ | What are they counting?"]

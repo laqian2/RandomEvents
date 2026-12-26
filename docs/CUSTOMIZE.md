@@ -37,7 +37,7 @@ my_dogs:
 | 參數 | 意思 | 沒寫的話 |
 | --- | --- | --- |
 | `name` | 名字，寫「中文 \| English」，只寫一種也可以 | 代號 |
-| `type` | 種類：`fly` `walk` `perch` `flutter` `still` `sound` `air` `wind` `meteor` `arc` | 一定要寫 |
+| `type` | 種類：`fly` `walk` `drift` `perch` `flutter` `still` `sound` `air` `wind` `meteor` `arc` | 一定要寫 |
 | `size` | 多久一次照哪一類算：`big` `road` `small` `sound` `weather`。`later` 是只會接在別的事件後面 | `small` |
 | `weight` | 同一類裡的比重，越大越常出現 | 10 |
 | `absurd` | `true` 算離譜的，機率看 `config.yml` | 否 |
@@ -64,6 +64,7 @@ my_dogs:
 | 天氣 | `clear` `rain` `thunder` `before-rain` `after-rain` | 不下雨才有 |
 | 地方 | `cold` `hot` `cave` | 地面上都可以 |
 | 世界 | `nether` `end` | 只在主世界 |
+| 月亮 | `full-moon`，`big` 和 `road` 的在滿月那晚一定有一次 | 哪天都可以 |
 
 `tell`、`see`、`missed` 裡可以用 `{when}` 什麼時候、`{dir}` 哪個方向、`{who}` 誰看到了。
 
@@ -76,7 +77,8 @@ my_dogs:
 | 參數 | 意思 |
 | --- | --- |
 | `units` | 飛過去的東西 |
-| `form`、`gap` | 隊形：`v`、`line`、`loose`（loose）；彼此隔幾格（2.5） |
+| `form`、`gap` | 隊形：`v`、`line`、`loose`、`ring`（loose）；彼此隔幾格（2.5） |
+| `ring`、`turn`、`tilt` | `form: ring` 才有：半徑幾格（8）、一秒轉幾度（8）、斜幾度（24）。`units` 第一種在外圈，第二種在裡面反著轉，最後會慢慢散開 |
 | `speed` | 一秒幾格（4） |
 | `height`、`highest` | 離地幾格（20）；比玩家高過這麼多就換方向（62） |
 | `aside`、`width` | 從玩家旁邊幾格經過（16）；隊伍多寬，用來避開山（6） |
@@ -100,8 +102,22 @@ my_dogs:
 | `pass`、`keep` | 會走到離人多近；不會比 `keep` 更近（7） |
 | `say`、`speaker` | 走近時說的話；說話的人叫什麼 |
 | `trail`、`noise` | 沿路的粒子、聲音 |
+| `tune`、`pause` | 邊走邊奏的曲子，寫法跟 `sound` 一樣；奏完停幾刻（40） |
+| `climb` | `true` 只走往高處的路，附近沒有坡就不會發生 |
 
-只走天然的地面，不會走進人造的地方。
+只走天然的地面，不會走進人造的地方。隊伍超過 9 格長的，會先在沒人看到的地方排好再走出來。
+
+### drift 順著水面漂
+
+| 參數 | 意思 |
+| --- | --- |
+| `units`、`gap` | 漂過去的東西；前後大約隔幾格（2.4） |
+| `spread` | 左右散開幾格（1.6），太靠岸的會自己往中間靠 |
+| `speed` | 一秒幾格（0.9） |
+| `faces` | `true` 朝著前進的方向，船用的。沒寫會慢慢打轉 |
+| `from`、`pass`、`keep`、`noise` | 跟 `walk` 一樣 |
+
+會跟著河道轉彎，漂到底就淡掉。附近沒有水就不會發生。`when` 寫 `nether` 的漂在岩漿上。
 
 ### perch 停在附近，走近就跑
 
@@ -114,7 +130,8 @@ my_dogs:
 | `shy` | 多近會跑（6），有人衝刺時會更早 |
 | `distance`、`minutes` | 出現在幾格外（18）；待幾分鐘（2.5） |
 | `swims` | `true` 會在水面游，從水裡浮上來 |
-| `startled`、`noise` | 嚇到時的聲音；平常的聲音 |
+| `ring` | 圍成一圈坐著，半徑幾格，都面向中間（0 是不圍） |
+| `startled`、`noise`、`particles` | 嚇到時的聲音；平常的聲音；中間冒的粒子 |
 
 ### flutter 在一小塊地方飛
 

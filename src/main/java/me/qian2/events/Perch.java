@@ -29,6 +29,8 @@ final class Perch extends Show {
     private final int until;
     private final String flee;
     private final Hums hums;
+    private final List<Noise.Puff> glow = new ArrayList<>();
+    private final boolean ring;
     private boolean off;
 
     static Perch find(EventsPlugin plugin, Kind.Pick p, Stand who) {
@@ -39,19 +41,34 @@ final class Perch extends Show {
         boolean flies = p.text("flies", null) != null, swims = p.yes("swims");
         Block best = null;
         int rank = 99;
-        for (int i = 0; i < 90 && rank > 0; i++) {
+        // 圍成一圈的要一小塊空地，多找幾次
+        boolean ring = p.num("ring", 0, plugin.rng) > 0;
+        int tries = ring ? 260 : 90;
+        for (int i = 0; i < tries && rank > 0; i++) {
             double a = plugin.rng.nextDouble(Math.PI * 2), r = plugin.rng.nextDouble(shy + 3, Math.max(shy + 4, far));
-            int x = (int) Math.floor(me.getX() + Math.cos(a) * r), z = (int) Math.floor(me.getZ() + Math.sin(a) * r), y = Ground.top(w, x, z, true);
+            int x = (int) Math.floor(me.getX() + Math.cos(a) * r), z = (int) Math.floor(me.getZ() + Math.sin(a) * r), y = Ground.top(w, x, z, !ring);
             if (y == Ground.NONE || Math.abs(y - me.getY()) > 14) continue;
             Block b = w.getBlockAt(x, y, z);
             int k = rank(on, b);
+            if (k < rank && ring && !room(w, x + 0.5, y, z + 0.5, p.num("ring", 0, plugin.rng))) continue;
             // 會飛的從遠處飛過來停下，會游的從水裡浮上來；不會飛的只能從沒人看到的地方開始
-            if (k < rank && (flies || swims && b.isLiquid() || who.hides(x + 0.5, y + 1, z + 0.5, 0.5, p.num("view", 1.2, plugin.rng))) && (i > 75 || Ground.sees(who.getEyeLocation(), x + 0.5, y + 1.3, z + 0.5)) && (b.isLiquid() || b.getRelative(0, 1, 0).isEmpty() || b.getRelative(0, 1, 0).isPassable())) {
+            if (k < rank && (flies || swims && b.isLiquid() || who.hides(x + 0.5, y + 1, z + 0.5, 0.5, p.num("view", 1.2, plugin.rng))) && (i > (ring ? 130 : tries - 15) || Ground.sees(who.getEyeLocation(), x + 0.5, y + 1.3, z + 0.5)) && (b.isLiquid() || b.getRelative(0, 1, 0).isEmpty() || b.getRelative(0, 1, 0).isPassable())) {
                 rank = k;
                 best = b;
             }
         }
         return best == null ? null : new Perch(plugin, p, best, on, shy);
+    }
+
+    /** 圍得成一圈嗎：圈上大多是差不多高的天然地面，樹下也可以。 */
+    private static boolean room(World w, double x, int y, double z, double r) {
+        int bad = 0;
+        for (int i = 0; i < 12 && bad < 3; i++) {
+            double px = x + Math.cos(i * Math.PI / 6) * r, pz = z + Math.sin(i * Math.PI / 6) * r;
+            int t = Ground.top(w, px, pz, false);
+            if (t == Ground.NONE || Math.abs(t - y) > 1 || !Ground.wild(w, px, t, pz) || w.getBlockAt((int) Math.floor(px), t, (int) Math.floor(pz)).isLiquid()) bad++;
+        }
+        return bad < 3;
     }
 
     /** 寫在前面的優先。 */
@@ -67,9 +84,30 @@ final class Perch extends Show {
         flee = p.text("flee", "fly");
         until = (int) (num("minutes", 2.5) * 1200);
         hums = new Hums(20);
+        for (String s : p.list("particles")) glow.add(Noise.Puff.of(s));
+        double round = num("ring", 0);
+        ring = round > 0;
         center.setY(Ground.surface(first));
-        List<Location> spots = new ArrayList<>(List.of(center.clone()));
-        for (int i = 0; i < 24; i++) {
+        List<Location> spots = new ArrayList<>();
+        List<String> units = new ArrayList<>();
+        for (String s : p.list("units")) {
+            String[] w = s.trim().split("\\s+");
+            for (int n = w.length > 1 ? (int) Math.round(Kind.range(w[1], rng)) : 1; n > 0; n--) units.add(w[0] + " 1" + (w.length > 2 ? " " + w[2] : ""));
+        }
+        if (ring) {
+            // 圍成一圈，都面向中間
+            java.util.Collections.shuffle(units, rng);
+            double a0 = rng.nextDouble(Math.PI * 2);
+            for (int i = 0; i < units.size(); i++) {
+                double a = a0 + Math.PI * 2 * i / units.size() + rng.nextDouble(-0.12, 0.12), r = round * rng.nextDouble(0.9, 1.12), x = center.getX() + Math.cos(a) * r, z = center.getZ() + Math.sin(a) * r;
+                int y = Ground.top(world, x, z, false);
+                if (y == Ground.NONE || Math.abs(y - first.getY()) > 1 || !Ground.wild(world, x, y, z)) continue;
+                Location l = new Location(world, x, Ground.surface(world.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z))), z);
+                l.setYaw(Ground.yaw(-Math.cos(a), -Math.sin(a)));
+                spots.add(l);
+            }
+        } else spots.add(center.clone());
+        if (!ring) for (int i = 0; i < 24; i++) {
             int x = first.getX() + rng.nextInt(-3, 4), z = first.getZ() + rng.nextInt(-3, 4), y = Ground.top(world, x, z, true);
             if (y == Ground.NONE || Math.abs(y - first.getY()) > 1) continue;
             Block b = world.getBlockAt(x, y, z);
@@ -79,9 +117,9 @@ final class Perch extends Show {
         }
         int i = 0;
         double from = rng.nextDouble(Math.PI * 2);
-        for (String s : p.list("units")) {
+        for (String s : units) {
             String[] w = s.trim().split("\\s+");
-            int n = w.length > 1 ? (int) Math.round(Kind.range(w[1], rng)) : 1;
+            int n = 1;
             double k = num("scale", 1) * (w.length > 2 ? Kind.range(w[2], rng) : 1);
             for (int j = 0; j < n && i < spots.size(); j++, i++) {
                 One o = new One();
@@ -89,7 +127,7 @@ final class Perch extends Show {
                 Model shape = plugin.library.models.get(w[0]);
                 // 浮在水上的，肚子要泡在水裡
                 if (pick.yes("swims") && shape != null) o.home.subtract(0, shape.tall * k * 0.33, 0);
-                o.home.setYaw(rng.nextFloat() * 360);
+                if (!ring) o.home.setYaw(rng.nextFloat() * 360);
                 String wings = p.text("flies", null);
                 if (wings == null && pick.yes("swims")) {
                     // 先在水裡長好，再一隻一隻浮上來。水淺就潛淺一點
@@ -134,6 +172,7 @@ final class Perch extends Show {
                 }
             }
             hums.tick(center);
+            if (!glow.isEmpty() && age % 10 == 0) glow.get(rng.nextInt(glow.size())).show(center.clone().add(0, 0.4, 0), near(60), false);
             if (age % 4 == 0) {
                 double r = shy;
                 for (Player p : l) if (p.isSprinting()) r = shy * 1.6;
@@ -190,6 +229,13 @@ final class Perch extends Show {
     /** 轉頭、跳一下、啄一口。 */
     private void fidget(One o) {
         Location to = o.home.clone();
+        if (ring) {
+            // 很安靜，只稍微動一下
+            to.setYaw(to.getYaw() + rng.nextFloat() * 16 - 8);
+            o.it.move(to, 16);
+            o.next += 40;
+            return;
+        }
         int k = rng.nextInt(3);
         to.setYaw(o.it.at.getYaw() + (k == 1 ? 0 : rng.nextFloat() * 120 - 60));
         if (k == 1) to.setPitch(rng.nextBoolean() ? 32 : 0);

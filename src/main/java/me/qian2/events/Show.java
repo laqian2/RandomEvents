@@ -212,6 +212,33 @@ abstract class Show {
         }
     }
 
+    record Beat(int at, String sound) {}
+
+    /** 「樂器 音量 幾 tick 一個音 : 音 音 . 音」，數字是半音，. 是休息，+ 是一起彈。 */
+    List<Beat> tune(String tune) {
+        List<Beat> l = new ArrayList<>();
+        String[] h = tune.split(":(?=[^:]*$)"), w = h[0].trim().split("\\s+");
+        int step = Integer.parseInt(w[2]), at = 0;
+        for (String n : h[1].trim().split("\\s+")) {
+            if (!n.equals(".")) for (String c : n.split("\\+")) l.add(new Beat(at, String.format(java.util.Locale.ROOT, "%s %s %.4f", w[0], w[1], Math.pow(2, (Integer.parseInt(c) - 12) / 12.0))));
+            at += step + (rng.nextInt(6) == 0 ? 1 : 0);
+        }
+        return l;
+    }
+
+    /** 邊走邊奏，奏完停一下再來。 */
+    final class Melody {
+        private final List<Beat> all = pick.text("tune", null) == null ? List.of() : tune(pick.text("tune", null));
+        private int next, start = 20;
+
+        void tick(Location at) {
+            while (next < all.size() && age - start >= all.get(next).at()) plugin.noise.play(at, all.get(next++).sound());
+            if (all.isEmpty() || next < all.size()) return;
+            next = 0;
+            start = age + (int) num("pause", 40);
+        }
+    }
+
     // ==================== 開場 ====================
 
     /** 找地方開場。沒有適合的地方就是 null。 */
@@ -220,6 +247,7 @@ abstract class Show {
             case "fly" -> Fly.find(plugin, p, who);
             case "meteor" -> new Meteors(plugin, p, who);
             case "walk" -> Walk.find(plugin, p, who);
+            case "drift" -> Drift.find(plugin, p, who);
             case "sound" -> Far.find(plugin, p, who);
             case "perch" -> Perch.find(plugin, p, who);
             case "flutter" -> Flutter.find(plugin, p, who);
@@ -231,5 +259,5 @@ abstract class Show {
         };
     }
 
-    static final List<String> TYPES = List.of("fly", "meteor", "walk", "sound", "perch", "flutter", "air", "arc", "still", "wind");
+    static final List<String> TYPES = List.of("fly", "meteor", "walk", "drift", "sound", "perch", "flutter", "air", "arc", "still", "wind");
 }

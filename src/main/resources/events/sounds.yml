@@ -63,6 +63,26 @@ music_box:
   tune: "minecraft:block.note_block.chime 2.2 6 : 12 16 19 16 21 19 16 . 14 17 21 17 19 16 12 . 12 . . 7 . . 12 . . . ."
   tell: ["{when}有音樂盒的聲音，越轉越慢，然後就停了。我把被子拉高。 | I heard a music box {when}. It got slower and slower and stopped. I pulled the blanket up."]
 
+temple_bell:
+  name: "晨昏的鐘聲 | The bell at dawn and dusk"
+  type: sound
+  size: sound
+  weight: 34
+  when: [dawn, dusk]
+  icon: bell
+  units: ["bell_ringer"]
+  room: 3
+  view: 1.4
+  distance: 32~46
+  shy: 0
+  repeat: 5~7
+  pause: 0
+  lasts: 60
+  speaker: "敲鐘的人 | Bell ringer"
+  say: ["早上一次，晚上一次。中間的事，你們自己處理。 | Once in the morning, once at night. What happens between is up to you.", "我敲了三十年，沒有一天遲到。鐘停過一次，那天大家都遲到。 | Thirty years and never late. The bell stopped once. Everybody was late that day.", "聽得到就好，不用過來。……不過來了也好。 | Hearing it is enough, no need to come. ...Still, I am glad you did."]
+  steps: ["0 minecraft:block.bell.use 3 0.5", "0 minecraft:block.bell.resonate 2.4 0.5", "3 minecraft:block.note_block.bell 2.2 0.5", "79 minecraft:block.wood.step 0.1 0.5"]
+  tell: ["{when}{dir}有鐘聲。我的羊駝每次聽到都會停下來，等它敲完。 | There was a bell {dir} {when}. My llama always stops until it has finished.", "敲鐘的人說，鐘聲傳得到的地方都算同一個村子。那我們是鄰居了。 | The ringer says everyone within hearing is one village. That makes us neighbours."]
+
 dogs:
   name: "遠處的狗叫 | Dogs in the distance"
   type: sound
@@ -152,80 +172,3 @@ sneeze:
   distance: 12~20
   steps: ["0 minecraft:entity.panda.pre_sneeze 2 0.7", "24 minecraft:entity.panda.sneeze 2.4 0.6"]
   tell: ["{when}草叢裡有人打噴嚏，我說「保重」，草叢說「謝謝」。 | Something sneezed in the bushes {when}. I said bless you. The bushes said thank you."]
-
-knock:
-  name: "地底有人敲門 | Knocking from below"
-  type: sound
-  size: sound
-  under: 3
-  absurd: true
-  weight: 10
-  shy: 0
-  distance: 8~14
-  repeat: 1
-  pause: 90
-  steps: ["0 minecraft:entity.zombie.attack_wooden_door 0.9 0.6", "10 minecraft:entity.zombie.attack_wooden_door 0.9 0.6", "20 minecraft:entity.zombie.attack_wooden_door 0.9 0.6"]
-  tell: ["{when}有人從地底下敲了三下。我敲回去，他就沒再敲了。 | Something knocked three times from underground {when}. I knocked back. It stopped."]
-
-# ---------- 山洞裡 In caves ----------
-
-cave_drip:
-  name: "滴水的回音 | Dripping echoes"
-  type: sound
-  size: sound
-  weight: 16
-  when: [cave]
-  shy: 0
-  distance: 8~16
-  repeat: 4~8
-  pause: 30~90
-  steps: ["0 minecraft:block.pointed_dripstone.drip_water 1.4 0.8~1.2", "7 minecraft:block.pointed_dripstone.drip_water 0.6 0.8~1.2", "13 minecraft:block.pointed_dripstone.drip_water 0.3 0.8~1.2"]
-
-cave_pebbles:
-  name: "滾下來的小石頭 | Falling pebbles"
-  type: sound
-  size: small
-  weight: 12
-  when: [cave]
-  shy: 0
-  distance: 9~16
-  steps: ["0 minecraft:block.gravel.hit 1.2 1.3", "4 minecraft:block.gravel.hit 1 1.5", "7 minecraft:block.stone.hit 0.9 1.7", "11 minecraft:block.stone.hit 0.6 1.9"]
-
-cave_miner:
-  name: "別人的十字鎬 | Somebody else's pickaxe"
-  type: sound
-  size: sound
-  in-wall: true
-  weight: 10
-  when: [cave]
-  shy: 4
-  distance: 18~28
-  repeat: 4~7
-  pause: 34~60
-  steps: ["0 minecraft:block.stone.hit 2 0.7", "5 minecraft:block.stone.hit 2 0.7", "10 minecraft:block.stone.hit 2 0.7", "15 minecraft:block.stone.hit 2 0.7", "20 minecraft:block.stone.break 2.2 0.8"]
-  tell: ["地底下還有別人在挖。{when}我聽到的，敲得比我專業。 | Somebody else is digging down there. I heard them {when}. Better at it than me."]
-
-cave_cart:
-  name: "開過去的礦車 | A passing minecart"
-  type: sound
-  size: sound
-  in-wall: true
-  weight: 8
-  when: [cave]
-  shy: 4
-  distance: 16~24
-  steps: ["0 minecraft:entity.minecart.riding 0.5 0.7", "20 minecraft:entity.minecart.riding 1.2 0.85", "40 minecraft:entity.minecart.riding 1.8 1", "60 minecraft:entity.minecart.riding 1 0.85", "80 minecraft:entity.minecart.riding 0.4 0.7"]
-  tell: ["{when}地底有礦車開過去，可是那邊早就沒有鐵軌了。 | A minecart went by underground {when}. There has been no track there for years."]
-
-cave_song:
-  name: "地底有人在哼歌 | Humming in the dark"
-  type: sound
-  size: small
-  in-wall: true
-  absurd: true
-  weight: 10
-  when: [cave]
-  shy: 4
-  distance: 16~22
-  tune: "minecraft:block.note_block.didgeridoo 1.8 9 : 12 12 14 16 . 14 12 . 9 . 12 . . ."
-  tell: ["{when}礦坑裡有人在哼歌，還滿好聽的，就是不知道是誰。 | Somebody was humming in the mine {when}. Rather good. No idea who."]

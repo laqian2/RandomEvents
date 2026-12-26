@@ -37,7 +37,7 @@ The quickest way to learn is to copy: every built-in event is written this way.
 | Option | Meaning | If left out |
 | --- | --- | --- |
 | `name` | The name, "Chinese \| English". Writing just one is fine | The id |
-| `type` | `fly` `walk` `perch` `flutter` `still` `sound` `air` `wind` `meteor` `arc` | Required |
+| `type` | `fly` `walk` `drift` `perch` `flutter` `still` `sound` `air` `wind` `meteor` `arc` | Required |
 | `size` | Which schedule it follows: `big` `road` `small` `sound` `weather`. `later` only happens after another event | `small` |
 | `weight` | How common it is within its size | 10 |
 | `absurd` | `true` for the absurd ones, see the chance in `config.yml` | No |
@@ -64,6 +64,7 @@ Any number can be a range like `3~7`, rolled each time. 20 ticks are one second.
 | Weather | `clear` `rain` `thunder` `before-rain` `after-rain` | Only while dry |
 | Place | `cold` `hot` `cave` | Anywhere above ground |
 | World | `nether` `end` | Overworld only |
+| Moon | `full-moon`. `big` and `road` ones are sure to happen once on that night | Any day |
 
 `tell`, `see` and `missed` can use `{when}`, `{dir}` for the direction and `{who}` for who saw it.
 
@@ -77,6 +78,7 @@ Defaults are in brackets.
 | --- | --- |
 | `units` | What flies past |
 | `form`, `gap` | Formation: `v`, `line`, `loose` (loose); blocks between them (2.5) |
+| `ring`, `turn`, `tilt` | With `form: ring`: radius in blocks (8), degrees a second (8), slant in degrees (24). The first of `units` is the outer ring, the second an inner one turning the other way. It breaks up at the end |
 | `speed` | Blocks per second (4) |
 | `height`, `highest` | Blocks above ground (20); picks another way if this far above the player (62) |
 | `aside`, `width` | How far to the side it passes (16); how wide the group is, to clear hills (6) |
@@ -100,8 +102,22 @@ Defaults are in brackets.
 | `pass`, `keep` | How close they come to you; never closer than `keep` (7) |
 | `say`, `speaker` | What they say up close; who says it |
 | `trail`, `noise` | Particles and sounds along the way |
+| `tune`, `pause` | A tune played on the way, written as for `sound`; ticks between rounds (40) |
+| `climb` | `true` only takes ways that go uphill, so nothing happens without a slope |
 
-They only walk on natural ground and stay out of builds.
+They only walk on natural ground and stay out of builds. A line longer than 9 blocks forms up out of sight before it walks out.
+
+### drift  Floating along the water
+
+| Key | Meaning |
+| --- | --- |
+| `units`, `gap` | What floats by; blocks between them, roughly (2.4) |
+| `spread` | Blocks to either side (1.6). Anything too near the bank moves inwards |
+| `speed` | Blocks a second (0.9) |
+| `faces` | `true` points ahead, for boats. Otherwise it turns slowly |
+| `from`, `pass`, `keep`, `noise` | As for `walk` |
+
+It follows the bends of a river and fades at the end. Without water nearby it does not happen. With `nether` in `when` it floats on lava.
 
 ### perch: sits nearby, flees when you come close
 
@@ -114,7 +130,9 @@ They only walk on natural ground and stay out of builds.
 | `shy` | How close scares it (6), sooner if you sprint |
 | `distance`, `minutes` | Blocks away (18); minutes it stays (2.5) |
 | `swims` | `true` to float on water, coming up from below |
+| `ring` | Sit in a ring of this radius, all facing the middle (0 for no ring) |
 | `startled`, `noise` | Sound when scared; everyday sounds |
+| `particles` | What rises in the middle |
 
 ### flutter: flies about one small spot
 

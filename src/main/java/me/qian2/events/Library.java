@@ -70,7 +70,7 @@ final class Library {
             for (String u : p.list("units")) if (!models.containsKey(u.trim().split("\\s+")[0])) throw new IllegalArgumentException("units: " + u);
             for (String s : List.of("model", "flies")) if (p.text(s, null) != null && !models.containsKey(p.text(s, null))) throw new IllegalArgumentException(s + ": " + p.text(s, null));
             if (k.type.equals("meteor") && !models.containsKey(p.text("model", "meteor"))) throw new IllegalArgumentException("model");
-            if (List.of("fly", "walk", "perch", "flutter", "still", "wind").contains(k.type) && p.list("units").isEmpty()) throw new IllegalArgumentException("units");
+            if (List.of("fly", "walk", "drift", "perch", "flutter", "still", "wind").contains(k.type) && p.list("units").isEmpty()) throw new IllegalArgumentException("units");
             for (String s : List.of("noise", "finish", "bang")) for (String n : p.list(s)) Noise.check(n);
             for (String n : p.list("steps")) Noise.check(n.trim().split("\\s+", 2)[1]);
             if (p.text("startled", null) != null) Noise.check(p.text("startled", null));
@@ -83,5 +83,11 @@ final class Library {
             for (String n : p.list("particles")) Noise.Puff.of(n);
             for (String n : p.list("trail")) Noise.Puff.of(n);
         }
+    }
+
+    /** 有沒有哪一種是山洞裡才有的。內建的沒有，自己加了才會去管山洞。 */
+    boolean caves() {
+        for (Kind k : kinds.values()) if (k.cave()) return true;
+        return false;
     }
 }

@@ -34,6 +34,7 @@ final class Fly extends Show {
     private final List<Unit> units = new ArrayList<>();
     private final List<Noise.Puff> trail = new ArrayList<>();
     private final Hums hums;
+    private final double ring, turn, tilt;
     private final Location lead;
     private int skip;
 
@@ -99,6 +100,10 @@ final class Fly extends Show {
         hums = new Hums((int) num("noise-after", 60));
         double gap = num("gap", 2.5), scale = num("scale", 1);
         String form = p.text("form", "loose");
+        ring = form.equals("ring") ? num("ring", 8) : 0;
+        turn = Math.toRadians(num("turn", 8)) / 20 * (rng.nextBoolean() ? 1 : -1);
+        tilt = Math.toRadians(num("tilt", 24));
+        int around = 0;
         int n = 0;
         for (String s : p.list("units")) {
             String[] part = s.split(" at ");
@@ -108,6 +113,12 @@ final class Fly extends Show {
             if (part.length > 1) {
                 org.joml.Vector3f v = Model.vec(part[1]);
                 units.add(new Unit(w[0], v.x, v.y, v.z, k, false));
+                continue;
+            }
+            // 繞圈的：每一種自己均分一圈，後面寫的在裡面、反著轉
+            if (ring > 0) {
+                for (int i = 0; i < count; i++) units.add(new Unit(w[0], Math.PI * 2 * i / count, around, 0, k * rng.nextDouble(0.9, 1.1), false));
+                around++;
                 continue;
             }
             for (int i = 0; i < count; i++, n++) {
@@ -140,6 +151,7 @@ final class Fly extends Show {
     }
 
     private Location spot(double d, Unit u) {
+        if (ring > 0) return circle(d, u);
         double turn = Math.sin(Math.PI * d / (2 * half)), side = aside + u.x + bend * turn, along = d - half;
         double y = base + u.y + wave * Math.sin(2 * Math.PI * (d / waves)) + rise * d / speed / 20 - sink * turn;
         double lean = bend * Math.PI / (2 * half) * Math.cos(Math.PI * d / (2 * half));
@@ -147,6 +159,16 @@ final class Fly extends Show {
         l.setYaw(Ground.yaw(dx - dz * lean, dz + dx * lean));
         if (nose) l.setPitch((float) -Math.toDegrees(Math.atan(wave * 2 * Math.PI / waves * Math.cos(2 * Math.PI * d / waves) + rise / speed / 20)));
         if (spin != 0) l.setYaw(l.getYaw() + (float) (spin * d / speed / 20));
+        return l;
+    }
+
+    /** 在圈上的位置。最後那一段慢慢散開。x 是在圈上的角度，y 是第幾圈。 */
+    private Location circle(double d, Unit u) {
+        double t = d / speed, a = u.x + turn * t * (u.y > 0 ? -1.6 : 1), r = ring * (1 - 0.42 * u.y), end = Math.max(0, d / (2 * half) - 0.82) / 0.18, along = d - half;
+        r *= 1 + 1.6 * end * end;
+        double p = Math.cos(a) * r, q = Math.sin(a) * r, side = aside + p, front = along + q * Math.cos(tilt);
+        Location l = new Location(world, from.getX() + dx * front - dz * side, base + q * Math.sin(tilt) + wave * Math.sin(t / 60 + u.x * 3), from.getZ() + dz * front + dx * side);
+        l.setYaw((float) Math.toDegrees(a));
         return l;
     }
 

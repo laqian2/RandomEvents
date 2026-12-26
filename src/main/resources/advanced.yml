@@ -35,8 +35,8 @@ tour-seconds: 18
 # 天然的地面，* 代表任何字。人和東西只會走在、放在這些上面  Natural ground, * matches anything. Travellers and traces only use these
 ground: [grass_block, dirt, coarse_dirt, podzol, rooted_dirt, mycelium, moss_block, pale_moss_block, sand, red_sand, gravel, sandstone, red_sandstone, stone, andesite, diorite, granite, tuff, calcite, deepslate, snow_block, snow, powder_snow, ice, packed_ice, mud, clay, "*terracotta", muddy_mangrove_roots]
 
-# 人造的方塊。地底下周圍有這麼多個，就當作有人住的基地，不會有山洞的聲音。built-count 寫 0 就不檢查
-# Built blocks. Underground, this many around a player make it a home rather than a cave, so cave sounds stay away. 0 for never
+# 人造的方塊。地底下周圍有這麼多個，就當作有人住的基地，不會有 when 寫 cave 的事件。內建的沒有這種，自己加的才會用到。built-count 寫 0 就不檢查
+# Built blocks. Underground, this many around a player make it a home rather than a cave, so events with cave in when stay away. None of the built-in ones use it, only your own. 0 for never
 built-count: 45
 built: ["*_planks", "*_stairs", "*_slab", "*bricks", "*_wall", "*_door", "*_trapdoor", "*_wool", "*_carpet", "*_bed", "*concrete", "*glass", "*glass_pane", "*shelf", "*chest", "*barrel", "*shulker_box", "*furnace", smoker, crafting_table, hopper, dropper, dispenser, observer, piston, sticky_piston, redstone_block, redstone_lamp, redstone_wire, repeater, comparator, slime_block, honey_block, smooth_stone, "smooth_*stone", "smooth_quartz*", "polished_*", "cut_*", "chiseled_*", "stripped_*", "*lantern", iron_block, gold_block, diamond_block, emerald_block, copper_block, quartz_block, scaffolding, beacon, farmland]
 

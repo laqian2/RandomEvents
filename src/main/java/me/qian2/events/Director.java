@@ -86,7 +86,7 @@ final class Director {
     /** 這種事要圍著哪一點安排：慢慢走過來的要抓遠一點。 */
     Stand stand(Player p, String type, boolean asked) {
         Person x = people.get(p.getUniqueId());
-        return x == null ? Stand.of(p, 0, 0, 0, asked) : Stand.of(p, x.vx, x.vz, type.equals("walk") || type.equals("still") ? 8 : 6, asked);
+        return x == null ? Stand.of(p, 0, 0, 0, asked) : Stand.of(p, x.vx, x.vz, type.equals("walk") || type.equals("drift") || type.equals("still") ? 8 : 6, asked);
     }
 
     /** 沒在掛機。 */
@@ -129,7 +129,7 @@ final class Director {
                 if (x.at > t) continue;
                 d.dues.remove(x);
                 if (t - x.at > 2400) missed(w, x, all, x.at);
-                else if (!run(x.kind, out) && !(x.kind.today() && (x.tries < 4 || x.kind.festive() && x.tries < 30 && x.kind.at(Kind.time(w))) && d.dues.add(new Due(x.kind, t + 300, x.tries + 1)))) missed(w, x, all, x.at);
+                else if (!run(x.kind, out) && !(x.kind.today() && (x.tries < 4 || x.kind.sure(w) && x.tries < 30 && x.kind.at(Kind.time(w))) && d.dues.add(new Due(x.kind, t + 300, x.tries + 1)))) missed(w, x, all, x.at);
             }
         }
         d.last = t;
@@ -189,12 +189,17 @@ final class Director {
         d.dues.sort(Comparator.comparingLong(Due::at));
     }
 
-    /** 節日當天的事不抽籤，每晚一定排一次。 */
+    /** 節日當天和滿月的事不抽籤，每晚一定排一次。 */
     private void feast(World w, Day d, String size, long day, long from) {
         List<Kind> l = new ArrayList<>();
         for (Kind k : plugin.library.kinds.values()) if (k.size.equals(size) && k.festive() && plugin.weight(k) > 0 && k.belongs(w)) l.add(k);
-        if (l.isEmpty()) return;
-        Kind k = l.get(plugin.rng.nextInt(l.size()));
+        if (!l.isEmpty()) sure(d, l.get(plugin.rng.nextInt(l.size())), day, from);
+        l.clear();
+        for (Kind k : plugin.library.kinds.values()) if (k.size.equals(size) && k.needs("full-moon") && k.today() && k.moon(w) && plugin.weight(k) > 0 && k.belongs(w)) l.add(k);
+        if (!l.isEmpty()) sure(d, l.get(plugin.rng.nextInt(l.size())), day, from);
+    }
+
+    private void sure(Day d, Kind k, long day, long from) {
         // 先試剛入夜的時候，太晚的話大家都睡了
         for (int t = 0; t < 200; t++) {
             long at = t < 100 ? 12800 + plugin.rng.nextInt(2500) : plugin.rng.nextInt(24000);
@@ -228,8 +233,8 @@ final class Director {
         if (slow) return false;
         for (Player p : shuffled(out)) {
             if (k.fits(p.getLocation(), sky(p.getWorld())) && k.at(Kind.time(p.getWorld())) && plugin.begin(k.pick(null, plugin.rng), p, false) != null) return true;
-            // 節日的不拿別的來代替，等一下再試
-            if (k.festive()) continue;
+            // 節日和滿月的不拿別的來代替，等一下再試
+            if (k.sure(p.getWorld())) continue;
             for (int i = 0; i < 3; i++) {
                 Kind other = choose(p.getWorld(), k.size, p, Kind.time(p.getWorld()), sky(p.getWorld()));
                 if (other != null && plugin.begin(other.pick(null, plugin.rng), p, false) != null) return true;
@@ -260,7 +265,7 @@ final class Director {
         Location me = p.getLocation();
         Set<String> sky = sky(p.getWorld());
         // 地底的基地不是山洞，不會有別人在旁邊挖礦
-        boolean cave = Ground.deep(me) && !Ground.settled(me, plugin.advanced().getInt("built-count", 45)), ok = false;
+        boolean cave = plugin.library.caves() && Ground.deep(me) && !Ground.settled(me, plugin.advanced().getInt("built-count", 45)), ok = false;
         // 在屋裡，天色暗了或雨剛停，聽得到外面
         boolean in = size.equals("sound") && homely(me) && (sky.contains("after-rain") || !Kind.time(p.getWorld()).equals("day"));
         if (!slow && (cave || in || Ground.outside(me))) for (int i = 0; i < 4 && !ok; i++) {
@@ -287,7 +292,7 @@ final class Director {
             List<Kind> l = new ArrayList<>();
             double sum = 0;
             for (Kind k : plugin.library.kinds.values()) {
-                if ((in ? !k.indoors || time.equals("day") && !k.needs("after-rain") : !k.size.equals(size)) || k.absurd != absurd || plugin.weight(k) <= 0 || heard(k) || k.cave() != cave || !k.belongs(w) || !k.today() || !k.at(time) || recent.contains(k.id) || p != null && !k.fits(p.getLocation(), sky)) continue;
+                if ((in ? !k.indoors || time.equals("day") && !k.needs("after-rain") : !k.size.equals(size)) || k.absurd != absurd || plugin.weight(k) <= 0 || heard(k) || k.cave() != cave || !k.belongs(w) || !k.today() || !k.moon(w) || !k.at(time) || recent.contains(k.id) || p != null && !k.fits(p.getLocation(), sky)) continue;
                 l.add(k);
                 sum += plugin.weight(k);
             }

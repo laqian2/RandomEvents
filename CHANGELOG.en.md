@@ -2,6 +2,20 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.7.0
+
+- Lanterns on the water: a long line of lights drifting down rivers and along the sea
+- A gathering under the full moon: deer, foxes and hares sit in a ring and look up. Every eighth night in the game, and sure to happen
+- Lanterns up the hill: a line of people climbing with lights
+- A wedding procession with a sedan chair, a groom on horseback, red lanterns and pipes
+- The bell at dawn and dusk, with somebody really there to ring it
+- Boats of souls in the Nether and a ring over the void in the End
+- Water lanterns are sure to appear on the nights of the Ghost Festival
+- Removed the underground sounds: knocking, dripping echoes, pebbles, pickaxe, minecart and humming. They startled people who were mining. The game's own cave sounds are untouched
+- When a sound stops, whoever made it stays another minute, so you can still walk over and find them
+- Long lines form up out of sight before they walk out
+- New to write with: `type: drift`, `form: ring`, `ring`, `climb`, `full-moon`, and `tune` for anything that walks
+
 ## 1.6.0
 
 - Sky lanterns no longer wait for a festival. They come more often on ordinary nights, and now and then they fill the sky

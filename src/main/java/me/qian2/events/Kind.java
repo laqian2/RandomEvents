@@ -15,7 +15,7 @@ import java.util.Set;
 
 /** 設定檔裡的一種事件，和它的各種變化。變化裡寫到的項目會蓋過外面的。 */
 final class Kind {
-    static final Set<String> TIMES = Set.of("dawn", "day", "dusk", "night"), WEATHERS = Set.of("clear", "rain", "thunder", "after-rain", "before-rain"), PLACES = Set.of("cave", "cold", "hot", "water", "nether", "end");
+    static final Set<String> TIMES = Set.of("dawn", "day", "dusk", "night"), WEATHERS = Set.of("clear", "rain", "thunder", "after-rain", "before-rain"), PLACES = Set.of("cave", "cold", "hot", "water", "nether", "end", "full-moon");
 
     /** 挑好變化的一次。 */
     final class Pick {
@@ -138,6 +138,12 @@ final class Kind {
     /** 今天就是它的日子。 */
     boolean festive() { return !dates.isEmpty() && today(); }
 
+    /** 只在滿月那晚的，今晚是不是。月亮八天一輪，第一天是滿的。 */
+    boolean moon(World w) { return !when.contains("full-moon") || clock(w) / 24000 % 8 == 0; }
+
+    /** 今天一定要有的：現實的節日，或是滿月。 */
+    boolean sure(World w) { return festive() || when.contains("full-moon") && moon(w); }
+
     boolean needs(String token) { return when.contains(token); }
 
     /** 只在某些地方才有的。 */
@@ -145,7 +151,7 @@ final class Kind {
 
     /** 天氣和地方可以嗎。weather 是現在的天氣加上剛停、快下。 */
     boolean fits(Location at, Set<String> weather) {
-        if (!belongs(at.getWorld())) return false;
+        if (!belongs(at.getWorld()) || !moon(at.getWorld())) return false;
         if (when.stream().anyMatch(WEATHERS::contains) ? when.stream().noneMatch(weather::contains) : weather.contains("rain") && !cave()) return false;
         String b = at.getBlock().getBiome().getKey().getKey();
         if (!biomes.isEmpty() && !any(biomes, b) || any(notIn, b)) return false;

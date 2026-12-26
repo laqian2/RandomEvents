@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 98 種、124 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 111 種、138 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -76,10 +76,9 @@
 蝴蝶 | 白天 | 1 | `/event come butterflies`
 蜻蜓 | 白天、傍晚 | 1 | `/event come dragonflies`
 繞著燈飛的蛾 | 晚上 | 1 | `/event come moths`
-螢火蟲 | 晚上 | 1 | `/event come fireflies`
+螢火蟲 | 晚上 | 2 | `/event come fireflies`
 滾下來的小石頭 | 山洞 | 1 | `/event come cave_pebbles`
 地底有人在哼歌 ★ | 山洞 | 1 | `/event come cave_song`
-下雨前的風 | 快下雨 | 1 | `/event come gust`
 被風吹走的衣服 | 快下雨 | 1 | `/event come washing_away`
 彩虹 | 雨剛停、白天 | 1 | `/event come rainbow`
 樹還在滴水 | 雨剛停 | 1 | `/event come drip_after`
@@ -101,7 +100,7 @@
 山谷裡的笛聲 | 白天、清晨、傍晚 | 2 | `/event come flute`
 不知道哪來的音樂盒 | 晚上 | 1 | `/event come music_box`
 遠方的鐘 | 傍晚、清晨 | 1 | `/event come bells`
-伐木聲 ◈ | 白天 | 1 | `/event come woodcutting`
+劈柴聲 ◈ | 白天 | 1 | `/event come woodcutting`
 打鐵聲 | 白天、傍晚 | 1 | `/event come smithy`
 遠處的狗叫 | 晚上、傍晚 | 1 | `/event come dogs`
 公雞叫 | 清晨 | 1 | `/event come rooster`
@@ -114,6 +113,25 @@
 滴水的回音 | 山洞 | 1 | `/event come cave_drip`
 別人的十字鎬 | 山洞 | 1 | `/event come cave_miner`
 開過去的礦車 | 山洞 | 1 | `/event come cave_cart`
+
+## 天氣和氣氛
+
+事件 | 什麼時候 | 變化 | 指令
+--- | --- | --- | ---
+下雨前的風 | 快下雨 | 1 | `/event come gust`
+森林的大風 ◈ | 白天、傍晚、清晨、晚上 | 1 | `/event come wind_forest`
+草原的大風 ◈ | 白天、傍晚、清晨 | 1 | `/event come wind_plains`
+花瓣風 ◈ | 白天、傍晚、清晨、晚上 | 1 | `/event come wind_petals`
+海風 ◈ | 白天、傍晚、清晨、晚上 | 1 | `/event come wind_sea`
+沙塵暴 ◈ | 白天、傍晚、清晨、晚上、下雨 | 1 | `/event come sandstorm`
+風雪 | 雪地 | 1 | `/event come snowstorm`
+極光 | 晚上、雪地 | 1 | `/event come aurora`
+夜光海 ◈ | 晚上 | 1 | `/event come glowing_sea`
+森林裡的光塵 ◈ | 白天、清晨 | 1 | `/event come sun_motes`
+鑽石塵 | 雪地、清晨、白天 | 1 | `/event come diamond_dust`
+林間的霧 ◈ | 清晨、傍晚、晚上 | 1 | `/event come forest_fog`
+太陽雨 ◈ | 白天 | 1 | `/event come sunshower`
+遠方的悶雷 | 傍晚、晚上 | 1 | `/event come far_thunder`
 
 ## 接著發生的
 

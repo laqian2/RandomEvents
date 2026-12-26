@@ -2,6 +2,14 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.1.0
+
+- Walk towards a sound and you now find who makes it: a pianist, a flute player, a bell ringer, a blacksmith, a woodcutter, people round a fire, dogs, a rooster, a woodpecker, wolves, frogs. They stay until you leave
+- Somebody is cooking under the chimney smoke, and somebody is setting off the fireworks
+- 13 kinds of weather and moods: strong wind in woods, on plains, with petals and by the sea, sandstorms, blowing snow, aurora, glowing sea, drifting light, diamond dust, fog between the trees, sunshowers and far thunder. The real weather never changes
+- Fireflies come more often and stay longer, and now and then there is a night full of them
+- New setting `weather-minutes`
+
 ## 1.0.2
 
 - `/event help` now ends with a GitHub line. Click it to open this page

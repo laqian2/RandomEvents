@@ -1,4 +1,7 @@
-# 遠處傳來的聲音，走近就停  Sounds from far away that stop when you come close
+# 遠處傳來的聲音。units 是聲音那裡真的有什麼，走過去看得到
+# Sounds from far away. units is what is really there when you walk up
+# shy 是多近會停下來，0 就是不怕人。沒有 units 的，走近就停
+# shy is how close makes them stop, 0 for never. Without units the sound simply stops
 # tune：「樂器 音量 幾 tick 一個音 : 音符」，數字是半音（12 是原本的音高），. 是休息，+ 是一起彈
 # tune: "sound volume ticks-per-note : notes". Numbers are semitones (12 is normal pitch), . is a rest, + plays together
 
@@ -6,10 +9,14 @@ piano:
   name: "遠方的琴聲 | A distant piano"
   type: sound
   size: sound
+  units: ["pianist face 70"]
+  view: 1.3
+  speaker: "彈琴的人 | Pianist"
+  say: ["……你都聽到了？ | ...You heard all that?", "別看我，看月亮。 | Do not look at me. Look at the moon."]
   weight: 14
   when: [night, dusk]
   mistakes: true
-  shy: 14
+  shy: 6
   repeat: 2
   pause: 60~100
   distance: 28~40
@@ -21,16 +28,19 @@ piano:
       weight: 3
       tune: "minecraft:block.note_block.harp 3 5 : 0 2 4 5 7 9 11 12 11 9 7 5 4 2 0 . . . 0 2 4 5 7 9 11 12 . 13 ."
       tell: ["{when}有人在練音階，最後一個音每次都錯。整晚。 | Somebody practised scales {when}. The last note was wrong every time. All night."]
-  tell: ["{when}又聽到琴聲了。走過去就停，走遠又開始。他很怕生。 | I heard the piano again {when}. It stops when you go near and starts when you leave. Shy, I think.", "彈琴的那個人{when}彈錯了一個音，停很久，從頭來。我替他緊張。 | The pianist hit a wrong note {when}, stopped a long while, and began again. I was nervous for him."]
+  tell: ["{when}又聽到琴聲了。有個人把鋼琴搬到{dir}的野外。你站旁邊他就不彈了，很怕生。 | I heard the piano again {when}. Somebody took a piano out {dir}. Stand next to them and they stop. Very shy.", "彈琴的那個人{when}彈錯了一個音，停很久，從頭來。我替他緊張。 | The pianist hit a wrong note {when}, stopped a long while, and began again. I was nervous for him."]
   see: ["噓……你聽。 | Shh... listen."]
 
 flute:
   name: "山谷裡的笛聲 | A flute across the valley"
   type: sound
   size: sound
+  units: ["flutist"]
+  speaker: "吹笛子的人 | Flute player"
+  say: ["這首還沒有名字。你想一個？ | This one has no name yet. Any ideas?", "羊都很捧場。 | The sheep are a good audience."]
   weight: 10
   when: [day, dawn, dusk]
-  shy: 14
+  shy: 0
   repeat: 2
   pause: 80~140
   distance: 34~46
@@ -43,9 +53,11 @@ music_box:
   name: "不知道哪來的音樂盒 | A music box somewhere"
   type: sound
   size: sound
+  units: ["music_box"]
+  view: 0.9
   weight: 5
   when: [night]
-  shy: 12
+  shy: 0
   distance: 22~32
   tune: "minecraft:block.note_block.chime 2.2 6 : 12 16 19 16 21 19 16 . 14 17 21 17 19 16 12 . 12 . . 7 . . 12 . . . ."
   tell: ["{when}有音樂盒的聲音，越轉越慢，然後就停了。我把被子拉高。 | I heard a music box {when}. It got slower and slower and stopped. I pulled the blanket up."]
@@ -54,37 +66,48 @@ bells:
   name: "遠方的鐘 | A distant bell"
   type: sound
   size: sound
+  units: ["ringer"]
+  view: 1.4
+  speaker: "敲鐘的人 | Bell ringer"
+  say: ["時間到了。什麼時間？我只管敲。 | It is time. For what? I only ring it.", "村子搬走了，鐘沒人要，我就留下來敲。 | The village moved. Nobody wanted the bell, so I stayed."]
   weight: 13
   when: [dusk, dawn]
-  shy: 8
+  shy: 0
   distance: 40~54
   repeat: 3~6
   pause: 46
   steps: ["0 minecraft:block.bell.use 4.5 0.7"]
-  tell: ["{when}{dir}的鐘敲了。那邊沒有村莊，我去看過。 | The bell rang {dir} {when}. There is no village there. I have looked."]
+  tell: ["{when}{dir}的鐘敲了。那邊沒有村莊，只有一個鐘和一個敲鐘的人。 | The bell rang {dir} {when}. There is no village there. Only a bell and somebody ringing it."]
 
 woodcutting:
-  name: "伐木聲 | Somebody felling a tree"
+  name: "劈柴聲 | Chopping wood"
   type: sound
   size: sound
+  units: ["chopper face 25"]
+  speaker: "劈柴的人 | Woodcutter"
+  say: ["站遠一點，木屑會飛。 | Stand back. Chips fly.", "這塊很硬，跟它耗上了。 | Stubborn one, this. I am not giving up."]
   weight: 14
   when: [day]
   biomes: ["*forest*", "*taiga*", "*grove*", "*jungle*"]
-  shy: 14
+  shy: 0
   distance: 32~44
   repeat: 9~14
   pause: 18~26
   steps: ["0 minecraft:block.wood.hit 3.6 0.6~0.75"]
-  finish: ["minecraft:block.wood.break 4 0.5", "minecraft:block.azalea_leaves.break 4 0.5", "minecraft:block.bamboo_wood.fall 4 0.5"]
-  tell: ["{when}那棵樹倒了，喊「小心」的人喊得有點晚。 | The tree came down {when}. Whoever shouted a warning shouted it late."]
+  finish: ["minecraft:block.wood.break 3.6 0.7"]
+  tell: ["{when}{dir}有人在劈柴，劈了一整天，柴堆還是一樣高。 | Somebody chopped wood {dir} {when}. All day long, and the pile never grew."]
 
 smithy:
   name: "打鐵聲 | Hammering"
   type: sound
   size: sound
+  units: ["smith face 20"]
+  room: 2
+  speaker: "打鐵的人 | Blacksmith"
+  say: ["在打什麼？一根很直的釘子。第四十根了。 | What am I making? One perfectly straight nail. This is the fortieth.", "火不要靠太近。 | Not too close to the fire."]
   weight: 9
   when: [day, dusk]
-  shy: 12
+  shy: 0
   distance: 36~48
   repeat: 4~7
   pause: 50~90
@@ -95,9 +118,10 @@ dogs:
   name: "遠處的狗叫 | Dogs in the distance"
   type: sound
   size: sound
+  units: ["dog 1 1 at -0.8 0 0 face 20", "dog 1 0.8 at 0.9 0 0.6 face -40"]
   weight: 12
   when: [night, dusk]
-  shy: 10
+  shy: 5
   distance: 36~48
   repeat: 2~3
   pause: 60~120
@@ -107,9 +131,10 @@ rooster:
   name: "公雞叫 | A rooster"
   type: sound
   size: sound
+  units: ["rooster"]
   weight: 16
   when: [dawn]
-  shy: 10
+  shy: 4
   distance: 34~46
   repeat: 2~3
   pause: 90~150
@@ -119,24 +144,31 @@ campfire_laughs:
   name: "營火邊的笑聲 | Laughter by a fire"
   type: sound
   size: sound
+  units: ["fire_pot", "sit_laugh at 1.9 0 0 face 90", "sit_drink at -1.9 0 0.2 face -90", "sit_warm at 0 0 -2 face 0"]
+  room: 3
+  view: 1.4
+  speaker: "營火邊的人 | By the fire"
+  say: ["坐坐坐！剛好講到一半！……我講到哪？ | Sit, sit! I was halfway through a good one! ...Where was I?", "湯還要一下下。已經一下下很久了。 | Soup in a moment. It has been a moment for a while."]
   weight: 9
   when: [night]
-  shy: 16
+  shy: 0
   distance: 30~42
   repeat: 3~5
   pause: 60~140
   steps: ["0 minecraft:entity.villager.ambient 2.6 0.8~1.2", "24 minecraft:entity.villager.trade 2.6 0.9~1.3", "40 minecraft:entity.villager.celebrate 2.8 0.9~1.2", "46 minecraft:entity.villager.celebrate 2.6 1.1~1.4"]
-  finish: ["minecraft:block.fire.extinguish 1.6 1"]
-  tell: ["{when}{dir}有人在營火邊笑得很大聲。我走過去，只剩一個還溫的鍋子。 | People were laughing by a fire {dir} {when}. When I got there, there was only a warm pot.", "{when}營火邊那群人在笑的，是我講過的笑話。我認得。 | The people by that fire were laughing at one of my jokes {when}. I know my own work."]
+  tell: ["{when}{dir}有人在營火邊笑得很大聲。我過去坐了一下，沒人記得在笑什麼，還是很好笑。 | People were laughing by a fire {dir} {when}. I sat down with them. Nobody remembered the joke. Still funny.", "{when}營火邊那群人在笑的，是我講過的笑話。我認得。 | The people by that fire were laughing at one of my jokes {when}. I know my own work."]
 
 woodpecker:
   name: "啄木鳥 | A woodpecker"
   type: sound
   size: sound
+  units: ["woodpecker"]
+  room: 1
+  view: 1
   weight: 14
   when: [day, dawn]
   biomes: ["*forest*", "*taiga*", "*grove*", "*garden*"]
-  shy: 9
+  shy: 4
   distance: 18~28
   repeat: 3~5
   pause: 60~140
@@ -146,6 +178,9 @@ crickets:
   name: "蟋蟀 | Crickets"
   type: sound
   size: sound
+  units: ["cricket 1~3"]
+  room: 1
+  view: 0.4
   weight: 12
   when: [night, dusk]
   biomes: ["*plains*", "*meadow*", "*savanna*", "*forest*", "river"]
@@ -159,10 +194,12 @@ wolves:
   name: "狼嚎 | Howling"
   type: sound
   size: sound
+  units: ["wolf_howl"]
+  view: 1.5
   weight: 8
   when: [night]
   biomes: ["*taiga*", "*snowy*", "*grove*", "*forest*", "*peaks*", "*slopes*"]
-  shy: 8
+  shy: 7
   distance: 44~56
   repeat: 2
   pause: 120~200
@@ -172,9 +209,13 @@ sneeze:
   name: "有人打噴嚏 | Somebody sneezed"
   type: sound
   size: sound
+  units: ["bush_person"]
+  room: 1
+  speaker: "草叢 | The bush"
+  say: ["謝謝。……我是說，沙沙沙。 | Thank you. ...I mean, rustle rustle."]
   absurd: true
   weight: 10
-  shy: 4
+  shy: 0
   distance: 12~20
   steps: ["0 minecraft:entity.panda.pre_sneeze 2 0.7", "24 minecraft:entity.panda.sneeze 2.4 0.6"]
   tell: ["{when}草叢裡有人打噴嚏，我說「保重」，草叢說「謝謝」。 | Something sneezed in the bushes {when}. I said bless you. The bushes said thank you."]
@@ -183,6 +224,7 @@ knock:
   name: "地底有人敲門 | Knocking from below"
   type: sound
   size: sound
+  under: 3
   absurd: true
   weight: 10
   shy: 0
@@ -220,9 +262,10 @@ cave_miner:
   name: "別人的十字鎬 | Somebody else's pickaxe"
   type: sound
   size: sound
+  in-wall: true
   weight: 10
   when: [cave]
-  shy: 0
+  shy: 4
   distance: 18~28
   repeat: 4~7
   pause: 34~60
@@ -233,9 +276,10 @@ cave_cart:
   name: "開過去的礦車 | A passing minecart"
   type: sound
   size: sound
+  in-wall: true
   weight: 8
   when: [cave]
-  shy: 0
+  shy: 4
   distance: 16~24
   steps: ["0 minecraft:entity.minecart.riding 0.5 0.7", "20 minecraft:entity.minecart.riding 1.2 0.85", "40 minecraft:entity.minecart.riding 1.8 1", "60 minecraft:entity.minecart.riding 1 0.85", "80 minecraft:entity.minecart.riding 0.4 0.7"]
   tell: ["{when}地底有礦車開過去，可是那邊早就沒有鐵軌了。 | A minecart went by underground {when}. There has been no track there for years."]
@@ -244,10 +288,11 @@ cave_song:
   name: "地底有人在哼歌 | Humming in the dark"
   type: sound
   size: small
+  in-wall: true
   absurd: true
   weight: 10
   when: [cave]
-  shy: 0
+  shy: 4
   distance: 16~22
   tune: "minecraft:block.note_block.didgeridoo 1.8 9 : 12 12 14 16 . 14 12 . 9 . 12 . . ."
   tell: ["{when}礦坑裡有人在哼歌，還滿好聽的，就是不知道是誰。 | Somebody was humming in the mine {when}. Rather good. No idea who."]

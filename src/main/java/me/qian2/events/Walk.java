@@ -29,7 +29,6 @@ final class Walk extends Show {
     private final Hums hums;
     private final List<Noise.Puff> trail = new ArrayList<>();
     private double gone;
-    private boolean said;
     private int more, leaving = -1;
 
     static Walk find(EventsPlugin plugin, Kind.Pick p, Stand who) {
@@ -143,7 +142,7 @@ final class Walk extends Show {
         }
         List<Player> l = near(150);
         hums.tick(center);
-        if (!said && age % 20 == 0) speak(l);
+        if (age % 20 == 0) greet(l, 8);
         double end = path.size() - 1 + all.get(all.size() - 1).back;
         if (gone < path.size() - 2) return !l.isEmpty() && age < 20 * 60 * 6;
         // 走到底了還有人在看，就再往前走一段
@@ -160,17 +159,5 @@ final class Walk extends Show {
         for (One o : all) o.it.shrink(18);
         leaving = 22;
         return true;
-    }
-
-    /** 靠近了會打聲招呼，一趟一次，然後繼續走他的。 */
-    private void speak(List<Player> l) {
-        List<String> lines = pick.list("say");
-        if (lines.isEmpty()) return;
-        for (Player p : l) if (EventsPlugin.shown(p) && p.getLocation().distanceSquared(center) < 64) {
-            said = true;
-            String who = Text.pick(pick.text("speaker", "")), s = Text.pick(lines.get(rng.nextInt(lines.size())));
-            for (Player o : l) if (o.getLocation().distanceSquared(center) < 16 * 16) o.sendMessage("§7" + (who.isEmpty() ? s : who + Text.colon() + s));
-            return;
-        }
     }
 }

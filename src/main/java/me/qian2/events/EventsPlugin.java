@@ -39,7 +39,7 @@ import java.util.logging.Level;
 /** 世界日常。只用展示實體、粒子和聲音，不碰方塊、生物、天氣和時間。 */
 public final class EventsPlugin extends JavaPlugin implements Listener {
     /** 裝好後自己會生出來的事件檔。使用者刪掉的不會再長回來。 */
-    private static final String[] BUILT_IN = {"sky", "road", "small", "sounds", "weather", "traces", "days"};
+    private static final String[] BUILT_IN = {"sky", "road", "small", "sounds", "weather", "moods", "traces", "days"};
 
     final Random rng = new Random();
     final List<Show> shows = new ArrayList<>();
@@ -160,6 +160,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         if (!forced) {
             if (shows.size() >= advanced.getInt("most-at-once", 6) || parts() > advanced.getInt("most-pieces", 160)) return null;
             for (Show s : shows) {
+                if (k.size.equals("weather") && s.pick.kind().size.equals("weather") && s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 200) return null;
                 if (k.size.equals("big") && s.pick.kind().size.equals("big")) return null;
                 if (s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 110 && (s.pick.kind().id.equals(k.id) || s.pick.kind().type.equals("sound") && k.type.equals("sound"))) return null;
             }
@@ -282,7 +283,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             case "sound" -> Text.send(s, memory.mute(p.getUniqueId()) ? "sound-off" : "sound-on");
             case "list" -> {
                 Text.send(s, "list", library.kinds.size(), total());
-                for (String size : List.of("big", "road", "small", "sound", "later")) {
+                for (String size : List.of("big", "road", "small", "sound", "weather", "later")) {
                     List<String> l = new ArrayList<>();
                     for (Kind k : library.kinds.values()) if (k.size.equals(size)) l.add((k.absurd ? "§d" : "§f") + Text.pick(k.name) + "§8 " + k.id);
                     if (!l.isEmpty()) s.sendMessage("§e" + Text.say("size-" + size) + "§7" + Text.colon() + String.join("§7" + Text.comma(), l));
@@ -389,7 +390,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         } else if (admin && a[0].equalsIgnoreCase("come")) {
             if (a.length == 2) out.addAll(library.kinds.keySet());
             else if (a.length == 3 && library.kinds.containsKey(a[1].toLowerCase(Locale.ROOT))) out.addAll(library.kinds.get(a[1].toLowerCase(Locale.ROOT)).variants());
-        } else if (admin && a[0].equalsIgnoreCase("tour") && a.length == 2) out.addAll(List.of("big", "road", "small", "sound", "later"));
+        } else if (admin && a[0].equalsIgnoreCase("tour") && a.length == 2) out.addAll(List.of("big", "road", "small", "sound", "weather", "later"));
         String typed = a[a.length - 1].toLowerCase(Locale.ROOT);
         return out.stream().filter(x -> x.startsWith(typed)).sorted().toList();
     }

@@ -10,7 +10,11 @@ new_year:
   when: [night, dusk]
   dates: ["12-31~01-01", "2027-02-05~2027-02-07", "2028-01-25~2028-01-27"]
   shape: burst
-  distance: 52~66
+  distance: 46~60
+  units: ["rocket_stand", "cheerer at -1.6 0 0.8 face 0", "cheerer at 1.7 0 1.2 face -20"]
+  view: 1.4
+  speaker: "放煙火的人 | Setting off fireworks"
+  say: ["新年快樂！退後一點！ | Happy New Year! Stand back!"]
   gap: 14~70
   minutes: 4
   particles: ["firework 70 0.1 0.1 0.1 0.28", "end_rod 50 0.1 0.1 0.1 0.24", "dust:#d9a441:3 60 3.4 3.4 3.4 0", "dust:#a85a48:3 60 3.4 3.4 3.4 0", "dust:#8fae9f:3 60 3.4 3.4 3.4 0"]
@@ -68,6 +72,10 @@ winter_smoke:
   shape: column
   particles: ["campfire_signal_smoke 0 0 0.08 0 1"]
   distance: 40~56
+  units: ["fire_pot", "sit_warm at 1.9 0 0 face 90", "sit_laugh at -1.9 0 0 face -90"]
+  view: 1.4
+  speaker: "煮湯圓的人 | The cook"
+  say: ["吃了就多一歲喔。 | Eat one and you are a year older."]
   beat: 8
   minutes: 4
   tell: ["{when}每一家都在煮東西。沒有人請我進去，但是聞得到。 | Every house was cooking {when}. Nobody asked me in, but I could smell it."]

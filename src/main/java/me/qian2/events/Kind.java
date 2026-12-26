@@ -61,7 +61,7 @@ final class Kind {
         name = c.getString("name", id);
         type = c.getString("type", "");
         size = c.getString("size", "small");
-        if (!Set.of("big", "road", "small", "sound", "later").contains(size)) throw new IllegalArgumentException("size: " + size);
+        if (!Set.of("big", "road", "small", "sound", "weather", "later").contains(size)) throw new IllegalArgumentException("size: " + size);
         absurd = c.getBoolean("absurd");
         weight = c.getDouble("weight", 10);
         when = c.getStringList("when");

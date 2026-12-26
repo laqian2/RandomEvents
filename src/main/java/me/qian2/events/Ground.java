@@ -43,6 +43,17 @@ final class Ground {
         return true;
     }
 
+    /** 放得下一小群人的天然地面，樹底下也可以，高低差最多一格。 */
+    static boolean flat(World w, double x, double z, int radius) {
+        int y = top(w, x, z, false);
+        if (y == NONE) return false;
+        for (int i = -radius; i <= radius; i++) for (int j = -radius; j <= radius; j++) {
+            int h = top(w, x + i, z + j, false);
+            if (h == NONE || Math.abs(h - y) > 1 || !wild(w, x + i, h, z + j) || !w.getBlockAt((int) Math.floor(x + i), h + 2, (int) Math.floor(z + j)).isPassable()) return false;
+        }
+        return true;
+    }
+
     /** 從眼睛看不看得到那一點。只用地形高度估，不做真的光線追蹤，所以很便宜。 */
     static boolean sees(Location eye, double x, double y, double z) {
         World w = eye.getWorld();

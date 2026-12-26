@@ -232,7 +232,7 @@ fireflies:
   name: "螢火蟲 | Fireflies"
   type: air
   size: small
-  weight: 18
+  weight: 28
   when: [night]
   not-in: ["*snowy*", "*frozen*", "desert", "*badlands*", "ice_spikes"]
   particles: ["firefly 1 0.3 0.3 0.3 0"]
@@ -242,6 +242,9 @@ fireflies:
   radius: 18
   low: 0.3
   high: 2.6
-  minutes: 3~5
+  minutes: 4~7
   noise: ["minecraft:block.firefly_bush.idle 0.8 1 80~160"]
+  variants:
+    some: {weight: 10}
+    many: {weight: 3, count: 8, radius: 22, high: 5, tell: ["{when}螢火蟲多到分不清楚哪些是星星。我坐了一整晚。 | There were so many fireflies {when} that I could not tell them from the stars. I sat out all night."]}
   tell: ["{when}螢火蟲多到不用點燈，我省了一根火把。 | There were so many fireflies {when} that I saved a torch."]

@@ -1,0 +1,247 @@
+# 天氣和氣氛。不會真的改天氣，只在玩家身邊做出感覺
+# Weather and moods. The real weather never changes, these only happen around players
+# type: wind 是一陣一陣的風，units 是被吹著跑的東西  type: wind blows in gusts, and units are what it carries
+
+wind_forest:
+  name: "森林的大風 | Strong wind in the woods"
+  type: wind
+  size: weather
+  weight: 16
+  when: [day, dusk, dawn, night]
+  biomes: ["*forest*", "*taiga*", "*jungle*", "*swamp*", "*garden*"]
+  not-in: ["*cherry*", "*flower*", "*snowy*"]
+  units: ["leaf 18~22 1.3~1.9"]
+  particles: ["cloud"]
+  count: 1
+  speed: 8
+  minutes: 2~4
+  view: 0.8
+  noise: ["minecraft:entity.breeze.whirl 0.35 0.5~0.7 60~110", "minecraft:item.elytra.flying 0.25 0.5~0.6 190~230", "minecraft:block.azalea_leaves.step 0.7 0.6~0.9 30~60"]
+  tell: ["{when}風大到樹都在講話。內容我不方便透露。 | The wind was so strong {when} that the trees were talking. I am not free to say what about.", "{when}的風把落葉全吹到{dir}去了。那邊的人今天要掃很久。 | The wind {when} took every leaf {dir}. Somebody there has a lot of sweeping to do."]
+  see: ["抓好帽子。 | Hold on to your hat."]
+
+wind_plains:
+  name: "草原的大風 | Strong wind on the plains"
+  type: wind
+  size: weather
+  weight: 16
+  when: [day, dusk, dawn]
+  biomes: ["*plains*", "*meadow*", "*savanna*", "*hills*"]
+  not-in: ["*snowy*"]
+  units: ["fluff 11~14 1.2~1.6"]
+  particles: ["cloud"]
+  count: 1
+  speed: 6.5
+  high: 5
+  minutes: 2~4
+  view: 0.7
+  noise: ["minecraft:entity.breeze.whirl 0.3 0.6~0.8 60~110", "minecraft:item.elytra.flying 0.22 0.6~0.7 190~230", "minecraft:block.grass.step 0.6 0.6~0.9 30~60"]
+  then: ["washing_away 0 25"]
+  tell: ["{when}風把蒲公英全吹散了，我一口氣許了四百個願。 | The wind scattered every dandelion {when}. That was four hundred wishes at once.", "{when}我逆著風走了半天，回頭一看，營地還在旁邊。 | I walked into the wind for hours {when}. Then I looked back and the camp was right there."]
+  see: ["這風是從海上來的。……我隨便講的。 | That is a sea wind. ...I made that up."]
+
+wind_petals:
+  name: "花瓣風 | A storm of petals"
+  type: wind
+  size: weather
+  weight: 20
+  when: [day, dusk, dawn, night]
+  biomes: ["*cherry*", "*flower*"]
+  units: ["petal 20~24 1.3~1.8"]
+  particles: ["cherry_leaves", "cloud"]
+  count: 2
+  speed: 6
+  high: 7
+  minutes: 2~4
+  view: 0.8
+  noise: ["minecraft:entity.breeze.whirl 0.25 0.7~0.9 70~120", "minecraft:item.elytra.flying 0.2 0.7 190~230"]
+  tell: ["{when}花瓣多到我以為下雪了。湯裡撈出七片。 | So many petals {when} that I took it for snow. I fished seven out of my soup."]
+  see: ["先不要掃，再看一下。 | Do not sweep yet. Look a little longer."]
+
+wind_sea:
+  name: "海風 | A wind off the sea"
+  type: wind
+  size: weather
+  weight: 16
+  when: [day, dusk, dawn, night]
+  biomes: ["*beach*", "*ocean*", "*shore*"]
+  not-in: ["*snowy*", "*frozen*"]
+  units: ["leaf 5 1.3"]
+  particles: ["cloud", "splash", "white_smoke"]
+  count: 3
+  speed: 8
+  high: 4
+  minutes: 2~4
+  view: 0.8
+  noise: ["minecraft:entity.breeze.whirl 0.3 0.5~0.6 60~110", "minecraft:item.elytra.flying 0.25 0.5 190~230", "minecraft:entity.generic.splash 0.25 0.5~0.7 50~110"]
+  tell: ["{when}海風把我的地圖吹走了。反正那張是錯的。 | The sea wind took my map {when}. It was wrong anyway."]
+
+sandstorm:
+  name: "沙塵暴 | A sandstorm"
+  type: wind
+  size: weather
+  weight: 22
+  when: [day, dusk, dawn, night, clear, rain]
+  biomes: ["desert", "*badlands*"]
+  units: ["tumbleweed 2~3"]
+  particles: ["dust:#d9c690:2.2", "dust:#c4ad74:1.6", "block:sand", "cloud"]
+  count: 9
+  speed: 7
+  high: 5
+  minutes: 2~4
+  view: 1
+  noise: ["minecraft:entity.breeze.whirl 0.45 0.5 50~90", "minecraft:item.elytra.flying 0.32 0.5 190~230", "minecraft:block.sand.step 0.7 0.5~0.7 20~50"]
+  tell: ["{when}沙塵暴過後，我的靴子裡有一整個沙灘。 | After the sandstorm {when} I had a whole beach in my boots.", "風滾草{when}又超過我們了。牠們從來不迷路。 | The tumbleweeds overtook us again {when}. They never get lost."]
+  see: ["閉嘴！……我是說，嘴巴閉起來，有沙。 | Shut your mouth! ...I mean it kindly. Sand."]
+
+snowstorm:
+  name: "風雪 | Blowing snow"
+  type: wind
+  size: weather
+  weight: 18
+  when: [cold]
+  particles: ["snowflake", "snowflake", "white_ash 1", "cloud"]
+  units: ["fluff 5 0.7"]
+  count: 9
+  speed: 8
+  high: 6
+  minutes: 2~4
+  view: 0.7
+  noise: ["minecraft:entity.breeze.whirl 0.4 0.5 60~100", "minecraft:item.elytra.flying 0.3 0.5 190~230", "minecraft:entity.wolf.whine 0.12 0.5 200~400"]
+  tell: ["{when}風雪大到我跟一棵樹聊了十分鐘才發現。 | The snow blew so hard {when} that I spoke to a tree for ten minutes before noticing."]
+  see: ["靠近一點走，不要走散。 | Stay close. Do not get lost."]
+
+aurora:
+  name: "極光 | The aurora"
+  type: fly
+  size: weather
+  weight: 22
+  when: [night, cold]
+  notice: 300
+  units: ["aurora 1 1.4"]
+  reach: 16
+  speed: 0.16
+  pace: 40
+  height: 26~34
+  highest: 75
+  aside: 44~58
+  width: 8
+  bend: 3
+  wave: 1
+  wave-length: 30
+  view: 2.4
+  noise-after: 80
+  noise: ["minecraft:block.amethyst_block.chime 2.4 0.5~0.7 160~320"]
+  tell: ["{when}天上有光在飄，綠綠的。我們沒有人講話，連羊駝也沒有。 | Green light drifted across the sky {when}. Nobody spoke. Not even the llamas.", "聽說極光是狐狸尾巴掃到雪。{when}那隻一定很大。 | They say the aurora is a fox sweeping snow with its tail. A big one, {when}."]
+  see: ["把火弄小一點，看上面。 | Turn the fire down. Look up."]
+
+glowing_sea:
+  name: "夜光海 | A glowing sea"
+  type: air
+  size: weather
+  weight: 22
+  when: [night]
+  biomes: ["*beach*", "*ocean*", "*shore*", "river", "*swamp*"]
+  not-in: ["*frozen*", "*snowy*"]
+  particles: ["glow 1 0.4 0.02 0.4 0", "glow 1 0.2 0.02 0.2 0", "end_rod 1 0.3 0 0.3 0.002"]
+  over: water
+  beat: 4
+  count: 5
+  radius: 24
+  low: 0
+  high: 0.25
+  minutes: 3~5
+  noise: ["minecraft:block.bubble_column.upwards_ambient 0.3 0.6 120~240"]
+  tell: ["{when}海面一直在發亮，我丟了一顆石頭，整片都醒了。 | The sea glowed {when}. I threw a stone and the whole of it woke up."]
+  see: ["不要下去，會吵到它們。 | Do not wade in. You will wake them."]
+
+sun_motes:
+  name: "森林裡的光塵 | Light drifting in the woods"
+  type: air
+  size: weather
+  weight: 20
+  when: [day, dawn]
+  biomes: ["*forest*", "*taiga*", "*jungle*", "*grove*", "*garden*", "*cherry*"]
+  not-in: ["*snowy*"]
+  particles: ["end_rod 1 0.3 0.3 0.3 0.004", "white_ash 2 0.6 0.6 0.6 0", "firefly 1 0.3 0.3 0.3 0"]
+  over: air
+  beat: 8
+  count: 2
+  radius: 13
+  low: 0.4
+  high: 5
+  minutes: 3~5
+  noise: ["minecraft:block.amethyst_block.chime 0.25 1.2~1.8 160~340"]
+  tell: ["{when}森林裡的光一粒一粒的，我伸手抓，抓到一隻蚊子。 | The light in the woods came in grains {when}. I reached for one and caught a mosquito."]
+
+diamond_dust:
+  name: "鑽石塵 | Diamond dust"
+  type: air
+  size: weather
+  weight: 18
+  when: [cold, dawn, day]
+  particles: ["end_rod 1 0.2 0.2 0.2 0.002", "snowflake 1 0.3 0.3 0.3 0.004", "wax_off 1 0.3 0.3 0.3 0"]
+  over: air
+  beat: 8
+  count: 3
+  radius: 13
+  low: 0.5
+  high: 5
+  minutes: 3~5
+  noise: ["minecraft:block.amethyst_block.chime 0.3 1.5~2 120~280"]
+  tell: ["{when}空氣在閃，一粒一粒的。可惜裝不進袋子，我試過了。 | The air itself glittered {when}. It will not go into a bag. I tried."]
+
+forest_fog:
+  name: "林間的霧 | Fog between the trees"
+  type: air
+  size: weather
+  weight: 18
+  when: [dawn, dusk, night]
+  biomes: ["*forest*", "*taiga*", "*swamp*", "*jungle*", "*garden*", "*grove*"]
+  not-in: ["*snowy*"]
+  particles: ["cloud 1 1.6 0.1 1.6 0.004", "white_smoke 2 1.4 0.1 1.4 0.003"]
+  over: ground
+  beat: 6
+  count: 6
+  radius: 20
+  low: 0
+  high: 0.8
+  minutes: 3~5
+  noise: ["minecraft:block.pointed_dripstone.drip_water 0.25 0.7~1 90~200"]
+  tell: ["{when}霧大到我撞到一個人，道歉完才發現是商人自己的影子。 | The fog was so thick {when} that I bumped into someone and apologised. It was my own shadow."]
+
+sunshower:
+  name: "太陽雨 | A sunshower"
+  type: air
+  size: weather
+  weight: 12
+  when: [day]
+  biomes: ["*plains*", "*forest*", "*meadow*", "*jungle*", "*beach*", "*grove*", "*cherry*"]
+  not-in: ["*snowy*"]
+  particles: ["falling_water 2 1.2 0.4 1.2 0"]
+  over: air
+  beat: 2
+  count: 5
+  radius: 11
+  low: 5
+  high: 9
+  minutes: 1~2
+  noise: ["minecraft:weather.rain 0.12 1.4 14~22"]
+  then: ["rainbow 0 50"]
+  tell: ["{when}太陽這麼大還下雨。我奶奶說是狐狸在娶親。 | It rained in full sun {when}. My grandmother says a fox is getting married."]
+  see: ["衣服要收嗎？……要收嗎？ | Do we bring the washing in? ...Do we?"]
+
+far_thunder:
+  name: "遠方的悶雷 | Thunder far away"
+  type: air
+  size: weather
+  weight: 10
+  when: [dusk, night]
+  not-in: ["*snowy*", "desert", "*badlands*"]
+  particles: ["white_ash 1 0.6 0.6 0.6 0"]
+  over: air
+  beat: 20
+  count: 1
+  minutes: 1.5~2.5
+  noise: ["minecraft:entity.lightning_bolt.thunder 0.18 0.5~0.6 240~460"]
+  tell: ["{when}遠遠地一直打雷，雨始終沒來。膝蓋白痛了。 | Thunder rolled far off {when} and the rain never came. My knee ached for nothing."]

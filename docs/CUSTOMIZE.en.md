@@ -22,10 +22,12 @@ my_dogs:
 
 Type `/event come my_dogs` to see it.
 
+To show who makes a sound, write `units` as `model count size at x y z face degrees`.
+
 | Key | Meaning |
 | --- | --- |
 | `type` | The sort of event, see below |
-| `size` | Which rate it follows: `big` `road` `small` `sound`. `later` only happens after another event |
+| `size` | Which rate it follows: `big` `road` `small` `sound` `weather`. `later` only happens after another event |
 | `weight` | Share within its size |
 | `when` | `dawn` `day` `dusk` `night`, `clear` `rain` `thunder` `before-rain` `after-rain`, `cave` `cold` `hot`. Without weather it needs a dry sky |
 | `biomes`, `not-in` | Only here, never here. `*` matches anything |
@@ -47,8 +49,9 @@ Any number can be a range such as `3~7`.
 | `perch` | Sits nearby and flees | `spots` (blocks) `shy` `flee` (fly, run, dive) `flies` |
 | `flutter` | Flits about one spot | `spots` `roam` `pace` |
 | `still` | Lies on the ground | `distance` `minutes` `vanish` (gone when this close) |
-| `sound` | A distant sound | `steps` or `tune` `repeat` `pause` `distance` `shy` |
+| `sound` | A distant sound | `steps` or `tune` `repeat` `pause` `distance` `shy`, `units` (what is there) |
 | `air` | Particles only | `shape` (around, column, whirl, burst) `particles` `over` |
+| `wind` | Wind in gusts | `units` (what it carries) `particles` `speed` `count` |
 | `meteor`, `arc` | Shooting stars, rainbows | `gap` `huge`, `bands` `span` |
 
 ## Your own models

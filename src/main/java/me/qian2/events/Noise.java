@@ -31,6 +31,12 @@ final class Noise {
             p.playSound(at, sound, SoundCategory.AMBIENT, loud, (float) Math.max(0.5, Math.min(2, pitch)));
     }
 
+    /** 只給一個人聽。 */
+    void only(Player p, Location at, String sound, double volume, double pitch) {
+        float loud = (float) (volume * plugin.advanced().getDouble("sound.volume", 1));
+        if (loud > 0 && !plugin.muted(p)) p.playSound(at, sound, SoundCategory.AMBIENT, loud, (float) Math.max(0.5, Math.min(2, pitch)));
+    }
+
     static void check(String s) {
         String[] p = s.trim().split("\\s+");
         NamespacedKey k = NamespacedKey.fromString(p[0].toLowerCase(Locale.ROOT));

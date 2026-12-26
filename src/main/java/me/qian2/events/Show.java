@@ -42,6 +42,38 @@ abstract class Show {
 
     abstract boolean step();
 
+    private boolean said;
+
+    /** 有人靠近就說一句，一次就好，然後繼續忙自己的。 */
+    void greet(List<Player> l, double r) {
+        List<String> lines = pick.list("say");
+        if (said || lines.isEmpty()) return;
+        for (Player p : l) if (EventsPlugin.shown(p) && p.getWorld() == world && p.getLocation().distanceSquared(center) < r * r) {
+            said = true;
+            String who = Text.pick(pick.text("speaker", "")), s = Text.pick(lines.get(rng.nextInt(lines.size())));
+            for (Player o : l) if (o.getLocation().distanceSquared(center) < 16 * 16) o.sendMessage("§7" + (who.isEmpty() ? s : who + Text.colon() + s));
+            return;
+        }
+    }
+
+    /** 把 units 擺在 at 周圍，面向 face。「模型 數量 大小 at 左右 上下 前後 face 角度」，每個都會踩在自己腳下的地面。 */
+    void scene(Location at, float face) {
+        double r = Math.toRadians(face);
+        for (String s : pick.list("units")) {
+            String[] turn = s.split(" face "), part = turn[0].split(" at "), w = part[0].trim().split("\\s+");
+            org.joml.Vector3f v = part.length > 1 ? Model.vec(part[1]) : new org.joml.Vector3f();
+            int n = w.length > 1 ? (int) Math.round(Kind.range(w[1], rng)) : 1;
+            for (int i = 0; i < n; i++) {
+                double x = v.x + (n > 1 ? rng.nextDouble(-1.4, 1.4) : 0), z = v.z + (n > 1 ? rng.nextDouble(-1.4, 1.4) : 0);
+                Location l = at.clone().add(Math.cos(r) * x - Math.sin(r) * z, 0, Math.sin(r) * x + Math.cos(r) * z);
+                int y = Ground.top(world, l.getX(), l.getZ(), false);
+                l.setY((y == Ground.NONE || Math.abs(y + 1 - at.getY()) > 1.1 ? at.getY() : y + 1) + v.y);
+                l.setYaw(face + (turn.length > 1 ? Float.parseFloat(turn[1].trim()) : n > 1 ? rng.nextFloat() * 360 : 0));
+                put(w[0], l, num("scale", 1) * (w.length > 2 ? Kind.range(w[2], rng) : 1), true);
+            }
+        }
+    }
+
     /** 事後別人說「往哪邊」時指的地方。 */
     Location trace() { return center.clone(); }
 
@@ -128,11 +160,12 @@ abstract class Show {
             case "perch" -> Perch.find(plugin, p, who);
             case "flutter" -> Flutter.find(plugin, p, who);
             case "air" -> Air.find(plugin, p, who);
+            case "wind" -> Wind.find(plugin, p, who.player());
             case "arc" -> Arc.find(plugin, p, who);
             case "still" -> Still.find(plugin, p, who);
             default -> throw new IllegalArgumentException("type: " + p.kind().type);
         };
     }
 
-    static final List<String> TYPES = List.of("fly", "meteor", "walk", "sound", "perch", "flutter", "air", "arc", "still");
+    static final List<String> TYPES = List.of("fly", "meteor", "walk", "sound", "perch", "flutter", "air", "arc", "still", "wind");
 }

@@ -34,7 +34,7 @@ final class Director {
 
     private static final class Person {
         Location at;
-        long moved, small, sound, seen;
+        long moved, small, sound, weather, seen;
         double vx, vz;
     }
 
@@ -66,6 +66,7 @@ final class Director {
                 n.moved = now;
                 n.small = now + 20_000;
                 n.sound = now + 60_000;
+                n.weather = now + 90_000;
                 return n;
             });
             Location at = p.getLocation();
@@ -143,6 +144,7 @@ final class Director {
             if (!awake(p, now)) continue;
             if (now >= x.small) little(p, "small", all, now);
             else if (now >= x.sound) little(p, "sound", all, now);
+            else if (now >= x.weather) little(p, "weather", all, now);
         }
     }
 
@@ -226,7 +228,7 @@ final class Director {
     }
 
     private void little(Player p, String size, List<Player> all, long now) {
-        double minutes = Math.max(0.2, often(size.equals("small") ? "small-minutes" : "sound-minutes", 3));
+        double minutes = Math.max(0.2, often(size + "-minutes", size.equals("weather") ? 8 : 3));
         long wait = (long) (minutes * 60_000 * plugin.rng.nextDouble(0.5, 1.5));
         Location me = p.getLocation();
         boolean cave = Ground.deep(me), ok = false;
@@ -238,7 +240,8 @@ final class Director {
         for (Player o : all) if (Show.flat(o.getLocation(), me) < 60) {
             Person x = people.get(o.getUniqueId());
             if (x == null) continue;
-            if (size.equals("small")) x.small = now + wait;
+            if (size.equals("weather")) x.weather = now + wait;
+            else if (size.equals("small")) x.small = now + wait;
             else x.sound = now + wait;
         }
     }

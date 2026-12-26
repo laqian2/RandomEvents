@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-98 events, 124 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+111 events, 138 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -76,10 +76,9 @@ Little frogs ◈ | rain | 1 | `/event come tiny_frogs`
 Butterflies | day | 1 | `/event come butterflies`
 Dragonflies | day, dusk | 1 | `/event come dragonflies`
 Moths around a light | night | 1 | `/event come moths`
-Fireflies | night | 1 | `/event come fireflies`
+Fireflies | night | 2 | `/event come fireflies`
 Falling pebbles | caves | 1 | `/event come cave_pebbles`
 Humming in the dark ★ | caves | 1 | `/event come cave_song`
-The wind before rain | before rain | 1 | `/event come gust`
 Washing on the wind | before rain | 1 | `/event come washing_away`
 A rainbow | after rain, day | 1 | `/event come rainbow`
 Trees still dripping | after rain | 1 | `/event come drip_after`
@@ -101,7 +100,7 @@ A distant piano | night, dusk | 4 | `/event come piano`
 A flute across the valley | day, dawn, dusk | 2 | `/event come flute`
 A music box somewhere | night | 1 | `/event come music_box`
 A distant bell | dusk, dawn | 1 | `/event come bells`
-Somebody felling a tree ◈ | day | 1 | `/event come woodcutting`
+Chopping wood ◈ | day | 1 | `/event come woodcutting`
 Hammering | day, dusk | 1 | `/event come smithy`
 Dogs in the distance | night, dusk | 1 | `/event come dogs`
 A rooster | dawn | 1 | `/event come rooster`
@@ -114,6 +113,25 @@ Knocking from below ★ | any time | 1 | `/event come knock`
 Dripping echoes | caves | 1 | `/event come cave_drip`
 Somebody else's pickaxe | caves | 1 | `/event come cave_miner`
 A passing minecart | caves | 1 | `/event come cave_cart`
+
+## Weather and moods
+
+Event | When | Variants | Command
+--- | --- | --- | ---
+The wind before rain | before rain | 1 | `/event come gust`
+Strong wind in the woods ◈ | day, dusk, dawn, night | 1 | `/event come wind_forest`
+Strong wind on the plains ◈ | day, dusk, dawn | 1 | `/event come wind_plains`
+A storm of petals ◈ | day, dusk, dawn, night | 1 | `/event come wind_petals`
+A wind off the sea ◈ | day, dusk, dawn, night | 1 | `/event come wind_sea`
+A sandstorm ◈ | day, dusk, dawn, night, rain | 1 | `/event come sandstorm`
+Blowing snow | cold places | 1 | `/event come snowstorm`
+The aurora | night, cold places | 1 | `/event come aurora`
+A glowing sea ◈ | night | 1 | `/event come glowing_sea`
+Light drifting in the woods ◈ | day, dawn | 1 | `/event come sun_motes`
+Diamond dust | cold places, dawn, day | 1 | `/event come diamond_dust`
+Fog between the trees ◈ | dawn, dusk, night | 1 | `/event come forest_fog`
+A sunshower ◈ | day | 1 | `/event come sunshower`
+Thunder far away | dusk, night | 1 | `/event come far_thunder`
 
 ## What comes after
 

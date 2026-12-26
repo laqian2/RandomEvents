@@ -22,10 +22,12 @@ my_dogs:
 
 打 `/event come my_dogs` 馬上看。
 
+聲音要擺出人，就在 `units` 寫 `模型 數量 大小 at 左右 上下 前後 face 角度`。
+
 | 寫法 | 意思 |
 | --- | --- |
 | `type` | 種類，看下面 |
-| `size` | 多久一次照哪一類算：`big` `road` `small` `sound`，`later` 是只會接在別的事件後面 |
+| `size` | 多久一次照哪一類算：`big` `road` `small` `sound` `weather`，`later` 是只會接在別的事件後面 |
 | `weight` | 同類裡的比重 |
 | `when` | `dawn` `day` `dusk` `night`、`clear` `rain` `thunder` `before-rain` `after-rain`、`cave` `cold` `hot`。沒寫天氣就是不下雨才有 |
 | `biomes`、`not-in` | 只在、不在哪些生態域，`*` 代表任何字 |
@@ -47,8 +49,9 @@ my_dogs:
 | `perch` | 停在附近，走近就跑 | `spots`（停在哪些方塊）`shy` `flee`（fly、run、dive）`flies` |
 | `flutter` | 在一小塊地方飛 | `spots` `roam` `pace` |
 | `still` | 放在地上 | `distance` `minutes` `vanish`（多近會消失） |
-| `sound` | 遠處的聲音 | `steps` 或 `tune` `repeat` `pause` `distance` `shy` |
+| `sound` | 遠處的聲音 | `steps` 或 `tune` `repeat` `pause` `distance` `shy`、`units`（聲音那裡有什麼） |
 | `air` | 只有粒子 | `shape`（around、column、whirl、burst）`particles` `over` |
+| `wind` | 一陣一陣的大風 | `units`（被吹著跑的）`particles` `speed` `count` |
 | `meteor`、`arc` | 流星、彩虹 | `gap` `huge`、`bands` `span` |
 
 ## 做自己的模型

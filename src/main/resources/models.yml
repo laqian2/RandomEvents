@@ -1549,3 +1549,508 @@ reindeer:  # 馴鹿 Reindeer
     - "brown_terracotta; at 0 1.95 1.1; size 0.3 0.3 0.6; on neck"
     - "stripped_oak_wood; at -0.22 2.4 0.9; size 0.06 0.7 0.06; turn 0 0 24; on neck"
     - "stripped_oak_wood; at 0.22 2.4 0.9; size 0.06 0.7 0.06; turn 0 0 -24; on neck"
+
+pianist:  # 彈琴的人 Playing a piano
+  beat: 6
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.5 0", axis: "x", swing: 2, rest: 9, every: 40}
+    neck: {in: body, pivot: "0 1.24 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.14 0", axis: "x", swing: 9, rest: -68, every: 14}
+    armL: {in: body, pivot: "0.34 1.14 0", axis: "x", swing: 9, rest: -68, every: 14, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at -0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$pants; at 0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at 0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$cloth; at 0 0.86 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.45 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.39 0.27; size 0.1 0.18 0.1; on neck"
+    - "$cape; at 0 1.67 -0.03; size 0.46 0.12 0.48; on neck"
+    - "$cape; at 0 1.49 -0.17; size 0.46 0.4 0.12; on neck"
+    - "$cloth; at -0.34 0.96 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.7 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 0.96 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.7 0; size 0.15 0.12 0.16; on armL"
+    - "spruce_planks; at 0 0.42 0; size 0.8 0.1 0.5"
+    - "stripped_spruce_wood; at -0.32 0.18 -0.18; size 0.07 0.4 0.07"
+    - "stripped_spruce_wood; at -0.32 0.18 0.18; size 0.07 0.4 0.07"
+    - "stripped_spruce_wood; at 0.32 0.18 -0.18; size 0.07 0.4 0.07"
+    - "stripped_spruce_wood; at 0.32 0.18 0.18; size 0.07 0.4 0.07"
+    - "dark_oak_planks; at 0 0.9 1.12; size 1.9 0.16 0.7"
+    - "dark_oak_planks; at 0 0.95 1.42; size 1.9 1.5 0.34"
+    - "white_concrete; at 0 0.99 0.92; size 1.6 0.05 0.28"
+    - "black_concrete; at -0.7 1.03 1; size 0.08 0.04 0.15"
+    - "black_concrete; at -0.5 1.03 1; size 0.08 0.04 0.15"
+    - "black_concrete; at -0.1 1.03 1; size 0.08 0.04 0.15"
+    - "black_concrete; at 0.1 1.03 1; size 0.08 0.04 0.15"
+    - "black_concrete; at 0.3 1.03 1; size 0.08 0.04 0.15"
+    - "black_concrete; at 0.7 1.03 1; size 0.08 0.04 0.15"
+    - "dark_oak_planks; at -0.86 0.42 0.9; size 0.12 0.84 0.12"
+    - "dark_oak_planks; at 0.86 0.42 0.9; size 0.12 0.84 0.12"
+    - "white_terracotta; at 0 1.42 1.23; size 0.5 0.36 0.03; turn -10 0 0"
+    - "lantern; at 0.7 1.95 1.42; size 0.6 0.6 0.6; glow"
+
+flutist:  # 吹笛子的人 Playing a flute
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.5 0", axis: "x", swing: 2, rest: 3, every: 48}
+    neck: {in: body, pivot: "0 1.24 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.14 0", axis: "x", swing: 3, rest: -112, every: 24}
+    armL: {in: body, pivot: "0.34 1.14 0", axis: "x", swing: 3, rest: -104, every: 24, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at -0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$pants; at 0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at 0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$cloth; at 0 0.86 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.45 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.39 0.27; size 0.1 0.18 0.1; on neck"
+    - "hay_block; at 0 1.69 0.02; size 0.92 0.07 0.92; on neck"
+    - "hay_block; at 0 1.79 0.02; size 0.46 0.18 0.46; on neck"
+    - "$cloth; at -0.34 0.96 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.7 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 0.96 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.7 0; size 0.15 0.12 0.16; on armL"
+    - "stripped_oak_wood; at 0.24 1.4 0.36; size 0.9 0.06 0.06; turn 0 12 0; on body"
+    - "andesite; at 0 0.22 -0.05; size 0.95 0.44 0.8; turn 0 14 0"
+    - "mossy_cobblestone; at 0.45 0.14 -0.2; size 0.5 0.3 0.5; turn 0 40 0"
+
+music_box:  # 音樂盒 Music box
+  beat: 20
+  joints:
+    spin: {pivot: "0 0.8 0", axis: "y", swing: 170, every: 160}
+  parts:
+    - "stripped_spruce_log; at 0 0.28 0; size 0.7 0.56 0.7; turn 0 18 0"
+    - "dark_oak_planks; at 0 0.68 0; size 0.46 0.24 0.36"
+    - "gold_block; at 0 0.69 0.18; size 0.1 0.08 0.02"
+    - "dark_oak_planks; at 0 0.94 -0.2; size 0.46 0.34 0.04; turn -14 0 0"
+    - "white_wool; at 0 0.87 0; size 0.1 0.14 0.1; on spin"
+    - "white_terracotta; at 0 0.99 0; size 0.08 0.08 0.08; on spin"
+    - "pink_terracotta; at 0.09 0.92 0; size 0.14 0.03 0.03; on spin"
+    - "pink_terracotta; at 0 0.83 0; size 0.2 0.04 0.2; on spin"
+
+ringer:  # 敲鐘的人 Ringing a bell
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, every: 92}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 20, rest: -150, every: 46}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 20, rest: -135, every: 46}
+    bell: {pivot: "0 2.85 0.75", axis: "x", swing: 20, every: 46}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "$cape; at 0 1.77 -0.04; size 0.5 0.46 0.46; on neck"
+    - "$cape; at 0 1.08 -0.12; size 0.62 0.8 0.26; on body"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+    - "stripped_spruce_log; at -0.95 1.5 0.75; size 0.2 3 0.2"
+    - "stripped_spruce_log; at 0.95 1.5 0.75; size 0.2 3 0.2"
+    - "stripped_spruce_log; at 0 2.95 0.75; size 2.4 0.2 0.2"
+    - "spruce_planks; at 0 3.25 0.41; size 2.7 0.1 0.86; turn -32 0 0"
+    - "spruce_planks; at 0 3.25 1.09; size 2.7 0.1 0.86; turn 32 0 0"
+    - "gold_block; at 0 2.45 0.75; size 0.46 0.5 0.46; on bell"
+    - "gold_block; at 0 2.2 0.75; size 0.64 0.12 0.64; on bell"
+    - "stripped_oak_wood; at 0 2.05 0.75; size 0.1 0.2 0.1; on bell"
+    - "white_wool; at 0 1.75 0.6; size 0.04 0.7 0.04; turn 10 0 0; on bell"
+
+chopper:  # 劈柴的人 Chopping wood
+  beat: 6
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, rest: 12, every: 44}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 58, rest: -95, every: 22}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 58, rest: -95, every: 22}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "red_terracotta; at 0 1.95 0.02; size 0.46 0.14 0.46; on neck"
+    - "red_terracotta; at 0 1.91 0.3; size 0.34 0.05 0.2; on neck"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+    - "stripped_oak_wood; at 0 0.62 0.1; size 0.06 0.06 0.9; on armL"
+    - "iron_block; at 0 0.56 0.56; size 0.07 0.34 0.2; on armL"
+    - "oak_log; at 0 0.3 1.15; size 0.7 0.6 0.7"
+    - "oak_log; at 0.05 0.82 1.15; size 0.26 0.44 0.26"
+    - "oak_log[axis=x]; at 1.4 0.14 0.6; size 0.9 0.25 0.25"
+    - "oak_log[axis=x]; at 1.4 0.14 0.87; size 0.9 0.25 0.25"
+    - "oak_log[axis=x]; at 1.4 0.14 1.14; size 0.9 0.25 0.25"
+    - "oak_log[axis=x]; at 1.4 0.4 0.73; size 0.9 0.25 0.25"
+    - "oak_log[axis=x]; at 1.4 0.4 1; size 0.9 0.25 0.25"
+    - "oak_log[axis=x]; at 1.4 0.66 0.6; size 0.9 0.25 0.25"
+    - "stripped_oak_wood; at -0.6 0.07 1; size 0.5 0.12 0.16; turn 0 30 0"
+    - "stripped_oak_wood; at -0.8 0.07 1.4; size 0.5 0.12 0.16; turn 0 80 0"
+    - "stripped_oak_wood; at 0.5 0.07 1.7; size 0.5 0.12 0.16; turn 0 -20 0"
+
+smith:  # 打鐵的人 Blacksmith
+  beat: 6
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, rest: 8, every: 40}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 44, rest: -80, every: 12}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 3, rest: -52, every: 12}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "$cape; at 0 1.91 -0.03; size 0.46 0.12 0.48; on neck"
+    - "$cape; at 0 1.73 -0.17; size 0.46 0.4 0.12; on neck"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+    - "brown_terracotta; at 0 0.86 0.17; size 0.44 0.9 0.05; on body"
+    - "stripped_oak_wood; at -0.34 0.92 0.14; size 0.06 0.06 0.5; on armR"
+    - "iron_block; at -0.34 0.92 0.42; size 0.16 0.28 0.16; on armR"
+    - "anvil[facing=east]; at 0 0.5 0.95; size 1 1 1"
+    - "magma_block; at -0.05 1.04 0.95; size 0.5 0.07 0.12; glow"
+    - "blast_furnace[lit=true,facing=south]; at 1.4 0.5 0.3; size 1 1 1; glow"
+    - "cauldron; at -1.3 0.4 0.7; size 0.8 0.8 0.8"
+    - "light_blue_terracotta; at -1.3 0.66 0.7; size 0.6 0.04 0.6"
+
+sit_laugh:  # 坐著大笑的人 Sitting and laughing
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.5 0", axis: "x", swing: 2, rest: 4, every: 52}
+    neck: {in: body, pivot: "0 1.24 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.14 0", axis: "x", swing: 6, rest: -40, every: 26}
+    armL: {in: body, pivot: "0.34 1.14 0", axis: "x", swing: 26, rest: -120, every: 26, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at -0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$pants; at 0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at 0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$cloth; at 0 0.86 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.45 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.39 0.27; size 0.1 0.18 0.1; on neck"
+    - "$cape; at 0 1.67 -0.03; size 0.46 0.12 0.48; on neck"
+    - "$cape; at 0 1.49 -0.17; size 0.46 0.4 0.12; on neck"
+    - "$cloth; at -0.34 0.96 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.7 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 0.96 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.7 0; size 0.15 0.12 0.16; on armL"
+    - "stripped_spruce_log[axis=x]; at 0 0.2 -0.05; size 1.1 0.42 0.46"
+
+sit_drink:  # 坐著喝東西的人 Sitting with a cup
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.5 0", axis: "x", swing: 2, rest: 4, every: 52}
+    neck: {in: body, pivot: "0 1.24 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.14 0", axis: "x", swing: 22, rest: -88, every: 26}
+    armL: {in: body, pivot: "0.34 1.14 0", axis: "x", swing: 3, rest: -30, every: 26, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at -0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$pants; at 0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at 0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$cloth; at 0 0.86 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.45 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.39 0.27; size 0.1 0.18 0.1; on neck"
+    - "hay_block; at 0 1.69 0.02; size 0.92 0.07 0.92; on neck"
+    - "hay_block; at 0 1.79 0.02; size 0.46 0.18 0.46; on neck"
+    - "$cloth; at -0.34 0.96 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.7 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 0.96 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.7 0; size 0.15 0.12 0.16; on armL"
+    - "stripped_spruce_log[axis=x]; at 0 0.2 -0.05; size 1.1 0.42 0.46"
+    - "flower_pot; at -0.34 0.62 0.12; size 0.34 0.34 0.34; on armR"
+
+sit_warm:  # 坐著烤火的人 Warming hands
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.5 0", axis: "x", swing: 2, rest: 4, every: 52}
+    neck: {in: body, pivot: "0 1.24 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.14 0", axis: "x", swing: 4, rest: -70, every: 26}
+    armL: {in: body, pivot: "0.34 1.14 0", axis: "x", swing: 4, rest: -70, every: 26, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at -0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$pants; at 0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at 0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$cloth; at 0 0.86 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.45 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.39 0.27; size 0.1 0.18 0.1; on neck"
+    - "$cape; at 0 1.53 -0.04; size 0.5 0.46 0.46; on neck"
+    - "$cape; at 0 0.84 -0.12; size 0.62 0.8 0.26; on body"
+    - "$cloth; at -0.34 0.96 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.7 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 0.96 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.7 0; size 0.15 0.12 0.16; on armL"
+    - "stripped_spruce_log[axis=x]; at 0 0.2 -0.05; size 1.1 0.42 0.46"
+
+fire_pot:  # 煮著東西的營火 Fire with a pot
+  beat: 10
+  parts:
+    - "campfire[lit=true]; at 0 0.5 0; size 1 1 1; glow"
+    - "stripped_oak_wood; at 0.124 0.85 0.401; size 0.06 1.8 0.06; turn -24.839 0 7.684"
+    - "stripped_oak_wood; at 0.284 0.85 -0.31; size 0.06 1.8 0.06; turn 19.172 0 17.562"
+    - "stripped_oak_wood; at -0.411 0.85 -0.089; size 0.06 1.8 0.06; turn 5.481 0 -25.416"
+    - "cauldron; at 0 1 0; size 0.5 0.44 0.5"
+
+rooster:  # 公雞 Rooster
+  beat: 10
+  joints:
+    neck: {pivot: "0 1.4 0.12", axis: "x", swing: 14, rest: -10, every: 60}
+  parts:
+    - "hay_block; at 0 0.5 0; size 1 1 1; turn 0 20 0"
+    - "brown_terracotta; at 0 1.34 0; size 0.34 0.34 0.5"
+    - "orange_terracotta; at 0 1.6 0.22; size 0.2 0.4 0.2; on neck"
+    - "red_terracotta; at 0 1.86 0.22; size 0.05 0.14 0.22; on neck"
+    - "red_terracotta; at 0 1.58 0.34; size 0.08 0.12 0.05; on neck"
+    - "yellow_terracotta; at 0 1.7 0.36; size 0.08 0.07 0.12; on neck"
+    - "green_terracotta; at 0 1.55 -0.3; size 0.06 0.42 0.14; turn -28 0 0"
+    - "green_terracotta; at 0 1.6 -0.37; size 0.06 0.42 0.14; turn -46 0 0"
+    - "green_terracotta; at 0 1.65 -0.44; size 0.06 0.42 0.14; turn -64 0 0"
+    - "yellow_terracotta; at -0.08 1.08 0; size 0.04 0.18 0.04"
+    - "yellow_terracotta; at 0.08 1.08 0; size 0.04 0.18 0.04"
+
+woodpecker:  # 啄木鳥 Woodpecker
+  beat: 4
+  joints:
+    peck: {pivot: "0 1.58 0.34", axis: "x", swing: 16, rest: -4, every: 8}
+  parts:
+    - "stripped_oak_log; at 0 1.2 0; size 0.56 2.4 0.56; turn 0 12 2"
+    - "oak_log; at 0.08 0.2 0.05; size 0.8 0.4 0.8; turn 0 30 0"
+    - "stripped_oak_wood; at 0.4 1.75 0; size 0.6 0.12 0.12; turn 0 0 24"
+    - "black_concrete; at 0 1.68 0.42; size 0.15 0.36 0.16; turn -14 0 0; on peck"
+    - "white_concrete; at 0 1.66 0.36; size 0.12 0.26 0.1; turn -14 0 0; on peck"
+    - "black_concrete; at 0 1.94 0.46; size 0.14 0.13 0.16; on peck"
+    - "red_terracotta; at 0 2.03 0.47; size 0.1 0.08 0.16; on peck"
+    - "gray_concrete; at 0 1.94 0.34; size 0.03 0.03 0.14; on peck"
+
+wolf_howl:  # 嚎叫的狼 Howling wolf
+  beat: 20
+  colors:
+    fur: [light_gray_terracotta, light_gray_wool, gray_wool]
+  joints:
+    howl: {pivot: "0 1.25 0.26", axis: "x", swing: 9, rest: -46, every: 100}
+  parts:
+    - "stone; at 0 0.25 0; size 1.5 0.6 1.7; turn 0 22 0"
+    - "andesite; at 0.4 0.2 -0.4; size 1.2 0.5 1.1; turn 0 50 0"
+    - "$fur; at -0.14 0.85 0.28; size 0.13 0.62 0.13"
+    - "$fur; at 0.14 0.85 0.28; size 0.13 0.62 0.13"
+    - "$fur; at 0 0.92 -0.12; size 0.4 0.42 0.8; turn -34 0 0"
+    - "$fur; at 0 0.68 -0.4; size 0.42 0.3 0.42"
+    - "$fur; at 0 1.36 0.32; size 0.34 0.34 0.32; on howl"
+    - "$fur; at 0 1.32 0.58; size 0.16 0.16 0.26; on howl"
+    - "black_concrete; at 0 1.37 0.72; size 0.07 0.07 0.04; on howl"
+    - "$fur; at -0.11 1.58 0.24; size 0.09 0.14 0.06; on howl"
+    - "$fur; at 0.11 1.58 0.24; size 0.09 0.14 0.06; on howl"
+    - "$fur; at 0 0.66 -0.76; size 0.14 0.14 0.46; turn 18 0 0"
+
+cricket:  # 蟋蟀 Cricket
+  beat: 6
+  parts:
+    - "brown_terracotta; at 0 0.06 0; size 0.07 0.06 0.16"
+    - "black_terracotta; at 0 0.07 0.1; size 0.06 0.05 0.05"
+    - "brown_terracotta; at -0.05 0.08 -0.03; size 0.02 0.02 0.14; turn 32 0 0"
+    - "brown_terracotta; at 0.05 0.08 -0.03; size 0.02 0.02 0.14; turn 32 0 0"
+    - "black_terracotta; at -0.02 0.11 0.17; size 0.008 0.008 0.12; turn -30 -16 0"
+    - "black_terracotta; at 0.02 0.11 0.17; size 0.008 0.008 0.12; turn -30 16 0"
+
+bush_person:  # 草叢裡的人 Somebody in a bush
+  beat: 20
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+  joints:
+    peek: {pivot: "0 0.8 0", axis: "y", swing: 26, every: 120}
+  parts:
+    - "azalea_leaves; at 0 0.5 0; size 1.6 1 1.4; turn 0 14 0"
+    - "azalea_leaves; at 0.5 0.4 0.2; size 1.1 0.8 1.1; turn 0 40 0"
+    - "oak_leaves[persistent=true]; at -0.5 0.4 -0.1; size 1.1 0.8 1.2; turn 0 -24 0"
+    - "$skin; at 0 1.12 0.1; size 0.42 0.44 0.42; on peek"
+    - "$skin; at 0 1.08 0.36; size 0.12 0.2 0.12; on peek"
+    - "red_terracotta; at 0 1.04 0.43; size 0.1 0.08 0.03; on peek"
+    - "azalea_leaves; at 0 1.42 0.06; size 0.6 0.26 0.6; turn 0 30 0; on peek"
+
+rocket_stand:  # 煙火架 Firework stand
+  beat: 10
+  parts:
+    - "oak_planks; at 0 0.2 0; size 1.5 0.12 0.5"
+    - "yellow_terracotta; at -0.55 0.55 0; size 0.18 0.6 0.18; turn 0 0 10.5"
+    - "red_terracotta; at -0.18 0.55 0; size 0.18 0.6 0.18; turn 0 0 3.5"
+    - "yellow_terracotta; at 0.19 0.55 0; size 0.18 0.6 0.18; turn 0 0 -3.5"
+    - "red_terracotta; at 0.56 0.55 0; size 0.18 0.6 0.18; turn 0 0 -10.5"
+    - "stripped_oak_wood; at -0.6 0.08 0; size 0.1 0.16 0.5"
+    - "stripped_oak_wood; at 0.6 0.08 0; size 0.1 0.16 0.5"
+    - "barrel; at 1.2 0.35 -0.2; size 0.7 0.7 0.7"
+    - "item:firework_rocket; at 1.08 0.85 -0.2; size 0.5 0.5 0.5; turn 0 -24 0"
+    - "item:firework_rocket; at 1.34 0.85 -0.2; size 0.5 0.5 0.5; turn 0 28 0"
+
+cheerer:  # 舉手歡呼的人 Cheering
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, rest: -4, every: 48}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 16, rest: -160, every: 24}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 16, rest: -160, every: 24, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "red_terracotta; at 0 1.95 0.02; size 0.46 0.14 0.46; on neck"
+    - "red_terracotta; at 0 1.91 0.3; size 0.34 0.05 0.2; on neck"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+
+leaf:  # 被風吹走的葉子 Leaf
+  beat: 6
+  colors:
+    leaf: [yellow_terracotta, orange_terracotta, brown_terracotta, green_terracotta, lime_terracotta]
+  joints:
+    roll: {pivot: "0 0 0", axis: "x", swing: 150, every: 34}
+    tip: {in: roll, pivot: "0 0 0", axis: "z", swing: 70, every: 46, phase: 0.3}
+  parts:
+    - "$leaf; at 0 0 0; size 0.16 0.02 0.3; kite; on tip"
+
+petal:  # 花瓣 Petal
+  beat: 6
+  colors:
+    petal: [pink_concrete_powder, white_wool, pink_wool]
+  joints:
+    roll: {pivot: "0 0 0", axis: "x", swing: 150, every: 34}
+    tip: {in: roll, pivot: "0 0 0", axis: "z", swing: 70, every: 46, phase: 0.3}
+  parts:
+    - "$petal; at 0 0 0; size 0.13 0.02 0.18; kite; on tip"
+
+fluff:  # 蒲公英的絮 Dandelion fluff
+  beat: 10
+  joints:
+    nod: {pivot: "0 0.1 0", axis: "x", swing: 24, every: 60}
+  parts:
+    - "brown_terracotta; at 0 0 0; size 0.02 0.05 0.02; on nod"
+    - "white_wool; at 0 0.08 0; size 0.012 0.12 0.012; on nod"
+    - "white_wool; at 0 0.15 0; size 0.16 0.008 0.035; kite; on nod"
+    - "white_wool; at 0 0.15 0; size 0.16 0.008 0.035; turn 0 60 0; kite; on nod"
+    - "white_wool; at 0 0.15 0; size 0.16 0.008 0.035; turn 0 120 0; kite; on nod"
+
+tumbleweed:  # 風滾草 Tumbleweed
+  beat: 6
+  joints:
+    roll: {pivot: "0 0.36 0", axis: "x", swing: 170, every: 50}
+  parts:
+    - "dead_bush; at 0 0.36 0; size 0.9 0.9 0.9; on roll"
+    - "dead_bush; at 0 0.36 0; size 0.9 0.9 0.9; turn 90 30 0; on roll"
+    - "dead_bush; at 0 0.36 0; size 0.9 0.9 0.9; turn 0 40 90; on roll"
+
+aurora:  # 極光 Aurora
+  beat: 20
+  joints:
+    c00: {pivot: "0 0 -25", axis: "y", swing: 6, rest: 30.964, every: 260}
+    c01: {pivot: "2.727 0 -20", axis: "y", swing: 6, rest: 23.702, every: 260, phase: -0.09}
+    c02: {pivot: "3.99 0 -15", axis: "y", swing: 6, rest: 2.43, every: 260, phase: -0.18}
+    c03: {pivot: "3.112 0 -10", axis: "y", swing: 6, rest: -20.652, every: 260, phase: -0.27}
+    c04: {pivot: "0.564 0 -5", axis: "y", swing: 6, rest: -30.71, every: 260, phase: -0.36}
+    c05: {pivot: "-2.286 0 0", axis: "y", swing: 6, rest: -26.213, every: 260, phase: -0.45}
+    c06: {pivot: "-3.91 0 5", axis: "y", swing: 6, rest: -7.208, every: 260, phase: -0.54}
+    c07: {pivot: "-3.436 0 10", axis: "y", swing: 6, rest: 17.08, every: 260, phase: -0.63}
+    c08: {pivot: "-1.118 0 15", axis: "y", swing: 6, rest: 29.946, every: 260, phase: -0.72}
+    c09: {pivot: "1.8 0 20", axis: "y", swing: 6, rest: 28.183, every: 260, phase: -0.81}
+    c010: {pivot: "3.752 0 25", axis: "y", swing: 6, rest: 11.749, every: 260, phase: -0.9}
+    c10: {pivot: "15.637 6 -20", axis: "y", swing: 6, rest: -14.019, every: 260}
+    c11: {pivot: "13.527 6 -15", axis: "y", swing: 6, rest: -29.012, every: 260, phase: -0.09}
+    c12: {pivot: "10.597 6 -10", axis: "y", swing: 6, rest: -29.331, every: 260, phase: -0.18}
+    c13: {pivot: "8.42 6 -5", axis: "y", swing: 6, rest: -14.984, every: 260, phase: -0.27}
+    c14: {pivot: "8.164 6 0", axis: "y", swing: 6, rest: 9.659, every: 260, phase: -0.36}
+    c15: {pivot: "9.967 6 5", axis: "y", swing: 6, rest: 27.326, every: 260, phase: -0.45}
+    c16: {pivot: "12.86 6 10", axis: "y", swing: 6, rest: 30.368, every: 260, phase: -0.54}
+    c17: {pivot: "15.292 6 15", axis: "y", swing: 6, rest: 18.817, every: 260, phase: -0.63}
+    c18: {pivot: "15.957 6 20", axis: "y", swing: 6, rest: -4.989, every: 260, phase: -0.72}
+  parts:
+    - "green_stained_glass; at 0 1.5 -25; size 0.08 1.8 5.7; glow; on c00"
+    - "ice; at 0 8.9 -25; size 0.08 13 5.7; glow; on c00"
+    - "green_stained_glass; at 2.727 1.5 -20; size 0.08 1.8 5.7; glow; on c01"
+    - "ice; at 2.727 10.883 -20; size 0.08 16.967 5.7; glow; on c01"
+    - "green_stained_glass; at 3.99 1.5 -15; size 0.08 1.8 5.7; glow; on c02"
+    - "ice; at 3.99 8.389 -15; size 0.08 11.978 5.7; glow; on c02"
+    - "green_stained_glass; at 3.112 1.5 -10; size 0.08 1.8 5.7; glow; on c03"
+    - "ice; at 3.112 7.048 -10; size 0.08 9.297 5.7; glow; on c03"
+    - "green_stained_glass; at 0.564 1.5 -5; size 0.08 1.8 5.7; glow; on c04"
+    - "ice; at 0.564 9.888 -5; size 0.08 14.976 5.7; glow; on c04"
+    - "green_stained_glass; at -2.286 1.5 0; size 0.08 1.8 5.7; glow; on c05"
+    - "ice; at -2.286 10.497 0; size 0.08 16.194 5.7; glow; on c05"
+    - "green_stained_glass; at -3.91 1.5 5; size 0.08 1.8 5.7; glow; on c06"
+    - "ice; at -3.91 7.5 5; size 0.08 10.201 5.7; glow; on c06"
+    - "green_stained_glass; at -3.436 1.5 10; size 0.08 1.8 5.7; glow; on c07"
+    - "ice; at -3.436 7.664 10; size 0.08 10.527 5.7; glow; on c07"
+    - "green_stained_glass; at -1.118 1.5 15; size 0.08 1.8 5.7; glow; on c08"
+    - "ice; at -1.118 10.618 15; size 0.08 16.437 5.7; glow; on c08"
+    - "green_stained_glass; at 1.8 1.5 20; size 0.08 1.8 5.7; glow; on c09"
+    - "ice; at 1.8 9.693 20; size 0.08 14.587 5.7; glow; on c09"
+    - "green_stained_glass; at 3.752 1.5 25; size 0.08 1.8 5.7; glow; on c010"
+    - "ice; at 3.752 6.977 25; size 0.08 9.154 5.7; glow; on c010"
+    - "green_stained_glass; at 15.637 7.5 -20; size 0.08 1.8 5.7; glow; on c10"
+    - "ice; at 15.637 16.583 -20; size 0.08 16.366 5.7; glow; on c10"
+    - "green_stained_glass; at 13.527 7.5 -15; size 0.08 1.8 5.7; glow; on c11"
+    - "ice; at 13.527 15.755 -15; size 0.08 14.71 5.7; glow; on c11"
+    - "green_stained_glass; at 10.597 7.5 -10; size 0.08 1.8 5.7; glow; on c12"
+    - "ice; at 10.597 12.997 -10; size 0.08 9.194 5.7; glow; on c12"
+    - "green_stained_glass; at 8.42 7.5 -5; size 0.08 1.8 5.7; glow; on c13"
+    - "ice; at 8.42 14.536 -5; size 0.08 12.271 5.7; glow; on c13"
+    - "green_stained_glass; at 8.164 7.5 0; size 0.08 1.8 5.7; glow; on c14"
+    - "ice; at 8.164 16.897 0; size 0.08 16.994 5.7; glow; on c14"
+    - "green_stained_glass; at 9.967 7.5 5; size 0.08 1.8 5.7; glow; on c15"
+    - "ice; at 9.967 14.75 5; size 0.08 12.699 5.7; glow; on c15"
+    - "green_stained_glass; at 12.86 7.5 10; size 0.08 1.8 5.7; glow; on c16"
+    - "ice; at 12.86 12.942 10; size 0.08 9.083 5.7; glow; on c16"
+    - "green_stained_glass; at 15.292 7.5 15; size 0.08 1.8 5.7; glow; on c17"
+    - "ice; at 15.292 15.555 15; size 0.08 14.31 5.7; glow; on c17"
+    - "green_stained_glass; at 15.957 7.5 20; size 0.08 1.8 5.7; glow; on c18"
+    - "ice; at 15.957 16.69 20; size 0.08 16.579 5.7; glow; on c18"

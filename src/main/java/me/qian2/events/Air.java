@@ -31,11 +31,12 @@ final class Air extends Show {
         }
         Location at = null;
         String shape = p.text("shape", "around");
-        if (!shape.equals("around")) for (int i = 0; i < 16 && at == null; i++) {
+        if (!shape.equals("around")) for (int i = 0; i < 40 && at == null; i++) {
             double a = plugin.rng.nextDouble(Math.PI * 2), r = p.num("distance", 40, plugin.rng);
             Location l = me.clone().add(Math.cos(a) * r, 0, Math.sin(a) * r);
             int y = Ground.top(l.getWorld(), l.getX(), l.getZ(), true);
             if (y == Ground.NONE || !Ground.wild(l.getWorld(), l.getX(), y, l.getZ()) || Math.abs(y - me.getY()) > 30) continue;
+            if (!p.list("units").isEmpty() && !Ground.flat(l.getWorld(), l.getX(), l.getZ(), 2)) continue;
             l.setY(y + 1);
             at = l;
         }
@@ -45,6 +46,8 @@ final class Air extends Show {
     private Air(EventsPlugin plugin, Kind.Pick p, Location me, Location at, String shape, String over) {
         super(plugin, p, me.clone());
         this.at = at;
+        // 炊煙底下要真的有人在煮
+        if (at != null && !p.list("units").isEmpty()) scene(at, Ground.yaw(me.getX() - at.getX(), me.getZ() - at.getZ()));
         this.shape = shape;
         this.over = over;
         for (String s : p.list("particles")) puffs.add(Noise.Puff.of(s));
@@ -82,8 +85,15 @@ final class Air extends Show {
     @Override
     boolean step() {
         List<Player> l = near(90);
-        if (l.isEmpty() || age > until || puffs.isEmpty()) return false;
-        if (pick.kind().at(Kind.time(world)) || age < 600) {} else return false;
+        if (l.isEmpty() || puffs.isEmpty()) return false;
+        for (Model.Puppet p : puppets) p.pose(age);
+        if (at != null && !puppets.isEmpty() && age % 20 == 0) {
+            center = at;
+            greet(l, 7);
+        }
+        // 還有人站在旁邊就先別收
+        if (age > until && (puppets.isEmpty() || closest(at, l) > 30 || age > until + 12000)) return false;
+        if (!pick.kind().at(Kind.time(world)) && age >= 600 && (puppets.isEmpty() || closest(at, l) > 30)) return false;
         if (at != null) hums.tick(at);
         switch (shape) {
             case "around" -> {

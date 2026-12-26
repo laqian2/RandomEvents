@@ -69,7 +69,7 @@ final class Fly extends Show {
         this.half = half;
         this.aside = aside;
         this.base = base;
-        speed = Math.max(0.02, num("speed", 4) / 20);
+        speed = Math.max(0.004, num("speed", 4) / 20);
         bend = num("bend", 6) * (rng.nextBoolean() ? 1 : -1);
         wave = num("wave", 0.6);
         waves = Math.max(4, num("wave-length", 40));

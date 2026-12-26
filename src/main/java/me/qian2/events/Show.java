@@ -1,5 +1,6 @@
 package me.qian2.events;
 
+import me.qian2.shared.Text;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Display;
@@ -115,7 +116,7 @@ abstract class Show {
         for (Player p : l) if (EventsPlugin.shown(p) && p.getWorld() == world && p.getLocation().distanceSquared(center) < r * r) {
             said = true;
             String who = Text.pick(pick.text("speaker", "")), s = Text.pick(lines.get(rng.nextInt(lines.size())));
-            for (Player o : l) if (o.getLocation().distanceSquared(center) < 16 * 16) o.sendMessage("§7" + (who.isEmpty() ? s : who + Text.colon() + s));
+            for (Player o : l) if (o.getLocation().distanceSquared(center) < 16 * 16) o.sendMessage(who.isEmpty() ? "§7" + s : "§f" + who + "§7" + Text.colon() + s);
             return;
         }
     }

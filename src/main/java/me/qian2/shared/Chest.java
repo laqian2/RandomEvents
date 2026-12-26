@@ -1,4 +1,4 @@
-package me.qian2.events;
+package me.qian2.shared;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -26,14 +26,14 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 /** 管理員的測試箱子。東西只出不進，拿走的是複製品，所以拿不完也放不進去。沒人開著時不做任何事。 */
-final class Chest {
+public final class Chest {
     /** 一格。look 翻到那頁才做；click 回傳 true 就重做這一格，隨機的東西拿走後會換一件新的。 */
-    record Slot(Supplier<ItemStack> look, Click click) {}
+    public record Slot(Supplier<ItemStack> look, Click click) {}
 
-    interface Click { boolean on(Player p, ItemStack shown, ClickType how); }
+    public interface Click { boolean on(Player p, ItemStack shown, ClickType how); }
 
     /** 哪個插件、要什麼權限、怎麼查文字。 */
-    record Owner(Plugin plugin, String permission, UnaryOperator<String> say) {}
+    public record Owner(Plugin plugin, String permission, UnaryOperator<String> say) {}
 
     private static final int ROOM = 45, BEFORE = 45, BACK = 48, HOW = 49, AFTER = 53;
     private static final Map<UUID, Chest> OPEN = new HashMap<>();
@@ -57,7 +57,7 @@ final class Chest {
     }
 
     /** 打開一頁。how 是用法說明，back 是上一層，最外層填 null。 */
-    static void open(Owner owner, Player p, String title, List<Slot> slots, List<String> how, Consumer<Player> back) {
+    public static void open(Owner owner, Player p, String title, List<Slot> slots, List<String> how, Consumer<Player> back) {
         Chest c = new Chest(owner, title, slots, how, back);
         c.fill();
         p.openInventory(c.inv);
@@ -65,7 +65,7 @@ final class Chest {
     }
 
     /** 設定重讀或插件關閉時全部收掉，不然箱子會變成普通箱子。 */
-    static void closeAll() {
+    public static void closeAll() {
         List<UUID> all = new ArrayList<>(OPEN.keySet());
         OPEN.clear();
         for (UUID id : all) {
@@ -77,24 +77,24 @@ final class Chest {
     // ==================== 組件 ====================
 
     /** 點了換到另一頁。 */
-    static Slot door(Owner o, Supplier<ItemStack> look, Consumer<Player> to) {
+    public static Slot door(Owner o, Supplier<ItemStack> look, Consumer<Player> to) {
         return new Slot(look, (p, i, how) -> leave(o, p, false, () -> to.accept(p)));
     }
 
     /** 點了關掉箱子，然後發生一件事。右鍵另有用途就填 right。 */
-    static Slot act(Owner o, Supplier<ItemStack> look, Runnable what, Consumer<Player> right) {
+    public static Slot act(Owner o, Supplier<ItemStack> look, Runnable what, Consumer<Player> right) {
         return new Slot(look, (p, i, how) -> right != null && how.isRightClick() ? leave(o, p, false, () -> right.accept(p)) : leave(o, p, true, what));
     }
 
     /** 點了就拿。 */
-    static Slot goods(Owner o, Supplier<ItemStack> look) {
+    public static Slot goods(Owner o, Supplier<ItemStack> look) {
         return new Slot(look, (p, i, how) -> {
             take(o, p, i, how);
             return true;
         });
     }
 
-    static void take(Owner o, Player p, ItemStack shown, ClickType how) {
+    public static void take(Owner o, Player p, ItemStack shown, ClickType how) {
         ItemStack i = shown.clone();
         if (how.isShiftClick()) i.setAmount(i.getMaxStackSize());
         // 放不下的就不給，免得掉滿地
@@ -114,10 +114,10 @@ final class Chest {
         return false;
     }
 
-    static ItemStack icon(Material m, String name, String... lore) { return icon(new ItemStack(m), name, lore); }
+    public static ItemStack icon(Material m, String name, String... lore) { return icon(new ItemStack(m), name, lore); }
 
     /** 只拿來看的圖示：換上名字和說明，藏起數值。 */
-    static ItemStack icon(ItemStack base, String name, String... lore) {
+    public static ItemStack icon(ItemStack base, String name, String... lore) {
         ItemStack i = base.clone();
         i.setAmount(1);
         ItemMeta m = i.getItemMeta();
@@ -132,7 +132,7 @@ final class Chest {
     }
 
     /** 依序看這些名字，第一個真的能拿在手上的就當圖示，都不行就用 or。可以帶 minecraft: 和後面的 [ ]。 */
-    static Material material(Material or, String... names) {
+    public static Material material(Material or, String... names) {
         for (String s : names) {
             Material m = s == null ? null : Material.matchMaterial(s.trim().replaceFirst("[\\[ ].*", ""));
             if (m != null && m.isItem() && !m.isAir()) return m;
@@ -140,7 +140,7 @@ final class Chest {
         return or;
     }
 
-    static Map<String, String> table(String text) {
+    public static Map<String, String> table(String text) {
         Map<String, String> out = new HashMap<>();
         for (String s : text.trim().split("\\s+")) out.put(s.substring(0, s.indexOf('=')), s.substring(s.indexOf('=') + 1));
         return out;
@@ -184,7 +184,7 @@ final class Chest {
         } else if (slot >= 0 && slot < ROOM && shown[slot] != null && slots.get(page * ROOM + slot).click.on(p, shown[slot], how)) draw(slot);
     }
 
-    static final class Guard implements Listener {
+    public static final class Guard implements Listener {
         /** 開著測試箱子時，所有點擊都不照原版處理。 */
         @EventHandler(priority = EventPriority.LOWEST)
         public void onClick(InventoryClickEvent e) {

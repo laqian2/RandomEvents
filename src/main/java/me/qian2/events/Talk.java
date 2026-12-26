@@ -1,6 +1,8 @@
 package me.qian2.events;
 
+import me.qian2.shared.Text;
 import me.qian2.events.api.Happening;
+import me.qian2.shared.Hush;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.entity.AbstractVillager;
@@ -59,13 +61,24 @@ final class Talk {
         plugin.later(36, () -> { if (p.isOnline() && e.isValid() && p.getWorld() == e.getWorld() && p.getLocation().distanceSquared(e.getLocation()) < 256) tell(e, p); });
     }
 
+    private long gap() { return plugin.advanced().getLong("talk.gap-seconds", 15); }
+
+    /** 別的插件的人物剛聊過。 */
+    private boolean taken(Location at) { return Hush.busy(plugin, at, gap()); }
+
     private void tell(Entity e, Player p) {
+        // 他或旁邊的人剛自己聊過，就等下一次
+        if (taken(e.getLocation())) {
+            quiet.put(p.getUniqueId(), System.currentTimeMillis() + gap() * 1000);
+            return;
+        }
         String s = line(e.getLocation(), p);
         if (s != null) say(e, s);
     }
 
     private void say(Entity e, String s) {
-        String who = name(e), out = e.getScoreboardTags().contains("random_caravan") ? "§7<" + who + "> " + s : "§f" + who + "§7" + Text.colon() + s;
+        Hush.spoke(plugin, e.getLocation());
+        String who = name(e), out = e.getScoreboardTags().contains("random_caravan") ? "§f<" + who + ">§7 " + s : "§f" + who + "§7" + Text.colon() + s;
         for (Player o : hearers(e.getLocation())) o.sendMessage(out);
     }
 
@@ -92,6 +105,11 @@ final class Talk {
         for (Player p : s.near(60)) {
             List<Entity> l = speakers(p.getLocation(), 14);
             if (l.isEmpty()) continue;
+            // 正在聽別人講話，晚幾秒再說
+            if (Hush.busy(plugin, p.getLocation(), 4)) {
+                plugin.later(90, () -> { if (plugin.shows.contains(s)) live(s); });
+                return;
+            }
             say(l.get(0), Text.pick(see.get(plugin.rng.nextInt(see.size()))));
             quiet.put(p.getUniqueId(), System.currentTimeMillis() + 20_000);
             return;
@@ -102,7 +120,7 @@ final class Talk {
     void chat(Player p) {
         if (!on() || plugin.memory.past.isEmpty() || System.currentTimeMillis() < quiet.getOrDefault(p.getUniqueId(), 0L)) return;
         List<Entity> l = speakers(p.getLocation(), 12);
-        if (l.size() < 2) return;
+        if (l.size() < 2 || taken(p.getLocation())) return;
         String s = line(l.get(0).getLocation(), p);
         if (s == null) return;
         hush(l.get(0).getLocation());

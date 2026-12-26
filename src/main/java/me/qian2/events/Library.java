@@ -49,6 +49,7 @@ final class Library {
             for (String id : y.getKeys(false)) try {
                 ConfigurationSection c = y.getConfigurationSection(id);
                 if (c == null) throw new IllegalArgumentException("not a section");
+                if (!c.getBoolean("enabled", true)) continue;
                 Kind k = new Kind(id.toLowerCase(java.util.Locale.ROOT), c);
                 check(k);
                 if (kinds.putIfAbsent(k.id, k) != null) throw new IllegalArgumentException("重複的名字 duplicate");

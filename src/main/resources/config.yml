@@ -63,8 +63,8 @@ nether-and-end: true
 worlds: []
 
 # 有新版時怎麼辦  When a new version comes out
-# notify 通知管理員，打 /event update 才下載   auto 自動下載   never 不檢查
-# notify: tell admins, who can type /event update   auto: download by itself   never: do not check
+# notify 通知管理員，打 /event update 才下載   auto 自動下載   off 不檢查
+# notify: tell admins, who can type /event update   auto: download by itself   off: never check
 # 下載後重開伺服器才會換上  A downloaded update starts working after a restart
 updates: notify
 

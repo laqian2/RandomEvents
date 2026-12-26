@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.6.0'
+version: '1.6.1'
 needs: '26.3'
-sha256: a2306bb0e5d972d14795682ca0f3c872108e99f6a6e3794b33c6755c0785ff9a
+sha256: d628d7125dc6549e1f096e80d5f3fa358cad3ef85d77e9bccf3701eeb872c82d
 notes:
-  zh: ["天燈和煙火不用等節日，平常晚上就看得到", "節日當天每晚一定有一次大場面"]
-  en: ["Sky lanterns and fireworks on ordinary nights too", "On a festival the big sight is sure to happen every night"]
+  zh: ["人物說話時名字固定白色，不再跟商團的商人搶話", "不想要的事件可以寫 enabled: false"]
+  en: ["Speaker names are always white, and nobody talks over the caravan merchants", "Turn an event off with enabled: false"]

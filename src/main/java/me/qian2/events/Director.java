@@ -1,5 +1,6 @@
 package me.qian2.events;
 
+import me.qian2.shared.Text;
 import me.qian2.events.api.Happening;
 import org.bukkit.Location;
 import org.bukkit.World;

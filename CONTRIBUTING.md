@@ -22,6 +22,7 @@ mvn package
 | --- | --- |
 | `src/main/java/me/qian2/events/` | 程式 |
 | `src/main/java/me/qian2/events/api/` | 給其他插件用的 |
+| `src/main/java/me/qian2/shared/` | 四個 Random 插件共用的，**這裡是正本**，改了要到另外三個跑 `bash .github/shared.sh` |
 | `src/main/resources/` | 預設的設定檔 |
 | `dev/models.py` | 產生 `models.yml`，改造型請改這裡 |
 | `dev/list.py` | 產生事件總表 |

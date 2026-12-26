@@ -1,5 +1,9 @@
 package me.qian2.events;
 
+import me.qian2.shared.AutoUpdate;
+import me.qian2.shared.Chest;
+import me.qian2.shared.Text;
+import me.qian2.shared.Updates;
 import me.qian2.events.api.Happening;
 import me.qian2.events.api.HappeningEvent;
 import net.md_5.bungee.api.chat.ClickEvent;
@@ -58,7 +62,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         updates = new Updates(this);
-        auto = new AutoUpdate(this);
+        auto = new AutoUpdate(this, getFile(), this::getConfig, "event.admin", (to, k, a) -> Text.say(k, a));
         read();
         memory = new Memory(this);
         director = new Director(this);
@@ -111,8 +115,6 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     YamlConfiguration advanced() { return advanced; }
 
     org.bukkit.configuration.file.FileConfiguration settings() { return getConfig(); }
-
-    File file() { return getFile(); }
 
     boolean muted(Player p) { return memory.muted.contains(p.getUniqueId()); }
 

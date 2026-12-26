@@ -16,6 +16,14 @@
 - Long lines form up out of sight before they walk out
 - New to write with: `type: drift`, `form: ring`, `ring`, `climb`, `full-moon`, and `tune` for anything that walks
 
+## 1.6.1
+
+- The name of whoever is speaking is always white in chat
+- People no longer bring up recent events right after a caravan merchant has made small talk. Change the wait with `talk.gap-seconds` in `advanced.yml`
+- Turning update checks off is now written `off`, like the other three plugins. `never` still works
+- Events can also be turned off with `enabled: false` on the entry itself
+- The parts all four Random plugins share now come from one copy, so a fix reaches every one of them
+
 ## 1.6.0
 
 - Sky lanterns no longer wait for a festival. They come more often on ordinary nights, and now and then they fill the sky

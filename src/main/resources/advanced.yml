@@ -24,6 +24,8 @@ talk:
   chance: 30
   # 同一個玩家至少隔幾秒  At least this many seconds between two for the same player
   quiet-seconds: 120
+  # 商團的商人剛自己聊過，至少隔幾秒才開口  Seconds to wait after a caravan merchant has made small talk of his own
+  gap-seconds: 15
   # 旁邊的人接話的機率（%）  Chance (%) that somebody answers
   reply-chance: 60
   # 發生過的事記幾天（遊戲裡的天）  In-game days they remember

@@ -1,5 +1,7 @@
 package me.qian2.events;
 
+import me.qian2.shared.Chest;
+import me.qian2.shared.Text;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;

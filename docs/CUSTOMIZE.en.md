@@ -53,6 +53,7 @@ The quickest way to learn is to copy: every built-in event is written this way.
 | `poof` | Particle when it fades, `none` for nothing | White smoke |
 | `notice` | Ticks before people nearby say a `see` line | 160 |
 | `icon` | Item shown in the test chest | Picked for you |
+| `enabled` | `false` turns it off | `true` |
 
 Any number can be a range like `3~7`, rolled each time. 20 ticks are one second.
 

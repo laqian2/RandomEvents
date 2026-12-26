@@ -19,9 +19,11 @@ talk:
   # 身上有這些標記的人物會聊天  People with these scoreboard tags talk
   tags: [random_caravan, random_encounter]
   # 右鍵他們之後聊起來的機會（%）  Chance (%) they bring something up when used
-  chance: 45
+  chance: 30
   # 同一個玩家至少隔幾秒  At least this many seconds between two for the same player
-  quiet-seconds: 60
+  quiet-seconds: 120
+  # 旁邊的人接話的機率（%）  Chance (%) that somebody answers
+  reply-chance: 60
   # 發生過的事記幾天（遊戲裡的天）  In-game days they remember
   remember-days: 3
 

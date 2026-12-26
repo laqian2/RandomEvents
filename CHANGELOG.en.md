@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.4.1
+
+- People from the other plugins bring up recent events less often: 45% down to 30% after a right-click, at most every 120 seconds instead of 60
+- Fixed: the same story was told twice when several players were around. Everyone in earshot now counts as having heard it
+- Not every remark gets an answer, and answers only repeat after all have been used. Tune it under `talk` in `advanced.yml`
+
 ## 1.4.0
 
 - Nothing pops out of sight any more. Nothing leaves while somebody is looking, and when it must go, it fades with a little smoke. Travellers keep walking for as long as you watch

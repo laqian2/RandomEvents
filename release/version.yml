@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.4.0'
+version: '1.4.1'
 needs: '26.3'
-sha256: 592a53dd529506167c270b2b21d1e365b2730b23e3125b1b4612b0f8fe05fa42
+sha256: a32396cc3f2b3de7ee697b87f79effa86846644103bde136df96fef96429d005
 notes:
-  zh: ["東西不會在你眼前突然消失", "地獄 18 種、終界 14 種專屬事件", "晚上在屋裡隱約聽得到外面，地底基地不再有別人的十字鎬"]
-  en: ["Nothing vanishes in front of you any more", "18 events for the Nether and 14 for the End", "Hear the outside faintly at night, and no more pickaxes in underground bases"]
+  zh: ["其他插件的人物沒那麼常聊最近的事", "修正好幾人在場時同一件事講兩遍"]
+  en: ["People bring up recent events less often", "The same story is no longer told twice when several players are around"]

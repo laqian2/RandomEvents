@@ -27,6 +27,9 @@ final class Talk {
     private final Map<UUID, Long> quiet = new HashMap<>();
     private final Map<UUID, Set<String>> told = new HashMap<>();
 
+    /** 還沒用過的接話，用完才重來。 */
+    private final List<String> unused = new ArrayList<>();
+
     Talk(EventsPlugin plugin) { this.plugin = plugin; }
 
     void forget(UUID id) { quiet.remove(id); }
@@ -51,8 +54,8 @@ final class Talk {
     void clicked(Player p, Entity e) {
         long now = System.currentTimeMillis();
         if (!on() || plugin.memory.past.isEmpty() || now < quiet.getOrDefault(p.getUniqueId(), 0L) || !speaks(e)) return;
-        if (plugin.rng.nextInt(100) >= plugin.advanced().getInt("talk.chance", 45)) return;
-        quiet.put(p.getUniqueId(), now + plugin.advanced().getLong("talk.quiet-seconds", 60) * 1000);
+        if (plugin.rng.nextInt(100) >= plugin.advanced().getInt("talk.chance", 30)) return;
+        hush(e.getLocation());
         plugin.later(36, () -> { if (p.isOnline() && e.isValid() && p.getWorld() == e.getWorld() && p.getLocation().distanceSquared(e.getLocation()) < 256) tell(e, p); });
     }
 
@@ -63,7 +66,16 @@ final class Talk {
 
     private void say(Entity e, String s) {
         String who = name(e), out = e.getScoreboardTags().contains("random_caravan") ? "§7<" + who + "> " + s : "§f" + who + "§7" + Text.colon() + s;
-        for (Player o : e.getWorld().getPlayers()) if (o.getLocation().distanceSquared(e.getLocation()) < 256) o.sendMessage(out);
+        for (Player o : hearers(e.getLocation())) o.sendMessage(out);
+    }
+
+    /** 16 格內的人都聽得到。 */
+    private static List<Player> hearers(Location at) { return at.getWorld().getPlayers().stream().filter(o -> o.getLocation().distanceSquared(at) < 256).toList(); }
+
+    /** 旁邊的人也聽到了，所以大家一起安靜一陣子。 */
+    private void hush(Location at) {
+        long until = System.currentTimeMillis() + plugin.advanced().getLong("talk.quiet-seconds", 120) * 1000;
+        for (Player o : hearers(at)) quiet.merge(o.getUniqueId(), until, Math::max);
     }
 
     private List<Entity> speakers(Location at, double r) {
@@ -93,11 +105,15 @@ final class Talk {
         if (l.size() < 2) return;
         String s = line(l.get(0).getLocation(), p);
         if (s == null) return;
-        quiet.put(p.getUniqueId(), System.currentTimeMillis() + plugin.advanced().getLong("talk.quiet-seconds", 60) * 1000);
+        hush(l.get(0).getLocation());
         say(l.get(0), s);
         List<String> r = plugin.library.talk.getStringList("replies");
         Entity other = l.get(1);
-        if (!r.isEmpty()) plugin.later(50, () -> { if (other.isValid()) say(other, Text.pick(r.get(plugin.rng.nextInt(r.size())))); });
+        if (r.isEmpty() || plugin.rng.nextInt(100) >= plugin.advanced().getInt("talk.reply-chance", 60)) return;
+        unused.retainAll(r);
+        if (unused.isEmpty()) unused.addAll(r);
+        String back = unused.remove(plugin.rng.nextInt(unused.size()));
+        plugin.later(50, () -> { if (other.isValid()) say(other, Text.pick(back)); });
     }
 
     /** 挑一件這個人還沒聽過的事。to 是 null 就不管聽過沒。 */
@@ -120,7 +136,11 @@ final class Talk {
             String who = h.seenBy().stream().filter(n -> to == null || !n.equals(to.getName())).findAny().orElse(null);
             if (who == null) can.removeIf(s -> s.contains("{who}"));
             if (can.isEmpty()) continue;
-            if (to != null) heard.add(h.id() + h.time());
+            // 講出來大家都聽得到，旁邊的人也算聽過
+            if (to != null) {
+                heard.add(h.id() + h.time());
+                for (Player o : hearers(from)) told.computeIfAbsent(o.getUniqueId(), x -> new HashSet<>()).add(h.id() + h.time());
+            }
             return Text.pick(can.get(plugin.rng.nextInt(can.size()))).replace("{who}", String.valueOf(who)).replace("{name}", h.name()).replace("{when}", when(h)).replace("{dir}", direction(from, h.where()));
         }
         return null;

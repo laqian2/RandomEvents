@@ -16,7 +16,7 @@ Everything uses vanilla mechanics, so players install nothing.
 
 ## Features
 
-- **143 events, 172 variants**: in the sky, on the road, small creatures, distant sounds, strong winds and aurora, and traces of people who just left
+- **130 events, 159 variants**: in the sky, on the road, small creatures, distant sounds, strong winds and aurora, and traces of people who just left
 - **The Nether and the End have their own**: a serpent in the lava, a stone ferry, a ship on the void, somebody fishing off a drifting rock
 - **Nothing pops out of sight**: nothing leaves while somebody is looking, and when it must, it fades
 - **Causes and effects**: wind rises before rain and takes somebody's washing, with somebody chasing it. Frogs and rainbows follow rain. A meteorite may turn up the day after shooting stars

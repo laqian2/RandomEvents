@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.4.1'
+version: '1.5.0'
 needs: '26.3'
-sha256: a32396cc3f2b3de7ee697b87f79effa86846644103bde136df96fef96429d005
+sha256: eb0bac3204ea9c8683ea6712cb3f33f39a322848cc1f7f7c3d6d6cb81554d4d0
 notes:
-  zh: ["其他插件的人物沒那麼常聊最近的事", "修正好幾人在場時同一件事講兩遍"]
-  en: ["People bring up recent events less often", "The same story is no longer told twice when several players are around"]
+  zh: ["東西不再突然冒在眼前", "大風的葉子不再瞬移", "遠處的聲音和噴嚏不再一直重複"]
+  en: ["Things no longer pop up in front of you", "Leaves in the wind no longer jump back", "Distant sounds and sneezes no longer repeat over and over"]

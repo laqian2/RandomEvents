@@ -17,7 +17,11 @@ public class Driver extends JavaPlugin {
     @Override public <T extends PacketListener> void setupInboundProtocol(ProtocolInfo<T> i, T l){ try{ for(Field f:Connection.class.getDeclaredFields()) if(f.getType()==PacketListener.class && f.getName().equals("packetListener")){ f.setAccessible(true); f.set(this,l);} }catch(Exception e){ throw new RuntimeException(e);} }
     @Override public void setupOutboundProtocol(ProtocolInfo<?> i){}
   }
-  @Override public void onEnable(){ Bukkit.getScheduler().runTaskTimer(this,()->{ for(String q:new ArrayList<>(fake.keySet())){ Player u=pl(q); if(u==null) fake.remove(q); else fake.put(q,((CraftPlayer)u).getHandle()); } for(ServerPlayer p:new ArrayList<>(fake.values())) try{ var L=net.minecraft.server.network.ServerCommonPacketListenerImpl.class; for(Field k:L.getDeclaredFields()) if(k.getName().equals("keepAlivePending")){ k.setAccessible(true); k.set(p.connection,false);} p.connection.tick(); ((ServerLevel)p.level()).getChunkSource().move(p); }catch(Throwable t){ log("TICK "+t); } },1,1); }
+  @Override public void onEnable(){ Bukkit.getScheduler().runTaskTimer(this,()->{ if(eyeing) follow(); },1,1); Bukkit.getScheduler().runTaskTimer(this,()->{ for(String q:new ArrayList<>(fake.keySet())){ Player u=pl(q); if(u==null) fake.remove(q); else fake.put(q,((CraftPlayer)u).getHandle()); } for(ServerPlayer p:new ArrayList<>(fake.values())) try{ var L=net.minecraft.server.network.ServerCommonPacketListenerImpl.class; for(Field k:L.getDeclaredFields()) if(k.getName().equals("keepAlivePending")){ k.setAccessible(true); k.set(p.connection,false);} p.connection.tick(); ((ServerLevel)p.level()).getChunkSource().move(p); }catch(Throwable t){ log("TICK "+t); } },1,1); }
+  // 照客戶端的算法跟著每個展示實體：伺服器先送位置、後送滑行時間，所以位置變的那一刻用的是上一刻的滑行時間
+  boolean eyeing; final Map<UUID,double[]> track=new HashMap<>(); final Map<String,Integer> jumps=new TreeMap<>(); int steps;
+  void follow(){ for(World w:Bukkit.getWorlds()) for(Display e:w.getEntitiesByClass(Display.class)){ if(!e.getScoreboardTags().contains("random_event")) continue; Location l=e.getLocation(); double[] s=track.put(e.getUniqueId(),new double[]{l.getX(),l.getY(),l.getZ(),e.getTeleportDuration()}); if(s==null) continue;
+    double D=Math.sqrt(Math.pow(l.getX()-s[0],2)+Math.pow(l.getY()-s[1],2)+Math.pow(l.getZ()-s[2],2)); if(D<.01) continue; steps++; double v=D/Math.max(1,s[3])*20; if(D>1.2&&v>26) jumps.merge((s[3]==0?"snap":"slide")+(D>8?" far":" near"),1,Integer::sum); } }
   static Object get(Object o,String f)throws Exception{ Class<?> c=o.getClass(); while(c!=null){ try{ Field x=c.getDeclaredField(f); x.setAccessible(true); return x.get(o);}catch(NoSuchFieldException e){ c=c.getSuperclass(); } } throw new NoSuchFieldException(f); }
   static Object call(Object o,String m,Object...a)throws Exception{ Class<?> c=o instanceof Class<?> k?k:o.getClass(); while(c!=null){ for(Method x:c.getDeclaredMethods()) if(x.getName().equals(m)&&x.getParameterCount()==a.length){ x.setAccessible(true); return x.invoke(o instanceof Class<?>?null:o,a);} c=c.getSuperclass(); } throw new NoSuchMethodException(m); }
   Player pl(String n){ return Bukkit.getPlayerExact(n); }
@@ -37,6 +41,17 @@ public class Driver extends JavaPlugin {
     case "quit"->{ ServerPlayer p=fake.remove(a[1]); ((CraftServer)Bukkit.getServer()).getServer().getPlayerList().remove(p); log("QUIT "+a[1]); }
     case "do"->pl(a[1]).performCommand(String.join(" ",Arrays.asList(a).subList(2,a.length)));
     case "op"->pl(a[1]).setOp(true); case "gm"->pl(a[1]).setGameMode(GameMode.valueOf(a[2])); case "quiet"->quiet=a[1].equals("on");
+    case "glide"->{ // glide on|off：數位置跳動
+      if(a[1].equals("on")){ track.clear(); jumps.clear(); steps=0; eyeing=true; } else { eyeing=false; log("GLIDE steps="+steps+" jumps="+jumps); } }
+    case "enter"->{ // enter 玩家 次數：站在各處隨機看一個方向，照自然發生的規則開場，數有幾次東西出現在眼前
+      Player p=pl(a[1]); int n=Integer.parseInt(a[2]); quiet=true; Map<String,Object> kinds=(Map<String,Object>)get(get(plug(),"library"),"kinds"); Map<String,int[]> sum=new TreeMap<>(); Map<String,Integer> who=new TreeMap<>();
+      for(Object k:kinds.values()){ String id=(String)get(k,"id"),ty=(String)get(k,"type"); if(!List.of("walk","still","perch","sound").contains(ty)) continue;
+        for(int i=0;i<n;i++) for(var e:spots.entrySet()){ if(e.getKey().equals("cave")!=(boolean)call(k,"cave")||!(boolean)call(k,"belongs",e.getValue().getWorld())) continue;
+          Object pk=call(k,"pick",null,get(plug(),"rng")); if(ty.equals("sound")&&((List<?>)call(pk,"list","units")).isEmpty()) continue; boolean fl=ty.equals("perch")&&call(pk,"text","flies",null)!=null; String key=fl?"perch-fly":((Number)call(pk,"num","vanish",0.0,get(plug(),"rng"))).doubleValue()>0?"mirage":ty;
+          Location l=e.getValue().clone(); l.setYaw(rnd.nextFloat()*360); l.setPitch(rnd.nextFloat()*20-5); p.teleport(l); int[] q=sum.computeIfAbsent(key,z->new int[3]); q[0]++; Object s=call(plug(),"begin",pk,p,false); if(s==null) continue; q[1]++; boolean see=false; Location eye=p.getEyeLocation();
+          for(Object u:(List<?>)get(s,"puppets")) for(double h:new double[]{.5,1.5}){ Location c=((Location)get(u,"at")).clone().add(0,h,0); var v=c.toVector().subtract(eye.toVector()); double d=v.length(); if(d<72&&eye.getDirection().dot(v)/d>.55&&l.getWorld().rayTraceBlocks(eye,v,d-.6,FluidCollisionMode.NEVER,true)==null) see=true; }
+          if(see){ q[2]++; if(!fl&&!key.equals("mirage")) who.merge(id+"@"+e.getKey(),1,Integer::sum); } call(s,"end"); shows().remove(s); } }
+      quiet=false; sum.forEach((k,q)->log("ENTER "+k+" tried="+q[0]+" placed="+q[1]+" ("+100*q[1]/Math.max(1,q[0])+"%) seen="+q[2])); log("ENTERDONE left="+bad()[0]+" "+who); }
     case "count"->{ int[] n=bad(); log("COUNT tagged="+n[0]+" persistent="+n[1]+" shows="+shows().size()); }
     case "spot"->{ // spot 玩家 生態域 ：找到就載入一大片並記住
       var r=w.locateNearestBiome(pl(a[1]).getLocation(),6400,Registry.BIOME.get(NamespacedKey.minecraft(a[2]))); if(r==null){ log("NOBIOME "+a[2]); return; }

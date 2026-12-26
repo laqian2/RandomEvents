@@ -14,6 +14,8 @@ sound:
   volume: 1.0
   # 在屋裡聽外面的聲音，剩下幾成。1 就是跟外面一樣  How much of an outside sound is left indoors, 1 for the same as outside
   indoors: 0.5
+  # 同一種遠處的聲音至少隔幾分鐘才會再來  At least this many minutes before the same distant sound comes again
+  again-minutes: 30
 
 talk:
   # 身上有這些標記的人物會聊天  People with these scoreboard tags talk

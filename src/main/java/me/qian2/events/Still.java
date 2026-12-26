@@ -27,8 +27,11 @@ final class Still extends Show {
             if (!Ground.open(w, x, z, 3)) continue;
             int y = Ground.top(w, x, z, true);
             if (Math.abs(y - me.getY()) > 24 || !on.isEmpty() && !Kind.any(on, w.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z)).getType().name().toLowerCase(Locale.ROOT)) || on.isEmpty() && w.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z)).isLiquid()) continue;
-            // 先找看得到的地方，真的沒有才放在看不到的地方
-            if (!Ground.sees(who.getEyeLocation(), x, y + 1.6, z) && i < 44) continue;
+            // 海市蜃樓本來就是憑空出現的，要看得到；其他的只能放在現在沒人看到的地方
+            boolean seen = Ground.sees(who.getEyeLocation(), x, y + 1.6, z);
+            if (p.num("vanish", 0, plugin.rng) > 0 || who.asked()) {
+                if (!seen && i < 44) continue;
+            } else if (!who.hides(x, y + 1, z, 2, p.num("view", 1.2, plugin.rng)) || !seen && who.moving() && i < 30) continue;
             Location l = new Location(w, x, y + 1, z);
             l.setYaw(plugin.rng.nextFloat() * 360);
             return new Still(plugin, p, l);

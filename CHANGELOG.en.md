@@ -2,6 +2,17 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.5.0
+
+- Things no longer pop up in front of you. Anything that stands on the ground only appears where nobody can see it: behind you, a hill or a tree. With no such spot, it does not happen this time
+- Birds fly in from a distance and settle instead of appearing on the ground
+- Fixed: leaves, petals and tumbleweeds in strong wind jumped back. The ones that get far now shrink away, and new ones drift in from upwind
+- Fixed: the first step of everything that moves was a jump
+- Fixed: the person in the bush sneezed every three seconds while you were near. Once is enough now
+- Distant sounds repeat less and stop when done, and the same one stays away for half an hour. Change `sound.again-minutes` in `advanced.yml`
+- Flute and piano music is much rarer
+- Removed 9 props, 3 sounds and 1 passer-by that overlapped with Random Encounters: picnic, campfire, washing line, fishing rod, signs, snowman, door in the wild, burnt camp, ice stand, hammering, laughter, bells and the man looking for his door. People who stay in one place belong there now; passers-by, flyers, animals and weather belong here
+
 ## 1.4.1
 
 - People from the other plugins bring up recent events less often: 45% down to 30% after a right-click, at most every 120 seconds instead of 60

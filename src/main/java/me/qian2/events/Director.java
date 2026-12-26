@@ -84,9 +84,9 @@ final class Director {
     }
 
     /** 這種事要圍著哪一點安排：慢慢走過來的要抓遠一點。 */
-    Stand stand(Player p, String type) {
+    Stand stand(Player p, String type, boolean asked) {
         Person x = people.get(p.getUniqueId());
-        return x == null ? Stand.of(p, 0, 0, 0) : Stand.of(p, x.vx, x.vz, type.equals("walk") || type.equals("still") ? 8 : 6);
+        return x == null ? Stand.of(p, 0, 0, 0, asked) : Stand.of(p, x.vx, x.vz, type.equals("walk") || type.equals("still") ? 8 : 6, asked);
     }
 
     /** 沒在掛機。 */
@@ -269,7 +269,7 @@ final class Director {
             List<Kind> l = new ArrayList<>();
             double sum = 0;
             for (Kind k : plugin.library.kinds.values()) {
-                if ((in ? !k.indoors || time.equals("day") && !k.needs("after-rain") : !k.size.equals(size)) || k.absurd != absurd || plugin.weight(k) <= 0 || k.cave() != cave || !k.belongs(w) || !k.today() || !k.at(time) || recent.contains(k.id) || p != null && !k.fits(p.getLocation(), sky)) continue;
+                if ((in ? !k.indoors || time.equals("day") && !k.needs("after-rain") : !k.size.equals(size)) || k.absurd != absurd || plugin.weight(k) <= 0 || heard(k) || k.cave() != cave || !k.belongs(w) || !k.today() || !k.at(time) || recent.contains(k.id) || p != null && !k.fits(p.getLocation(), sky)) continue;
                 l.add(k);
                 sum += plugin.weight(k);
             }
@@ -282,7 +282,16 @@ final class Director {
         return null;
     }
 
+    /** 同一種聲音隔很久才會再來。 */
+    private boolean heard(Kind k) {
+        Long t = k.size.equals("sound") ? sounded.get(k.id) : null;
+        return t != null && System.currentTimeMillis() - t < plugin.advanced().getLong("sound.again-minutes", 30) * 60_000;
+    }
+
+    private final Map<String, Long> sounded = new HashMap<>();
+
     void did(Kind k) {
+        if (k.size.equals("sound")) sounded.put(k.id, System.currentTimeMillis());
         recent.remove(k.id);
         recent.addFirst(k.id);
         while (recent.size() > 9) recent.removeLast();

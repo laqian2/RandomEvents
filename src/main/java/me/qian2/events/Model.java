@@ -124,9 +124,12 @@ final class Model {
     /** 擺在世界裡的一個。所有片都在同一個位置，靠各自的變形撐開，所以搬動只要一起傳送。 */
     final class Puppet {
         final List<Display> parts = new ArrayList<>();
-        private final float scale, offset;
+        private final float scale, offset, view, lean;
+        private final int light;
         private final Quaternionf tilt;
-        private int posed;
+        private int posed, glide;
+        /** 這一刻才生出來的，下一拍再開始長，不然會一出現就是全尺寸。 */
+        private boolean fresh;
         private final boolean grown;
         Location at;
         /** 正在縮小或已經縮到看不見。 */
@@ -137,6 +140,9 @@ final class Model {
             tilt = lean == 0 ? null : new Quaternionf().rotateZ(rad(lean));
             this.at = at.clone();
             this.scale = scale;
+            this.view = view;
+            this.lean = lean;
+            this.light = light;
             grown = !grow;
             offset = rng.nextFloat();
             Map<String, String> picked = new HashMap<>();
@@ -183,6 +189,10 @@ final class Model {
 
         /** 擺動關節。age 是出現後過了幾 tick；太早叫也沒關係，會等到下一拍。 */
         void pose(int age) {
+            if (fresh) {
+                fresh = false;
+                return;
+            }
             boolean first = !grown && posed == 0;
             if (age < posed) return;
             int take = first ? 40 : beat;
@@ -201,11 +211,11 @@ final class Model {
             for (int i = 0; i < parts.size(); i++) shape(parts.get(i), form(pieces.get(i), 0, 0.01f), ticks);
         }
 
-        /** 縮掉之後再長回來。 */
-        void grow(int age, int ticks) {
-            faded = false;
-            for (int i = 0; i < parts.size(); i++) shape(parts.get(i), form(pieces.get(i), age + ticks, 1), ticks);
-            posed = joints.isEmpty() ? Integer.MAX_VALUE : age + ticks;
+        /** 一模一樣的再來一個，從小長出來。 */
+        Puppet again(Location at, Random rng) {
+            Puppet p = new Puppet(at, scale, view, true, lean, light, rng);
+            p.fresh = true;
+            return p;
         }
 
         double span() { return span * scale; }
@@ -220,10 +230,18 @@ final class Model {
 
         void move(Location to, int ticks) {
             at = to.clone();
-            for (Display d : parts) {
-                d.setTeleportDuration(Math.max(0, Math.min(59, ticks)));
-                d.teleport(to);
+            int t = Math.max(0, Math.min(59, ticks));
+            if (t == glide) {
+                for (Display d : parts) d.teleport(to);
+                return;
             }
+            // 遊戲先送位置、後送滑行時間，同一刻一起改的話這一步會照舊的時間走：該滑的用跳的，該跳的用滑的
+            glide = t;
+            Location then = at;
+            for (Display d : parts) d.setTeleportDuration(t);
+            org.bukkit.Bukkit.getScheduler().runTaskLater(org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(Model.class), () -> {
+                if (at == then) for (Display d : parts) if (d.isValid()) d.teleport(then);
+            }, 1);
         }
 
         boolean alive() { return !parts.isEmpty() && parts.get(0).isValid(); }

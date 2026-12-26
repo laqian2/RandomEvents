@@ -14,7 +14,7 @@ piano:
   view: 1.3
   speaker: "彈琴的人 | Pianist"
   say: ["……你都聽到了？ | ...You heard all that?", "別看我，看月亮。 | Do not look at me. Look at the moon."]
-  weight: 14
+  weight: 3
   when: [night, dusk]
   mistakes: true
   shy: 6
@@ -39,7 +39,7 @@ flute:
   units: ["flutist"]
   speaker: "吹笛子的人 | Flute player"
   say: ["這首還沒有名字。你想一個？ | This one has no name yet. Any ideas?", "羊都很捧場。 | The sheep are a good audience."]
-  weight: 10
+  weight: 3
   when: [day, dawn, dusk]
   shy: 0
   repeat: 2
@@ -63,23 +63,6 @@ music_box:
   tune: "minecraft:block.note_block.chime 2.2 6 : 12 16 19 16 21 19 16 . 14 17 21 17 19 16 12 . 12 . . 7 . . 12 . . . ."
   tell: ["{when}有音樂盒的聲音，越轉越慢，然後就停了。我把被子拉高。 | I heard a music box {when}. It got slower and slower and stopped. I pulled the blanket up."]
 
-bells:
-  name: "遠方的鐘 | A distant bell"
-  type: sound
-  size: sound
-  units: ["ringer"]
-  view: 1.4
-  speaker: "敲鐘的人 | Bell ringer"
-  say: ["時間到了。什麼時間？我只管敲。 | It is time. For what? I only ring it.", "村子搬走了，鐘沒人要，我就留下來敲。 | The village moved. Nobody wanted the bell, so I stayed."]
-  weight: 13
-  when: [dusk, dawn]
-  shy: 0
-  distance: 40~54
-  repeat: 3~6
-  pause: 46
-  steps: ["0 minecraft:block.bell.use 4.5 0.7"]
-  tell: ["{when}{dir}的鐘敲了。那邊沒有村莊，只有一個鐘和一個敲鐘的人。 | The bell rang {dir} {when}. There is no village there. Only a bell and somebody ringing it."]
-
 woodcutting:
   name: "劈柴聲 | Chopping wood"
   type: sound
@@ -92,28 +75,12 @@ woodcutting:
   biomes: ["*forest*", "*taiga*", "*grove*", "*jungle*"]
   shy: 0
   distance: 32~44
-  repeat: 9~14
+  lasts: 60
+  repeat: 7~10
   pause: 18~26
   steps: ["0 minecraft:block.wood.hit 3.6 0.6~0.75"]
   finish: ["minecraft:block.wood.break 3.6 0.7"]
   tell: ["{when}{dir}有人在劈柴，劈了一整天，柴堆還是一樣高。 | Somebody chopped wood {dir} {when}. All day long, and the pile never grew."]
-
-smithy:
-  name: "打鐵聲 | Hammering"
-  type: sound
-  size: sound
-  units: ["smith face 20"]
-  room: 2
-  speaker: "打鐵的人 | Blacksmith"
-  say: ["在打什麼？一根很直的釘子。第四十根了。 | What am I making? One perfectly straight nail. This is the fortieth.", "火不要靠太近。 | Not too close to the fire."]
-  weight: 9
-  when: [day, dusk]
-  shy: 0
-  distance: 36~48
-  repeat: 4~7
-  pause: 50~90
-  steps: ["0 minecraft:block.anvil.place 1.8 1.6", "12 minecraft:block.anvil.place 1.6 1.7", "24 minecraft:block.anvil.place 1.8 1.6", "56 minecraft:block.lava.extinguish 1.8 1.2"]
-  tell: ["{when}{dir}一直在打鐵。打的是什麼，要打那麼久。 | Somebody hammered iron {dir} {when}. What takes that long?"]
 
 dogs:
   name: "遠處的狗叫 | Dogs in the distance"
@@ -124,7 +91,7 @@ dogs:
   when: [night, dusk]
   shy: 5
   distance: 36~48
-  repeat: 2~3
+  repeat: 1~2
   pause: 60~120
   steps: ["0 minecraft:entity.wolf.ambient 3.4 0.9", "9 minecraft:entity.wolf.ambient 3.4 0.95", "44 minecraft:entity.wolf.ambient 2.6 1.3", "52 minecraft:entity.wolf.ambient 2.6 1.3"]
 
@@ -137,27 +104,9 @@ rooster:
   when: [dawn]
   shy: 4
   distance: 34~46
-  repeat: 2~3
+  repeat: 1~2
   pause: 90~150
   steps: ["0 minecraft:entity.chicken.ambient 3.4 1.5", "5 minecraft:entity.chicken.ambient 3.4 1.8", "9 minecraft:entity.chicken.hurt 3.6 1.3", "18 minecraft:entity.chicken.hurt 3.6 0.9"]
-
-campfire_laughs:
-  name: "營火邊的笑聲 | Laughter by a fire"
-  type: sound
-  size: sound
-  units: ["fire_pot", "sit_laugh at 1.9 0 0 face 90", "sit_drink at -1.9 0 0.2 face -90", "sit_warm at 0 0 -2 face 0"]
-  room: 3
-  view: 1.4
-  speaker: "營火邊的人 | By the fire"
-  say: ["坐坐坐！剛好講到一半！……我講到哪？ | Sit, sit! I was halfway through a good one! ...Where was I?", "湯還要一下下。已經一下下很久了。 | Soup in a moment. It has been a moment for a while."]
-  weight: 9
-  when: [night]
-  shy: 0
-  distance: 30~42
-  repeat: 3~5
-  pause: 60~140
-  steps: ["0 minecraft:entity.villager.ambient 2.6 0.8~1.2", "24 minecraft:entity.villager.trade 2.6 0.9~1.3", "40 minecraft:entity.villager.celebrate 2.8 0.9~1.2", "46 minecraft:entity.villager.celebrate 2.6 1.1~1.4"]
-  tell: ["{when}{dir}有人在營火邊笑得很大聲。我過去坐了一下，沒人記得在笑什麼，還是很好笑。 | People were laughing by a fire {dir} {when}. I sat down with them. Nobody remembered the joke. Still funny.", "{when}營火邊那群人在笑的，是我講過的笑話。我認得。 | The people by that fire were laughing at one of my jokes {when}. I know my own work."]
 
 woodpecker:
   name: "啄木鳥 | A woodpecker"
@@ -171,7 +120,7 @@ woodpecker:
   biomes: ["*forest*", "*taiga*", "*grove*", "*garden*"]
   shy: 4
   distance: 18~28
-  repeat: 3~5
+  repeat: 2~3
   pause: 60~140
   steps: ["0 minecraft:block.note_block.xylophone 1.6 0.5", "2 minecraft:block.note_block.xylophone 1.6 0.5", "4 minecraft:block.note_block.xylophone 1.6 0.5", "6 minecraft:block.note_block.xylophone 1.6 0.52", "8 minecraft:block.note_block.xylophone 1.5 0.52", "10 minecraft:block.note_block.xylophone 1.3 0.54"]
 
@@ -188,7 +137,7 @@ crickets:
   biomes: ["*plains*", "*meadow*", "*savanna*", "*forest*", "river"]
   shy: 3
   distance: 10~18
-  repeat: 8~14
+  repeat: 5~7
   pause: 26~50
   steps: ["0 minecraft:block.note_block.hat 0.5 2", "3 minecraft:block.note_block.hat 0.5 2", "6 minecraft:block.note_block.hat 0.5 2"]
 
@@ -203,7 +152,7 @@ wolves:
   biomes: ["*taiga*", "*snowy*", "*grove*", "*forest*", "*peaks*", "*slopes*"]
   shy: 7
   distance: 44~56
-  repeat: 2
+  repeat: 1~2
   pause: 120~200
   steps: ["0 minecraft:entity.wolf.whine 4 0.5", "26 minecraft:entity.wolf.whine 3.6 0.6"]
 
@@ -232,7 +181,7 @@ knock:
   weight: 10
   shy: 0
   distance: 8~14
-  repeat: 2
+  repeat: 1
   pause: 90
   steps: ["0 minecraft:entity.zombie.attack_wooden_door 0.9 0.6", "10 minecraft:entity.zombie.attack_wooden_door 0.9 0.6", "20 minecraft:entity.zombie.attack_wooden_door 0.9 0.6"]
   tell: ["{when}有人從地底下敲了三下。我敲回去，他就沒再敲了。 | Something knocked three times from underground {when}. I knocked back. It stopped."]

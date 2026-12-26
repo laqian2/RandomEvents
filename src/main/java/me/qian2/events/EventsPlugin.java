@@ -177,7 +177,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         if (e.isCancelled()) return null;
         Show s;
         try {
-            Stand from = director.stand(who, k.type);
+            Stand from = director.stand(who, k.type, forced);
             Ground.level(from.at().getY());
             s = Show.open(this, p, from);
         } catch (RuntimeException | LinkageError x) {

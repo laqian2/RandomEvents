@@ -51,7 +51,7 @@ Any number can be a range such as `3~7`.
 | `perch` | Sits nearby and flees | `spots` (blocks) `shy` `flee` (fly, run, dive) `flies` |
 | `flutter` | Flits about one spot | `spots` `roam` `pace` |
 | `still` | Lies on the ground | `distance` `minutes` `vanish` (gone when this close) |
-| `sound` | A distant sound | `steps` or `tune` `repeat` `pause` `distance` `shy`, `units` (what is there) |
+| `sound` | A distant sound | `steps` or `tune` `repeat` `pause` `distance` `shy` `lasts`, `units` (what is there) |
 | `air` | Particles only | `shape` (around, column, whirl, burst) `particles` `over` |
 | `wind` | Wind in gusts | `units` (what it carries) `particles` `speed` `count` |
 | `meteor`, `arc` | Shooting stars, rainbows | `gap` `huge`, `bands` `span` |

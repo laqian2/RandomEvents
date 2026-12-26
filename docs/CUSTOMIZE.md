@@ -51,7 +51,7 @@ my_dogs:
 | `perch` | 停在附近，走近就跑 | `spots`（停在哪些方塊）`shy` `flee`（fly、run、dive）`flies` |
 | `flutter` | 在一小塊地方飛 | `spots` `roam` `pace` |
 | `still` | 放在地上 | `distance` `minutes` `vanish`（多近會消失） |
-| `sound` | 遠處的聲音 | `steps` 或 `tune` `repeat` `pause` `distance` `shy`、`units`（聲音那裡有什麼） |
+| `sound` | 遠處的聲音 | `steps` 或 `tune` `repeat` `pause` `distance` `shy` `lasts`、`units`（聲音那裡有什麼） |
 | `air` | 只有粒子 | `shape`（around、column、whirl、burst）`particles` `over` |
 | `wind` | 一陣一陣的大風 | `units`（被吹著跑的）`particles` `speed` `count` |
 | `meteor`、`arc` | 流星、彩虹 | `gap` `huge`、`bands` `span` |

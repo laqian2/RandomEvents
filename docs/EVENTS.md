@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 143 種、172 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 130 種、159 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -48,20 +48,11 @@
 殼上有門的大蝸牛 ★ | 白天、傍晚、下雨 | 1 | `/event come snail`
 背著一扇門的人 ★ | 白天、傍晚 | 1 | `/event come door_man`
 海市蜃樓 ◈ | 炎熱的地方、白天 | 1 | `/event come mirage`
-剛走的野餐 | 白天 | 1 | `/event come picnic_left`
-剛熄的營火 | 清晨、白天、傍晚 | 1 | `/event come warm_fire`
-曬到一半的衣服 | 白天 | 1 | `/event come washing_line`
-釣到一半的位子 ◈ | 白天、傍晚、清晨 | 1 | `/event come fishing_spot`
-兩邊都不對的路牌 | 都可以 | 1 | `/event come wrong_signs`
-沒有人堆的雪人 | 雪地 | 1 | `/event come snowman_still`
-荒野裡的門 ★ | 都可以 | 1 | `/event come lone_door`
 岩漿上的渡船 | 地獄 | 1 | `/event come lava_ferry`
 灰衣人 | 地獄 | 1 | `/event come ash_walkers`
 偷搬金子的人 | 地獄 | 1 | `/event come gold_sneak`
 搬家的蕈菇 ◈ | 地獄 | 3 | `/event come shroom_family`
-燒剩的營地 | 地獄 | 1 | `/event come burnt_camp`
 很大的骨頭 ◈ | 地獄 | 1 | `/event come giant_ribs`
-賣冰水的攤子 ★ | 地獄 | 1 | `/event come ice_stand`
 量終界的人 | 終界 | 1 | `/event come surveyor`
 散步的紫頌樹 | 終界 | 1 | `/event come chorus_walkers`
 等船的行李 | 終界 | 1 | `/event come luggage`
@@ -120,12 +111,9 @@
 遠方的琴聲 | 晚上、傍晚 | 4 | `/event come piano`
 山谷裡的笛聲 | 白天、清晨、傍晚 | 2 | `/event come flute`
 不知道哪來的音樂盒 | 晚上 | 1 | `/event come music_box`
-遠方的鐘 | 傍晚、清晨 | 1 | `/event come bells`
 劈柴聲 ◈ | 白天 | 1 | `/event come woodcutting`
-打鐵聲 | 白天、傍晚 | 1 | `/event come smithy`
 遠處的狗叫 | 晚上、傍晚 | 1 | `/event come dogs`
 公雞叫 | 清晨 | 1 | `/event come rooster`
-營火邊的笑聲 | 晚上 | 1 | `/event come campfire_laughs`
 啄木鳥 ◈ | 白天、清晨 | 1 | `/event come woodpecker`
 蟋蟀 ◈ | 晚上、傍晚 | 1 | `/event come crickets`
 狼嚎 ◈ | 晚上 | 1 | `/event come wolves`
@@ -171,7 +159,6 @@
 --- | --- | --- | ---
 追風箏的小孩 | 白天 | 1 | `/event come kite_child`
 找椅子的人 | 白天、傍晚 | 1 | `/event come chair_owner`
-找門的人 | 白天 | 1 | `/event come door_seeker`
 追衣服的人 | 下雨 | 1 | `/event come washing_chase`
 涼掉的隕石 | 都可以 | 1 | `/event come meteorite`
 落單的紙鶴 | 都可以 | 1 | `/event come fallen_crane`

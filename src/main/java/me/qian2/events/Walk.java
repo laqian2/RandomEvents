@@ -40,13 +40,14 @@ final class Walk extends Show {
         List<Location> best = null;
         double most = 0;
         Location eye = who.getEyeLocation();
-        for (int i = 0; i < 30 && most < 0.85; i++) {
+        for (int i = 0; i < 48 && most < 0.85; i++) {
             // 從哪一邊來都可以，但不要在眼前冒出來
-            double a = look + plugin.rng.nextDouble(-Math.PI, Math.PI), r = from + plugin.rng.nextDouble(10);
+            double a = look + plugin.rng.nextDouble(-Math.PI, Math.PI), r = from + plugin.rng.nextDouble(10) + (i % 3 == 2 ? plugin.rng.nextDouble(36) : 0);
             double x = me.getX() + Math.cos(a) * r, z = me.getZ() + Math.sin(a) * r;
             // 朝著從旁邊擦過去的方向走
             double h = a + (plugin.rng.nextBoolean() ? 1 : -1) * (Math.PI - Math.asin(Math.min(0.9, p.num("pass", keep + 3 + plugin.rng.nextDouble(9), plugin.rng) / r)));
-            if (!who.moving() && i < 22 && Math.cos(a - look) > 0.5 && Ground.sees(eye, x, Ground.top(w, x, z, false) + 2.3, z)) continue;
+            int y = Ground.top(w, x, z, false);
+            if (y == Ground.NONE || !who.hides(x, y + 1, z, 2.2, p.num("view", 1.2, plugin.rng))) continue;
             Ground.level(me.getY());
             List<Location> l = go(w, x, z, h, 96, me, keep);
             Ground.level(me.getY());

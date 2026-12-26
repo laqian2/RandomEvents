@@ -19,18 +19,18 @@ final class Menu {
             wind_forest=oak_leaves wind_plains=short_grass wind_petals=pink_petals wind_sea=nautilus_shell sandstorm=sand snowstorm=snow_block aurora=amethyst_cluster glowing_sea=glow_ink_sac sun_motes=glowstone_dust
             diamond_dust=diamond forest_fog=cobweb sunshower=sunflower far_thunder=lightning_rod
             lamp_walker=torch moving_house=chest shepherd=wheat llama_man=lead postman=paper woodcutter=oak_log fisher_home=fishing_rod ladder_men=ladder children=cookie ducks=lily_pad fox_road=sweet_berries kite_child=string
-            band=jukebox king=golden_helmet scarecrow_home=hay_block snowman_walk=carved_pumpkin snail=turtle_scute door_man=oak_door chair_owner=oak_stairs door_seeker=birch_door
+            band=jukebox king=golden_helmet scarecrow_home=hay_block snowman_walk=carved_pumpkin snail=turtle_scute door_man=oak_door chair_owner=oak_stairs 
             meteors=fire_charge whale=light_blue_concrete cranes=feather rays=phantom_membrane turtle=turtle_egg dragon=dragon_head airship=oak_boat balloons=orange_wool sky_lanterns=candle rain_fish=tropical_fish
             jellyfish=pink_stained_glass geese=arrow lost_kite=red_banner flying_things=red_bed
             sparrows=wheat_seeds bluebirds=blue_wool crows=black_wool gulls=white_wool heron=bone duck_pond=lily_of_the_valley owl=clock squirrel=spruce_sapling hedgehog=sweet_berries mice=beetroot_seeds crabs=red_sand
             tiny_frogs=slime_ball butterflies=azure_bluet dragonflies=blue_orchid moths=soul_lantern fireflies=glow_berries
-            piano=note_block flute=bamboo music_box=music_disc_cat bells=bell woodcutting=iron_axe smithy=anvil dogs=bone rooster=egg campfire_laughs=campfire woodpecker=birch_log crickets=grass_block wolves=rabbit_hide
+            piano=note_block flute=bamboo music_box=music_disc_cat woodcutting=iron_axe dogs=bone rooster=egg woodpecker=birch_log crickets=grass_block wolves=rabbit_hide
             sneeze=snowball knock=dark_oak_door cave_drip=pointed_dripstone cave_pebbles=cobblestone cave_miner=iron_pickaxe cave_cart=minecart cave_song=music_disc_11
-            meteorite=magma_block fallen_crane=map chair_landed=spruce_stairs lost_shoe=leather_boots picnic_left=cake warm_fire=charcoal washing_line=white_carpet fishing_spot=bucket wrong_signs=oak_sign
-            snowman_still=snowball lone_door=spruce_door
+            meteorite=magma_block fallen_crane=map chair_landed=spruce_stairs lost_shoe=leather_boots 
+            
             gust=dead_bush washing_away=leather_chestplate washing_chase=leather_leggings rainbow=yellow_stained_glass drip_after=water_bucket frog_chorus=ochre_froglight mist=white_stained_glass ghost_ship=pale_oak_boat
             snow_swirl=snow dust_devil=sandstone mirage=glass chimney_smoke=brick petals=cherry_leaves autumn=leaf_litter
-            lava_serpent=lava_bucket lava_ferry=warped_fungus_on_a_stick ash_walkers=soul_lantern gold_sneak=raw_gold_block shroom_family=crimson_fungus burnt_camp=soul_campfire giant_ribs=bone_block ice_stand=packed_ice
+            lava_serpent=lava_bucket lava_ferry=warped_fungus_on_a_stick ash_walkers=soul_lantern gold_sneak=raw_gold_block shroom_family=crimson_fungus giant_ribs=bone_block 
             cinder_birds=gunpowder ember_moths=shroomlight basalt_crabs=polished_basalt lava_fish=magma_cream bone_drum=crimson_stem bone_horn=goat_horn ash_fall=light_gray_concrete_powder hot_wind=blaze_powder soul_drift=soul_sand spore_night=warped_fungus
             void_ship=purpur_stairs void_angler=end_stone light_fish=pearlescent_froglight surveyor=spyglass chorus_walkers=chorus_flower luggage=bundle stone_mites=end_stone_bricks chorus_moths=chorus_fruit float_stones=popped_chorus_fruit
             stargazer=music_disc_stal wind_chime=amethyst_shard star_dust=end_rod void_wind=ender_pearl veil=purple_stained_glass

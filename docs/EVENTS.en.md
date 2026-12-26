@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-143 events, 172 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+130 events, 159 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -48,20 +48,11 @@ A snowman on the move ★ | cold places | 1 | `/event come snowman_walk`
 A snail with a front door ★ | day, dusk, rain | 1 | `/event come snail`
 The man with a door ★ | day, dusk | 1 | `/event come door_man`
 A mirage ◈ | hot places, day | 1 | `/event come mirage`
-A picnic, just left | day | 1 | `/event come picnic_left`
-A fire, just out | dawn, day, dusk | 1 | `/event come warm_fire`
-Washing on a line | day | 1 | `/event come washing_line`
-A half-used fishing spot ◈ | day, dusk, dawn | 1 | `/event come fishing_spot`
-A signpost, wrong both ways | any time | 1 | `/event come wrong_signs`
-A snowman nobody built | cold places | 1 | `/event come snowman_still`
-A door in the wild ★ | any time | 1 | `/event come lone_door`
 A ferry on the lava | the Nether | 1 | `/event come lava_ferry`
 The grey walkers | the Nether | 1 | `/event come ash_walkers`
 Somebody moving gold | the Nether | 1 | `/event come gold_sneak`
 Fungi on the move ◈ | the Nether | 3 | `/event come shroom_family`
-A burnt camp | the Nether | 1 | `/event come burnt_camp`
 Very large bones ◈ | the Nether | 1 | `/event come giant_ribs`
-An iced drinks stall ★ | the Nether | 1 | `/event come ice_stand`
 Measuring the End | the End | 1 | `/event come surveyor`
 Chorus trees out walking | the End | 1 | `/event come chorus_walkers`
 Luggage, waiting | the End | 1 | `/event come luggage`
@@ -120,12 +111,9 @@ Event | When | Variants | Command
 A distant piano | night, dusk | 4 | `/event come piano`
 A flute across the valley | day, dawn, dusk | 2 | `/event come flute`
 A music box somewhere | night | 1 | `/event come music_box`
-A distant bell | dusk, dawn | 1 | `/event come bells`
 Chopping wood ◈ | day | 1 | `/event come woodcutting`
-Hammering | day, dusk | 1 | `/event come smithy`
 Dogs in the distance | night, dusk | 1 | `/event come dogs`
 A rooster | dawn | 1 | `/event come rooster`
-Laughter by a fire | night | 1 | `/event come campfire_laughs`
 A woodpecker ◈ | day, dawn | 1 | `/event come woodpecker`
 Crickets ◈ | night, dusk | 1 | `/event come crickets`
 Howling ◈ | night | 1 | `/event come wolves`
@@ -171,7 +159,6 @@ Event | When | Variants | Command
 --- | --- | --- | ---
 Child chasing a kite | day | 1 | `/event come kite_child`
 Looking for a chair | day, dusk | 1 | `/event come chair_owner`
-Looking for a door | day | 1 | `/event come door_seeker`
 Chasing the washing | rain | 1 | `/event come washing_chase`
 A cold meteorite | any time | 1 | `/event come meteorite`
 A paper crane, resting | any time | 1 | `/event come fallen_crane`

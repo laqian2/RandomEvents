@@ -63,16 +63,16 @@ final class Wind extends Show {
         double f = force();
         if (age % PACE == 0) {
             center = who.getLocation();
-            for (Model.Puppet p : puppets) {
+            for (int i = 0; i < puppets.size(); i++) {
+                Model.Puppet p = puppets.get(i);
                 if (!p.alive()) return false;
                 double along = (p.at.getX() - center.getX()) * Math.cos(way) + (p.at.getZ() - center.getZ()) * Math.sin(way);
-                // 飛遠的先縮小，下一拍再從上風處長出來
+                // 飛遠的縮到不見後拿掉，在上風處放一片新的。不能搬回去，不然會看到它一路倒著飛
                 if (p.faded) {
-                    p.move(upwind(-wide), 0);
-                    p.grow(age, PACE);
-                    continue;
-                }
-                if (along > wide || flat(p.at, center) > wide * 2) p.shrink(PACE - 2);
+                    p.remove();
+                    p = p.again(upwind(-wide), rng);
+                    puppets.set(i, p);
+                } else if (along > wide || flat(p.at, center) > wide * 2) p.shrink(PACE - 2);
                 double go = speed * (0.35 + f) * PACE / 20 * rng.nextDouble(0.8, 1.2), side = rng.nextDouble(-0.7, 0.7);
                 Location to = p.at.clone().add(Math.cos(way) * go - Math.sin(way) * side, 0, Math.sin(way) * go + Math.cos(way) * side);
                 lift(to, p.at.getY() + rng.nextDouble(-0.9, 0.75) + (p.at.getY() > center.getY() + high ? -0.6 : 0));
@@ -80,7 +80,7 @@ final class Wind extends Show {
                 p.move(to, PACE);
             }
         }
-        for (Model.Puppet p : puppets) p.pose(age);
+        for (Model.Puppet p : puppets) if (!p.faded) p.pose(age);
         if (age % 4 == 0 && !puffs.isEmpty()) for (Player p : l) {
             if (!Ground.outside(p.getLocation())) continue;
             for (int i = 0; i < Math.round(count * f * 1.6); i++) {

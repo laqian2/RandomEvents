@@ -273,12 +273,3 @@ chair_owner:
   say: ["不好意思，你有沒有看到一張椅子？它平常不會這樣。 | Excuse me, have you seen a chair? It does not usually do this.", "它是用飛的，應該很好認。 | It flies. It should be easy to spot."]
   tell: ["{when}有人在找椅子，說它是用飛的。我說我看到了，他就哭了。 | A man was looking for his chair {when}. He said it flies. I said I had seen it, and he wept."]
 
-door_seeker:
-  name: "找門的人 | Looking for a door"
-  type: walk
-  size: later
-  when: [day]
-  units: ["walker_pack 1"]
-  speaker: "找門的人 | Looking for a door"
-  say: ["有人把我家的門放在野外，你有印象嗎？ | Somebody left my front door in the wild. Ring a bell?"]
-  tell: ["野外那扇門的主人{when}找過來了。他說鑰匙在門裡面。 | The owner of the door came by {when}. He says the key is inside it."]

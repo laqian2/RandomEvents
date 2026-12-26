@@ -5,6 +5,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -100,6 +101,24 @@ final class Ground {
             if (t == NONE) return false;
             // 樹冠底下是空的，看得穿；地面和牆看不穿
             if (t + 1 > py && !w.getBlockAt((int) Math.floor(px), (int) Math.floor(py), (int) Math.floor(pz)).isPassable()) return false;
+        }
+        return true;
+    }
+
+    /**
+     * 東西現在出現在這裡，會不會有人看到它憑空冒出來。每個人都算：離得比 reach 遠（遊戲根本不會畫出來）、
+     * 不在視線方向、或被地形擋住，才算看不到。tall 是大概多高。
+     */
+    static boolean hidden(World w, double x, double y, double z, double tall, double reach) {
+        for (Player p : w.getPlayers()) {
+            if (p.getGameMode() == org.bukkit.GameMode.SPECTATOR) continue;
+            Location eye = p.getEyeLocation();
+            double dx = x - eye.getX(), dy = y + tall / 2 - eye.getY(), dz = z - eye.getZ(), d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (d > reach) continue;
+            if (d < 4) return false;
+            org.bukkit.util.Vector look = eye.getDirection();
+            if ((look.getX() * dx + look.getY() * dy + look.getZ() * dz) / d < 0.3) continue;
+            if (sees(eye, x, y + tall, z) || sees(eye, x, y + 0.5, z)) return false;
         }
         return true;
     }

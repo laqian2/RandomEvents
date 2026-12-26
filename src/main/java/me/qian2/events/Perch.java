@@ -17,6 +17,8 @@ final class Perch extends Show {
         int next, gone = -1;
         double ax, az;
         int hops;
+        /** 還在飛過來，落地後換成哪個造型。 */
+        String lands;
     }
 
     private final List<One> all = new ArrayList<>();
@@ -31,6 +33,7 @@ final class Perch extends Show {
         Location me = who.getLocation();
         List<String> on = p.list("spots");
         double shy = p.num("shy", 6, plugin.rng), far = p.num("distance", 18, plugin.rng);
+        boolean flies = p.text("flies", null) != null;
         Block best = null;
         int rank = 99;
         for (int i = 0; i < 90 && rank > 0; i++) {
@@ -39,7 +42,8 @@ final class Perch extends Show {
             if (y == Ground.NONE || Math.abs(y - me.getY()) > 14) continue;
             Block b = w.getBlockAt(x, y, z);
             int k = rank(on, b);
-            if (k < rank && (i > 75 || Ground.sees(who.getEyeLocation(), x + 0.5, y + 1.3, z + 0.5)) && (b.isLiquid() || b.getRelative(0, 1, 0).isEmpty() || b.getRelative(0, 1, 0).isPassable())) {
+            // 會飛的從遠處飛過來停下；不會飛的只能從沒人看到的地方開始
+            if (k < rank && (flies || who.hides(x + 0.5, y + 1, z + 0.5, 0.5, p.num("view", 1.2, plugin.rng))) && (i > 75 || Ground.sees(who.getEyeLocation(), x + 0.5, y + 1.3, z + 0.5)) && (b.isLiquid() || b.getRelative(0, 1, 0).isEmpty() || b.getRelative(0, 1, 0).isPassable())) {
                 rank = k;
                 best = b;
             }
@@ -71,6 +75,7 @@ final class Perch extends Show {
             if (spots.stream().noneMatch(s -> s.distanceSquared(l) < 0.6)) spots.add(l);
         }
         int i = 0;
+        double from = rng.nextDouble(Math.PI * 2);
         for (String s : p.list("units")) {
             String[] w = s.trim().split("\\s+");
             int n = w.length > 1 ? (int) Math.round(Kind.range(w[1], rng)) : 1;
@@ -79,7 +84,15 @@ final class Perch extends Show {
                 One o = new One();
                 o.home = spots.get(i).clone();
                 o.home.setYaw(rng.nextFloat() * 360);
-                o.it = put(w[0], o.home, k * rng.nextDouble(0.92, 1.08), true);
+                String wings = p.text("flies", null);
+                if (wings == null) o.it = put(w[0], o.home, k * rng.nextDouble(0.92, 1.08), true);
+                else {
+                    double a = from + rng.nextDouble(-0.25, 0.25), d = rng.nextDouble(24, 32);
+                    Location far = o.home.clone().add(Math.cos(a) * d, rng.nextDouble(9, 14), Math.sin(a) * d);
+                    far.setYaw(Ground.yaw(-Math.cos(a), -Math.sin(a)));
+                    o.it = put(wings, far, k, true);
+                    o.lands = w[0];
+                }
                 o.next = 40 + rng.nextInt(60);
                 all.add(o);
             }
@@ -94,6 +107,10 @@ final class Perch extends Show {
             for (One o : all) {
                 if (!o.it.alive()) return false;
                 o.it.pose(age);
+                if (o.lands != null) {
+                    land(o);
+                    continue;
+                }
                 if (age >= o.next) {
                     o.next = age + 16 + rng.nextInt(70);
                     fidget(o);
@@ -117,6 +134,26 @@ final class Perch extends Show {
         return any;
     }
 
+    /** 飛過來：先滑到旁邊，再換成停著的樣子。 */
+    private void land(One o) {
+        if (o.hops == 0) {
+            if (age < 6) return;
+            Location to = o.home.clone();
+            to.setYaw(o.it.at.getYaw());
+            o.it.move(to, 44);
+            o.hops = 1;
+            o.next = age + 44;
+        } else if (age >= o.next) {
+            Location at = o.home.clone();
+            at.setYaw(o.it.at.getYaw());
+            drop(o.it);
+            o.it = put(o.lands, at, num("scale", 1), false);
+            o.lands = null;
+            o.hops = 0;
+            o.next = age + 20 + rng.nextInt(60);
+        }
+    }
+
     /** 轉頭、跳一下、啄一口。 */
     private void fidget(One o) {
         Location to = o.home.clone();
@@ -137,6 +174,8 @@ final class Perch extends Show {
 
     private void leave(List<Player> l) {
         off = true;
+        // 還沒停好就被嚇到的，直接從空中飛走
+        for (One o : all) if (o.lands != null) o.hops = 1;
         String s = pick.text("startled", null);
         if (s != null) plugin.noise.play(center, s);
         double fx = rng.nextDouble(-1, 1), fz = rng.nextDouble(-1, 1);

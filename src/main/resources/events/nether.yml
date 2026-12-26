@@ -96,18 +96,6 @@ shroom_family:
     mixed: {weight: 4, units: ["shroom_red 1", "shroom_blue 1", "shroom_red 1 0.5", "shroom_blue 1 0.5"], tell: ["{when}地獄的紅蕈菇和藍蕈菇走在一起，還帶小孩。兩邊的長輩應該還不知道。 | A red fungus and a blue one were out walking {when}, with children. I doubt the families know."]}
   tell: ["地獄的蕈菇會自己換位置。{when}我親眼看到的，牠們有腳。 | The fungi in the Nether move by themselves. I saw it {when}. They have feet."]
 
-burnt_camp:
-  name: "燒剩的營地 | A burnt camp"
-  type: still
-  size: road
-  weight: 9
-  when: [nether]
-  units: ["burnt_camp"]
-  distance: 14~34
-  particles: ["smoke 2 0.4 0.3 0.4 0.01", "ash 6 1.6 0.8 1.6 0"]
-  noise: ["minecraft:block.fire.extinguish 0.4 0.7 160~320"]
-  tell: ["地獄裡有個營地燒光了，鍋子還溫溫的。{when}的事。他們是不是在鍋子下面生火……再下面也是火？ | A camp burnt down in the Nether {when}. The pot was still warm. They lit a fire under it, and under that was more fire."]
-
 giant_ribs:
   name: "很大的骨頭 | Very large bones"
   type: still
@@ -122,19 +110,6 @@ giant_ribs:
   particles: ["soul 1 1.4 0.6 2 0.01"]
   noise: ["minecraft:particle.soul_escape 1.2 0.5 120~260"]
   tell: ["地獄那副肋骨你看到了嗎？{when}還在。那麼大，牠生前是怎麼轉彎的？ | Did you see those ribs in the Nether? Still there {when}. A thing that size, how did it ever turn round?"]
-
-ice_stand:
-  name: "賣冰水的攤子 | An iced drinks stall"
-  type: still
-  size: road
-  absurd: true
-  weight: 10
-  when: [nether]
-  units: ["ice_stand"]
-  distance: 12~26
-  particles: ["snowflake 2 0.5 0.4 0.4 0.01"]
-  noise: ["minecraft:block.glass.step 0.7 1.7~2 60~140"]
-  tell: ["{when}地獄裡有一攤賣冰水的，沒有老闆，冰也沒有融。我喝了兩杯，留了錢，錢融了。 | There was an iced drinks stall in the Nether {when}. No owner, and the ice did not melt. I had two and left some money. The money melted."]
 
 cinder_birds:
   name: "灰燼鳥 | Cinder birds"
@@ -222,6 +197,7 @@ bone_drum:
   say: ["有人在跳舞嗎？……沒有？那我再打一下。 | Is anybody dancing? ...No? I will keep going then.", "心跳就是這個拍子。你聽聽看你的。 | This is how a heart goes. Listen to yours."]
   shy: 0
   distance: 24~38
+  lasts: 60
   repeat: 5~8
   pause: 20
   steps: ["0 minecraft:block.note_block.basedrum 2.6 0.6", "6 minecraft:block.note_block.basedrum 1.8 0.75", "10 minecraft:block.note_block.basedrum 2.2 0.75", "20 minecraft:block.note_block.basedrum 2.6 0.6", "30 minecraft:block.note_block.basedrum 1.8 0.8", "33 minecraft:block.note_block.basedrum 1.6 0.8", "36 minecraft:block.note_block.basedrum 2.2 0.7", "40 minecraft:block.bone_block.hit 1.6 1.2"]

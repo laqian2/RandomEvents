@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.0.2
+
+- `/event help` now ends with a GitHub line. Click it to open this page
+
 ## 1.0.1
 
 - While you run, ride or fly, events now happen on the way ahead instead of behind you

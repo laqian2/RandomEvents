@@ -8,7 +8,7 @@ A Minecraft server plugin for Paper and Spigot 26.3
 
 By qian2
 
-![Preview](docs/world.png)
+![Artwork, not a screenshot](docs/cover.png)
 
 The world goes about its day. A whale swims overhead, a family moves house with a wardrobe on somebody's head, sparrows leave the fence as you walk up. No announcements, no quests, no rewards. Look down and you miss it.
 

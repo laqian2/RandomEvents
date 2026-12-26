@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.0.1'
+version: '1.0.2'
 needs: '26.3'
-sha256: d49da18c900ad571ba8f685fdf9fe4f913347d350ae3a368b818217da5856344
+sha256: 8a4ba9487c5fd5a4f3a325fe0c9d4f0b4928ca390390e618ce556119064e4bf2
 notes:
-  zh: [跑步或飛行時事情會發生在前面的路上, 路過的人從比較近的地方走過來, 預設頻率調高]
-  en: [Events happen ahead of you while you move, Travellers start from closer by, More frequent by default]
+  zh: ["/event help 最下面可以點開 GitHub 頁面"]
+  en: ["/event help now has a link to the GitHub page"]

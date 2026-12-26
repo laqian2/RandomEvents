@@ -50,6 +50,7 @@ messages:
   cleared: "收掉了 %s 件。 | Removed %s."
   status: "正在發生 %s 件事，共 %s 片 | %s happening, %s pieces"
   reloaded: "重新讀取好了：%s 種事件、%s 種變化。 | Reloaded: %s events, %s variants."
+  help-github: "說明、更新內容、回報問題（點一下打開） | Guide, changes and bug reports (click to open)"
   help-help: "看這些說明 | Show this help"
   help-sound: "關掉或打開世界日常的聲音，只影響自己 | Turn these sounds off or on, only for you"
   help-list: "看有哪些事件 | List every event"

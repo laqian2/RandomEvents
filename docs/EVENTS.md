@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 128 種、157 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 127 種、156 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -111,7 +111,6 @@
 遠方的琴聲 | 晚上、傍晚 | 4 | `/event come piano`
 山谷裡的笛聲 | 白天、清晨、傍晚 | 2 | `/event come flute`
 不知道哪來的音樂盒 | 晚上 | 1 | `/event come music_box`
-劈柴聲 ◈ | 白天 | 1 | `/event come woodcutting`
 遠處的狗叫 | 晚上、傍晚 | 1 | `/event come dogs`
 公雞叫 | 清晨 | 1 | `/event come rooster`
 啄木鳥 ◈ | 白天、清晨 | 1 | `/event come woodpecker`

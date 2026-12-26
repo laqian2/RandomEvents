@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.5.2'
+version: '1.5.3'
 needs: '26.3'
-sha256: 5d8296edc97ed74441a0367f397ec8d4a89211f6042300f242cf32a16fb127a9
+sha256: 01b7cf7294c0e6c138f4f368bc73df41141c61701a10a19d43b100bd1d3470d4
 notes:
-  zh: ["水上的鴨子會從水裡浮上來，帶一點泡泡和水花"]
-  en: ["Ducks come up from under the water with bubbles and a splash"]
+  zh: ["修正低頭時出現的東西會歪掉", "測試箱子的說明看得到了", "螢火蟲多一點點"]
+  en: ["Things no longer lean when you look down", "Test chest descriptions show again", "A few more fireflies"]

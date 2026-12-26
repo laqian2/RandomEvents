@@ -2,9 +2,17 @@
 
 **繁體中文** | [English](CUSTOMIZE.en.md)
 
-改完存檔，打 `/event reload` 就生效。寫錯的那一項會略過，後台會說是哪裡。
+改完存檔，打 `/event reload` 就生效。寫錯的那一項會略過，後台會說是哪裡。打 `/event menu` 可以馬上點來看。
 
-## 加一個自己的事件
+- [三分鐘加一個事件](#三分鐘加一個事件)
+- [每種事件都能寫的](#每種事件都能寫的)
+- [各種類自己的參數](#各種類自己的參數)
+- [units、聲音、粒子怎麼寫](#units聲音粒子怎麼寫)
+- [做自己的模型](#做自己的模型)
+- [其他設定](#其他設定)
+- [其他插件](#其他插件)
+
+## 三分鐘加一個事件
 
 在 `events` 資料夾新增一個檔案，例如 `mine.yml`：
 
@@ -20,54 +28,213 @@ my_dogs:
   tell: ["{when}一群狗往{dir}跑了，沒有人在追。 | A pack of dogs ran {dir} {when}. Nobody was chasing them."]
 ```
 
-打 `/event come my_dogs` 馬上看。
+存檔、`/event reload`、`/event come my_dogs`，馬上看得到。測試箱子也會自己多出這一項。
 
-聲音要擺出人，就在 `units` 寫 `模型 數量 大小 at 左右 上下 前後 face 角度`。
+最快的學法是抄：`events` 資料夾裡內建的全部是用同樣的寫法做的。
 
-| 寫法 | 意思 |
-| --- | --- |
-| `type` | 種類，看下面 |
-| `size` | 多久一次照哪一類算：`big` `road` `small` `sound` `weather`，`later` 是只會接在別的事件後面 |
-| `weight` | 同類裡的比重 |
-| `when` | `dawn` `day` `dusk` `night`、`clear` `rain` `thunder` `before-rain` `after-rain`、`cave` `cold` `hot`、`nether` `end`。沒寫天氣就是不下雨才有，寫了 `nether` 或 `end` 就只在那個世界 |
-| `biomes`、`not-in` | 只在、不在哪些生態域，`*` 代表任何字 |
-| `dates` | 現實的日期，`12-24~12-26` |
-| `absurd` | 算離譜的 |
-| `indoors` | 聲音在屋裡聽不聽得到。沒寫的話，有 `units` 的就聽得到 |
-| `poof` | 淡掉時冒什麼粒子，`none` 就不冒 |
-| `units` | 出現什麼：`模型 數量 大小` |
-| `variants` | 變化，裡面寫到的會蓋過外面的 |
-| `then` | 接著發生：`事件 幾天後 機率` |
-| `tell`、`see`、`missed` | 別人事後說的、當下說的、沒人看到時說的 |
+## 每種事件都能寫的
 
-數字都可以寫成 `3~7`，每次隨機。
-
-## 種類
-
-| type | 是什麼 | 常用的設定 |
+| 參數 | 意思 | 沒寫的話 |
 | --- | --- | --- |
-| `fly` | 從天上經過 | `form`（v、loose、line）`gap` `speed` `height` `aside` `wave` `bend` `lean` |
-| `walk` | 在地上經過 | `speed` `gap` `pass`（離人多近）`say` `speaker` |
-| `perch` | 停在附近，走近就跑 | `spots`（停在哪些方塊）`shy` `flee`（fly、run、dive）`flies` |
-| `flutter` | 在一小塊地方飛 | `spots` `roam` `pace` |
-| `still` | 放在地上 | `distance` `minutes` `vanish`（多近會消失） |
-| `sound` | 遠處的聲音 | `steps` 或 `tune` `repeat` `pause` `distance` `shy` `lasts`、`units`（聲音那裡有什麼） |
-| `air` | 只有粒子 | `shape`（around、column、whirl、burst）`particles` `over` |
-| `wind` | 一陣一陣的大風 | `units`（被吹著跑的）`particles` `speed` `count` |
-| `meteor`、`arc` | 流星、彩虹 | `gap` `huge`、`bands` `span` |
+| `name` | 名字，寫「中文 \| English」，只寫一種也可以 | 代號 |
+| `type` | 種類：`fly` `walk` `perch` `flutter` `still` `sound` `air` `wind` `meteor` `arc` | 一定要寫 |
+| `size` | 多久一次照哪一類算：`big` `road` `small` `sound` `weather`。`later` 是只會接在別的事件後面 | `small` |
+| `weight` | 同一類裡的比重，越大越常出現 | 10 |
+| `absurd` | `true` 算離譜的，機率看 `config.yml` | 否 |
+| `when` | 什麼時候，見下表 | 都可以 |
+| `biomes`、`not-in` | 只在、不在哪些生態域，`*` 代表任何字，例如 `"*forest*"` | 都可以 |
+| `dates` | 現實的日期：`12-24~12-26` 每年、`2027-02-20~2027-02-22` 只有那年 | 每天 |
+| `variants` | 變化。每個變化自己取代號，裡面寫到的會蓋過外面的，可以有自己的 `weight` | 無 |
+| `then` | 接著發生：`事件 幾天後 機率`，例如 `chair_owner 1 90` | 無 |
+| `tell`、`see`、`missed` | 其他插件的人物怎麼說：事後、當下、沒人看到時 | 不說 |
+| `view` | 多遠看得到，1 大約 64 格 | 1.2 |
+| `light` | 模型的亮度 1～15，暗處也看得清楚 | 照環境 |
+| `scale` | 全部放大幾倍 | 1 |
+| `poof` | 淡掉時冒什麼粒子，`none` 就不冒 | 白煙 |
+| `notice` | 開始後幾刻，旁邊的人才會說 `see` | 160 |
+| `icon` | 測試箱子裡的圖示，寫物品代號 | 自動挑 |
+
+數字都可以寫成 `3~7`，每次隨機。時間單位寫「刻」的，20 刻是 1 秒。
+
+`when` 可以寫好幾個，同一欄的符合一個就算：
+
+| 哪一種 | 可以寫 | 沒寫的話 |
+| --- | --- | --- |
+| 時間 | `dawn` `day` `dusk` `night` | 都可以 |
+| 天氣 | `clear` `rain` `thunder` `before-rain` `after-rain` | 不下雨才有 |
+| 地方 | `cold` `hot` `cave` | 地面上都可以 |
+| 世界 | `nether` `end` | 只在主世界 |
+
+`tell`、`see`、`missed` 裡可以用 `{when}` 什麼時候、`{dir}` 哪個方向、`{who}` 誰看到了。
+
+## 各種類自己的參數
+
+括號裡是沒寫時的值。
+
+### fly 從天上經過
+
+| 參數 | 意思 |
+| --- | --- |
+| `units` | 飛過去的東西 |
+| `form`、`gap` | 隊形：`v`、`line`、`loose`（loose）；彼此隔幾格（2.5） |
+| `speed` | 一秒幾格（4） |
+| `height`、`highest` | 離地幾格（20）；比玩家高過這麼多就換方向（62） |
+| `aside`、`width` | 從玩家旁邊幾格經過（16）；隊伍多寬，用來避開山（6） |
+| `reach` | 從多遠飛來、飛到多遠（104） |
+| `bend`、`wave`、`wave-length` | 路線彎多少（6）；上下起伏幾格（0.6）、多長起伏一次（40） |
+| `rise`、`sink`、`spin` | 一路升高、一路下沉、自己轉圈（0） |
+| `nose` | `true` 會順著起伏抬頭低頭 |
+| `lean` | 往玩家那側傾斜幾度，飛得高才看得到背（0） |
+| `over-water` | `true` 貼著水面走，地獄是岩漿面 |
+| `late` | `true` 最後一隻會落後再追上 |
+| `trail`、`noise`、`noise-after` | 沿路的粒子；聲音；幾刻後才開始出聲（60） |
+| `pace` | 幾刻送一次位置（20），越大越省，轉彎多的才調小 |
+
+### walk 在地上經過
+
+| 參數 | 意思 |
+| --- | --- |
+| `units`、`gap` | 走過去的隊伍，照順序排；彼此隔幾格（1.8） |
+| `speed` | 一秒幾格（2） |
+| `from` | 從多遠開始走（32） |
+| `pass`、`keep` | 會走到離人多近；不會比 `keep` 更近（7） |
+| `say`、`speaker` | 走近時說的話；說話的人叫什麼 |
+| `trail`、`noise` | 沿路的粒子、聲音 |
+
+只走天然的地面，不會走進人造的地方。
+
+### perch 停在附近，走近就跑
+
+| 參數 | 意思 |
+| --- | --- |
+| `units` | 停著的樣子 |
+| `spots` | 停在哪些方塊上，寫在前面的優先，可以用 `*` |
+| `flies` | 飛起來的樣子。寫了就會從遠處飛過來停下 |
+| `flee` | 怎麼跑：`fly` `run` `dive`（fly） |
+| `shy` | 多近會跑（6），有人衝刺時會更早 |
+| `distance`、`minutes` | 出現在幾格外（18）；待幾分鐘（2.5） |
+| `swims` | `true` 會在水面游，從水裡浮上來 |
+| `startled`、`noise` | 嚇到時的聲音；平常的聲音 |
+
+### flutter 在一小塊地方飛
+
+| 參數 | 意思 |
+| --- | --- |
+| `units`、`spots` | 飛的東西；繞著哪些方塊 |
+| `roam`、`low`、`high` | 飛多開（2.6）；離地最低、最高（0.5、1.8） |
+| `pace`、`minutes` | 幾刻換一次位置（14）；飛幾分鐘（1.5） |
+
+### still 放在地上
+
+| 參數 | 意思 |
+| --- | --- |
+| `units`、`distance` | 放什麼；離人幾格（36） |
+| `spots` | 要放在哪些方塊上，不寫就是天然地面 |
+| `minutes` | 放幾分鐘（12），有人在看就不收 |
+| `vanish` | 走到多近會消失，海市蜃樓用的（0 是不會） |
+| `ahead` | `true` 只放在前面 |
+| `particles`、`noise` | 一直冒的粒子、聲音 |
+
+### sound 遠處的聲音
+
+| 參數 | 意思 |
+| --- | --- |
+| `steps` | 照時間響：`第幾刻 聲音 音量 音高` |
+| `tune` | 或是寫一首曲子：`樂器 音量 幾刻一個音 : 音 音 . 音`。數字是半音，12 是原本的音高，`.` 休息，`+` 一起彈 |
+| `repeat`、`pause` | 響幾次（1）；中間停幾刻（40） |
+| `lasts` | 有人在附近時，次數到了還能再響到第幾秒（曲子 150，其他 0） |
+| `units`、`room` | 聲音那裡真的有什麼；四周要平幾格（2） |
+| `say`、`speaker` | 走近時說的話 |
+| `shy` | 多近會停下來，0 是不怕人（10） |
+| `distance` | 幾格外（34，山洞 14） |
+| `mistakes`、`finish` | `true` 偶爾彈錯重來；結束時的聲音 |
+| `indoors` | 在屋裡聽不聽得到。沒寫的話，有 `units` 的就聽得到 |
+| `under`、`in-wall` | 從地底幾格傳來（0）；`true` 只從石頭裡傳來 |
+
+### air 只有粒子
+
+| 參數 | 意思 |
+| --- | --- |
+| `particles` | 冒什麼 |
+| `shape` | `around` 玩家四周、`column` 一道煙、`whirl` 小旋風、`burst` 在天上散開（around） |
+| `over` | 冒在哪上面：`ground` `water` `leaves` `air`，或方塊代號（ground） |
+| `count`、`beat` | 一次幾個（3）；幾刻一次（10） |
+| `radius`、`low`、`high` | 範圍幾格（14）；最低、最高（0.5、2.5） |
+| `wind` | 被風吹著走的力道（0） |
+| `minutes`、`distance` | 幾分鐘（2）；`around` 以外的在幾格外（40） |
+| `gap`、`bang` | `burst` 幾刻一次（40）、散開時的聲音 |
+| `units`、`noise` | 煙底下真的有什麼；聲音 |
+
+### wind 一陣一陣的大風
+
+| 參數 | 意思 |
+| --- | --- |
+| `units` | 被吹著跑的東西，片數固定，建議 24 以內 |
+| `particles`、`count` | 風裡的粒子；一次幾個（3） |
+| `speed` | 一秒幾格（7） |
+| `radius`、`high` | 範圍（15）；最高幾格（6） |
+| `minutes`、`noise` | 幾分鐘（2.5）；風聲 |
+
+### meteor 流星、arc 彩虹
+
+| 參數 | 意思 |
+| --- | --- |
+| `model` | 流星用哪個模型（meteor） |
+| `gap`、`huge`、`up` | 平均幾刻一顆（90）；特別大的佔百分之幾（6）；`true` 往上飛 |
+| `bands`、`span` | 彩虹從外到內的方塊；半徑幾格（42） |
+| `minutes` | 幾分鐘（流星 5，彩虹 2.5） |
+
+## units、聲音、粒子怎麼寫
+
+| 哪裡 | 寫法 | 例子 |
+| --- | --- | --- |
+| `units` | `模型 數量 大小` | `dog 3~5`、`leaf 20 1.3~1.8` |
+| `units` 指定位置 | `模型 數量 大小 at 左右 上下 前後 face 角度` | `sit_warm at 1.9 0 0 face 90` |
+| `noise` | `聲音 音量 音高 每隔幾刻` | `minecraft:entity.wolf.ambient 0.8 1 80~160` |
+| 其他聲音 | `聲音 音量 音高` | `minecraft:block.bell.use 2 0.8` |
+| `particles` | `粒子 數量 x y z 速度`，後面可以省略 | `smoke 2 0.3 0.2 0.3 0.01` |
+| 有顏色的粒子 | `dust:#色碼:大小`、`block:方塊` | `dust:#d9c690:2.2` |
+
+指定位置只有 `fly`、`sound`、`air` 能用。模型的名字在 `models.yml`。
 
 ## 做自己的模型
 
 在 `models.yml` 加一段，一行是一片：
 
 ```yaml
-my_box:
+my_bird:
+  beat: 6
+  colors:
+    body: [white_wool, gray_wool]
+  joints:
+    wing: {pivot: "0.1 0.3 0", axis: "z", swing: 35, every: 8}
   parts:
-    - "oak_planks; at 0 0.5 0; size 1 1 1"
-    - "lantern; at 0 1.2 0; size 0.6 0.6 0.6; glow"
+    - "$body; at 0 0.25 0; size 0.25 0.25 0.5"
+    - "$body; at 0.35 0.3 0; size 0.5 0.05 0.3; on wing"
 ```
 
-`at` 是中心，y 0 是地面，+z 是前面。片數越少越省，大場面也盡量在 40 片以內。
+| 寫在哪 | 參數 | 意思 |
+| --- | --- | --- |
+| 模型 | `beat` | 幾刻動一次關節，越大越省（10） |
+| 模型 | `colors` | 每次隨機挑一個方塊，在 `parts` 用 `$名字` |
+| `joints` | `pivot`、`axis` | 轉的中心；繞哪個軸 `x` `y` `z` |
+| `joints` | `swing`、`rest`、`every`、`phase` | 擺幾度；平常的角度；幾刻擺一次；先後 0～1 |
+| `joints` | `in` | 接在哪個關節上，會跟著一起動 |
+| `parts` | `at`、`size`、`turn` | 中心位置；寬 高 長；轉幾度 |
+| `parts` | `on` | 跟著哪個關節動 |
+| `parts` | `glow`、`kite` | 自己發亮；壓成菱形，適合翅膀和尾巴 |
+
+面向 z 的正方向，y 0 是地面。方塊寫 `item:apple` 就是用物品。片數越少越省，大的也盡量在 40 片以內。
+
+## 其他設定
+
+| 檔案 | 裡面有什麼 |
+| --- | --- |
+| `config.yml` | 語言、多久一次、離譜的機率、不要哪些事件（`never`）、哪些世界（`worlds`）、地獄和終界（`nether-and-end`）、屋裡的聲音（`indoors-sounds`）、白氣和滴水（`cold-breath`、`dripping`）、人物聊天（`npc-talk`）、更新（`updates`） |
+| `advanced.yml` | 同時最多幾件、幾片（`most-at-once`、`most-pieces`）、掛機判定（`idle-minutes`）、音量（`sound`）、聊天頻率（`talk`）、天然地面（`ground`、`ground-nether-end`）、怎樣算有人住（`built`、`built-count`）、全部文字（`messages`） |
+| `talk.yml` | 其他插件的人物通用的台詞：`seen` 有人看到、`missed` 沒人看到、`replies` 接話 |
+
+每一項的說明都寫在檔案裡，中英對照。
 
 ## 其他插件
 
@@ -81,3 +248,9 @@ String line = EventsApi.gossip(npc.getLocation()); // 挑一句來講，可能�
 想擋掉某些事件就聽 `HappeningEvent` 然後取消。
 
 想讓自己插件的人物也會聊天，只要在他身上加標記，再把標記寫進 `advanced.yml` 的 `talk.tags`。
+
+## 做事件時的原則
+
+- 會站在地上的東西，自然發生時只會從沒人看到的地方出現，用 `/event come` 叫的不受限
+- 這個插件放「經過的、飛過的、動物、天氣」。停在一個地方、可以互動的，請做在[路上奇遇](https://github.com/laqian2/RandomEncounters)
+- 不要用會打人的怪物的聲音，同一種聲音不要一直重複

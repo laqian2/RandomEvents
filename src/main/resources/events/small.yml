@@ -232,13 +232,13 @@ fireflies:
   name: "螢火蟲 | Fireflies"
   type: air
   size: small
-  weight: 18
+  weight: 22
   when: [night]
   not-in: ["*snowy*", "*frozen*", "desert", "*badlands*", "ice_spikes"]
   particles: ["firefly 1 0.3 0.3 0.3 0"]
   over: ground
   beat: 8
-  count: 3
+  count: 4
   radius: 18
   low: 0.3
   high: 2.6

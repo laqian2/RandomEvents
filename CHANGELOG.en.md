@@ -2,6 +2,15 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.5.3
+
+- Fixed: things that appeared while you looked down were tilted, such as a leaning piano. This affected everyone behind a distant sound, and traces
+- Fixed: every description in the test chest was hidden
+- A few more fireflies, a little more often
+- Removed the wood chopping. People who stop to work belong to Random Encounters
+- Removed 12 models that no event used
+- The customizing guide is rewritten and lists every option with its default
+
 ## 1.5.2
 
 - Ducks on the water now come up from below: a few bubbles, then one after another with a splash. Before, they only ever appeared on the water behind you

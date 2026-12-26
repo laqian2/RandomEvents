@@ -2,11 +2,19 @@
 
 [繁體中文](CUSTOMIZE.md) | **English**
 
-Save the file and type `/event reload`. Entries with mistakes are skipped and named in the console.
+Save, then type `/event reload`. A broken entry is skipped and the console says which one. `/event menu` lets you click one to see it at once.
 
-## Add your own event
+- [An event in three minutes](#an-event-in-three-minutes)
+- [What every event can have](#what-every-event-can-have)
+- [Options by type](#options-by-type)
+- [Writing units, sounds and particles](#writing-units-sounds-and-particles)
+- [Your own models](#your-own-models)
+- [Other settings](#other-settings)
+- [Other plugins](#other-plugins)
 
-Create a file in the `events` folder, such as `mine.yml`:
+## An event in three minutes
+
+Add a file to the `events` folder, such as `mine.yml`:
 
 ```yaml
 my_dogs:
@@ -20,54 +28,213 @@ my_dogs:
   tell: ["{when}一群狗往{dir}跑了，沒有人在追。 | A pack of dogs ran {dir} {when}. Nobody was chasing them."]
 ```
 
-Type `/event come my_dogs` to see it.
+Save, `/event reload`, `/event come my_dogs`, and there they are. The test chest picks it up by itself.
 
-To show who makes a sound, write `units` as `model count size at x y z face degrees`.
+The quickest way to learn is to copy: every built-in event is written this way.
 
-| Key | Meaning |
-| --- | --- |
-| `type` | The sort of event, see below |
-| `size` | Which rate it follows: `big` `road` `small` `sound` `weather`. `later` only happens after another event |
-| `weight` | Share within its size |
-| `when` | `dawn` `day` `dusk` `night`, `clear` `rain` `thunder` `before-rain` `after-rain`, `cave` `cold` `hot`, `nether` `end`. Without weather it needs a dry sky, and `nether` or `end` keep it in that dimension |
-| `biomes`, `not-in` | Only here, never here. `*` matches anything |
-| `dates` | Real dates, `12-24~12-26` |
-| `absurd` | Counts as absurd |
-| `indoors` | Whether a sound is heard inside. Left out, those with `units` are |
-| `poof` | The particle shown while it fades, `none` for nothing |
-| `units` | What appears: `model count size` |
-| `variants` | Variants. Keys inside replace the outer ones |
-| `then` | What follows: `event days chance` |
-| `tell`, `see`, `missed` | Said afterwards, at the moment, and when nobody saw it |
+## What every event can have
 
-Any number can be a range such as `3~7`.
-
-## Types
-
-| type | What it is | Common keys |
+| Option | Meaning | If left out |
 | --- | --- | --- |
-| `fly` | Passes overhead | `form` (v, loose, line) `gap` `speed` `height` `aside` `wave` `bend` `lean` |
-| `walk` | Passes on the ground | `speed` `gap` `pass` (how close) `say` `speaker` |
-| `perch` | Sits nearby and flees | `spots` (blocks) `shy` `flee` (fly, run, dive) `flies` |
-| `flutter` | Flits about one spot | `spots` `roam` `pace` |
-| `still` | Lies on the ground | `distance` `minutes` `vanish` (gone when this close) |
-| `sound` | A distant sound | `steps` or `tune` `repeat` `pause` `distance` `shy` `lasts`, `units` (what is there) |
-| `air` | Particles only | `shape` (around, column, whirl, burst) `particles` `over` |
-| `wind` | Wind in gusts | `units` (what it carries) `particles` `speed` `count` |
-| `meteor`, `arc` | Shooting stars, rainbows | `gap` `huge`, `bands` `span` |
+| `name` | The name, "Chinese \| English". Writing just one is fine | The id |
+| `type` | `fly` `walk` `perch` `flutter` `still` `sound` `air` `wind` `meteor` `arc` | Required |
+| `size` | Which schedule it follows: `big` `road` `small` `sound` `weather`. `later` only happens after another event | `small` |
+| `weight` | How common it is within its size | 10 |
+| `absurd` | `true` for the absurd ones, see the chance in `config.yml` | No |
+| `when` | When it can happen, see below | Any time |
+| `biomes`, `not-in` | Only in, or never in, these biomes. `*` matches anything, as in `"*forest*"` | Anywhere |
+| `dates` | Real dates: `12-24~12-26` every year, `2027-02-20~2027-02-22` once | Every day |
+| `variants` | Variants, each with an id of your own. What they set wins over the event, `weight` included | None |
+| `then` | What follows: `event days chance`, such as `chair_owner 1 90` | Nothing |
+| `tell`, `see`, `missed` | What people from other plugins say: afterwards, at the moment, when nobody saw it | Nothing |
+| `view` | How far it shows. 1 is about 64 blocks | 1.2 |
+| `light` | Brightness of the models, 1 to 15, to see them in the dark | Surroundings |
+| `scale` | Makes everything this many times larger | 1 |
+| `poof` | Particle when it fades, `none` for nothing | White smoke |
+| `notice` | Ticks before people nearby say a `see` line | 160 |
+| `icon` | Item shown in the test chest | Picked for you |
+
+Any number can be a range like `3~7`, rolled each time. 20 ticks are one second.
+
+`when` takes several. One match per row is enough:
+
+| Sort | Values | If left out |
+| --- | --- | --- |
+| Time | `dawn` `day` `dusk` `night` | Any |
+| Weather | `clear` `rain` `thunder` `before-rain` `after-rain` | Only while dry |
+| Place | `cold` `hot` `cave` | Anywhere above ground |
+| World | `nether` `end` | Overworld only |
+
+`tell`, `see` and `missed` can use `{when}`, `{dir}` for the direction and `{who}` for who saw it.
+
+## Options by type
+
+Defaults are in brackets.
+
+### fly: passes overhead
+
+| Option | Meaning |
+| --- | --- |
+| `units` | What flies past |
+| `form`, `gap` | Formation: `v`, `line`, `loose` (loose); blocks between them (2.5) |
+| `speed` | Blocks per second (4) |
+| `height`, `highest` | Blocks above ground (20); picks another way if this far above the player (62) |
+| `aside`, `width` | How far to the side it passes (16); how wide the group is, to clear hills (6) |
+| `reach` | How far away it starts and ends (104) |
+| `bend`, `wave`, `wave-length` | How much the path curves (6); blocks it bobs (0.6) and how long one bob is (40) |
+| `rise`, `sink`, `spin` | Climbs, sinks or turns along the way (0) |
+| `nose` | `true` to tip up and down with the bobbing |
+| `lean` | Degrees it leans towards the player, so high flyers show their back (0) |
+| `over-water` | `true` to follow the water, or lava in the Nether |
+| `late` | `true` for a last one that falls behind and catches up |
+| `trail`, `noise`, `noise-after` | Particles along the way; sounds; ticks before the first sound (60) |
+| `pace` | Ticks between position updates (20). Larger is cheaper, smaller only for tight turns |
+
+### walk: passes on foot
+
+| Option | Meaning |
+| --- | --- |
+| `units`, `gap` | The group, in order; blocks between them (1.8) |
+| `speed` | Blocks per second (2) |
+| `from` | How far away they start (32) |
+| `pass`, `keep` | How close they come to you; never closer than `keep` (7) |
+| `say`, `speaker` | What they say up close; who says it |
+| `trail`, `noise` | Particles and sounds along the way |
+
+They only walk on natural ground and stay out of builds.
+
+### perch: sits nearby, flees when you come close
+
+| Option | Meaning |
+| --- | --- |
+| `units` | What it looks like sitting |
+| `spots` | Blocks it settles on, first ones preferred, `*` allowed |
+| `flies` | What it looks like flying. With this it flies in from afar and lands |
+| `flee` | How it leaves: `fly` `run` `dive` (fly) |
+| `shy` | How close scares it (6), sooner if you sprint |
+| `distance`, `minutes` | Blocks away (18); minutes it stays (2.5) |
+| `swims` | `true` to float on water, coming up from below |
+| `startled`, `noise` | Sound when scared; everyday sounds |
+
+### flutter: flies about one small spot
+
+| Option | Meaning |
+| --- | --- |
+| `units`, `spots` | What flies; which blocks it circles |
+| `roam`, `low`, `high` | How far it strays (2.6); lowest and highest above ground (0.5, 1.8) |
+| `pace`, `minutes` | Ticks between moves (14); minutes it lasts (1.5) |
+
+### still: lies on the ground
+
+| Option | Meaning |
+| --- | --- |
+| `units`, `distance` | What is there; blocks away (36) |
+| `spots` | Blocks it has to lie on, natural ground if left out |
+| `minutes` | Minutes it stays (12), longer while somebody looks |
+| `vanish` | Vanishes when you come this close, for mirages (0 is never) |
+| `ahead` | `true` to appear only in front |
+| `particles`, `noise` | Particles and sounds it gives off |
+
+### sound: something in the distance
+
+| Option | Meaning |
+| --- | --- |
+| `steps` | Sounds on a timer: `tick sound volume pitch` |
+| `tune` | Or a melody: `sound volume ticks-per-note : note note . note`. Numbers are semitones with 12 as normal pitch, `.` rests, `+` plays together |
+| `repeat`, `pause` | Times it plays (1); ticks in between (40) |
+| `lasts` | With somebody nearby it may go on until this second (150 for tunes, 0 otherwise) |
+| `units`, `room` | What is really there; flat blocks it needs around it (2) |
+| `say`, `speaker` | What they say up close |
+| `shy` | How close makes it stop, 0 for never (10) |
+| `distance` | Blocks away (34, or 14 in caves) |
+| `mistakes`, `finish` | `true` to hit a wrong note now and then; sounds at the end |
+| `indoors` | Whether people inside hear it. Left out, those with `units` are heard |
+| `under`, `in-wall` | Comes from this far below ground (0); `true` for only from inside rock |
+
+### air: particles only
+
+| Option | Meaning |
+| --- | --- |
+| `particles` | What drifts |
+| `shape` | `around` the player, a `column` of smoke, a small `whirl`, or a `burst` in the sky (around) |
+| `over` | What it appears above: `ground` `water` `leaves` `air` or a block (ground) |
+| `count`, `beat` | How many at once (3); ticks in between (10) |
+| `radius`, `low`, `high` | Range (14); lowest and highest (0.5, 2.5) |
+| `wind` | How hard it is blown along (0) |
+| `minutes`, `distance` | Minutes (2); blocks away for shapes other than `around` (40) |
+| `gap`, `bang` | Ticks between each `burst` (40) and its sounds |
+| `units`, `noise` | What is really under the smoke; sounds |
+
+### wind: gusts
+
+| Option | Meaning |
+| --- | --- |
+| `units` | What gets carried along. The number stays fixed, 24 at most is best |
+| `particles`, `count` | Particles in the wind; how many at once (3) |
+| `speed` | Blocks per second (7) |
+| `radius`, `high` | Range (15); highest (6) |
+| `minutes`, `noise` | Minutes (2.5); the sound of it |
+
+### meteor: shooting stars, arc: rainbows
+
+| Option | Meaning |
+| --- | --- |
+| `model` | Which model a star uses (meteor) |
+| `gap`, `huge`, `up` | Average ticks between stars (90); % that are huge (6); `true` to fly upwards |
+| `bands`, `span` | Blocks of the rainbow from the outside in; radius (42) |
+| `minutes` | Minutes (5 for stars, 2.5 for rainbows) |
+
+## Writing units, sounds and particles
+
+| Where | Format | Example |
+| --- | --- | --- |
+| `units` | `model count size` | `dog 3~5`, `leaf 20 1.3~1.8` |
+| `units` at a spot | `model count size at x y z face degrees` | `sit_warm at 1.9 0 0 face 90` |
+| `noise` | `sound volume pitch every-ticks` | `minecraft:entity.wolf.ambient 0.8 1 80~160` |
+| Other sounds | `sound volume pitch` | `minecraft:block.bell.use 2 0.8` |
+| `particles` | `particle count x y z speed`, the rest optional | `smoke 2 0.3 0.2 0.3 0.01` |
+| Coloured particles | `dust:#colour:size`, `block:block` | `dust:#d9c690:2.2` |
+
+Spots work for `fly`, `sound` and `air`. Model names are in `models.yml`.
 
 ## Your own models
 
-Add a section to `models.yml`, one piece per line:
+Add a block to `models.yml`, one line per piece:
 
 ```yaml
-my_box:
+my_bird:
+  beat: 6
+  colors:
+    body: [white_wool, gray_wool]
+  joints:
+    wing: {pivot: "0.1 0.3 0", axis: "z", swing: 35, every: 8}
   parts:
-    - "oak_planks; at 0 0.5 0; size 1 1 1"
-    - "lantern; at 0 1.2 0; size 0.6 0.6 0.6; glow"
+    - "$body; at 0 0.25 0; size 0.25 0.25 0.5"
+    - "$body; at 0.35 0.3 0; size 0.5 0.05 0.3; on wing"
 ```
 
-`at` is the centre, y 0 is the ground and +z is forward. Fewer pieces cost less. Try to stay under 40 even for something big.
+| Where | Option | Meaning |
+| --- | --- | --- |
+| Model | `beat` | Ticks between joint updates, larger is cheaper (10) |
+| Model | `colors` | Picks one block each time, used as `$name` in `parts` |
+| `joints` | `pivot`, `axis` | Centre it turns around; which axis, `x` `y` `z` |
+| `joints` | `swing`, `rest`, `every`, `phase` | Degrees it swings; resting angle; ticks per swing; offset from 0 to 1 |
+| `joints` | `in` | The joint it hangs on and moves with |
+| `parts` | `at`, `size`, `turn` | Centre; width, height, length; degrees |
+| `parts` | `on` | Which joint it moves with |
+| `parts` | `glow`, `kite` | Always bright; squeezed into a diamond, good for wings and tails |
+
+Models face +z and y 0 is the ground. `item:apple` uses an item instead of a block. Fewer pieces are cheaper, so stay within 40 even for big ones.
+
+## Other settings
+
+| File | What is in it |
+| --- | --- |
+| `config.yml` | Language, how often things happen, absurd chance, events you do not want (`never`), worlds (`worlds`), Nether and End (`nether-and-end`), sounds indoors (`indoors-sounds`), breath and dripping (`cold-breath`, `dripping`), people talking (`npc-talk`), updates (`updates`) |
+| `advanced.yml` | Most events and pieces at once (`most-at-once`, `most-pieces`), idle players (`idle-minutes`), loudness (`sound`), how often people talk (`talk`), natural ground (`ground`, `ground-nether-end`), what counts as lived in (`built`, `built-count`), every text (`messages`) |
+| `talk.yml` | General lines for people from other plugins: `seen`, `missed` and `replies` |
+
+Every setting is explained in the file itself, in both languages.
 
 ## Other plugins
 
@@ -75,9 +242,15 @@ What happened lately:
 
 ```java
 for (Happening h : EventsApi.recent()) h.name();
-String line = EventsApi.gossip(npc.getLocation()); // something to say, may be null
+String line = EventsApi.gossip(npc.getLocation()); // one line to say, may be null
 ```
 
-To stop some events, listen to `HappeningEvent` and cancel it.
+To block events, listen for `HappeningEvent` and cancel it.
 
-To let people from your own plugin join the talk, give them a scoreboard tag and add it to `talk.tags` in `advanced.yml`.
+To make your own plugin's characters talk, give them a scoreboard tag and add that tag to `talk.tags` in `advanced.yml`.
+
+## Rules of thumb
+
+- Anything standing on the ground only appears where nobody can see it. `/event come` ignores this
+- This plugin is for what passes by, flies over, animals and weather. People who stay in one place and can be used belong in [Random Encounters](https://github.com/laqian2/RandomEncounters)
+- Do not use the voices of hostile mobs, and do not let one sound go on and on

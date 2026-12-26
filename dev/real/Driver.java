@@ -52,6 +52,15 @@ public class Driver extends JavaPlugin {
           for(Object u:(List<?>)get(s,"puppets")) for(double h:new double[]{.5,1.5}){ Location c=((Location)get(u,"at")).clone().add(0,h,0); var v=c.toVector().subtract(eye.toVector()); double d=v.length(); if(d<72&&eye.getDirection().dot(v)/d>.55&&l.getWorld().rayTraceBlocks(eye,v,d-.6,FluidCollisionMode.NEVER,true)==null) see=true; }
           if(see){ q[2]++; if(!fl&&!key.equals("mirage")) who.merge(id+"@"+e.getKey(),1,Integer::sum); } call(s,"end"); shows().remove(s); } }
       quiet=false; sum.forEach((k,q)->log("ENTER "+k+" tried="+q[0]+" placed="+q[1]+" ("+100*q[1]/Math.max(1,q[0])+"%) seen="+q[2])); log("ENTERDONE left="+bad()[0]+" "+who); }
+    case "tilt"->{ // tilt 玩家：低頭 50 度時把每種都叫出來，看有沒有歪掉、浮空或陷進地裡
+      Player p=pl(a[1]); quiet=true; int n=0,bad=0,off=0; Map<String,Object> kinds=(Map<String,Object>)get(get(plug(),"library"),"kinds"); Map<String,String> who=new TreeMap<>();
+      for(Object k:kinds.values()){ String id=(String)get(k,"id"),ty=(String)get(k,"type"); if(List.of("fly","meteor","arc","wind").contains(ty)) continue;
+        for(var e:spots.entrySet()){ if(e.getKey().equals("cave")!=(boolean)call(k,"cave")||!(boolean)call(k,"belongs",e.getValue().getWorld())) continue; World q=e.getValue().getWorld();
+          for(int i=0;i<3;i++){ Location l=e.getValue().clone(); l.setYaw(rnd.nextFloat()*360); l.setPitch(50); p.teleport(l); Object s=call(plug(),"begin",call(k,"pick",null,get(plug(),"rng")),p,true); if(s==null) continue; n++;
+            for(Object u:(List<?>)get(s,"puppets")){ boolean t=false; for(Object d:(List<?>)get(u,"parts")) if(Math.abs(((Entity)d).getLocation().getPitch())>1) t=true; if(t){ bad++; who.put(id,"tilted"); }
+              if(ty.equals("still")||ty.equals("sound")){ Location c=(Location)get(u,"at"); int y=c.getBlockY()+2; while(y>q.getMinHeight()&&q.getBlockAt(c.getBlockX(),y,c.getBlockZ()).isPassable()) y--; double top=y+q.getBlockAt(c.getBlockX(),y,c.getBlockZ()).getBoundingBox().getHeight(); if(Math.abs(c.getY()-top)>.55){ off++; who.put(id+"@"+e.getKey(),String.format("%.1f",c.getY()-top)); } } }
+            call(s,"end"); shows().remove(s); } } }
+      quiet=false; log("TILT shows="+n+" tilted="+bad+" offground="+off+" "+who); }
     case "count"->{ int[] n=bad(); log("COUNT tagged="+n[0]+" persistent="+n[1]+" shows="+shows().size()); }
     case "spot"->{ // spot 玩家 生態域 ：找到就載入一大片並記住
       var r=w.locateNearestBiome(pl(a[1]).getLocation(),6400,Registry.BIOME.get(NamespacedKey.minecraft(a[2]))); if(r==null){ log("NOBIOME "+a[2]); return; }

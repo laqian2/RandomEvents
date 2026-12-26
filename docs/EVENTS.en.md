@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-128 events, 157 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+127 events, 156 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -111,7 +111,6 @@ Event | When | Variants | Command
 A distant piano | night, dusk | 4 | `/event come piano`
 A flute across the valley | day, dawn, dusk | 2 | `/event come flute`
 A music box somewhere | night | 1 | `/event come music_box`
-Chopping wood ◈ | day | 1 | `/event come woodcutting`
 Dogs in the distance | night, dusk | 1 | `/event come dogs`
 A rooster | dawn | 1 | `/event come rooster`
 A woodpecker ◈ | day, dawn | 1 | `/event come woodpecker`

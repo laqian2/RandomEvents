@@ -12,6 +12,8 @@ record Stand(Player player, Location at, Location eye, double speed, float face,
     /** asked 是管理員叫來看的，可以直接出現在眼前。ahead 是要抓幾秒後。vx、vz 是一秒移動幾格。 */
     static Stand of(Player p, double vx, double vz, double ahead, boolean asked) {
         Location me = p.getLocation();
+        // 只留方向，不要抬頭低頭的角度，不然照著擺的東西會整個歪掉
+        me.setPitch(0);
         double v = Math.hypot(vx, vz);
         if (v < 1.5) return new Stand(p, me, p.getEyeLocation(), 0, me.getYaw(), asked);
         World w = me.getWorld();

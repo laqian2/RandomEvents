@@ -420,6 +420,9 @@ m = M('float_stone', 20, '浮著的石頭 Floating stone'); f = m.j('spin', (0, 
 m = M('luggage', note='等船的行李 Luggage, waiting for a ship'); m.box('brown_terracotta', (0, .34, 0), (1.1, .66, .42)); m.box('packed_mud', (0, .34, 0), (.1, .68, .44)); [m.box('gold_block', (x, .5, .22), (.09, .12, .03)) for x in (-.3, .3)]; m.box('stripped_dark_oak_wood', (0, .73, 0), (.34, .05, .06)); m.box('red_terracotta', (.75, .24, .3), (.6, .46, .34), (0, 34, 0)); m.box('brown_wool', (-.1, .74, .02), (.5, .06, .46), (0, 10, 0))
 m.box('stripped_spruce_log', (-1.1, .95, -.2), (.12, 1.9, .12)); m.box('oak_planks', (-1.1, 1.72, -.12), (.9, .5, .07)); m.box('light_blue_terracotta', (-1.1, 1.72, -.08), (.4, .16, .03)); m.box('white_terracotta', (-.98, 1.86, -.08), (.05, .2, .03)); m.box('lantern', (-.75, 1.2, .1), (.6, .6, .6), glow=True); m.box('red_terracotta', (.3, .98, .0), (.07, .9, .07), (0, 0, 62)); m.box('white_concrete', (.9, .5, .36), (.14, .01, .2), (0, 34, 0))
 
+# 已經沒有事件在用的
+for i in 'snowman_still picnic campfire_cold bucket_chair laundry sign_post door_alone ringer smith burnt_camp ice_stand chopper'.split(): O.pop(i)
+
 o = open('src/main/resources/models.yml', 'w')
 o.write('''# 每個東西長什麼樣子，用方塊拼的  What things look like, built from blocks
 # 每一片寫成：方塊; at 左右 上下 前後; size 寬 高 長; turn 轉幾度（x y z）; kite 壓成菱形; glow 自己發亮; on 哪個關節

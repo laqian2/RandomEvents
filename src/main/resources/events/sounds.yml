@@ -63,25 +63,6 @@ music_box:
   tune: "minecraft:block.note_block.chime 2.2 6 : 12 16 19 16 21 19 16 . 14 17 21 17 19 16 12 . 12 . . 7 . . 12 . . . ."
   tell: ["{when}有音樂盒的聲音，越轉越慢，然後就停了。我把被子拉高。 | I heard a music box {when}. It got slower and slower and stopped. I pulled the blanket up."]
 
-woodcutting:
-  name: "劈柴聲 | Chopping wood"
-  type: sound
-  size: sound
-  units: ["chopper face 25"]
-  speaker: "劈柴的人 | Woodcutter"
-  say: ["站遠一點，木屑會飛。 | Stand back. Chips fly.", "這塊很硬，跟它耗上了。 | Stubborn one, this. I am not giving up."]
-  weight: 14
-  when: [day]
-  biomes: ["*forest*", "*taiga*", "*grove*", "*jungle*"]
-  shy: 0
-  distance: 32~44
-  lasts: 60
-  repeat: 7~10
-  pause: 18~26
-  steps: ["0 minecraft:block.wood.hit 3.6 0.6~0.75"]
-  finish: ["minecraft:block.wood.break 3.6 0.7"]
-  tell: ["{when}{dir}有人在劈柴，劈了一整天，柴堆還是一樣高。 | Somebody chopped wood {dir} {when}. All day long, and the pile never grew."]
-
 dogs:
   name: "遠處的狗叫 | Dogs in the distance"
   type: sound

@@ -96,6 +96,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             advanced = YamlConfiguration.loadConfiguration(new InputStreamReader(getResource("advanced.yml"), StandardCharsets.UTF_8));
         }
         Text.load(getConfig().getString("language"), advanced.getConfigurationSection("messages"));
+        never = new java.util.HashSet<>(getConfig().getStringList("never"));
         library = new Library(this);
         library.load();
         getLogger().info("事件 " + library.kinds.size() + " 種、變化 " + total() + " 種｜" + library.kinds.size() + " events, " + total() + " variants");
@@ -127,7 +128,9 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     }
 
     /** config.yml 的 never 清單可以關掉單一事件。 */
-    double weight(Kind k) { return getConfig().getStringList("never").contains(k.id) ? 0 : k.weight; }
+    double weight(Kind k) { return never.contains(k.id) ? 0 : k.weight; }
+
+    private java.util.Set<String> never = java.util.Set.of();
 
     // ==================== API ====================
 

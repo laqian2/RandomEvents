@@ -48,6 +48,7 @@ Admins (permission `event.admin`, given to operators):
 | Command | Use |
 | --- | --- |
 | `/event list` | List every event |
+| `/event menu [word]` | Open the test chest and click an event to make it happen |
 | `/event come [event] [variant]` | Make one happen now, with Tab completion |
 | `/event tour [sort]` | Show them one by one |
 | `/event today` | What is still planned today |

@@ -2,6 +2,13 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.3.0
+
+- New test chest for admins: type `/event menu`, pick an event by category, left-click to make it happen now, right-click to pick a variant
+- `/event menu whale` searches
+- Everything in it is read from the settings files. Whatever you add shows up after a `reload`, with an icon picked for you. Write `icon` in the event to choose one
+- Admins only. Things come out but never go in, you take copies, and it closes by itself on a reload or shutdown
+
 ## 1.2.0
 
 - `/event update` now checks and downloads every installed Random plugin at once. `/event update only` does just this one

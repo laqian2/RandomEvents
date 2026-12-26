@@ -66,6 +66,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         self = new Self(this);
         for (World w : Bukkit.getWorlds()) for (Entity e : w.getEntities()) if (stray(e)) e.remove();
         getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(new Chest.Guard(), this);
         Bukkit.getScheduler().runTaskTimer(this, this::often, 200, 200);
         Bukkit.getScheduler().runTaskTimer(this, () -> { if (!Bukkit.getOnlinePlayers().isEmpty()) self.tick(); }, 40, 40);
         Bukkit.getScheduler().runTaskTimer(this, auto::check, 1200, 20L * 60 * 60 * 12);
@@ -73,6 +74,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onDisable() {
+        Chest.closeAll();
         clear();
         if (memory != null) memory.save(true);
     }
@@ -264,7 +266,8 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
 
     // ==================== 指令 ====================
 
-    private static final List<String> EVERYONE = List.of("help", "sound"), ADMIN = List.of("list", "come", "tour", "today", "recent", "clear", "status", "reload", "update");
+    static final List<String> SIZES = List.of("big", "road", "small", "sound", "weather", "later");
+    private static final List<String> EVERYONE = List.of("help", "sound"), ADMIN = List.of("menu", "list", "come", "tour", "today", "recent", "clear", "status", "reload", "update");
 
     @Override
     public boolean onCommand(CommandSender s, Command c, String label, String[] a) {
@@ -275,7 +278,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             return true;
         }
         Player p = s instanceof Player x ? x : null;
-        if (p == null && List.of("sound", "come", "tour", "today").contains(what)) {
+        if (p == null && List.of("sound", "come", "tour", "today", "menu", "items").contains(what)) {
             Text.send(s, "players-only");
             return true;
         }
@@ -283,11 +286,16 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             case "sound" -> Text.send(s, memory.mute(p.getUniqueId()) ? "sound-off" : "sound-on");
             case "list" -> {
                 Text.send(s, "list", library.kinds.size(), total());
-                for (String size : List.of("big", "road", "small", "sound", "weather", "later")) {
+                for (String size : SIZES) {
                     List<String> l = new ArrayList<>();
                     for (Kind k : library.kinds.values()) if (k.size.equals(size)) l.add((k.absurd ? "§d" : "§f") + Text.pick(k.name) + "§8 " + k.id);
                     if (!l.isEmpty()) s.sendMessage("§e" + Text.say("size-" + size) + "§7" + Text.colon() + String.join("§7" + Text.comma(), l));
                 }
+            }
+            case "menu", "items" -> {
+                if (!admin) Text.send(s, "no-permission");
+                else if (a.length > 1) new Menu(this).search(p, String.join(" ", java.util.Arrays.copyOfRange(a, 1, a.length)));
+                else new Menu(this).open(p);
             }
             case "come" -> come(p, a);
             case "tour" -> tour(p, a);
@@ -312,6 +320,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
                 for (Show x : shows) s.sendMessage("§7- " + Text.pick(x.pick.kind().name) + " §8" + x.pick.variant + " " + x.center.getBlockX() + " " + x.center.getBlockY() + " " + x.center.getBlockZ() + " (" + x.parts() + ")");
             }
             case "reload" -> {
+                Chest.closeAll();
                 stop();
                 clear();
                 read();
@@ -350,7 +359,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         else s.sendMessage(t.toLegacyText());
     }
 
-    private void come(Player p, String[] a) {
+    void come(Player p, String[] a) {
         List<Kind> all = new ArrayList<>(library.kinds.values());
         Kind k = a.length > 1 ? library.kinds.get(a[1].toLowerCase(Locale.ROOT)) : all.isEmpty() ? null : all.get(rng.nextInt(all.size()));
         if (k == null || a.length > 2 && !k.variants().contains(a[2])) {

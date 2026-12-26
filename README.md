@@ -48,6 +48,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | 指令 | 用途 |
 | --- | --- |
 | `/event list` | 看有哪些 |
+| `/event menu [關鍵字]` | 打開測試箱子，點一件事馬上發生 |
 | `/event come [事件] [變化]` | 馬上發生一個，按 Tab 有清單 |
 | `/event tour [類別]` | 一個一個演一遍 |
 | `/event today` | 今天還會發生什麼 |

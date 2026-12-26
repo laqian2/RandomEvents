@@ -49,6 +49,8 @@ final class Kind {
 
     final String id, name, type, size;
     final boolean absurd;
+    /** 測試箱子裡的圖示，沒寫是 null。 */
+    final org.bukkit.Material icon;
     final double weight;
     private final ConfigurationSection base;
     private final Map<String, ConfigurationSection> variants = new LinkedHashMap<>();
@@ -61,8 +63,9 @@ final class Kind {
         name = c.getString("name", id);
         type = c.getString("type", "");
         size = c.getString("size", "small");
-        if (!Set.of("big", "road", "small", "sound", "weather", "later").contains(size)) throw new IllegalArgumentException("size: " + size);
+        if (!EventsPlugin.SIZES.contains(size)) throw new IllegalArgumentException("size: " + size);
         absurd = c.getBoolean("absurd");
+        icon = org.bukkit.Material.matchMaterial(c.getString("icon", ""));
         weight = c.getDouble("weight", 10);
         when = c.getStringList("when");
         for (String w : when) if (!TIMES.contains(w) && !WEATHERS.contains(w) && !PLACES.contains(w)) throw new IllegalArgumentException("when: " + w);

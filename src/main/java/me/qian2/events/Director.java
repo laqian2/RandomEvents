@@ -129,7 +129,7 @@ final class Director {
                 if (x.at > t) continue;
                 d.dues.remove(x);
                 if (t - x.at > 2400) missed(w, x, all, x.at);
-                else if (!run(x.kind, out) && !(x.kind.today() && x.tries < 4 && d.dues.add(new Due(x.kind, t + 300, x.tries + 1)))) missed(w, x, all, x.at);
+                else if (!run(x.kind, out) && !(x.kind.today() && (x.tries < 4 || x.kind.festive() && x.tries < 30 && x.kind.at(Kind.time(w))) && d.dues.add(new Due(x.kind, t + 300, x.tries + 1)))) missed(w, x, all, x.at);
             }
         }
         d.last = t;
@@ -175,6 +175,7 @@ final class Director {
         for (String s : List.of("big", "road")) {
             double n = often(s + "-per-day", 1);
             int count = (int) n + (plugin.rng.nextDouble() < n % 1 ? 1 : 0);
+            if (n > 0) feast(w, d, s, day, from);
             // 剛開機的那天先排一個，不用等到隔天
             for (int i = 0; i < Math.min(20, count); i++) for (int t = 0; t < 30; t++) {
                 long at = plugin.rng.nextInt(24000);
@@ -186,6 +187,21 @@ final class Director {
             }
         }
         d.dues.sort(Comparator.comparingLong(Due::at));
+    }
+
+    /** 節日當天的事不抽籤，每晚一定排一次。 */
+    private void feast(World w, Day d, String size, long day, long from) {
+        List<Kind> l = new ArrayList<>();
+        for (Kind k : plugin.library.kinds.values()) if (k.size.equals(size) && k.festive() && plugin.weight(k) > 0 && k.belongs(w)) l.add(k);
+        if (l.isEmpty()) return;
+        Kind k = l.get(plugin.rng.nextInt(l.size()));
+        // 先試剛入夜的時候，太晚的話大家都睡了
+        for (int t = 0; t < 200; t++) {
+            long at = t < 100 ? 12800 + plugin.rng.nextInt(2500) : plugin.rng.nextInt(24000);
+            if (at < from + 200 || !k.at(Kind.time(at))) continue;
+            d.dues.add(new Due(k, day * 24000 + at, 0));
+            return;
+        }
     }
 
     /** 今天的行程，給管理員看。 */
@@ -212,6 +228,8 @@ final class Director {
         if (slow) return false;
         for (Player p : shuffled(out)) {
             if (k.fits(p.getLocation(), sky(p.getWorld())) && k.at(Kind.time(p.getWorld())) && plugin.begin(k.pick(null, plugin.rng), p, false) != null) return true;
+            // 節日的不拿別的來代替，等一下再試
+            if (k.festive()) continue;
             for (int i = 0; i < 3; i++) {
                 Kind other = choose(p.getWorld(), k.size, p, Kind.time(p.getWorld()), sky(p.getWorld()));
                 if (other != null && plugin.begin(other.pick(null, plugin.rng), p, false) != null) return true;

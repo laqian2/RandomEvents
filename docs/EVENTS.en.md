@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-127 events, 156 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+128 events, 158 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -16,7 +16,8 @@ The turtle with an island | day, dusk | 1 | `/event come turtle`
 The cloud dragon | dawn, night | 1 | `/event come dragon`
 An airship | day, dusk, dawn | 3 | `/event come airship`
 Hot air balloons | day, dawn | 3 | `/event come balloons`
-Sky lanterns | night, dusk | 1 | `/event come sky_lanterns`
+Sky lanterns | night, dusk | 2 | `/event come sky_lanterns`
+Somebody's fireworks | night, dusk | 1 | `/event come fireworks`
 A ship in the mist ◈ | dawn, dusk, night | 1 | `/event come ghost_ship`
 New Year fireworks | night, dusk, 12-31~01-01 | 1 | `/event come new_year`
 A sky full of lanterns | night, dusk, 2027-02-19~2027-02-21 | 1 | `/event come lantern_festival`

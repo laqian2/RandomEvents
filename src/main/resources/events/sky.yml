@@ -209,7 +209,7 @@ sky_lanterns:
   name: "天燈 | Sky lanterns"
   type: fly
   size: big
-  weight: 8
+  weight: 16
   when: [night, dusk]
   notice: 300
   form: loose
@@ -226,6 +226,29 @@ sky_lanterns:
   view: 2.2
   tell: ["{when}{dir}飄起來好多天燈。我撿過一個，上面寫「想要羊駝」。 | So many lanterns went up {dir} {when}. I found one once. It said \"I want a llama\".", "天燈飄遠了，看起來跟星星一樣。說不定星星就是這樣來的。 | Far enough off, a lantern looks like a star. Maybe that is where stars come from."]
   see: ["不知道今天是誰的什麼日子。 | It must be somebody's special day."]
+  variants:
+    some: {weight: 6}
+    full: {weight: 4, units: ["sky_lantern 32~42"], gap: 4.6, reach: 54, aside: 10~24, tell: ["{when}天上全是燈，我找了很久才找到月亮。 | The sky was all lanterns {when}. It took me a while to find the moon.", "{when}有人放了一整片天燈。我問是什麼節日，他說沒有，就是想起一個人。 | Somebody filled the sky with lanterns {when}. I asked what day it was. No day, they said. They were only thinking of someone."]}
+
+fireworks:
+  name: "有人在放煙火 | Somebody's fireworks"
+  type: air
+  size: big
+  weight: 9
+  when: [night, dusk]
+  notice: 300
+  shape: burst
+  distance: 46~60
+  units: ["rocket_stand", "cheerer at -1.6 0 0.8 face 0", "cheerer at 1.7 0 1.2 face -20"]
+  view: 1.4
+  speaker: "放煙火的人 | Setting off fireworks"
+  say: ["今天沒有什麼日子，就是想放。 | It is no special day. We just felt like it.", "退後一點！這支我自己做的，我也不知道會怎樣。 | Stand back! I made this one myself. No idea what it does."]
+  gap: 24~90
+  minutes: 2.5
+  particles: ["firework 60 0.1 0.1 0.1 0.26", "end_rod 40 0.1 0.1 0.1 0.22", "dust:#d9a441:3 50 3.2 3.2 3.2 0", "dust:#a85a48:3 50 3.2 3.2 3.2 0", "dust:#8fae9f:3 50 3.2 3.2 3.2 0"]
+  bang: ["minecraft:entity.firework_rocket.large_blast_far 6 0.8~1.2", "minecraft:entity.firework_rocket.twinkle_far 5 0.8~1.2"]
+  tell: ["{when}{dir}有人放煙火，問他慶祝什麼，他想了很久，說「星期三」。 | Somebody set off fireworks {dir} {when}. I asked what for. They thought it over and said \"Wednesday\"."]
+  see: ["哇……再一個！再一個！ | Oh... another! Another!"]
 
 rain_fish:
   name: "在雨裡游泳的魚 | Fish swimming in the rain"

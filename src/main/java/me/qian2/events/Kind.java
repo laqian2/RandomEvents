@@ -135,6 +135,9 @@ final class Kind {
         return false;
     }
 
+    /** 今天就是它的日子。 */
+    boolean festive() { return !dates.isEmpty() && today(); }
+
     boolean needs(String token) { return when.contains(token); }
 
     /** 只在某些地方才有的。 */

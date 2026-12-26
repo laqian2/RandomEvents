@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.5.3'
+version: '1.6.0'
 needs: '26.3'
-sha256: 01b7cf7294c0e6c138f4f368bc73df41141c61701a10a19d43b100bd1d3470d4
+sha256: a2306bb0e5d972d14795682ca0f3c872108e99f6a6e3794b33c6755c0785ff9a
 notes:
-  zh: ["修正低頭時出現的東西會歪掉", "測試箱子的說明看得到了", "螢火蟲多一點點"]
-  en: ["Things no longer lean when you look down", "Test chest descriptions show again", "A few more fireflies"]
+  zh: ["天燈和煙火不用等節日，平常晚上就看得到", "節日當天每晚一定有一次大場面"]
+  en: ["Sky lanterns and fireworks on ordinary nights too", "On a festival the big sight is sure to happen every night"]

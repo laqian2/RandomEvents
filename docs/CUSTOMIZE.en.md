@@ -43,7 +43,7 @@ The quickest way to learn is to copy: every built-in event is written this way.
 | `absurd` | `true` for the absurd ones, see the chance in `config.yml` | No |
 | `when` | When it can happen, see below | Any time |
 | `biomes`, `not-in` | Only in, or never in, these biomes. `*` matches anything, as in `"*forest*"` | Anywhere |
-| `dates` | Real dates: `12-24~12-26` every year, `2027-02-20~2027-02-22` once | Every day |
+| `dates` | Real dates: `12-24~12-26` every year, `2027-02-20~2027-02-22` once. `big` and `road` ones are sure to happen once a day on their date | Every day |
 | `variants` | Variants, each with an id of your own. What they set wins over the event, `weight` included | None |
 | `then` | What follows: `event days chance`, such as `chair_owner 1 90` | Nothing |
 | `tell`, `see`, `missed` | What people from other plugins say: afterwards, at the moment, when nobody saw it | Nothing |

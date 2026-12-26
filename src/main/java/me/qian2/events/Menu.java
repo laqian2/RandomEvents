@@ -20,7 +20,7 @@ final class Menu {
             diamond_dust=diamond forest_fog=cobweb sunshower=sunflower far_thunder=lightning_rod
             lamp_walker=torch moving_house=chest shepherd=wheat llama_man=lead postman=paper woodcutter=oak_log fisher_home=fishing_rod ladder_men=ladder children=cookie ducks=lily_pad fox_road=sweet_berries kite_child=string
             band=jukebox king=golden_helmet scarecrow_home=hay_block snowman_walk=carved_pumpkin snail=turtle_scute door_man=oak_door chair_owner=oak_stairs 
-            meteors=fire_charge whale=light_blue_concrete cranes=feather rays=phantom_membrane turtle=turtle_egg dragon=dragon_head airship=oak_boat balloons=orange_wool sky_lanterns=candle rain_fish=tropical_fish
+            meteors=fire_charge whale=light_blue_concrete cranes=feather rays=phantom_membrane turtle=turtle_egg dragon=dragon_head airship=oak_boat balloons=orange_wool fireworks=firework_rocket sky_lanterns=candle rain_fish=tropical_fish
             jellyfish=pink_stained_glass geese=arrow lost_kite=red_banner flying_things=red_bed
             sparrows=wheat_seeds bluebirds=blue_wool crows=black_wool gulls=white_wool heron=bone duck_pond=lily_of_the_valley owl=clock squirrel=spruce_sapling hedgehog=sweet_berries mice=beetroot_seeds crabs=red_sand
             tiny_frogs=slime_ball butterflies=azure_bluet dragonflies=blue_orchid moths=soul_lantern fireflies=glow_berries

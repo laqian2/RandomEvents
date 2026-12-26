@@ -1,4 +1,6 @@
 # 跟著現實日期的  Things that follow the real calendar
+# 天燈和煙火平常也有，在 sky.yml。這裡的是節日當天專用，大場面在那天每晚一定會有一次
+# Lanterns and fireworks also happen on ordinary nights, see sky.yml. These belong to the day itself, and a big one is sure to happen every night of it
 # dates 寫「月-日」每年都有，「年-月-日」只有那年，用 ~ 連成一段。農曆的節日每年不同，要自己往後加
 # dates: "MM-dd" every year, "yyyy-MM-dd" once, ~ for a range. Lunar festivals move every year, so add later years yourself
 

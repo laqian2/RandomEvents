@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 127 種、156 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 128 種、158 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -16,7 +16,8 @@
 雲龍 | 清晨、晚上 | 1 | `/event come dragon`
 飛船路過 | 白天、傍晚、清晨 | 3 | `/event come airship`
 熱氣球路過 | 白天、清晨 | 3 | `/event come balloons`
-天燈 | 晚上、傍晚 | 1 | `/event come sky_lanterns`
+天燈 | 晚上、傍晚 | 2 | `/event come sky_lanterns`
+有人在放煙火 | 晚上、傍晚 | 1 | `/event come fireworks`
 霧裡的船 ◈ | 清晨、傍晚、晚上 | 1 | `/event come ghost_ship`
 跨年煙火 | 晚上、傍晚、12-31~01-01 | 1 | `/event come new_year`
 滿天的天燈 | 晚上、傍晚、2027-02-19~2027-02-21 | 1 | `/event come lantern_festival`

@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.6.0
+
+- Sky lanterns no longer wait for a festival. They come more often on ordinary nights, and now and then they fill the sky
+- Somebody may set off fireworks on an ordinary night too
+- On a festival the big sight is no longer left to chance. It happens once every night of that day, and waits for somebody to be outside
+
 ## 1.5.3
 
 - Fixed: things that appeared while you looked down were tilted, such as a leaning piano. This affected everyone behind a distant sound, and traces

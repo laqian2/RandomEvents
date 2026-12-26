@@ -16,13 +16,13 @@ Everything uses vanilla mechanics, so players install nothing.
 
 ## Features
 
-- **128 events, 157 variants**: in the sky, on the road, small creatures, distant sounds, strong winds and blowing snow, and traces of people who just left
+- **128 events, 158 variants**: in the sky, on the road, small creatures, distant sounds, strong winds and blowing snow, and traces of people who just left
 - **The Nether and the End have their own**: a serpent in the lava, a stone ferry, a ship on the void, somebody fishing off a drifting rock
 - **Nothing pops out of sight**: nothing leaves while somebody is looking, and when it must, it fades
 - **Causes and effects**: wind rises before rain and takes somebody's washing, with somebody chasing it. Frogs and rainbows follow rain. A meteorite may turn up the day after shooting stars
 - **People remember**: merchants from [RandomCaravan](https://github.com/laqian2/RandomCaravan), people from [RandomEncounters](https://github.com/laqian2/RandomEncounters) and fishermen with [RandomFishing](https://github.com/laqian2/RandomFishing) talk about the last few days. None of them is required
 - **Every sound has a source**: follow the piano and somebody is playing it
-- **Real dates**: fireworks at New Year, lanterns at lunar festivals
+- **Real dates**: lanterns and fireworks turn up on ordinary nights, and are sure to every night of New Year and the lunar festivals
 - **Absurd things are rare**: the king is a chicken
 
 ## Vanilla stays vanilla

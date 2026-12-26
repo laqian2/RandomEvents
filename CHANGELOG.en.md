@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.5.2
+
+- Ducks on the water now come up from below: a few bubbles, then one after another with a splash. Before, they only ever appeared on the water behind you
+
 ## 1.5.1
 
 - Fixed: ducks hovered above the water. They now sit in it, and lower where the water runs lower

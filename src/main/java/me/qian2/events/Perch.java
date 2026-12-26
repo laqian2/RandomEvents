@@ -15,6 +15,9 @@ final class Perch extends Show {
         Model.Puppet it;
         Location home;
         int next, gone = -1;
+        /** 還在水裡，到這個時間才浮上來。 */
+        int rise;
+        boolean bubbled;
         double ax, az;
         int hops;
         /** 還在飛過來，落地後換成哪個造型。 */
@@ -33,7 +36,7 @@ final class Perch extends Show {
         Location me = who.getLocation();
         List<String> on = p.list("spots");
         double shy = p.num("shy", 6, plugin.rng), far = p.num("distance", 18, plugin.rng);
-        boolean flies = p.text("flies", null) != null;
+        boolean flies = p.text("flies", null) != null, swims = p.yes("swims");
         Block best = null;
         int rank = 99;
         for (int i = 0; i < 90 && rank > 0; i++) {
@@ -42,8 +45,8 @@ final class Perch extends Show {
             if (y == Ground.NONE || Math.abs(y - me.getY()) > 14) continue;
             Block b = w.getBlockAt(x, y, z);
             int k = rank(on, b);
-            // 會飛的從遠處飛過來停下；不會飛的只能從沒人看到的地方開始
-            if (k < rank && (flies || who.hides(x + 0.5, y + 1, z + 0.5, 0.5, p.num("view", 1.2, plugin.rng))) && (i > 75 || Ground.sees(who.getEyeLocation(), x + 0.5, y + 1.3, z + 0.5)) && (b.isLiquid() || b.getRelative(0, 1, 0).isEmpty() || b.getRelative(0, 1, 0).isPassable())) {
+            // 會飛的從遠處飛過來停下，會游的從水裡浮上來；不會飛的只能從沒人看到的地方開始
+            if (k < rank && (flies || swims && b.isLiquid() || who.hides(x + 0.5, y + 1, z + 0.5, 0.5, p.num("view", 1.2, plugin.rng))) && (i > 75 || Ground.sees(who.getEyeLocation(), x + 0.5, y + 1.3, z + 0.5)) && (b.isLiquid() || b.getRelative(0, 1, 0).isEmpty() || b.getRelative(0, 1, 0).isPassable())) {
                 rank = k;
                 best = b;
             }
@@ -88,7 +91,14 @@ final class Perch extends Show {
                 if (pick.yes("swims") && shape != null) o.home.subtract(0, shape.tall * k * 0.33, 0);
                 o.home.setYaw(rng.nextFloat() * 360);
                 String wings = p.text("flies", null);
-                if (wings == null) o.it = put(w[0], o.home, k * rng.nextDouble(0.92, 1.08), true);
+                if (wings == null && pick.yes("swims")) {
+                    // 先在水裡長好，再一隻一隻浮上來。水淺就潛淺一點
+                    Location under = o.home.clone();
+                    under.subtract(0, under.getBlock().getRelative(0, -1, 0).isLiquid() ? 1.4 : 0.7, 0);
+                    under.setPitch(-35);
+                    o.it = put(w[0], under, k * rng.nextDouble(0.92, 1.08), true);
+                    o.rise = 48 + i * 14 + rng.nextInt(10);
+                } else if (wings == null) o.it = put(w[0], o.home, k * rng.nextDouble(0.92, 1.08), true);
                 else {
                     double a = from + rng.nextDouble(-0.25, 0.25), d = rng.nextDouble(24, 32);
                     Location far = o.home.clone().add(Math.cos(a) * d, rng.nextDouble(9, 14), Math.sin(a) * d);
@@ -114,6 +124,10 @@ final class Perch extends Show {
                     land(o);
                     continue;
                 }
+                if (o.rise > 0) {
+                    rise(o);
+                    continue;
+                }
                 if (age >= o.next) {
                     o.next = age + 16 + rng.nextInt(70);
                     fidget(o);
@@ -135,6 +149,22 @@ final class Perch extends Show {
             if (o.it != null) any = true;
         }
         return any;
+    }
+
+    /** 先冒泡泡，再帶著一點水花浮上來。 */
+    private void rise(One o) {
+        Location top = o.home.clone();
+        top.setY(center.getY() + 0.05);
+        if (!o.bubbled && age >= o.rise - 14) {
+            o.bubbled = true;
+            Noise.Puff.of("bubble_pop 5 0.15 0.02 0.15 0.01").show(top, near(40), false);
+        }
+        if (age < o.rise) return;
+        o.it.move(o.home, 8);
+        Noise.Puff.of("splash 8 0.18 0.05 0.18 0").show(top, near(40), false);
+        plugin.noise.play(top, "minecraft:entity.generic.splash 0.25 1.6~1.9");
+        o.rise = 0;
+        o.next = age + 24 + rng.nextInt(40);
     }
 
     /** 飛過來：先滑到旁邊，再換成停著的樣子。 */
@@ -244,6 +274,14 @@ final class Perch extends Show {
             o.it.move(to, 8);
             o.gone = age + 8;
         } else {
+            // 還沒浮上來就被嚇到，直接在水裡不見
+            if (o.rise > 0) {
+                o.rise = 0;
+                o.hops = 2;
+                o.it.shrink(8);
+                o.gone = age + 10;
+                return;
+            }
             if (o.hops >= 2) {
                 drop(o.it);
                 o.it = null;

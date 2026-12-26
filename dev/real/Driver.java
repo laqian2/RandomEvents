@@ -28,7 +28,7 @@ public class Driver extends JavaPlugin {
   void join(String n,double x,double z){
     var srv=((CraftServer)Bukkit.getServer()).getServer(); World w=Bukkit.getWorlds().get(0); w.getChunkAt((int)x>>4,(int)z>>4).load();
     GameProfile g=new GameProfile(UUID.nameUUIDFromBytes(("OfflinePlayer:"+n).getBytes()),n); var d0=ClientInformation.createDefault(); ClientInformation ci; try{ var rc=ClientInformation.class.getRecordComponents(); Object[] v=new Object[rc.length]; Class<?>[] ty=new Class<?>[rc.length]; for(int i=0;i<rc.length;i++){ ty[i]=rc[i].getType(); v[i]=ty[i]==int.class?(Object)10:rc[i].getAccessor().invoke(d0);} ci=ClientInformation.class.getConstructor(ty).newInstance(v);}catch(Exception e){ throw new RuntimeException(e);}
-    ServerPlayer p=new ServerPlayer(srv,((CraftWorld)w).getHandle(),g,ci); srv.getPlayerList().placeNewPlayer(new Conn(n),p,new CommonListenerCookie(g,0,ci,false)); fake.put(n,p);
+    ServerPlayer p=new ServerPlayer(srv,((CraftWorld)w).getHandle(),g,ci); srv.getPlayerList().placeNewPlayer(new Conn(n),p,CommonListenerCookie.createInitial(g,false)); fake.put(n,p);
     Player b=p.getBukkitEntity(); b.teleport(new Location(w,x+.5,w.getHighestBlockYAt((int)x,(int)z)+1,z+.5)); log("JOINED "+n+" at "+b.getLocation().toVector()); }
 
   int[] bad(){ int[] n=new int[2]; for(World w:Bukkit.getWorlds()) for(Entity e:w.getEntities()) if(e.getScoreboardTags().contains("random_event")){ n[0]++; if(e.isPersistent()) n[1]++; } return n; }
@@ -149,6 +149,6 @@ public class Driver extends JavaPlugin {
         int most=0,t=0; double near=1e9; String err=""; try{ while(t<40000){ boolean go=(boolean)call(s,"tick"); t+=2; int n=(int)call(s,"parts"); most=Math.max(most,n); if(!go) break; } }catch(Throwable x){ Throwable r=x instanceof InvocationTargetException?x.getCause():x; err=" ERR "+r+" "+r.getStackTrace()[0]; }
         call(s,"end"); shows().remove(s); int left=bad()[0]; log("SIM "+id+" "+v+" @"+where+" secs="+t/20+" pieces="+most+" left="+left+err); ok++; } }
     quiet=false; log("SIMDONE ok="+ok+" noplace="+no); }
-  void w(Player p,List<String> when){ World w=p.getWorld(); long t=when.contains("day")?5000:when.contains("night")?16000:when.contains("dusk")?12200:when.contains("dawn")?23000:5000; w.setTime(t); }
+  void w(Player p,List<String> when){ World w=p.getWorld(); long t=when.contains("day")?5000:when.contains("night")?16000:when.contains("dusk")?12200:when.contains("dawn")?23000:5000; try{ w.setTime(t); }catch(IllegalArgumentException e){} }
   void odds(Player p,int n)throws Exception{ Object d=get(plug(),"director"); Map<String,Integer> m=new TreeMap<>(); for(String size:List.of("big","road","small","sound")) for(String t:List.of("dawn","day","dusk","night")){ Set<String> seen=new TreeSet<>(); int hit=0,ab=0; for(int i=0;i<n;i++){ Object k=call(d,"choose",p.getWorld(),size,p,t,Set.of("clear")); if(k==null) continue; hit++; seen.add((String)get(k,"id")); if((boolean)get(k,"absurd")) ab++; } log("ODDS "+size+" "+t+" hit="+hit+"/"+n+" absurd="+ab+" kinds="+seen.size()+" "+seen); } }
 }

@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 111 種、138 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 111 種、137 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -76,7 +76,7 @@
 蝴蝶 | 白天 | 1 | `/event come butterflies`
 蜻蜓 | 白天、傍晚 | 1 | `/event come dragonflies`
 繞著燈飛的蛾 | 晚上 | 1 | `/event come moths`
-螢火蟲 | 晚上 | 2 | `/event come fireflies`
+螢火蟲 | 晚上 | 1 | `/event come fireflies`
 滾下來的小石頭 | 山洞 | 1 | `/event come cave_pebbles`
 地底有人在哼歌 ★ | 山洞 | 1 | `/event come cave_song`
 被風吹走的衣服 | 快下雨 | 1 | `/event come washing_away`

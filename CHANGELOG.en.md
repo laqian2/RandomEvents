@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.1.1
+
+- Fireflies are back to the number, frequency and length they had in 1.0
+
 ## 1.1.0
 
 - Walk towards a sound and you now find who makes it: a pianist, a flute player, a bell ringer, a blacksmith, a woodcutter, people round a fire, dogs, a rooster, a woodpecker, wolves, frogs. They stay until you leave

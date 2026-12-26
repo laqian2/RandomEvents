@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-111 events, 138 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+111 events, 137 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -76,7 +76,7 @@ Little frogs ◈ | rain | 1 | `/event come tiny_frogs`
 Butterflies | day | 1 | `/event come butterflies`
 Dragonflies | day, dusk | 1 | `/event come dragonflies`
 Moths around a light | night | 1 | `/event come moths`
-Fireflies | night | 2 | `/event come fireflies`
+Fireflies | night | 1 | `/event come fireflies`
 Falling pebbles | caves | 1 | `/event come cave_pebbles`
 Humming in the dark ★ | caves | 1 | `/event come cave_song`
 Washing on the wind | before rain | 1 | `/event come washing_away`

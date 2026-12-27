@@ -236,7 +236,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         Kind k = p.kind();
         if (!k.belongs(who.getWorld())) return null;
         if (!forced) {
-            if (shows.size() >= advanced.getInt("most-at-once", 6) || parts() > advanced.getInt("most-pieces", 160)) return null;
+            if (shows.stream().filter(s -> !(s instanceof Stage)).count() >= advanced.getInt("most-at-once", 6) || shows.stream().filter(s -> !(s instanceof Stage)).mapToInt(Show::parts).sum() > advanced.getInt("most-pieces", 160)) return null;
             for (Show s : shows) {
                 if (k.size.equals("weather") && s.pick.kind().size.equals("weather") && s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 200) return null;
                 // 舞台附近不要再來別的樂團

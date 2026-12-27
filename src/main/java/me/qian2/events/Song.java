@@ -162,6 +162,57 @@ final class Song {
         return 12 * (Integer.parseInt(s.substring(k == 0 ? 1 : 2)) + 1) + i + k;
     }
 
+    /** 整份一起移幾個半音（八度的倍數）最合這個樂器的音域。原本就差不多合的不要動。 */
+    static int shift(List<Integer> keys, int low) {
+        int best = 0;
+        double most = 0;
+        for (int s : new int[]{0, 12, -12, 24, -24, 36, -36}) {
+            double n = keys.stream().filter(k -> k + s >= low && k + s <= low + 24).count() / (double) Math.max(1, keys.size());
+            if (n > most + 0.05) {
+                most = n;
+                best = s;
+            }
+        }
+        return best;
+    }
+
+    /** 這個聲音真正的音高。 */
+    static int heard(String sound) { return (int) Math.round(LOW.get(instrument(sound)) + 12 + 12 * Math.log(Double.parseDouble(sound.substring(sound.lastIndexOf(' ') + 1))) / Math.log(2)); }
+
+    /** 沒有人拿的樂器換成別的。to 是每種樂器換成什麼，同一個人接手的音一起移八度，旋律才不會忽高忽低。 */
+    static final class Swap {
+        private final java.util.Map<String, Integer> move = new java.util.HashMap<>();
+        private final java.util.function.UnaryOperator<String> to;
+
+        Swap(List<Show.Beat> beats, java.util.function.UnaryOperator<String> to) {
+            this.to = to;
+            java.util.Map<String, List<Integer>> taken = new java.util.HashMap<>();
+            java.util.Set<String> own = new java.util.HashSet<>();
+            for (Show.Beat b : beats) {
+                String i = instrument(b.sound());
+                if (!LOW.containsKey(i)) continue;
+                String as = to.apply(i);
+                if (as.equals(i)) own.add(i);
+                else taken.computeIfAbsent(as, x -> new ArrayList<>()).add(heard(b.sound()));
+            }
+            // 他自己本來就有份的，兩邊要接得起來，照原本的音高
+            taken.forEach((as, l) -> move.put(as, own.contains(as) || !LOW.containsKey(as) ? 0 : shift(l, LOW.get(as))));
+        }
+
+        String apply(String sound) {
+            String i = instrument(sound);
+            if (!LOW.containsKey(i)) return sound;
+            String as = to.apply(i);
+            if (as.equals(i) || !LOW.containsKey(as)) return sound;
+            int low = LOW.get(as), k = heard(sound) + move.getOrDefault(as, 0);
+            while (k < low) k += 12;
+            while (k > low + 24) k -= 12;
+            // 走音的那一點點要留著
+            double off = Double.parseDouble(sound.substring(sound.lastIndexOf(' ') + 1)) / Math.pow(2, (heard(sound) - LOW.get(i) - 12) / 12.0);
+            return sound.substring(0, sound.lastIndexOf(' ')).replace("note_block." + i + " ", "note_block." + as + " ") + " " + String.format(java.util.Locale.ROOT, "%.4f", Math.pow(2, (k - low - 12) / 12.0) * off);
+        }
+    }
+
     // ==================== 音符盒檔 ====================
 
     static Song nbs(File f, ConfigurationSection c) throws IOException {

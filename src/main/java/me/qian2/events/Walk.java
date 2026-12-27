@@ -124,6 +124,8 @@ final class Walk extends Show {
 
     /** 在場的人沒辦法演奏這首的大半時，主奏的人改用自己的樂器來奏，不然會整首沒聲音。空的是不用換。 */
     private String lead;
+    private Song.Swap swap;
+    private Song swapped;
 
     @Override
     String voice(String sound) {
@@ -137,11 +139,15 @@ final class Walk extends Show {
             long can = tune.stream().filter(i -> here.stream().anyMatch(x -> x.plays().contains(i))).count();
             if (cast.isEmpty() && !here.isEmpty() && can < tune.size() * 0.4) lead = here.stream().map(x -> x.plays().get(0)).filter(i -> !Song.DRUMS.contains(i)).findFirst().orElse("");
         }
-        String i = Song.instrument(sound);
-        if (Song.DRUMS.contains(i)) return sound;
-        One by = cast.isEmpty() ? null : plays(i);
-        String as = by != null ? by.who.sounds().getOrDefault(i, "") : lead.isEmpty() && !cast.isEmpty() ? cover() : lead;
-        return as.isEmpty() ? sound : sound.replace("note_block." + i + " ", "note_block." + as + " ");
+        if (swap == null || swapped != song) {
+            swapped = song;
+            swap = new Song.Swap(song.beats, i -> {
+                One by = cast.isEmpty() ? null : plays(i);
+                String as = by != null ? by.who.sounds().getOrDefault(i, "") : lead.isEmpty() && !cast.isEmpty() ? cover() : lead;
+                return as.isEmpty() ? i : as;
+            });
+        }
+        return sound.contains("note_block.") ? swap.apply(sound) : sound;
     }
 
     /** 奏的人頭上冒一個音符，顏色照音高，跟音符盒一樣。快的曲子不用每個音都冒。 */
@@ -327,18 +333,33 @@ final class Walk extends Show {
         return l;
     }
 
-    /** 這一格和下一格高低不同。 */
-    private boolean slope(double d) {
-        int i = (int) Math.floor(Math.max(0, Math.min(path.size() - 1.001, d)));
-        return path.get(i).getY() != path.get(Math.min(path.size() - 1, i + 1)).getY();
+    /** 這一段路有沒有高低差。走在旁邊的腳下是另一塊地，一律當作有。 */
+    private boolean rough(One o, double from, double to) {
+        if (Math.abs(o.side) > 0.4) return true;
+        int a = (int) Math.floor(Math.max(0, from - 1)), b = (int) Math.min(path.size() - 1, Math.ceil(to + 1));
+        for (int i = a; i < b; i++) if (path.get(i).getY() != path.get(i + 1).getY()) return true;
+        return false;
+    }
+
+    /** 這個人走到路線的 d 時，腳踩在哪裡。 */
+    private Location foot(One o, double d) {
+        Location to = at(d);
+        double r = Math.toRadians(to.getYaw());
+        to.add(Math.cos(r) * o.side, 0, Math.sin(r) * o.side);
+        // 走在旁邊的踩自己腳下的地，那邊太高太低就靠回來
+        if (Math.abs(o.side) > 0.4 && !tread(to, 1.1)) {
+            to.subtract(Math.cos(r) * o.side, 0, Math.sin(r) * o.side);
+            tread(to, 2.1);
+        } else if (Math.abs(o.side) <= 0.4 && rough(o, d, d)) tread(to, 2.1);
+        return to;
     }
 
     /** 高度改成腳下那一格的，差太多就不動。 */
-    private boolean tread(Location to) {
+    private boolean tread(Location to, double most) {
         if (!Ground.loaded(world, to.getX(), to.getZ())) return true;
         Ground.level(to.getY(), 4, 4);
         int y = Ground.top(world, to.getX(), to.getZ(), false);
-        if (y == Ground.NONE || Math.abs(y + 1 - to.getY()) > 1.1) return false;
+        if (y == Ground.NONE || Math.abs(y + 1 - to.getY()) > most) return false;
         org.bukkit.block.Block b = world.getBlockAt(to.getBlockX(), y, to.getBlockZ());
         if (b.isLiquid()) return false;
         to.setY(Ground.surface(b));
@@ -362,19 +383,27 @@ final class Walk extends Show {
                 sit();
                 return true;
             }
+            double before = gone;
             gone += speed * BEAT * (hurt ? 1.6 : 1);
             if (stop >= 0) gone = Math.min(gone, stop);
             for (One o : all) {
-                Location to = at(gone - o.back);
-                double r = Math.toRadians(to.getYaw());
-                to.add(Math.cos(r) * o.side, 0, Math.sin(r) * o.side);
-                // 走在旁邊的踩自己腳下的地，那邊太高太低就靠回來
-                if (Math.abs(o.side) > 0.4 && !tread(to)) {
-                    to.subtract(Math.cos(r) * o.side, 0, Math.sin(r) * o.side);
-                    tread(to);
-                } else if (Math.abs(o.side) <= 0.4 && slope(gone - o.back)) tread(to);
+                Location to = foot(o, gone - o.back);
                 if (!o.it.alive() || !Ground.loaded(world, to.getX(), to.getZ())) return false;
-                o.it.move(to, BEAT);
+                double far = gone - before;
+                if (far < 0.2 || !rough(o, before - o.back, gone - o.back)) {
+                    o.it.move(to, BEAT);
+                    continue;
+                }
+                // 有高低差就分三小步，每一步的高度看前後，先抬腳再過去、過去了才落地，不會從方塊裡穿過去
+                double[] h = new double[5];
+                List<Location> l = new ArrayList<>();
+                for (int i = 0; i < 5; i++) {
+                    Location q = i == 3 ? to : foot(o, before + far * i / 3 - o.back);
+                    h[i] = q.getY();
+                    if (i > 0 && i < 4) l.add(q.clone());
+                }
+                for (int i = 1; i < 4; i++) l.get(i - 1).setY(Math.max(h[i], Math.max(h[i - 1] > h[i] + 1.6 ? h[i] : h[i - 1], h[i + 1] > h[i] + 1.6 ? h[i] : h[i + 1])));
+                o.it.steps(l, BEAT);
             }
             center = all.get(0).it.at.clone();
             for (Noise.Puff f : trail) f.show(center, near(48), false);

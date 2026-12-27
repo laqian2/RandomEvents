@@ -2,6 +2,15 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.19.0
+
+- The stage has a mood: the melody draws two ribbons of light above the band, higher for higher notes. Bass and drums push rings across the floor, fireflies and motes drift around, and petals fall at the end. Each song has its own colour. Turn it off with `glow` in `events/stage.yml`
+- `/event stage pick` takes up to 10 musicians, as few or as many as you point out, now with trumpet, xylophone, keyboard, tuba and music box. They take turns with the melody and the chords
+- People and animals no longer slide into the ground and turn black. They lift their feet on slopes
+- No more wrong notes: the performances that were out of tune on purpose are gone, and a melody handed to another instrument moves by whole octaves together
+- MIDI files convert better: bends and slides are heard, drums on other channels are no longer read as notes, and quick grace notes no longer clash. Add an older song again under the same name to improve it
+- Other events go on as usual while the band plays
+
 ## 1.18.0
 
 - The band on a stage shares piano pieces out: the flute takes the melody, the guitar the chords, and the drums keep the beat, in three or four. Where that is guessed wrong, set `meter` in the song's `.yml`

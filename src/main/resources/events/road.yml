@@ -200,8 +200,6 @@ band:
   units: ["trumpeter 1"]
   players: true
   songs: [main]
-  off-key: 0.35
-  off-key-chance: 0.1
   gap: 1.8
   speed: 1.8
   speaker: "樂隊的人 | Band member"

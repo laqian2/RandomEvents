@@ -128,6 +128,11 @@ final class Model {
         final List<Display> parts = new ArrayList<>();
         final Map<String, String> picked = new HashMap<>();
         private final float scale, offset, view, lean;
+        /**
+         * 實體放在腳底往上一格，造型再往下畫回來。遊戲拿實體那一格的亮度來照整個人，
+         * 放在腳底的話，上坡時滑過方塊裡面就整個變黑。頭上是方塊的（倒掛、縫隙裡的）照舊。
+         */
+        private final float up;
         private final int light;
         private final Quaternionf tilt;
         private int posed, glide;
@@ -150,6 +155,8 @@ final class Model {
             this.lean = lean;
             this.light = light;
             grown = !grow;
+            up = at.clone().add(0, 1, 0).getBlock().getType().isOccluding() ? 0 : 1;
+            Location base = lifted(at);
             offset = rng.nextFloat();
             colors.forEach((k, l) -> picked.put(k, like.getOrDefault(k, l.get(rng.nextInt(l.size())))));
             for (Piece p : pieces) {
@@ -164,8 +171,8 @@ final class Model {
                     d.setTransformation(form(p, 0, grown ? 1 : 0.02f));
                 };
                 parts.add(b.startsWith("item:")
-                        ? at.getWorld().spawn(at, ItemDisplay.class, d -> { d.setItemStack(new ItemStack(Material.matchMaterial(b.substring(5)))); set.accept(d); })
-                        : at.getWorld().spawn(at, BlockDisplay.class, d -> { d.setBlock(data(b)); set.accept(d); }));
+                        ? at.getWorld().spawn(base, ItemDisplay.class, d -> { d.setItemStack(new ItemStack(Material.matchMaterial(b.substring(5)))); set.accept(d); })
+                        : at.getWorld().spawn(base, BlockDisplay.class, d -> { d.setBlock(data(b)); set.accept(d); }));
             }
         }
 
@@ -189,6 +196,7 @@ final class Model {
             c.mul(scale * k);
             Quaternionf right = p.kite ? DIAMOND : NONE;
             if (!p.block.startsWith("item:")) c.sub(new Vector3f(0.5f, 0.5f, 0.5f).rotate(right).mul(size).rotate(q));
+            c.y -= up;
             return new Transformation(c, q, size, new Quaternionf(right));
         }
 
@@ -237,11 +245,47 @@ final class Model {
             d.setTransformation(t);
         }
 
+        private Location lifted(Location l) { return up == 0 ? l : l.clone().add(0, up, 0); }
+
+        /** 走一步。遇到高低差就分三小步：上去先抬腳再往前，下來先往前再落地，才不會從方塊裡面穿過去。 */
+        void stride(Location to, int ticks) {
+            Location from = at;
+            double high = to.getY() - from.getY();
+            if (Math.abs(high) < 0.3 || Math.abs(high) > 1.6 || ticks < 9 || from.getWorld() != to.getWorld()) {
+                move(to, ticks);
+                return;
+            }
+            List<Location> l = new ArrayList<>();
+            for (int i = 1; i <= 3; i++) {
+                Location a = from.clone().add((to.getX() - from.getX()) * i / 3, high > 0 || i == 3 ? high : 0, (to.getZ() - from.getZ()) * i / 3);
+                a.setYaw(to.getYaw());
+                l.add(a);
+            }
+            steps(l, ticks);
+        }
+
+        /** 照順序走這幾小步，一共走這麼久。 */
+        void steps(List<Location> l, int ticks) {
+            int each = ticks / l.size();
+            at = l.get(l.size() - 1).clone();
+            glide = each;
+            for (Display d : parts) d.setTeleportDuration(each);
+            // 滑行時間要先送到，所以第一小步也晚一刻
+            for (int i = 0; i < l.size(); i++) later(1 + each * i, at, l.get(i));
+        }
+
+        /** 過幾刻搬過去，中間又有別的動作就算了。 */
+        private void later(int ticks, Location then, Location a) {
+            org.bukkit.Bukkit.getScheduler().runTaskLater(org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(Model.class), () -> {
+                if (at == then) for (Display d : parts) if (d.isValid()) d.teleport(lifted(a));
+            }, ticks);
+        }
+
         void move(Location to, int ticks) {
             at = to.clone();
             int t = Math.max(0, Math.min(59, ticks));
             if (t == glide) {
-                for (Display d : parts) d.teleport(to);
+                for (Display d : parts) d.teleport(lifted(to));
                 return;
             }
             // 遊戲先送位置、後送滑行時間，同一刻一起改的話這一步會照舊的時間走：該滑的用跳的，該跳的用滑的
@@ -249,7 +293,7 @@ final class Model {
             Location then = at;
             for (Display d : parts) d.setTeleportDuration(t);
             org.bukkit.Bukkit.getScheduler().runTaskLater(org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(Model.class), () -> {
-                if (at == then) for (Display d : parts) if (d.isValid()) d.teleport(then);
+                if (at == then) for (Display d : parts) if (d.isValid()) d.teleport(lifted(then));
             }, 1);
         }
 

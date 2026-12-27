@@ -246,7 +246,7 @@ People nearby see the game's own light rain while the real weather stays the sam
 
 An admin stands on the stage facing the audience and types `/event stage`. At night, with somebody within 40 blocks, the band walks in from outside, even through closed doors. Up to 16 places are kept in `stages.yml`. The band itself is in `events/stage.yml`.
 
-To place them yourself, type `/event stage pick`. Look at the floor and click to put somebody there, even from afar, and click again to take one away. The first is the lead, the rest follow the order of `band`. Then stand where the audience will be and sneak, and they all turn to face you.
+To place them yourself, type `/event stage pick`. Look at the floor and click to put somebody there, even from afar, and click again to take one away. The first is the lead, the rest follow the order of `band`, then `more`. Only as many come as you point out. Then stand where the audience will be and sneak, and they all turn to face you.
 
 | Option | Meaning |
 | --- | --- |
@@ -256,6 +256,10 @@ To place them yourself, type `/event stage pick`. Look at the floor and click to
 | `pause` | Ticks between songs (80) |
 | `carry` | How far it carries, 1 is 16 blocks (3) |
 | `arrange` | `true` shares piano pieces out among the whole band (`false`) |
+| `more` | Who comes next when `/event stage pick` has more spots than `band` |
+| `glow` | `true` for ribbons, rings and fireflies (`false`) |
+| `glow-colors` | Colours of the light, one for each song |
+| `glow-calm`, `glow-lively`, `glow-end` | Particles around slow and lively songs, and at the end |
 | `crowd`, `guests` | How many listeners stop by (0), and how they look: `walking listening clapping` |
 | `each`, `line` | Requests waiting for one player (2), and altogether (12) |
 | `next`, `wish`, `bye` | What they say before a song, before a request and on leaving. `{song}` is the song, `{player}` whoever asked |

@@ -56,7 +56,7 @@ final class Spots implements Listener {
             Text.send(p, "spots-off");
             return;
         }
-        List<Library.Player> band = Stage.band(plugin, plugin.library.kinds.get(Stages.KIND));
+        List<Library.Player> band = Stage.band(plugin, plugin.library.kinds.get(Stages.KIND), true);
         if (band.isEmpty()) {
             Text.send(p, "stage-no-way");
             return;
@@ -99,7 +99,7 @@ final class Spots implements Listener {
     }
 
     static String role(Library.Player who) {
-        for (String s : who.plays()) for (String k : List.of("guitar", "harp", "bass", "flute", "basedrum")) if (s.equals(k)) return Text.say("role-" + k);
+        for (String s : who.plays()) for (String k : List.of("guitar", "harp", "bass", "flute", "basedrum", "trumpet", "xylophone", "pling", "didgeridoo", "chime")) if (s.equals(k)) return Text.say("role-" + k);
         return Text.say("role-other");
     }
 

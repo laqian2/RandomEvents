@@ -185,7 +185,7 @@ final class Stages {
             return;
         }
         if (!swap(p, here)) return;
-        Text.send(p, "stage-set", Math.min(room, Stage.band(plugin, k).size()));
+        Text.send(p, "stage-set", Math.min(room, Stage.band(plugin, k, false).size()));
         if (way.far() < Stage.AWAY) Text.send(p, "stage-shut");
         Text.send(p, "stage-next");
     }
@@ -202,7 +202,7 @@ final class Stages {
         for (Location o : at) l.add(new Spot(o.getX(), Math.round(o.getY() * 100) / 100.0, o.getZ(), Show.flat(o, me) < 0.8 ? Math.round(me.getYaw()) : Math.round(Ground.yaw(me.getX() - o.getX(), me.getZ() - o.getZ()))));
         Place here = new Place(a.getWorld().getName(), a.getX(), Math.round(a.getY() * 100) / 100.0, a.getZ(), l.get(0).yaw, List.copyOf(l));
         if (!swap(p, here)) return;
-        List<Library.Player> band = Stage.band(plugin, k);
+        List<Library.Player> band = Stage.band(plugin, k, true);
         for (int i = 0; i < Math.min(l.size(), band.size()); i++) if (Stage.facing(way, band.get(i), at.get(i), l.get(i).yaw, a) == null) Text.send(p, "spots-tight", i + 1, Spots.role(band.get(i)));
         Text.send(p, "spots-done", l.size());
         if (way.far() < Stage.AWAY) Text.send(p, "stage-shut");

@@ -17,8 +17,6 @@ music:
   stops: ["sit_lute"]
   players: true
   songs: [main]
-  off-key: 0.35
-  off-key-chance: 0.1
   gap: 1.7
   stop-at: 18~30
   speaker: "演奏的人 | Musician"

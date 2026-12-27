@@ -10,7 +10,7 @@ import java.util.TreeMap;
 
 /**
  * 把一首歌改給整團演奏：在場卻沒事做的人，從原本的音裡分一份給他。
- * 主旋律給笛子，和弦給吉他，最低的音給貝斯，鼓照著抓到的拍子打。只多加，不改原本的音，所以不會走調。
+ * 主旋律給笛子、小號、木琴輪流，和弦給吉他和電子琴輪流，最低的音給貝斯和大號，音樂盒點綴，鼓照著抓到的拍子打。只多加，不改原本的音，所以不會走調。
  */
 final class Arrange {
     private record Note(int at, String instrument, int key, double loud) {}
@@ -31,17 +31,32 @@ final class Arrange {
             ticks.computeIfAbsent(b.at(), x -> new ArrayList<>()).add(new Note(b.at(), i, key, Double.parseDouble(w[1])));
         }
         int few = Math.max(1, in.size() / 40);
-        boolean flute = have.contains("flute") && count.getOrDefault("flute", 0) < few, guitar = have.contains("guitar") && count.getOrDefault("guitar", 0) + count.getOrDefault("banjo", 0) < few,
+        List<String> tops = new ArrayList<>(), chords = new ArrayList<>();
+        for (String i : List.of("flute", "trumpet", "xylophone")) if (have.contains(i) && count.getOrDefault(i, 0) + (i.equals("xylophone") ? count.getOrDefault("iron_xylophone", 0) : 0) < few) tops.add(i);
+        if (have.contains("guitar") && count.getOrDefault("guitar", 0) + count.getOrDefault("banjo", 0) < few) chords.add("guitar");
+        if (have.contains("pling") && count.getOrDefault("pling", 0) + count.getOrDefault("bit", 0) < few) chords.add("pling");
+        boolean tuba = have.contains("didgeridoo") && count.getOrDefault("didgeridoo", 0) < few, chime = have.contains("chime") && count.getOrDefault("chime", 0) < few,
                 bass = have.contains("bass") && count.getOrDefault("bass", 0) < few, piano = have.contains("harp") && count.getOrDefault("harp", 0) < few,
                 drums = have.contains("basedrum") && count.getOrDefault("basedrum", 0) + count.getOrDefault("snare", 0) + count.getOrDefault("hat", 0) < few;
-        if (!flute && !guitar && !bass && !piano && !drums) return in;
+        if (tops.isEmpty() && chords.isEmpty() && !tuba && !chime && !bass && !piano && !drums) return in;
         Map<Integer, Note> tune = melody(ticks);
         List<Note> more = new ArrayList<>();
-        if (flute && !tune.isEmpty()) {
-            int up = shift(tune.values().stream().map(Note::key).toList(), 66);
-            for (Note n : tune.values()) more.add(new Note(n.at, "flute", fold(n.key + up, 66), Math.max(1.9, n.loud)));
+        if (!tops.isEmpty() && !tune.isEmpty()) {
+            Map<String, Integer> up = new java.util.HashMap<>();
+            for (String i : tops) up.put(i, shift(tune.values().stream().map(Note::key).toList(), Song.LOW.get(i)));
+            // 停頓的地方換人，一段大約八秒
+            int turn = 0, since = 0, before = 0;
+            for (Note n : new TreeMap<>(tune).values()) {
+                if (n.at - since > 160 && n.at - before >= 8 || n.at - since > 260) {
+                    turn++;
+                    since = n.at;
+                }
+                before = n.at;
+                String i = tops.get(turn % tops.size());
+                more.add(new Note(n.at, i, fold(n.key + up.get(i), Song.LOW.get(i)), i.equals("flute") ? Math.max(1.9, n.loud) : 1.7));
+            }
         }
-        int last = -99, low = -99, full = -99;
+        int last = -99, low = -99, full = -99, deepest = -99, shiny = -99;
         for (Map.Entry<Integer, List<Note>> e : ticks.entrySet()) {
             int t = e.getKey();
             Note top = tune.get(t);
@@ -53,10 +68,19 @@ final class Arrange {
                 low = t;
             }
             List<Note> mid = tones.stream().filter(n -> n != top && n.key >= 45 && n.key <= 74).toList();
-            if (guitar && t - last >= 4) {
+            if (tuba && deep.key < 60 && t - deepest >= 16) {
+                more.add(new Note(t, "didgeridoo", fold(deep.key, 30), 1.3));
+                deepest = t;
+            }
+            if (chime && t - shiny >= 36 && tones.size() > 1) {
+                more.add(new Note(t, "chime", fold(tones.get(tones.size() - 1).key + 12, 78), 1.1));
+                shiny = t;
+            }
+            if (!chords.isEmpty() && t - last >= 4) {
+                String i = chords.get(t / 200 % chords.size());
                 // 沒有和弦的地方，跟著低音高八度
                 List<Note> from = mid.isEmpty() ? deep != top && deep.key < 54 ? List.of(new Note(t, "", deep.key + 12, 0)) : List.of() : mid.subList(Math.max(0, mid.size() - 2), mid.size());
-                for (Note n : from) more.add(new Note(t, "guitar", fold(n.key, 42), 1.5));
+                for (Note n : from) more.add(new Note(t, i, fold(n.key, Song.LOW.get(i)), i.equals("guitar") ? 1.5 : 1.2));
                 if (!from.isEmpty()) last = t;
             }
             if (piano && t - full >= 2) {
@@ -86,7 +110,7 @@ final class Arrange {
     /** 整條旋律一起搬幾個八度，才不會一下高一下低。 */
     private static int shift(List<Integer> keys, int low) {
         int best = 0, most = -1;
-        for (int s : new int[]{0, 12, 24, -12}) {
+        for (int s : new int[]{0, 12, 24, -12, -24}) {
             int n = (int) keys.stream().filter(k -> k + s >= low && k + s <= low + 24).count();
             if (n > most) {
                 most = n;

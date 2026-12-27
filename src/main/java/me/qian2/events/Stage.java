@@ -71,6 +71,7 @@ final class Stage extends Show {
     /** 改給整團演奏的音。 */
     private List<Beat> tune = List.of();
     private int next, start, played, quiet, invite;
+    private final Shine shine;
     private boolean going, home;
 
     static Stage find(EventsPlugin plugin, Kind.Pick p, Stand who) {
@@ -78,7 +79,7 @@ final class Stage extends Show {
         if (place == null || plugin.stages.on(place) != null) return null;
         Location at = place.at();
         Way way = new Way(at);
-        List<Library.Player> band = band(plugin, p.kind());
+        List<Library.Player> band = band(plugin, p.kind(), !place.spots().isEmpty());
         List<Location> spots = spots(way, at, WIDE);
         if (!place.spots().isEmpty()) {
             spots = new ArrayList<>();
@@ -103,9 +104,12 @@ final class Stage extends Show {
     }
 
     /** 事件的 band 寫了誰就是誰，照順序坐，中間的先。 */
-    static List<Library.Player> band(EventsPlugin plugin, Kind k) {
+    static List<Library.Player> band(EventsPlugin plugin, Kind k, boolean full) {
         List<Library.Player> l = new ArrayList<>();
-        if (k != null) for (String s : k.lines("", "band")) {
+        List<String> who = new ArrayList<>(k == null ? List.of() : k.lines("", "band"));
+        // 自己一個一個點位置的才請得到這些人
+        if (k != null && full) who.addAll(k.lines("", "more"));
+        for (String s : who) {
             Library.Player x = plugin.library.players.get(s);
             if (x != null && !x.sits().equals("none")) l.add(x);
         }
@@ -152,6 +156,16 @@ final class Stage extends Show {
             all.add(in.get(i));
         }
         seats(way, from);
+        // 光圍著真的有坐人的範圍
+        double r = Math.toRadians(place.yaw()), sx = Math.cos(r), sz = Math.sin(r), a = 0, b = 0;
+        for (One o : all) {
+            double d = (o.spot.getX() - center.getX()) * sx + (o.spot.getZ() - center.getZ()) * sz;
+            a = Math.min(a, d);
+            b = Math.max(b, d);
+        }
+        Location mid = center.clone().add(sx * (a + b) / 2, 0, sz * (a + b) / 2);
+        mid.setYaw(place.yaw());
+        shine = pick.yes("glow") ? new Shine(mid, (b - a) / 2, pick, rng) : null;
     }
 
     /** 坐在這裡要朝哪邊。鋼琴這種大的側著放，往比較空的那一邊轉，兩邊都放不下就是 null。 */
@@ -262,6 +276,7 @@ final class Stage extends Show {
             going = true;
             hint();
             play(l);
+            if (shine != null) shine.tick(age, l.stream().filter(p -> flat(p.getLocation(), center) < 40).toList(), song != null && age >= start);
         }
         return true;
     }
@@ -294,7 +309,7 @@ final class Stage extends Show {
             change(o, o.sits, o.yaw);
             return;
         }
-        o.it.move(to, BEAT);
+        o.it.stride(to, BEAT);
         if (o.leaving && d <= 0) {
             fade(o.it, 24, 1);
             o.faded = age + 26;
@@ -352,18 +367,21 @@ final class Stage extends Show {
             sung.remove(now.id);
             sung.add(now.id);
             while (sung.size() > plugin.library.known().size() / 2) sung.poll();
-            tune = song.beats.stream().map(b -> new Beat(b.at(), voice(b.sound()))).toList();
+            Song.Swap swap = new Song.Swap(song.beats, this::like);
+            tune = song.beats.stream().map(b -> new Beat(b.at(), swap.apply(b.sound()))).toList();
             if (pick.yes("arrange")) {
                 Set<String> have = new HashSet<>();
                 for (One o : all) have.addAll(o.who.plays());
                 tune = Arrange.fill(tune, have, song.meter);
             }
+            if (shine != null) shine.song(now.id, tune.stream().mapToInt(Beat::at).distinct().count() * 20.0 / Math.max(20, song.ticks()));
             speak(now.name == null ? "next" : "wish", title(now.id), now.name);
             return;
         }
         next = sound(tune, next, age - start, this::from);
         if (next >= tune.size()) {
             song = null;
+            if (shine != null) shine.end(age);
             for (One o : crowd) if (o.there && !o.leaving) {
                 o.clap = age + rng.nextInt(50, 90);
                 change(o, o.claps, o.yaw);
@@ -394,19 +412,13 @@ final class Stage extends Show {
     double carry() { return num("carry", 2); }
 
     /** 沒有人拿的樂器，換成在場最像的。 */
-    @Override
-    String voice(String sound) {
-        String i = Song.instrument(sound);
+    private String like(String i) {
         One by = plays(i);
-        String as = by != null ? by.who.sounds().getOrDefault(i, i) : i;
-        if (by == null && !Song.DRUMS.contains(i)) {
-            as = i.equals("trumpet") ? "flute" : i.equals("didgeridoo") ? "bass" : "harp";
-            if (plays(as) == null) for (String o : List.of("harp", "guitar", "bass", "flute")) if (plays(o) != null) {
-                as = o;
-                break;
-            }
-        }
-        return as.equals(i) ? sound : sound.replace("note_block." + i + " ", "note_block." + as + " ");
+        if (by != null) return by.who.sounds().getOrDefault(i, i);
+        if (Song.DRUMS.contains(i)) return i;
+        String as = i.equals("trumpet") ? "flute" : i.equals("didgeridoo") ? "bass" : "harp";
+        if (plays(as) == null) for (String o : List.of("harp", "guitar", "bass", "flute")) if (plays(o) != null) return o;
+        return as;
     }
 
     private One plays(String i) {
@@ -423,6 +435,7 @@ final class Stage extends Show {
     @Override
     void played(String sound) {
         One o = plays(Song.instrument(sound));
+        if (o != null && shine != null) shine.note(o.it.at, Song.instrument(sound), Song.DRUMS.contains(Song.instrument(sound)) ? 0 : Song.heard(sound), age);
         if (o == null || age - o.noted < 6 || !plugin.advanced().getBoolean("music-notes", true)) return;
         o.noted = age;
         double note = Song.DRUMS.contains(Song.instrument(sound)) ? rng.nextInt(25) : 12 + 12 * Math.log(Double.parseDouble(sound.substring(sound.lastIndexOf(' ') + 1))) / Math.log(2);

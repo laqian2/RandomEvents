@@ -25,12 +25,14 @@ final class Midi {
     /** 同一刻最多幾個音、每秒最多幾個音。再多只會糊成一團，也多傳封包。 */
     private static final int CHORD = 7, SECOND = 60, LONGEST = 20 * 60 * 6, MOST = 400_000;
 
-    /** 照時間排好的事件。kind：0 音符、1 換樂器、2 音量、3 表情、4 快慢、5 放開。 */
+    /** 照時間排好的事件。kind：0 音符、1 換樂器、2 音量、3 表情、4 快慢、5 放開、6 推弦滑音、7 其他控制。 */
     private record Event(long tick, int order, int kind, int channel, int a, int b) {}
 
     private static final class Note {
         final double at, loud;
-        final int channel, program, key;
+        final int channel, program;
+        /** 推弦、滑音、整軌移調都算進去以後的音高。 */
+        int key;
         /** 按到什麼時候。0 是不知道。 */
         double end;
 
@@ -47,7 +49,8 @@ final class Midi {
     }
 
     private static final class Out {
-        int at, key, real;
+        int at, key, real, channel = -1;
+        double from, to;
         String instrument;
         double loud, worth;
     }
@@ -154,7 +157,11 @@ final class Midi {
                     add(tick, 0, c, a, v);
                     names.putIfAbsent(c, name);
                 }
-                case 11 -> { if (a == 7 || a == 11) add(tick, a == 7 ? 2 : 3, c, v, 0); }
+                case 11 -> {
+                    if (a == 7 || a == 11) add(tick, a == 7 ? 2 : 3, c, v, 0);
+                    else if (a == 0 || a == 6 || a >= 98 && a <= 101 || a == 121) add(tick, 7, c, a, v);
+                }
+                case 14 -> add(tick, 6, c, (v << 7 | a) - 8192, 0);
                 case 12 -> add(tick, 1, c, a, 0);
                 default -> { }
             }
@@ -174,6 +181,16 @@ final class Midi {
         long was = 0;
         List<Note> notes = new ArrayList<>();
         Note[] held = new Note[16 * 128];
+        // 推弦：每個聲道在什麼時候偏多少半音
+        List<List<double[]>> bends = new ArrayList<>();
+        for (int i = 0; i < 16; i++) bends.add(new ArrayList<>());
+        int[] pick = new int[16], shift = new int[16], bent = new int[16];
+        java.util.Arrays.fill(pick, -1);
+        double[] range = new double[16];
+        java.util.Arrays.fill(range, 2);
+        // 有些檔案把鼓放在別的聲道
+        boolean[] kit = new boolean[16];
+        for (int i = 0; i < 16; i++) kit[i] = i == 9 || names.getOrDefault(i, "").matches(".*\\b(drums?|drum ?(kit|set)|percussion)\\b.*") && !names.get(i).contains("steel");
         Map<Double, Double> pace = new HashMap<>();
         for (Event e : events) {
             double gone = (e.tick - was) * per;
@@ -181,6 +198,29 @@ final class Midi {
             was = e.tick;
             if (!film) pace.merge(per * division, gone, Double::sum);
             switch (e.kind) {
+                case 6 -> {
+                    bent[e.channel] = e.a;
+                    bends.get(e.channel).add(new double[]{time, e.a / 8192.0 * range[e.channel]});
+                }
+                case 7 -> {
+                    int c = e.channel;
+                    switch (e.a) {
+                        case 0 -> { if (c != 9) kit[c] = e.b == 127 || e.b == 120; }
+                        case 98, 99 -> pick[c] = -1;
+                        case 101 -> pick[c] = e.b << 7 | Math.max(0, pick[c]) & 127;
+                        case 100 -> pick[c] = Math.max(0, pick[c]) & ~127 | e.b;
+                        case 6 -> {
+                            if (pick[c] == 0 && e.b > 0 && e.b <= 24) {
+                                range[c] = e.b;
+                                if (bent[c] != 0) bends.get(c).add(new double[]{time, bent[c] / 8192.0 * e.b});
+                            } else if (pick[c] == 2) shift[c] = Math.max(-24, Math.min(24, e.b - 64));
+                        }
+                        default -> {
+                            bent[c] = 0;
+                            bends.get(c).add(new double[]{time, 0});
+                        }
+                    }
+                }
                 case 1 -> program[e.channel] = e.a;
                 case 2 -> volume[e.channel] = e.a;
                 case 3 -> feeling[e.channel] = e.a;
@@ -193,7 +233,7 @@ final class Midi {
                 default -> {
                     double loud = e.b / 127.0 * volume[e.channel] / 100 * feeling[e.channel] / 127;
                     if (loud <= 0.02) break;
-                    Note n = new Note(time, e.channel, program[e.channel], e.a, loud);
+                    Note n = new Note(time, kit[e.channel] ? 9 : e.channel, program[e.channel], kit[e.channel] ? e.a : Math.max(0, Math.min(127, e.a + shift[e.channel])), loud);
                     if (held[e.channel * 128 + e.a] != null) held[e.channel * 128 + e.a].end = time;
                     held[e.channel * 128 + e.a] = n;
                     notes.add(n);
@@ -202,7 +242,9 @@ final class Midi {
         }
         if (notes.isEmpty()) throw new IllegalArgumentException("沒有音符 no notes");
         double beat = pace.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(0.0), first = notes.get(0).at;
+        for (Note n : notes) if (n.channel != 9 && !bends.get(n.channel).isEmpty()) n.key = Math.max(0, Math.min(127, n.key + bend(bends.get(n.channel), n.at, n.end > n.at ? n.end : n.at + 0.3)));
         int melody = melody(notes);
+        Map<Integer, Integer> moved = octaves(notes);
         List<Out> out = new ArrayList<>();
         double scale = 20 * even(beat);
         boolean cut = false;
@@ -212,12 +254,15 @@ final class Midi {
                 cut = true;
                 break;
             }
-            Out o = n.channel == 9 ? drum(n) : tone(n);
+            Out o = n.channel == 9 ? drum(n) : tone(n, moved);
             if (o == null) continue;
             o.at = (int) Math.round(at);
             o.loud = n.loud * (n.channel == melody ? 1 : n.channel == 9 ? 0.6 : 0.75);
             o.worth = n.channel == melody ? 3 + n.key / 200.0 : n.loud + (n.channel == 9 ? 0 : 0.3);
             o.real = n.key;
+            o.channel = n.channel == 9 ? -1 : n.channel;
+            o.from = n.at;
+            o.to = n.end > n.at ? n.end : n.at + 0.2;
             out.add(o);
             // 音符盒響一下就沒了，拉長的音中間輕輕補幾下，聽起來才連著
             double step = Math.max(0.35, Math.min(0.8, beat));
@@ -324,17 +369,56 @@ final class Midi {
         return o;
     }
 
-    private static Out tone(Note n) {
+    /** 按著的這段時間裡，大部分是偏幾個半音。只取整數，抖音和差一點點的不算，才不會走音。 */
+    private static int bend(List<double[]> l, double from, double to) {
+        Map<Integer, Double> long_ = new HashMap<>();
+        int a = 0, b = l.size();
+        while (a < b) {
+            int m = (a + b) / 2;
+            if (l.get(m)[0] <= from + 1e-9) a = m + 1;
+            else b = m;
+        }
+        double now = a == 0 ? 0 : l.get(a - 1)[1], at = from;
+        for (int i = a; i < l.size() && l.get(i)[0] < to; i++) {
+            long_.merge((int) Math.round(now), l.get(i)[0] - at, Double::sum);
+            at = l.get(i)[0];
+            now = l.get(i)[1];
+        }
+        long_.merge((int) Math.round(now), to - at, Double::sum);
+        return long_.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(0);
+    }
+
+    /** 一個人的旋律要一起移八度，不能只有超出去的那幾個音跳上跳下。 */
+    private static Map<Integer, Integer> octaves(List<Note> notes) {
+        Map<Integer, List<Integer>> pipes = new HashMap<>(), parts = new HashMap<>();
+        for (Note n : notes) if (n.channel != 9) pipes.computeIfAbsent(n.channel, x -> new ArrayList<>()).add(n.key);
+        Map<Integer, Integer> out = new HashMap<>();
+        // 吹的主要在高音的，低的那幾個也給他吹
+        pipes.forEach((c, l) -> { if (l.stream().filter(k -> k >= 54).count() >= l.size() * 0.95 && l.stream().mapToInt(k -> k).average().orElse(0) >= 62) out.put(-1 - c, 1); });
+        for (Note n : notes) if (n.channel != 9) {
+            String i = named(n, out);
+            if (i != null && !Song.DRUMS.contains(i)) parts.computeIfAbsent(n.channel * 32 + NBS.indexOf(i), x -> new ArrayList<>()).add(n.key);
+        }
+        parts.forEach((p, l) -> out.put(p, Song.shift(l, Song.LOW.get(NBS.get(p % 32)))));
+        return out;
+    }
+
+    private static Out tone(Note n, Map<Integer, Integer> moved) {
+        String i = named(n, moved);
+        return i == null ? null : out(i, Song.DRUMS.contains(i) ? 45 : n.key + moved.getOrDefault(n.channel * 32 + NBS.indexOf(i), 0));
+    }
+
+    private static String named(Note n, Map<Integer, Integer> moved) {
         int p = n.program, k = n.key;
-        String piano = k < 54 ? "bass" : k <= 78 ? "harp" : "bell", pipe = k >= 60 ? "flute" : piano;
-        String i = switch (p / 8) {
+        String piano = k < 54 ? "bass" : k <= 78 ? "harp" : "bell", pipe = k >= (moved.containsKey(-1 - n.channel) ? 50 : 66) ? "flute" : piano;
+        return switch (p / 8) {
             case 1 -> p == 11 ? "iron_xylophone" : p == 12 || p == 13 ? "xylophone" : p == 14 ? "chime" : p == 15 ? "harp" : "bell";
             case 2, 6 -> pipe;
-            case 3 -> k <= 66 ? "guitar" : "banjo";
+            case 3 -> k < 42 ? "bass" : k <= 66 ? "guitar" : k <= 78 ? "banjo" : "bell";
             case 4 -> "bass";
             case 5 -> p == 47 ? "bass" : p == 45 || p == 46 ? piano : pipe;
-            case 7 -> k < 54 ? "didgeridoo" : "trumpet";
-            case 8, 9 -> k >= 54 ? "flute" : "didgeridoo";
+            case 7 -> k < 54 ? "didgeridoo" : k <= 78 ? "trumpet" : "flute";
+            case 8, 9 -> k >= (moved.containsKey(-1 - n.channel) ? 50 : 66) ? "flute" : k >= 54 ? "harp" : "didgeridoo";
             case 10 -> k < 54 ? "bass" : k <= 78 ? "pling" : "bell";
             case 13 -> p == 108 ? "xylophone" : p >= 109 ? pipe : "banjo";
             case 14 -> switch (p) {
@@ -349,7 +433,6 @@ final class Midi {
             case 15 -> null;
             default -> piano;
         };
-        return i == null ? null : out(i, Song.DRUMS.contains(i) ? 45 : k);
     }
 
     /** 鼓的聲道，每個音高是一種鼓。後面的數字是音符盒的音高，45 是原本的聲音。 */
@@ -378,6 +461,12 @@ final class Midi {
         Map<Integer, List<Out>> ticks = new java.util.TreeMap<>();
         for (Out o : in) {
             List<Out> l = ticks.computeIfAbsent(o.at, x -> new ArrayList<>());
+            // 很快的兩個音擠到同一刻會變成刺耳的半音，留長的那個
+            Out rub = o.channel < 0 ? null : l.stream().filter(x -> x.channel == o.channel && x.real != o.real && Math.abs(x.real - o.real) <= 2 && Math.abs(x.from - o.from) > 0.012).findFirst().orElse(null);
+            if (rub != null) {
+                if (o.to - o.from > rub.to - rub.from) l.set(l.indexOf(rub), o);
+                continue;
+            }
             Out same = l.stream().filter(x -> x.instrument.equals(o.instrument) && (x.key == o.key || Song.DRUMS.contains(o.instrument))).findFirst().orElse(null);
             if (same == null) l.add(o);
             else if (o.worth > same.worth) l.set(l.indexOf(same), o);

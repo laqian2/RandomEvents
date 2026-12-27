@@ -28,7 +28,7 @@ final class Menu {
             sparrows=wheat_seeds bluebirds=blue_wool crows=black_wool gulls=white_wool heron=bone duck_pond=lily_of_the_valley owl=clock squirrel=spruce_sapling hedgehog=sweet_berries mice=beetroot_seeds crabs=red_sand
             tiny_frogs=slime_ball butterflies=azure_bluet dragonflies=blue_orchid moths=soul_lantern fireflies=glow_berries
             piano=note_block flute=bamboo music_box=music_disc_cat dogs=bone rooster=egg woodpecker=birch_log crickets=grass_block wolves=rabbit_hide
-            sneeze=snowball
+           
             meteorite=magma_block fallen_crane=map chair_landed=spruce_stairs 
             
             gust=dead_bush washing_away=leather_chestplate washing_chase=leather_leggings rainbow=yellow_stained_glass drip_after=water_bucket frog_chorus=ochre_froglight mist=white_stained_glass ghost_ship=pale_oak_boat

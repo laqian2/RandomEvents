@@ -16,7 +16,7 @@ Everything uses vanilla mechanics, so players install nothing.
 
 ## Features
 
-- **132 events, 163 variants**: in the sky, on the road, small creatures, distant sounds, strong winds and blowing snow, and traces of people who just left
+- **131 events, 179 variants**: in the sky, on the road, small creatures, distant sounds, strong winds and blowing snow, and traces of people who just left
 - **The Nether and the End have their own**: a serpent in the lava, a stone ferry, a ship on the void, somebody fishing off a drifting rock
 - **Nothing pops out of sight**: nothing leaves while somebody is looking, and when it must, it fades
 - **Causes and effects**: wind rises before rain and takes somebody's washing, with somebody chasing it. Frogs and rainbows follow rain. A meteorite may turn up the day after shooting stars
@@ -64,6 +64,7 @@ Admins (permission `event.admin`, given to operators):
 | `config.yml` | How often, how absurd, what to turn off. Usually all you need |
 | `events/` | Every event. Add your own |
 | `models.yml` | What things look like |
+| `songs.yml`, `songs/` | Songs people play on the road; put your own note block files in the folder |
 | `talk.yml` | How people from other plugins bring things up |
 | `advanced.yml` | Limits, volume, messages |
 

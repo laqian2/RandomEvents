@@ -215,8 +215,56 @@ abstract class Show {
 
     record Beat(int at, String sound) {}
 
+    Song song() { return pick.kind().song(pick.variant); }
+
+    /** 放第 next 個音，回傳下一個是第幾個。事件每兩刻才動一次，單數刻的音晚一刻放，快的曲子才不會忽快忽慢。 */
+    int sound(List<Beat> l, int next, int now, java.util.function.Supplier<Location> at) {
+        for (; next < l.size() && l.get(next).at() <= now + 1; next++) {
+            String s = l.get(next).sound();
+            if (l.get(next).at() <= now) plugin.noise.play(at.get(), s);
+            else org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.noise.play(at.get(), s), 1);
+        }
+        return next;
+    }
+
+    /** 被打了要怎樣。回傳有沒有理他。 */
+    boolean scold(Player p) { return false; }
+
+    /** 視線先碰到這裡的哪一個，離多遠。沒碰到是 -1。 */
+    double aimed(org.bukkit.util.Vector eye, org.bukkit.util.Vector look, double reach) {
+        double best = -1;
+        for (Model.Puppet p : puppets) {
+            if (p.faded || p.at.toVector().distanceSquared(eye) > (reach + 3) * (reach + 3)) continue;
+            double w = Math.max(0.35, Math.min(0.9, p.span() * 0.8));
+            org.bukkit.util.RayTraceResult r = org.bukkit.util.BoundingBox.of(p.at.clone().add(-w, -0.1, -w), p.at.clone().add(w, Math.max(0.5, p.tall()), w)).rayTrace(eye, look, reach);
+            double d = r == null ? -1 : r.getHitPosition().distance(eye);
+            if (d >= 0 && (best < 0 || d < best)) best = d;
+        }
+        return best;
+    }
+
+    /** 被打的那個人回一句。 */
+    void grumble(Player p) {
+        List<String> l = pick.list("hit").isEmpty() ? plugin.library.talk.getStringList("hit") : pick.list("hit");
+        String who = Text.pick(pick.text("speaker", ""));
+        if (l.isEmpty() || who.isEmpty()) return;
+        p.sendMessage("§f" + who + "§7" + Text.colon() + Text.pick(l.get(rng.nextInt(l.size()))));
+    }
+
     /** 要演奏的東西：寫了 tune 就是曲子，不然就是 steps 一個一個的聲音。 */
     List<Beat> beats() {
+        Song song = song();
+        if (song != null) {
+            double off = num("off-key", 0);
+            if (off <= 0) return song.beats;
+            // 走音的：每個音都偏一點，鼓不會
+            List<Beat> l = new ArrayList<>();
+            for (Beat b : song.beats) {
+                String[] w = b.sound().split(" ");
+                l.add(w[2].equals("1.0000") && (w[0].endsWith("drum") || w[0].endsWith("snare") || w[0].endsWith("hat")) ? b : new Beat(b.at(), String.format(java.util.Locale.ROOT, "%s %s %.4f", w[0], w[1], Double.parseDouble(w[2]) * Math.pow(2, rng.nextGaussian() * off / 12))));
+            }
+            return l;
+        }
         if (pick.text("tune", null) != null) return tune(pick.text("tune", null));
         List<Beat> l = new ArrayList<>();
         for (String s : pick.list("steps")) {
@@ -247,12 +295,17 @@ abstract class Show {
 
     /** 邊走邊奏，奏完停一下再來。 */
     final class Melody {
-        private final List<Beat> all = pick.text("tune", null) == null ? List.of() : tune(pick.text("tune", null));
-        private int next, start = 20;
+        private final List<Beat> all = song() == null && pick.text("tune", null) == null ? List.of() : beats();
+        private final int rounds = song() != null ? 1 : (int) Math.max(1, Math.round(num("repeat", 3)));
+        private int next, start = 20, round;
+        boolean off;
 
         void tick(Location at) {
-            while (next < all.size() && age - start >= all.get(next).at()) plugin.noise.play(at, all.get(next++).sound());
-            if (all.isEmpty() || next < all.size()) return;
+            if (off || all.isEmpty() || round >= rounds) return;
+            if (next == 0 && round == 0) pick.kind().sang(pick.variant);
+            next = sound(all, next, age - start, () -> at);
+            if (next < all.size()) return;
+            round++;
             next = 0;
             start = age + (int) num("pause", 40);
         }

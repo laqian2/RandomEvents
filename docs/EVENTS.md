@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 132 種、163 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 131 種、179 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -21,7 +21,7 @@
 滿月的聚會 | 晚上、滿月 | 1 | `/event come moon_gathering`
 提燈上山 | 晚上、傍晚 | 1 | `/event come lantern_climb`
 有人在放煙火 | 晚上、傍晚 | 1 | `/event come fireworks`
-迎親隊伍 | 白天、傍晚 | 1 | `/event come wedding`
+迎親隊伍 | 白天、傍晚 | 2 | `/event come wedding`
 霧裡的船 ◈ | 清晨、傍晚、晚上 | 1 | `/event come ghost_ship`
 跨年煙火 | 晚上、傍晚、12-31~01-01 | 1 | `/event come new_year`
 滿天的天燈 | 晚上、傍晚、2027-02-19~2027-02-21 | 1 | `/event come lantern_festival`
@@ -49,13 +49,12 @@
 放學的小孩 | 白天、傍晚 | 1 | `/event come children`
 過路的鴨子一家 ◈ | 白天、清晨 | 2 | `/event come ducks`
 叼著東西的狐狸 ◈ | 晚上、傍晚、清晨 | 1 | `/event come fox_road`
-走音的樂隊 | 白天 | 1 | `/event come band`
+走音的樂隊 | 白天 | 3 | `/event come band`
 國王出巡 ★ | 白天 | 1 | `/event come king`
 下班的稻草人 ★ | 傍晚、晚上 | 1 | `/event come scarecrow_home`
 自己走路的雪人 ★ | 雪地 | 1 | `/event come snowman_walk`
 殼上有門的大蝸牛 ★ | 白天、傍晚、下雨 | 1 | `/event come snail`
 背著一扇門的人 ★ | 白天、傍晚 | 1 | `/event come door_man`
-一直打噴嚏的人 ★ | 都可以 | 1 | `/event come sneeze`
 賣風鈴的人 | 白天、傍晚 | 1 | `/event come chime_seller`
 坐下來聊天的兩個人 | 白天、傍晚 | 1 | `/event come two_friends`
 打更的人 | 晚上 | 1 | `/event come night_watch`
@@ -117,16 +116,16 @@
 
 事件 | 什麼時候 | 變化 | 指令
 --- | --- | --- | ---
-遠方的琴聲 | 晚上、傍晚 | 4 | `/event come piano`
-山谷裡的笛聲 | 白天、清晨、傍晚 | 2 | `/event come flute`
-坐下來聽音樂盒的人 | 晚上 | 1 | `/event come music_box`
+遠方的琴聲 | 晚上、傍晚 | 10 | `/event come piano`
+山谷裡的笛聲 | 白天、清晨、傍晚 | 6 | `/event come flute`
+坐下來聽音樂盒的人 | 晚上 | 4 | `/event come music_box`
 晨昏的鐘聲 | 清晨、傍晚 | 1 | `/event come temple_bell`
 遠處的狗叫 | 晚上、傍晚 | 1 | `/event come dogs`
 公雞叫 | 清晨 | 1 | `/event come rooster`
 啄木鳥 ◈ | 白天、清晨 | 1 | `/event come woodpecker`
 蟋蟀 ◈ | 晚上、傍晚 | 1 | `/event come crickets`
 狼嚎 ◈ | 晚上 | 1 | `/event come wolves`
-遠處的鼓聲 | 地獄 | 1 | `/event come bone_drum`
+遠處的鼓聲 | 地獄 | 2 | `/event come bone_drum`
 骨號角 | 地獄 | 1 | `/event come bone_horn`
 看星星的人 | 終界 | 2 | `/event come stargazer`
 

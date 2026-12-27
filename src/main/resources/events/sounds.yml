@@ -3,6 +3,7 @@
 # shy 是多近會停下來，0 就是不怕人。沒有 units 的，走近就停
 # shy is how close makes them stop, 0 for never. Without units the sound simply stops
 # indoors 是人在屋裡也聽得到嗎，沒寫的話，有 units 的就會  indoors is whether people inside hear it. Left out, those with units are
+# songs 是整首的曲子，在 songs.yml  songs are whole songs from songs.yml
 # tune：「樂器 音量 幾 tick 一個音 : 音符」，數字是半音（12 是原本的音高），. 是休息，+ 是一起彈
 # tune: "sound volume ticks-per-note : notes". Numbers are semitones (12 is normal pitch), . is a rest, + plays together
 
@@ -16,19 +17,17 @@ piano:
   say: ["……你都聽到了？ | ...You heard all that?", "別看我，看月亮。 | Do not look at me. Look at the moon."]
   weight: 3
   when: [night, dusk]
-  mistakes: true
   repeat: 2
   pause: 60~100
   stop-at: 20~32
+  songs: [canon, gymnopedie, prelude, elise, minuet, ode, farewell, after_the_snow, silent_night, nbs]
   variants:
-    slow: {tune: "minecraft:block.note_block.harp 3 7 : 0+12 . 7 . 12 16 14 . 12 . 7 . . . 5+9 . 12 . 16 . 14 12 7 . . . 0+12 . . ."}
-    turning: {tune: "minecraft:block.note_block.harp 3 5 : 9 12 16 12 9 12 16 12 7 11 14 11 7 11 14 11 5 9 12 9 5 9 12 9 4 7 11 7 4+16 . . ."}
-    lullaby: {tune: "minecraft:block.note_block.harp 2.6 9 : 16 14 12 . 14 16 19 . 16 14 12 . 9 7 9 . 12 . 14 . 12 . . ."}
     scales:
-      weight: 3
+      weight: 4
+      mistakes: true
       tune: "minecraft:block.note_block.harp 3 5 : 0 2 4 5 7 9 11 12 11 9 7 5 4 2 0 . . . 0 2 4 5 7 9 11 12 . 13 ."
       tell: ["{when}有人在練音階，最後一個音每次都錯。整晚。 | Somebody practised scales {when}. The last note was wrong every time. All night."]
-  tell: ["{when}又聽到琴聲了。有個人把鋼琴搬到{dir}的野外。你站旁邊他就不彈了，很怕生。 | I heard the piano again {when}. Somebody took a piano out {dir}. Stand next to them and they stop. Very shy.", "彈琴的那個人{when}彈錯了一個音，停很久，從頭來。我替他緊張。 | The pianist hit a wrong note {when}, stopped a long while, and began again. I was nervous for him."]
+  tell: ["{when}又聽到琴聲了。有個人背著琴往{dir}走，走累了就坐下來彈一首。 | I heard music again {when}. Somebody walks {dir} with a lute and sits down to play whenever they get tired.", "彈琴的那個人{when}彈完一整首才走。我站在旁邊，一句話都沒講。 | The pianist played a whole piece {when} before leaving. I stood there and did not say a word."]
   see: ["噓……你聽。 | Shh... listen."]
 
 flute:
@@ -38,15 +37,11 @@ flute:
   units: ["piper 1"]
   stops: ["sit_flute"]
   speaker: "吹笛子的人 | Flute player"
-  say: ["這首還沒有名字。你想一個？ | This one has no name yet. Any ideas?", "羊都很捧場。 | The sheep are a good audience."]
+  say: ["這首很老了。比我老，比這棵樹也老。 | This one is old. Older than me, older than that tree.", "羊都很捧場。 | The sheep are a good audience."]
   weight: 3
   when: [day, dawn, dusk]
-  repeat: 2
-  pause: 80~140
-  stop-at: 24~36
-  variants:
-    high: {tune: "minecraft:block.note_block.flute 3.4 8 : 12 . 14 16 . 19 . . 16 14 12 . 14 . . . 9 . 12 14 . 12 . . ."}
-    call: {tune: "minecraft:block.note_block.flute 3.6 10 : 7 12 . . 7 14 . . 7 16 14 12 . . . ."}
+  stop-at: 20~32
+  songs: [greensleeves, scarborough, jasmine, sakura, auld_lang_syne, amazing_grace]
   tell: ["{when}{dir}有人吹笛子，我的羊駝跟著點頭。 | Somebody played a flute {dir} {when}. My llama nodded along."]
 
 music_box:
@@ -59,8 +54,8 @@ music_box:
   say: ["轉到底就回家。……再轉一次就好。 | Home when it runs down. ...Just once more."]
   weight: 5
   when: [night]
-  stop-at: 18~28
-  tune: "minecraft:block.note_block.chime 2.2 6 : 12 16 19 16 21 19 16 . 14 17 21 17 19 16 12 . 12 . . 7 . . 12 . . . ."
+  stop-at: 16~26
+  songs: [lullaby, swan_lake, twinkle, jingle_bells]
   tell: ["{when}有人坐在路邊聽音樂盒，聽完抱起來走了。我也想知道那是誰送的。 | Somebody sat by the road with a music box {when}, then picked it up and left. I wonder who gave it to them."]
 
 temple_bell:
@@ -74,9 +69,8 @@ temple_bell:
   stops: ["same"]
   stop-at: 24~38
   view: 1.4
-  repeat: 5~7
+  repeat: 3~5
   pause: 0
-  lasts: 60
   speaker: "敲鐘的人 | Bell ringer"
   say: ["早上一次，晚上一次。中間的事，你們自己處理。 | Once in the morning, once at night. What happens between is up to you.", "我敲了三十年，沒有一天遲到。鐘停過一次，那天大家都遲到。 | Thirty years and never late. The bell stopped once. Everybody was late that day.", "聽得到就好，不用過來。……不過來了也好。 | Hearing it is enough, no need to come. ...Still, I am glad you did."]
   steps: ["0 minecraft:block.bell.use 3 0.5", "0 minecraft:block.bell.resonate 2.4 0.5", "3 minecraft:block.note_block.bell 2.2 0.5", "79 minecraft:block.wood.step 0.1 0.5"]
@@ -137,7 +131,7 @@ crickets:
   biomes: ["*plains*", "*meadow*", "*savanna*", "*forest*", "river"]
   shy: 3
   distance: 10~18
-  repeat: 5~7
+  repeat: 3~5
   pause: 26~50
   steps: ["0 minecraft:block.note_block.hat 0.5 2", "3 minecraft:block.note_block.hat 0.5 2", "6 minecraft:block.note_block.hat 0.5 2"]
 

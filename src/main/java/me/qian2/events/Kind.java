@@ -96,9 +96,38 @@ final class Kind {
     Pick pick(String only, Random rng) {
         if (variants.isEmpty()) return new Pick("");
         if (only != null && variants.containsKey(only)) return new Pick(only);
+        Map<String, Double> odds = new LinkedHashMap<>(this.odds);
+        // 不是這個月的，和最近才演過的曲子先不抽
+        odds.keySet().removeIf(v -> songs.containsKey(v) && !songs.get(v).now());
+        if (!sung.isEmpty() && odds.size() > 1) odds.keySet().removeIf(sung::contains);
         double sum = odds.values().stream().mapToDouble(d -> d).sum(), at = rng.nextDouble() * Math.max(sum, 1e-9);
         for (Map.Entry<String, Double> e : odds.entrySet()) if ((at -= e.getValue()) < 0) return new Pick(e.getKey());
         return new Pick(variants.keySet().iterator().next());
+    }
+
+    /** 會演奏的曲子，每一首當成一種變化。nbs 是伺服器自己放的音符盒檔。 */
+    private final Map<String, Song> songs = new LinkedHashMap<>();
+    private final java.util.ArrayDeque<String> sung = new java.util.ArrayDeque<>();
+
+    void sing(Map<String, Song> all, List<String> own) {
+        List<String> l = new java.util.ArrayList<>();
+        for (String s : base.getStringList("songs")) if (s.equals("nbs")) l.addAll(own); else l.add(s);
+        for (String s : l) {
+            if (!all.containsKey(s)) throw new IllegalArgumentException("songs: " + s);
+            songs.put(s, all.get(s));
+            if (odds.putIfAbsent(s, 10.0) == null) variants.put(s, new org.bukkit.configuration.file.YamlConfiguration());
+        }
+    }
+
+    /** 這個變化要演奏的曲子，沒有就是 null。 */
+    Song song(String variant) { return songs.get(variant); }
+
+    /** 記下演過了，前半數的曲子輪完之前不重來。 */
+    void sang(String variant) {
+        if (!songs.containsKey(variant)) return;
+        sung.remove(variant);
+        sung.add(variant);
+        while (sung.size() > songs.size() / 2) sung.remove();
     }
 
     /** 地獄和終界沒有日夜，那邊的時鐘可能是停的，一律看第一個主世界的。 */

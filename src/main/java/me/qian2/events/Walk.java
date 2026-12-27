@@ -232,7 +232,7 @@ final class Walk extends Show {
                 sit();
                 return true;
             }
-            gone += speed * BEAT;
+            gone += speed * BEAT * (hurt ? 1.6 : 1);
             if (stop >= 0) gone = Math.min(gone, stop);
             for (One o : all) {
                 Location to = at(gone - o.back);
@@ -245,8 +245,8 @@ final class Walk extends Show {
             for (Noise.Puff f : trail) f.show(center, near(48), false);
         }
         List<Player> l = near(150);
-        hums.tick(center);
-        if (walks) melody.tick(center.clone().add(0, 1.5, 0));
+        if (!hurt) hums.tick(center);
+        if (walks && !hurt) melody.tick(center.clone().add(0, 1.5, 0));
         if (age % 20 == 0) greet(l, 8);
         double end = path.size() - 1 + all.get(all.size() - 1).back;
         if (gone < path.size() - 2) return !l.isEmpty() && age - rested < 20 * 60 * 6;
@@ -268,7 +268,7 @@ final class Walk extends Show {
     // ==================== 停下來 ====================
 
     /** 走到路線的第幾格停，-1 是不停。sat 是什麼時候坐下的。 */
-    private int stop = -1, sat = -1, rested, next, start, round, ended = -1, flash;
+    private int stop = -1, sat = -1, rested, next, start, round, rounds = 1, ended = -1, flash;
     private final Location me;
     private final List<Beat> score = new ArrayList<>();
     private final List<Noise.Puff> puffs = new ArrayList<>();
@@ -280,6 +280,8 @@ final class Walk extends Show {
         start = age + 40;
         flash = age + 60;
         score.addAll(beats());
+        pick.kind().sang(pick.variant);
+        rounds = song() != null ? 1 : (int) Math.max(1, Math.round(num("repeat", 1)));
         List<String> as = pick.list("stops");
         double x = 0, z = 0;
         for (One o : all) {
@@ -320,17 +322,15 @@ final class Walk extends Show {
             flash = age + (int) num("burst-every", 40);
             burst(center, puffs, l);
         }
-        if (ended >= 0) return age - ended < 100;
-        while (next < score.size() && age - start >= score.get(next).at()) {
-            // 偶爾彈錯，會停一下從頭來
-            if (pick.yes("mistakes") && next > 3 && rng.nextInt(40) == 0) {
-                plugin.noise.play(ear(), score.get(next).sound().split(" ")[0], 2, 0.62);
-                next = 0;
-                start = age + 34;
-                return true;
-            }
-            plugin.noise.play(ear(), score.get(next++).sound());
+        if (ended >= 0) return !hurt && age - ended < 100;
+        // 偶爾彈錯，會停一下從頭來
+        if (pick.yes("mistakes") && next > 3 && next < score.size() && age - start >= score.get(next).at() && rng.nextInt(40) == 0) {
+            plugin.noise.play(ear(), score.get(next).sound().split(" ")[0], 2, 0.62);
+            next = 0;
+            start = age + 34;
+            return true;
         }
+        next = sound(score, next, age - start, this::ear);
         if (next < score.size()) return true;
         if (!score.isEmpty()) {
             next = 0;
@@ -338,10 +338,23 @@ final class Walk extends Show {
             round++;
         }
         // 有人在附近聽，就多待一會兒
-        if (secs >= num("stay", 0) && (score.isEmpty() || round >= num("repeat", 1)) && !(secs < num("lasts", pick.text("tune", null) == null ? 0 : 150) && closest(center, l) < 50)) {
+        if (secs >= num("stay", 0) && (score.isEmpty() || round >= rounds) && !(secs < num("lasts", 0) && closest(center, l) < 50)) {
             for (String s : pick.list("finish")) plugin.noise.play(ear(), s);
             ended = age;
         }
+        return true;
+    }
+
+    /** 被扁了：不演了，起身快步走掉。走著奏樂的也一樣。 */
+    private boolean hurt;
+
+    @Override
+    boolean scold(Player p) {
+        if (hurt) return false;
+        hurt = true;
+        melody.off = true;
+        if (ended < 0) ended = age;
+        grumble(p);
         return true;
     }
 

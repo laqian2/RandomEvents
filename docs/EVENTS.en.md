@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-132 events, 163 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+131 events, 179 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -21,7 +21,7 @@ Lanterns on the water | night, dusk | 1 | `/event come water_lanterns`
 A gathering under the full moon | night, a full moon | 1 | `/event come moon_gathering`
 Lanterns up the hill | night, dusk | 1 | `/event come lantern_climb`
 Somebody's fireworks | night, dusk | 1 | `/event come fireworks`
-A wedding procession | day, dusk | 1 | `/event come wedding`
+A wedding procession | day, dusk | 2 | `/event come wedding`
 A ship in the mist ◈ | dawn, dusk, night | 1 | `/event come ghost_ship`
 New Year fireworks | night, dusk, 12-31~01-01 | 1 | `/event come new_year`
 A sky full of lanterns | night, dusk, 2027-02-19~2027-02-21 | 1 | `/event come lantern_festival`
@@ -49,13 +49,12 @@ Men with ladders | day | 1 | `/event come ladder_men`
 Children on the way home | day, dusk | 1 | `/event come children`
 Ducks crossing ◈ | day, dawn | 2 | `/event come ducks`
 A fox on an errand ◈ | night, dusk, dawn | 1 | `/event come fox_road`
-A marching band, out of tune | day | 1 | `/event come band`
+A marching band, out of tune | day | 3 | `/event come band`
 The king on tour ★ | day | 1 | `/event come king`
 A scarecrow going home ★ | dusk, night | 1 | `/event come scarecrow_home`
 A snowman on the move ★ | cold places | 1 | `/event come snowman_walk`
 A snail with a front door ★ | day, dusk, rain | 1 | `/event come snail`
 The man with a door ★ | day, dusk | 1 | `/event come door_man`
-Somebody with a cold ★ | any time | 1 | `/event come sneeze`
 The chime seller | day, dusk | 1 | `/event come chime_seller`
 Two friends having a sit | day, dusk | 1 | `/event come two_friends`
 The night watch | night | 1 | `/event come night_watch`
@@ -117,16 +116,16 @@ Pebbles that float | the End | 1 | `/event come float_stones`
 
 Event | When | Variants | Command
 --- | --- | --- | ---
-A distant piano | night, dusk | 4 | `/event come piano`
-A flute across the valley | day, dawn, dusk | 2 | `/event come flute`
-Somebody with a music box | night | 1 | `/event come music_box`
+A distant piano | night, dusk | 10 | `/event come piano`
+A flute across the valley | day, dawn, dusk | 6 | `/event come flute`
+Somebody with a music box | night | 4 | `/event come music_box`
 The bell at dawn and dusk | dawn, dusk | 1 | `/event come temple_bell`
 Dogs in the distance | night, dusk | 1 | `/event come dogs`
 A rooster | dawn | 1 | `/event come rooster`
 A woodpecker ◈ | day, dawn | 1 | `/event come woodpecker`
 Crickets ◈ | night, dusk | 1 | `/event come crickets`
 Howling ◈ | night | 1 | `/event come wolves`
-Drums in the distance | the Nether | 1 | `/event come bone_drum`
+Drums in the distance | the Nether | 2 | `/event come bone_drum`
 A bone horn | the Nether | 1 | `/event come bone_horn`
 The stargazer | the End | 2 | `/event come stargazer`
 

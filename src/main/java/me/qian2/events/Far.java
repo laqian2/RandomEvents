@@ -80,11 +80,11 @@ final class Far extends Show {
         if (p.yes("on-trunk")) put(p.list("units").get(0).trim().split("\\s+")[0], at, num("scale", 1), true);
         else if (!p.list("units").isEmpty()) scene(at, Ground.yaw(me.getX() - at.getX(), me.getZ() - at.getZ()));
         seen = !puppets.isEmpty();
-        rounds = (int) Math.max(1, Math.round(num("repeat", 1)));
+        rounds = song() != null ? 1 : (int) Math.max(1, Math.round(num("repeat", 1)));
         shy = num("shy", 10);
         String tune = p.text("tune", null);
         // 有人在附近時，次數到了還可以再做到第幾秒。同一種聲音很快就聽煩了，預設只有曲子會多奏一會兒
-        lasts = num("lasts", tune == null ? 0 : 150);
+        lasts = num("lasts", 0);
         score.addAll(beats());
         start = 10;
     }
@@ -113,16 +113,14 @@ final class Far extends Show {
             if (over || l.isEmpty()) return false;
             if (age % 10 == 0 && close < shy) return false;
         }
-        while (next < score.size() && age - start >= score.get(next).at()) {
-            // 彈琴的人偶爾彈錯，會停一下從頭來
-            if (pick.yes("mistakes") && next > 3 && rng.nextInt(40) == 0) {
-                plugin.noise.play(ear(), score.get(next).sound().split(" ")[0], 2, 0.62);
-                next = 0;
-                start = age + 34;
-                return true;
-            }
-            plugin.noise.play(ear(), score.get(next++).sound());
+        // 偶爾彈錯，會停一下從頭來
+        if (pick.yes("mistakes") && next > 3 && next < score.size() && age - start >= score.get(next).at() && rng.nextInt(40) == 0) {
+            plugin.noise.play(ear(), score.get(next).sound().split(" ")[0], 2, 0.62);
+            next = 0;
+            start = age + 34;
+            return true;
         }
+        next = sound(score, next, age - start, this::ear);
         if (next >= score.size()) {
             next = 0;
             start = age + (int) num("pause", 40);
@@ -133,6 +131,16 @@ final class Far extends Show {
                 ended = age;
             }
         }
+        return true;
+    }
+
+    /** 被打了就不出聲了，人和動物留在原地，等沒人看才走。 */
+    @Override
+    boolean scold(Player p) {
+        if (over || !seen) return false;
+        over = true;
+        ended = age;
+        grumble(p);
         return true;
     }
 

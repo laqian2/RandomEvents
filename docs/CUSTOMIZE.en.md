@@ -104,7 +104,10 @@ Defaults are in brackets.
 | `pass`, `keep` | How close they come to you; never closer than `keep` (7) |
 | `say`, `speaker` | What they say up close; who says it |
 | `trail`, `noise` | Particles and sounds along the way |
-| `tune`, `pause` | A tune played on the way, written as for `sound`; ticks between rounds (40) |
+| `songs` | Songs they may play. One is picked and played once, see "Songs". Each is a variant, so `/event come piano canon` works |
+| `tune`, `pause`, `repeat` | Or a short melody, written as for `sound`; ticks between rounds (40); times it is played (3) |
+| `off-key` | Out of tune by roughly this many semitones per note (0) |
+| `hit` | What they say when hit, or `hit` in `talk.yml` if left out. They stop and hurry off |
 | `climb` | `true` only takes ways that go uphill, so nothing happens without a slope |
 
 With `stops`, they walk up, stop, do their thing and walk off again:
@@ -115,7 +118,7 @@ With `stops`, they walk up, stop, do their thing and walk off again:
 | `stop-at` | Blocks from the player where they stop (26) |
 | `face-each-other` | `true` to face one another, otherwise they face the player |
 | `stay` | Seconds they stay at least (0) |
-| `tune`, `steps`, `repeat`, `pause`, `lasts`, `mistakes`, `finish` | Played only while stopped, written as for `sound` |
+| `songs`, `tune`, `steps`, `repeat`, `pause`, `lasts`, `mistakes`, `finish` | Played only while stopped, written as for `sound` |
 | `burst`, `burst-every`, `bang` | For fireworks: particles, ticks between them (40), sounds |
 | `indoors` | Whether people inside hear it. On by default with `size: sound` |
 
@@ -176,7 +179,7 @@ It follows the bends of a river and fades at the end. Without water nearby it do
 | `steps` | Sounds on a timer: `tick sound volume pitch` |
 | `tune` | Or a melody: `sound volume ticks-per-note : note note . note`. Numbers are semitones with 12 as normal pitch, `.` rests, `+` plays together |
 | `repeat`, `pause` | Times it plays (1); ticks in between (40) |
-| `lasts` | With somebody nearby it may go on until this second (150 for tunes, 0 otherwise) |
+| `lasts` | With somebody nearby it may go on until this second (0) |
 | `units`, `room` | What is really there; flat blocks it needs around it (2) |
 | `say`, `speaker` | What they say up close |
 | `shy` | How close makes it stop, 0 for never (10) |
@@ -232,6 +235,27 @@ It follows the bends of a river and fades at the end. Without water nearby it do
 
 Spots work for `fly`, `sound` and `air`. Model names are in `models.yml`.
 
+## Songs
+
+Each block in `songs.yml` is a song:
+
+```yaml
+my_song:
+  name: "我的曲子 | My song"
+  beat: 10          # ticks per beat, 20 ticks are a second
+  transpose: 0      # semitones up or down for the whole song
+  months: [12]      # only in these months, any time if left out
+  parts:            # one instrument per line, all starting together
+    - "harp 3 : c4 e4 g4:2 . c4+e4+g4:2"
+    - "bass 2 : c2:4 g2:3"
+```
+
+- A line is `instrument volume : notes`. A note is `name octave:beats`, with one beat if left out, such as `c4`, `f#4:0.5` or `bb3:2`. `.` rests, `+` plays together, `|` is only there for reading, and `@8` makes a beat 8 ticks from there on
+- Instruments: `piano` (switches by pitch), `harp`, `bass`, `guitar`, `flute`, `bell`, `chime`, `xylophone`, `iron_xylophone`, `cow_bell`, `didgeridoo`, `bit`, `banjo`, `pling`, `trumpet`. Each covers two octaves, and notes beyond that move by an octave. Drums are `basedrum`, `snare` and `hat`, with `x` as the note
+- Add its name to `songs` in an event
+
+Have a Note Block Studio file (`.nbs`)? Put it in the `songs` folder and run `/event reload`, and the lute player will play it. Every event with `nbs` in its `songs` may pick it, or name a single file (lower case, spaces as `_`). Songs stop after 6 minutes.
+
 ## Your own models
 
 Add a block to `models.yml`, one line per piece:
@@ -267,7 +291,7 @@ Models face +z and y 0 is the ground. `item:apple` uses an item instead of a blo
 | --- | --- |
 | `config.yml` | Language, how often things happen, absurd chance, events you do not want (`never`), worlds (`worlds`), Nether and End (`nether-and-end`), sounds indoors (`indoors-sounds`), breath and dripping (`cold-breath`, `dripping`), people talking (`npc-talk`), updates (`updates`) |
 | `advanced.yml` | Most events and pieces at once (`most-at-once`, `most-pieces`), idle players (`idle-minutes`), loudness (`sound`), how often people talk (`talk`), natural ground (`ground`, `ground-nether-end`), what counts as lived in (`built`, `built-count`), every text (`messages`) |
-| `talk.yml` | General lines for people from other plugins: `seen`, `missed` and `replies` |
+| `talk.yml` | General lines for people from other plugins: `seen`, `missed` and `replies`, and `hit` for people on the road |
 
 Every setting is explained in the file itself, in both languages.
 

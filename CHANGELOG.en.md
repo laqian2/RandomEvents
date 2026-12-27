@@ -2,6 +2,16 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.9.0
+
+- Musicians play whole songs, then leave, instead of repeating a few bars. There are 26: Canon in D, Fur Elise, Gymnopedie, Ode to Joy, Greensleeves, Jasmine Flower, Sakura, Swan Lake, Twinkle Twinkle, the Turkish March, In the Hall of the Mountain King, the Moonlight Sonata and more, with Silent Night and Jingle Bells in December
+- A song you just heard is not picked again for a while, and every note lands on its exact tick
+- Bring your own note block songs: put `.nbs` files in the `songs` folder and run `/event reload`
+- Too loud? Hit them. They stop and hurry off. Distant dogs and roosters go quiet too
+- Every sound repeats between one and five times at most
+- Removed the person with a cold
+- New file `songs.yml`; events can use `songs`, `off-key` and `hit`
+
 ## 1.8.0
 
 - Anyone who stops has walked there first. The lute player arrives with the lute on their back, sits down, plays and walks off. So do the flute, the bell, the music box, the fireworks, the drum and horn in the Nether and the stargazer in the End, each carrying one thing

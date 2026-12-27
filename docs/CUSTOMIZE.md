@@ -104,7 +104,10 @@ my_dogs:
 | `pass`、`keep` | 會走到離人多近；不會比 `keep` 更近（7） |
 | `say`、`speaker` | 走近時說的話；說話的人叫什麼 |
 | `trail`、`noise` | 沿路的粒子、聲音 |
-| `tune`、`pause` | 邊走邊奏的曲子，寫法跟 `sound` 一樣；奏完停幾刻（40） |
+| `songs` | 會演奏的曲子，每次抽一首，只奏一遍，見「曲子」。每首都是一種變化，可以 `/event come piano canon` |
+| `tune`、`pause`、`repeat` | 或是一小段旋律，寫法跟 `sound` 一樣；奏完停幾刻（40）；奏幾遍（3） |
+| `off-key` | 走音，每個音大約偏幾個半音（0） |
+| `hit` | 被打時說的話，不寫就用 `talk.yml` 的 `hit`。被打就不演了，快步走掉 |
 | `climb` | `true` 只走往高處的路，附近沒有坡就不會發生 |
 
 寫了 `stops` 的會走過來停下，演完再走掉：
@@ -115,7 +118,7 @@ my_dogs:
 | `stop-at` | 停在離玩家幾格的地方（26） |
 | `face-each-other` | `true` 面對面，不寫就面向玩家 |
 | `stay` | 至少待幾秒（0） |
-| `tune`、`steps`、`repeat`、`pause`、`lasts`、`mistakes`、`finish` | 停下來才演奏，寫法跟 `sound` 一樣 |
+| `songs`、`tune`、`steps`、`repeat`、`pause`、`lasts`、`mistakes`、`finish` | 停下來才演奏，寫法跟 `sound` 一樣 |
 | `burst`、`burst-every`、`bang` | 放煙火：粒子、幾刻一次（40）、聲音 |
 | `indoors` | 在屋裡聽不聽得到，`size: sound` 的預設聽得到 |
 
@@ -175,7 +178,7 @@ my_dogs:
 | `steps` | 照時間響：`第幾刻 聲音 音量 音高` |
 | `tune` | 或是寫一首曲子：`樂器 音量 幾刻一個音 : 音 音 . 音`。數字是半音，12 是原本的音高，`.` 休息，`+` 一起彈 |
 | `repeat`、`pause` | 響幾次（1）；中間停幾刻（40） |
-| `lasts` | 有人在附近時，次數到了還能再響到第幾秒（曲子 150，其他 0） |
+| `lasts` | 有人在附近時，次數到了還能再響到第幾秒（0） |
 | `units`、`room` | 聲音那裡真的有什麼；四周要平幾格（2） |
 | `say`、`speaker` | 走近時說的話 |
 | `shy` | 多近會停下來，0 是不怕人（10） |
@@ -231,6 +234,27 @@ my_dogs:
 
 指定位置只有 `fly`、`sound`、`air` 能用。模型的名字在 `models.yml`。
 
+## 曲子
+
+`songs.yml` 一段是一首：
+
+```yaml
+my_song:
+  name: "我的曲子 | My song"
+  beat: 10          # 一拍幾刻，20 刻是一秒
+  transpose: 0      # 整首升降幾個半音
+  months: [12]      # 只在這幾個月彈，不寫就都可以
+  parts:            # 每一行是一個樂器，同時開始
+    - "harp 3 : c4 e4 g4:2 . c4+e4+g4:2"
+    - "bass 2 : c2:4 g2:3"
+```
+
+- 一行是 `樂器 音量 : 音符`。音符寫 `音名八度:幾拍`，一拍可以不寫，例如 `c4`、`f#4:0.5`、`bb3:2`。`.` 休息，`+` 一起彈，`|` 只是隔開好讀，`@8` 是從這裡開始一拍 8 刻
+- 樂器：`piano`（自己照音高換）、`harp`、`bass`、`guitar`、`flute`、`bell`、`chime`、`xylophone`、`iron_xylophone`、`cow_bell`、`didgeridoo`、`bit`、`banjo`、`pling`、`trumpet`。每種只有兩個八度，超出的會翻八度。鼓是 `basedrum`、`snare`、`hat`，音符寫 `x`
+- 寫好後把名字加進事件的 `songs`
+
+已經有音符盒檔（`.nbs`）的，直接丟進 `songs` 資料夾，`/event reload` 之後彈琴的人就會彈。`songs` 清單裡寫 `nbs` 的事件都會抽到它們，也可以只寫某個檔名（小寫，空格換成 `_`）。最長 6 分鐘。
+
 ## 做自己的模型
 
 在 `models.yml` 加一段，一行是一片：
@@ -266,7 +290,7 @@ my_bird:
 | --- | --- |
 | `config.yml` | 語言、多久一次、離譜的機率、不要哪些事件（`never`）、哪些世界（`worlds`）、地獄和終界（`nether-and-end`）、屋裡的聲音（`indoors-sounds`）、白氣和滴水（`cold-breath`、`dripping`）、人物聊天（`npc-talk`）、更新（`updates`） |
 | `advanced.yml` | 同時最多幾件、幾片（`most-at-once`、`most-pieces`）、掛機判定（`idle-minutes`）、音量（`sound`）、聊天頻率（`talk`）、天然地面（`ground`、`ground-nether-end`）、怎樣算有人住（`built`、`built-count`）、全部文字（`messages`） |
-| `talk.yml` | 其他插件的人物通用的台詞：`seen` 有人看到、`missed` 沒人看到、`replies` 接話 |
+| `talk.yml` | 其他插件的人物通用的台詞：`seen` 有人看到、`missed` 沒人看到、`replies` 接話、`hit` 路上的人被打 |
 
 每一項的說明都寫在檔案裡，中英對照。
 

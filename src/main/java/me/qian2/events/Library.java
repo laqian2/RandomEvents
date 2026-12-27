@@ -14,6 +14,7 @@ import java.util.Map;
 final class Library {
     final Map<String, Model> models = new LinkedHashMap<>();
     final Map<String, Kind> kinds = new LinkedHashMap<>();
+    final Map<String, Song> songs = new LinkedHashMap<>();
     YamlConfiguration talk = new YamlConfiguration();
     private final EventsPlugin plugin;
 
@@ -43,6 +44,24 @@ final class Library {
             plugin.getLogger().warning("models.yml 的 " + id + " 看不懂，先略過｜skipped: " + e.getMessage());
         }
         talk = open(new File(dir, "talk.yml"));
+        YamlConfiguration sung = open(new File(dir, "songs.yml"));
+        for (String id : sung.getKeys(false)) try {
+            if (sung.getBoolean(id + ".enabled", true)) songs.put(id, Song.of(sung.getConfigurationSection(id)));
+        } catch (RuntimeException e) {
+            plugin.getLogger().warning("songs.yml 的 " + id + " 看不懂，先略過｜skipped: " + e.getMessage());
+        }
+        List<String> own = new ArrayList<>();
+        File[] mine = new File(dir, "songs").listFiles((d, n) -> n.toLowerCase(java.util.Locale.ROOT).endsWith(".nbs"));
+        if (mine != null) {
+            Arrays.sort(mine);
+            for (File f : mine) try {
+                String id = f.getName().substring(0, f.getName().length() - 4).trim().toLowerCase(java.util.Locale.ROOT).replaceAll("[\\s.]+", "_");
+                songs.put(id, Song.nbs(f));
+                own.add(id);
+            } catch (java.io.IOException | RuntimeException e) {
+                plugin.getLogger().warning("songs/" + f.getName() + " 看不懂，先略過｜skipped: " + e.getMessage());
+            }
+        }
         File[] files = new File(dir, "events").listFiles((d, n) -> n.endsWith(".yml"));
         if (files == null) return;
         Arrays.sort(files);
@@ -53,6 +72,7 @@ final class Library {
                 if (c == null) throw new IllegalArgumentException("not a section");
                 if (!c.getBoolean("enabled", true)) continue;
                 Kind k = new Kind(id.toLowerCase(java.util.Locale.ROOT), c);
+                k.sing(songs, own);
                 check(k);
                 if (kinds.putIfAbsent(k.id, k) != null) throw new IllegalArgumentException("重複的名字 duplicate");
             } catch (RuntimeException e) {

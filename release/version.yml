@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.8.0'
+version: '1.9.0'
 needs: '26.3'
-sha256: e183f41e39d4866fce6ea9068be5d9f7543201786cf19ececdcc7f1692d063e6
+sha256: 5ce127c689e55b377aa0986d17a1901dec14803ece44994bf0999179f9e612f5
 notes:
-  zh: ["停下來的人都是自己走過來的，坐下彈完琴再走掉", "城鎮街上有人了，還有打更的、巡邏的貓、鴿子和燕子", "隕石這類留下來的東西可以撿，不再有東西沒頭沒尾冒出來"]
-  en: ["Anyone who stops has walked there first, plays, and walks off again", "People in town streets, with a night watch, a cat, pigeons and swallows", "Pick up what is left behind, such as a meteorite. Nothing turns up for no reason"]
+  zh: ["演奏的人會奏完整首曲子，共 26 首", "可以把自己的音符盒檔放進 songs 資料夾", "覺得吵就打他一下，他會停下來走掉"]
+  en: ["Musicians play whole songs, 26 of them", "Put your own note block files in the songs folder", "Too loud? Hit them and they stop and leave"]

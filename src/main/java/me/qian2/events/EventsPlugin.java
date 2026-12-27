@@ -84,12 +84,13 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     }
 
     private void read() {
-        for (String f : List.of("config.yml", "advanced.yml", "models.yml", "talk.yml")) updates.sync(f);
+        for (String f : List.of("config.yml", "advanced.yml", "models.yml", "talk.yml", "songs.yml")) updates.sync(f);
         for (String f : BUILT_IN) {
             String name = "events/" + f + ".yml";
             boolean deleted = !new File(getDataFolder(), name).exists() && new File(getDataFolder(), ".defaults/" + name).exists();
             if (!deleted) updates.sync(name);
         }
+        if (!new File(getDataFolder(), "songs").exists()) saveResource("songs/README.txt", false);
         updates.report();
         reloadConfig();
         advanced = new YamlConfiguration();
@@ -273,6 +274,20 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             return true;
         }
         return false;
+    }
+
+    /** 揮拳打到路上的人：不演了，走掉。只看揮手的方向，不用放看不見的實體去擋人。 */
+    @EventHandler
+    public void swing(org.bukkit.event.player.PlayerAnimationEvent e) {
+        Player p = e.getPlayer();
+        if (shows.isEmpty() || p.getGameMode() == GameMode.SPECTATOR) return;
+        org.bukkit.Location eye = p.getEyeLocation();
+        for (Show s : new ArrayList<>(shows)) {
+            if (s.world != p.getWorld()) continue;
+            double d = s.aimed(eye.toVector(), eye.getDirection(), 4);
+            if (d < 0 || d > 0.01 && p.getWorld().rayTraceBlocks(eye, eye.getDirection(), d, org.bukkit.FluidCollisionMode.NEVER, true) != null) continue;
+            if (s.scold(p)) return;
+        }
     }
 
     /** 不管對方有沒有取消這次點擊都聽，因為我們只是跟著講一句話。 */

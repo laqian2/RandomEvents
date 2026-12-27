@@ -184,10 +184,11 @@ band:
   units: ["musician 1", "drummer 1", "musician 1", "drummer 1"]
   gap: 1.8
   speed: 1.8
-  noise: ["minecraft:block.note_block.trumpet 1.8 0.8~1.3 12~22", "minecraft:block.note_block.basedrum 1.6 0.9 20", "minecraft:block.note_block.snare 1.3 1 10~20"]
+  songs: [turkish_march, the_saints, can_can]
+  off-key: 0.35
   speaker: "吹喇叭的 | Horn player"
-  say: ["下一首！……我們只有這一首。 | Next song! ...We only have this one."]
-  tell: ["{when}樂隊往{dir}去了。謝天謝地。 | The band went {dir} {when}. Thank goodness.", "那個樂隊只會一首歌，還沒有人聽得出是哪一首。 | That band knows one song. Nobody has worked out which."]
+  say: ["我們沒有走音。是別的樂隊走音。 | We are not out of tune. Other bands are."]
+  tell: ["{when}樂隊往{dir}去了。謝天謝地。 | The band went {dir} {when}. Thank goodness.", "那個樂隊今天換了一首，還是沒有人聽得出是哪一首。 | That band has a new piece today. Nobody has worked out which."]
   see: ["喔不，他們又來了。 | Oh no. Them again."]
 
 wedding:
@@ -203,9 +204,10 @@ wedding:
   speed: 1.4
   view: 1.5
   trail: ["cherry_leaves 2 1.2 0.6 1.2 0", "cherry_leaves 1 2 0.8 2 0"]
-  tune: "minecraft:block.note_block.trumpet 1.7 4 : 14 . 14 16 19 . 16 . 14 16 12 . 9 . . . 12 . 12 14 16 . 14 12 9 12 7 . 9 . . . 19 . 21 19 16 . 19 . 14 16 14 12 9 . 12 . 14 . 12 9 7 . 9 12 14 . . . . . . ."
-  pause: 30
-  noise: ["minecraft:block.note_block.basedrum 1.5 0.9 16", "minecraft:block.note_block.hat 1 0.8 8", "minecraft:entity.horse.ambient 0.8 1 260~420"]
+  noise: ["minecraft:entity.horse.ambient 0.8 1 260~420"]
+  songs: [bridal_chorus]
+  variants:
+    pipes: {weight: 10, tune: "minecraft:block.note_block.trumpet 1.7 4 : 14 . 14 16 19 . 16 . 14 16 12 . 9 . . . 12 . 12 14 16 . 14 12 9 12 7 . 9 . . . 19 . 21 19 16 . 19 . 14 16 14 12 9 . 12 . 14 . 12 9 7 . 9 12 14 . . . . . . .", pause: 30, repeat: 2~3, noise: ["minecraft:block.note_block.basedrum 1.5 0.9 16", "minecraft:block.note_block.hat 1 0.8 8", "minecraft:entity.horse.ambient 0.8 1 260~420"]}
   speaker: "迎親的人 | Wedding guest"
   say: ["借過借過！吉時要到了！ | Make way! The hour is nearly here!", "一起走嘛，反正菜多。 | Walk with us. There is plenty of food.", "新郎從昨天就沒說過話，緊張的。 | The groom has not spoken since yesterday. Nerves."]
   tell: ["{when}有人娶親，嗩吶吹到{dir}都聽得到。轎子裡面在笑。 | There was a wedding {when}. You could hear the pipes all the way {dir}. Somebody was laughing inside the sedan.", "{when}迎親的往{dir}走，塞了一把糖給我的羊駝。牠現在每天都在等下一對。 | A wedding passed {dir} {when} and gave my llama sweets. It has been waiting for the next one ever since."]
@@ -294,19 +296,6 @@ chair_owner:
   say: ["不好意思，你有沒有看到一張椅子？它平常不會這樣。 | Excuse me, have you seen a chair? It does not usually do this.", "它是用飛的，應該很好認。 | It flies. It should be easy to spot."]
   tell: ["{when}有人在找椅子，說它是用飛的。我說我看到了，他就哭了。 | A man was looking for his chair {when}. He said it flies. I said I had seen it, and he wept."]
 
-sneeze:
-  name: "一直打噴嚏的人 | Somebody with a cold"
-  type: walk
-  size: road
-  weight: 8
-  absurd: true
-  units: ["walker 1"]
-  speed: 1.8
-  noise: ["minecraft:entity.panda.sneeze 1.6 0.6 90~200"]
-  speaker: "感冒的人 | Somebody with a cold"
-  say: ["謝謝。……你還沒說保重？那我先謝。 | Thank you. ...You have not said bless you yet? I am early, then."]
-  tell: ["{when}有人一路打噴嚏往{dir}走，我說「保重」，整條街都說「謝謝」。 | Somebody sneezed all the way {dir} {when}. I said bless you, and the whole street said thank you."]
-
 chime_seller:
   name: "賣風鈴的人 | The chime seller"
   type: walk
@@ -315,7 +304,7 @@ chime_seller:
   when: [day, dusk]
   units: ["chime_seller 1"]
   speed: 1.6
-  noise: ["minecraft:block.amethyst_block.chime 1.4 0.9~1.6 12~30"]
+  noise: ["minecraft:block.amethyst_block.chime 1.4 0.9~1.6 40~80"]
   speaker: "賣風鈴的人 | Chime seller"
   say: ["不用叫賣，走路就會響。 | No need to shout. Walking does it.", "今天賣掉零個。輕鬆。 | Sold none today. Easy work."]
   tell: ["{when}賣風鈴的往{dir}走了。他走多快，生意就有多吵。 | The chime seller went {dir} {when}. The faster he walks, the louder his trade."]
@@ -333,7 +322,7 @@ two_friends:
   face-each-other: true
   stop-at: 14~24
   stay: 45
-  repeat: 3~5
+  repeat: 2~3
   pause: 60~120
   steps: ["0 minecraft:entity.villager.ambient 0.8 0.9", "46 minecraft:entity.villager.yes 0.7 1.1", "90 minecraft:entity.villager.ambient 0.8 1"]
   speaker: "講話的人 | The one talking"
@@ -350,7 +339,8 @@ night_watch:
   units: ["watchman 1"]
   speed: 1.6
   tune: "minecraft:block.note_block.xylophone 1.8 8 : 0 . . 0 0"
-  pause: 110
+  repeat: 3~5
+  pause: 160
   speaker: "打更的人 | Night watch"
   say: ["天乾物燥，小心……你家岩漿有蓋好吧？ | Dry weather. Mind your... you did cover that lava?", "平安無事。跟昨天一樣。 | All is well. Same as yesterday."]
   tell: ["{when}聽到打更的走過去，敲三下。鎮上只有他知道現在幾點。 | The night watch went past {when}. Three knocks. Nobody else in town knows what time it is."]

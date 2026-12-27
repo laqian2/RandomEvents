@@ -10,6 +10,12 @@ house_band:
   icon: jukebox
   # 誰會來，照 advanced.yml 的 players。第一個坐中間，坐不下的就不來  Who comes, from players in advanced.yml. The first sits in the middle, and only those with room come
   band: [guitarist, piano_pusher, bass_walker, piper, drum_walker]
+  # 鋼琴版的歌改給整團演奏，沒事做的人也有份  Share piano pieces out, so nobody sits idle
+  arrange: true
+  # 會過來聽的人，最多幾個，0 是都不要  Listeners who stop by, 0 for none
+  crowd: 2~5
+  # 來聽的長什麼樣：走路 停著聽 拍手  How they look: walking, listening, clapping
+  guests: ["guest_hair guest_hair_stand guest_hair_clap", "guest_straw guest_straw_stand guest_straw_clap", "guest_hood guest_hood_stand guest_hood_clap", "cat cat_sit cat_sit"]
   # 每晚來的機會（%）  Chance (%) for each night
   chance: 100
   # 沒人點歌時自己演幾首就收工  Songs they play by themselves before going home

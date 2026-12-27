@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-130 events, 202 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+139 events, 212 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -67,6 +67,10 @@ Fungi on the move ◈ | the Nether | 3 | `/event come shroom_family`
 Measuring the End | the End | 1 | `/event come surveyor`
 Chorus trees out walking | the End | 1 | `/event come chorus_walkers`
 Chimes with no wind | the End | 1 | `/event come wind_chime`
+A herd of deer ◈ | dawn, day, dusk | 1 | `/event come deer_herd`
+A bear and her cubs ◈ | dawn, day, dusk | 1 | `/event come bear_family`
+Wild horses ◈ | dawn, day, dusk | 1 | `/event come wild_horses`
+A fox after a rabbit ◈ | dawn, dusk, night | 2 | `/event come fox_chase`
 
 ## Small things
 
@@ -111,6 +115,10 @@ Fish leaping from the lava | the Nether | 1 | `/event come lava_fish`
 Stone mites | the End | 1 | `/event come stone_mites`
 Chorus moths | the End | 1 | `/event come chorus_moths`
 Pebbles that float | the End | 1 | `/event come float_stones`
+Starlings at dusk | dusk | 1 | `/event come starlings`
+Bats going out | dusk, night | 1 | `/event come bats_out`
+Salmon heading upstream ◈ | dawn, day, dusk | 1 | `/event come salmon_run`
+Otters afloat ◈ | dawn, day, dusk | 1 | `/event come otters`
 
 ## Sounds
 
@@ -151,6 +159,7 @@ Drifting souls ◈ | the Nether | 1 | `/event come soul_drift`
 A haze of spores ◈ | the Nether | 1 | `/event come spore_night`
 Star dust | the End | 1 | `/event come star_dust`
 A wind off the void | the End | 1 | `/event come void_wind`
+Mist spilling over ◈ | dawn | 1 | `/event come valley_mist`
 
 ## What comes after
 

@@ -23,6 +23,8 @@ final class Library {
     private final Map<String, Map<String, Song>> songs = new LinkedHashMap<>();
     /** 音符盒檔的曲子在哪個檔案。 */
     final Map<String, File> boxes = new java.util.TreeMap<>();
+    /** 自己寫的 .yml 曲子和內建的在哪個檔案。 */
+    final Map<String, File> written = new java.util.TreeMap<>();
     YamlConfiguration talk = new YamlConfiguration();
     private final EventsPlugin plugin;
 
@@ -178,7 +180,10 @@ final class Library {
                 to.put(id, s);
                 if (!set.exists()) settings(set, n, s, lead);
             } else if (y.contains("parts")) {
-                if (!new File(f.getParentFile(), bare + ".nbs").exists()) to.put(id, Song.of(y));
+                if (!new File(f.getParentFile(), bare + ".nbs").exists()) {
+                    to.put(id, Song.of(y));
+                    written.put(id, f);
+                }
             } else if (!y.getKeys(false).isEmpty() && !new File(f.getParentFile(), bare + ".nbs").exists() && !new File(f.getParentFile(), bare + ".NBS").exists()) throw new IllegalArgumentException("沒有 parts，也沒有同名的 .nbs｜no parts and no .nbs of that name");
         } catch (java.io.IOException | RuntimeException e) {
             plugin.getLogger().warning("songs/" + plugin.getDataFolder().toPath().resolve("songs").relativize(f.toPath()).toString().replace('\\', '/') + " 看不懂，先略過｜skipped: " + e.getMessage());

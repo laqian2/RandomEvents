@@ -4028,6 +4028,550 @@ walk_keys:  # 邊走邊彈鍵盤的人 Playing a keyboard on the move
     - "brown_terracotta; at -0.24 1.26 0.2; size 0.05 0.05 0.42; turn 34 0 0; on bob"
     - "brown_terracotta; at 0.24 1.26 0.2; size 0.05 0.05 0.42; turn 34 0 0; on bob"
 
+guest_hair:  # 路過的人 Passer-by
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "$cape; at 0 1.88 -0.03; size 0.46 0.12 0.48; on bob"
+    - "$cape; at 0 1.7 -0.17; size 0.46 0.4 0.12; on bob"
+
+guest_hair_stand:  # 停下來聽的人 Stopping to listen
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, rest: 2, every: 120}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 3, rest: -8, every: 60}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 3, rest: -8, every: 60, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "$cape; at 0 1.91 -0.03; size 0.46 0.12 0.48; on neck"
+    - "$cape; at 0 1.73 -0.17; size 0.46 0.4 0.12; on neck"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+
+guest_hair_clap:  # 拍手的人 Clapping
+  beat: 4
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, rest: 3, every: 40}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 16, rest: -82, every: 8}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 16, rest: -82, every: 8, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "$cape; at 0 1.91 -0.03; size 0.46 0.12 0.48; on neck"
+    - "$cape; at 0 1.73 -0.17; size 0.46 0.4 0.12; on neck"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+
+guest_straw:  # 路過的人 Passer-by
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "hay_block; at 0 1.9 0.02; size 0.92 0.07 0.92; on bob"
+    - "hay_block; at 0 2 0.02; size 0.46 0.18 0.46; on bob"
+
+guest_straw_stand:  # 停下來聽的人 Stopping to listen
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, rest: 2, every: 120}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 3, rest: -8, every: 60}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 3, rest: -8, every: 60, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "hay_block; at 0 1.93 0.02; size 0.92 0.07 0.92; on neck"
+    - "hay_block; at 0 2.03 0.02; size 0.46 0.18 0.46; on neck"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+
+guest_straw_clap:  # 拍手的人 Clapping
+  beat: 4
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, rest: 3, every: 40}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 16, rest: -82, every: 8}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 16, rest: -82, every: 8, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "hay_block; at 0 1.93 0.02; size 0.92 0.07 0.92; on neck"
+    - "hay_block; at 0 2.03 0.02; size 0.46 0.18 0.46; on neck"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+
+guest_hood:  # 路過的人 Passer-by
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "$cape; at 0 1.72 -0.04; size 0.5 0.46 0.46; on bob"
+    - "$cape; at 0 1.06 -0.12; size 0.62 0.84 0.26; on bob"
+
+guest_hood_stand:  # 停下來聽的人 Stopping to listen
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, rest: 2, every: 120}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 3, rest: -8, every: 60}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 3, rest: -8, every: 60, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "$cape; at 0 1.77 -0.04; size 0.5 0.46 0.46; on neck"
+    - "$cape; at 0 1.08 -0.12; size 0.62 0.8 0.26; on body"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+
+guest_hood_clap:  # 拍手的人 Clapping
+  beat: 4
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.74 0", axis: "x", swing: 2, rest: 3, every: 40}
+    neck: {in: body, pivot: "0 1.48 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.38 0", axis: "x", swing: 16, rest: -82, every: 8}
+    armL: {in: body, pivot: "0.34 1.38 0", axis: "x", swing: 16, rest: -82, every: 8, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$pants; at 0.13 0.37 0; size 0.22 0.74 0.22"
+    - "$cloth; at 0 1.1 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.69 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.63 0.27; size 0.1 0.18 0.1; on neck"
+    - "$cape; at 0 1.77 -0.04; size 0.5 0.46 0.46; on neck"
+    - "$cape; at 0 1.08 -0.12; size 0.62 0.8 0.26; on body"
+    - "$cloth; at -0.34 1.2 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
+
+cat_sit:  # 坐著的貓 Sitting cat
+  beat: 10
+  colors:
+    fur: [black_wool, orange_terracotta, white_wool, gray_wool, light_gray_terracotta]
+  joints:
+    neck: {pivot: "0 0.42 0.06", axis: "y", swing: 16, every: 130}
+    tail: {pivot: "0 0.06 -0.2", axis: "y", swing: 30, every: 70}
+  parts:
+    - "$fur; at 0 0.22 -0.04; size 0.24 0.42 0.28; turn -14 0 0"
+    - "$fur; at -0.07 0.1 0.13; size 0.07 0.2 0.08"
+    - "$fur; at 0.07 0.1 0.13; size 0.07 0.2 0.08"
+    - "$fur; at 0 0.53 0.08; size 0.24 0.22 0.22; on neck"
+    - "$fur; at -0.08 0.67 0.06; size 0.07 0.09 0.05; on neck"
+    - "$fur; at 0.08 0.67 0.06; size 0.07 0.09 0.05; on neck"
+    - "ochre_froglight; at -0.06 0.55 0.195; size 0.04 0.04 0.01; glow; on neck"
+    - "ochre_froglight; at 0.06 0.55 0.195; size 0.04 0.04 0.01; glow; on neck"
+    - "pink_terracotta; at 0 0.5 0.195; size 0.04 0.03 0.01; on neck"
+    - "$fur; at 0 0.05 -0.36; size 0.07 0.07 0.36; on tail"
+
+deer:  # 公鹿 Stag
+  beat: 6
+  colors:
+    fur: [brown_terracotta, packed_mud]
+  joints:
+    legRB: {pivot: "-0.147 0.82 -0.388", axis: "x", swing: 26, every: 20}
+    legRF: {pivot: "-0.147 0.82 0.388", axis: "x", swing: -26, every: 20}
+    legLB: {pivot: "0.147 0.82 -0.388", axis: "x", swing: -26, every: 20}
+    legLF: {pivot: "0.147 0.82 0.388", axis: "x", swing: 26, every: 20}
+    neck: {pivot: "0 1.22 0.513", axis: "x", swing: 4, every: 20}
+  parts:
+    - "$fur; at -0.147 0.41 -0.388; size 0.11 0.82 0.11; on legRB"
+    - "$fur; at -0.147 0.41 0.388; size 0.11 0.82 0.11; on legRF"
+    - "$fur; at 0.147 0.41 -0.388; size 0.11 0.82 0.11; on legLB"
+    - "$fur; at 0.147 0.41 0.388; size 0.11 0.82 0.11; on legLF"
+    - "$fur; at 0 1.07 0; size 0.46 0.5 1.14"
+    - "$fur; at 0 1.5 0.58; size 0.2 0.62 0.24; turn 24 0 0; on neck"
+    - "$fur; at 0 1.8 0.8; size 0.22 0.24 0.3; on neck"
+    - "$fur; at 0 1.75 1; size 0.13 0.13 0.18; on neck"
+    - "black_terracotta; at 0 1.77 1.1; size 0.08 0.06 0.03; on neck"
+    - "$fur; at -0.17 1.93 0.7; size 0.16 0.07 0.07; turn 0 0 -24; on neck"
+    - "$fur; at 0.17 1.93 0.7; size 0.16 0.07 0.07; turn 0 0 24; on neck"
+    - "stripped_spruce_wood; at -0.19 2.16 0.66; size 0.055 0.6 0.055; turn -12 0 30; on neck"
+    - "stripped_spruce_wood; at -0.24 2.36 0.73; size 0.045 0.36 0.045; turn 40 0 20; on neck"
+    - "stripped_spruce_wood; at -0.38 2.54 0.58; size 0.045 0.4 0.045; turn -16 0 12; on neck"
+    - "stripped_spruce_wood; at -0.44 2.42 0.6; size 0.045 0.3 0.045; turn 10 0 62; on neck"
+    - "stripped_spruce_wood; at 0.19 2.16 0.66; size 0.055 0.6 0.055; turn -12 0 -30; on neck"
+    - "stripped_spruce_wood; at 0.24 2.36 0.73; size 0.045 0.36 0.045; turn 40 0 -20; on neck"
+    - "stripped_spruce_wood; at 0.38 2.54 0.58; size 0.045 0.4 0.045; turn -16 0 -12; on neck"
+    - "stripped_spruce_wood; at 0.44 2.42 0.6; size 0.045 0.3 0.045; turn 10 0 -62; on neck"
+    - "white_wool; at 0 1.08 -0.6; size 0.12 0.16 0.08; turn 20 0 0"
+
+doe:  # 母鹿 Doe
+  beat: 6
+  colors:
+    fur: [brown_terracotta, packed_mud]
+  joints:
+    legRB: {pivot: "-0.134 0.78 -0.354", axis: "x", swing: 26, every: 18}
+    legRF: {pivot: "-0.134 0.78 0.354", axis: "x", swing: -26, every: 18}
+    legLB: {pivot: "0.134 0.78 -0.354", axis: "x", swing: -26, every: 18}
+    legLF: {pivot: "0.134 0.78 0.354", axis: "x", swing: 26, every: 18}
+    neck: {pivot: "0 1.148 0.468", axis: "x", swing: 4, every: 18}
+  parts:
+    - "$fur; at -0.134 0.39 -0.354; size 0.101 0.78 0.101; on legRB"
+    - "$fur; at -0.134 0.39 0.354; size 0.101 0.78 0.101; on legRF"
+    - "$fur; at 0.134 0.39 -0.354; size 0.101 0.78 0.101; on legLB"
+    - "$fur; at 0.134 0.39 0.354; size 0.101 0.78 0.101; on legLF"
+    - "$fur; at 0 1.01 0; size 0.42 0.46 1.04"
+    - "$fur; at 0 1.41 0.545; size 0.188 0.583 0.226; turn 24 0 0; on neck"
+    - "$fur; at 0 1.692 0.752; size 0.207 0.226 0.282; on neck"
+    - "$fur; at 0 1.645 0.94; size 0.122 0.122 0.169; on neck"
+    - "black_terracotta; at 0 1.664 1.034; size 0.075 0.056 0.028; on neck"
+    - "$fur; at -0.16 1.814 0.658; size 0.15 0.066 0.066; turn 0 0 -24; on neck"
+    - "$fur; at 0.16 1.814 0.658; size 0.15 0.066 0.066; turn 0 0 24; on neck"
+    - "white_wool; at 0 1.015 -0.564; size 0.113 0.15 0.075; turn 20 0 0"
+
+fawn:  # 小鹿 Fawn
+  beat: 6
+  colors:
+    fur: [brown_terracotta, packed_mud]
+  joints:
+    legRB: {pivot: "-0.086 0.5 -0.211", axis: "x", swing: 28, every: 12}
+    legRF: {pivot: "-0.086 0.5 0.211", axis: "x", swing: -28, every: 12}
+    legLB: {pivot: "0.086 0.5 -0.211", axis: "x", swing: -28, every: 12}
+    legLF: {pivot: "0.086 0.5 0.211", axis: "x", swing: 28, every: 12}
+    neck: {pivot: "0 0.732 0.279", axis: "x", swing: 4, every: 12}
+  parts:
+    - "$fur; at -0.086 0.25 -0.211; size 0.065 0.5 0.065; on legRB"
+    - "$fur; at -0.086 0.25 0.211; size 0.065 0.5 0.065; on legRF"
+    - "$fur; at 0.086 0.25 -0.211; size 0.065 0.5 0.065; on legLB"
+    - "$fur; at 0.086 0.25 0.211; size 0.065 0.5 0.065; on legLF"
+    - "$fur; at 0 0.645 0; size 0.27 0.29 0.62"
+    - "$fur; at 0 0.9 0.348; size 0.12 0.372 0.144; turn 24 0 0; on neck"
+    - "$fur; at 0 1.08 0.48; size 0.132 0.144 0.18; on neck"
+    - "$fur; at 0 1.05 0.6; size 0.078 0.078 0.108; on neck"
+    - "black_terracotta; at 0 1.062 0.66; size 0.048 0.036 0.018; on neck"
+    - "$fur; at -0.102 1.158 0.42; size 0.096 0.042 0.042; turn 0 0 -24; on neck"
+    - "$fur; at 0.102 1.158 0.42; size 0.096 0.042 0.042; turn 0 0 24; on neck"
+    - "white_wool; at 0 0.648 -0.36; size 0.072 0.096 0.048; turn 20 0 0"
+    - "white_terracotta; at -0.137 0.7 -0.2; size 0.01 0.04 0.04"
+    - "white_terracotta; at -0.137 0.77 -0.08; size 0.01 0.04 0.04"
+    - "white_terracotta; at -0.137 0.7 0.04; size 0.01 0.04 0.04"
+    - "white_terracotta; at 0.137 0.7 -0.2; size 0.01 0.04 0.04"
+    - "white_terracotta; at 0.137 0.77 -0.08; size 0.01 0.04 0.04"
+    - "white_terracotta; at 0.137 0.7 0.04; size 0.01 0.04 0.04"
+
+bear:  # 熊 Bear
+  beat: 10
+  colors:
+    fur: [brown_terracotta, gray_terracotta]
+  joints:
+    legRB: {pivot: "-0.275 0.5 -0.476", axis: "x", swing: 20, every: 36}
+    legRF: {pivot: "-0.275 0.5 0.476", axis: "x", swing: -20, every: 36}
+    legLB: {pivot: "0.275 0.5 -0.476", axis: "x", swing: -20, every: 36}
+    legLF: {pivot: "0.275 0.5 0.476", axis: "x", swing: 20, every: 36}
+    neck: {pivot: "0 1.108 0.63", axis: "x", swing: 4, every: 36}
+  parts:
+    - "$fur; at -0.275 0.25 -0.476; size 0.206 0.5 0.206; on legRB"
+    - "$fur; at -0.275 0.25 0.476; size 0.206 0.5 0.206; on legRF"
+    - "$fur; at 0.275 0.25 -0.476; size 0.206 0.5 0.206; on legLB"
+    - "$fur; at 0.275 0.25 0.476; size 0.206 0.5 0.206; on legLF"
+    - "$fur; at 0 0.88 0; size 0.86 0.76 1.4"
+    - "$fur; at 0 1.02 0.92; size 0.5 0.46 0.42; on neck"
+    - "packed_mud; at 0 0.93 1.2; size 0.26 0.22 0.22; on neck"
+    - "black_terracotta; at 0 1 1.315; size 0.12 0.07 0.02; on neck"
+    - "$fur; at -0.19 1.28 0.86; size 0.14 0.13 0.08; on neck"
+    - "$fur; at 0.19 1.28 0.86; size 0.14 0.13 0.08; on neck"
+    - "black_concrete; at -0.12 1.09 1.135; size 0.05 0.05 0.01; on neck"
+    - "black_concrete; at 0.12 1.09 1.135; size 0.05 0.05 0.01; on neck"
+    - "$fur; at 0 1.24 0.3; size 0.7 0.2 0.6"
+
+bear_cub:  # 小熊 Bear cub
+  beat: 6
+  colors:
+    fur: [brown_terracotta, gray_terracotta]
+  joints:
+    legRB: {pivot: "-0.141 0.26 -0.238", axis: "x", swing: 26, every: 16}
+    legRF: {pivot: "-0.141 0.26 0.238", axis: "x", swing: -26, every: 16}
+    legLB: {pivot: "0.141 0.26 -0.238", axis: "x", swing: -26, every: 16}
+    legLF: {pivot: "0.141 0.26 0.238", axis: "x", swing: 26, every: 16}
+    neck: {pivot: "0 0.58 0.315", axis: "x", swing: 4, every: 16}
+  parts:
+    - "$fur; at -0.141 0.13 -0.238; size 0.106 0.26 0.106; on legRB"
+    - "$fur; at -0.141 0.13 0.238; size 0.106 0.26 0.106; on legRF"
+    - "$fur; at 0.141 0.13 -0.238; size 0.106 0.26 0.106; on legLB"
+    - "$fur; at 0.141 0.13 0.238; size 0.106 0.26 0.106; on legLF"
+    - "$fur; at 0 0.46 0; size 0.44 0.4 0.7"
+    - "$fur; at 0 0.571 0.515; size 0.28 0.258 0.235; on neck"
+    - "packed_mud; at 0 0.521 0.672; size 0.146 0.123 0.123; on neck"
+    - "black_terracotta; at 0 0.56 0.736; size 0.067 0.039 0.011; on neck"
+    - "$fur; at -0.106 0.717 0.482; size 0.078 0.073 0.045; on neck"
+    - "$fur; at 0.106 0.717 0.482; size 0.078 0.073 0.045; on neck"
+    - "black_concrete; at -0.067 0.61 0.636; size 0.028 0.028 0.006; on neck"
+    - "black_concrete; at 0.067 0.61 0.636; size 0.028 0.028 0.006; on neck"
+
+horse_run:  # 奔跑的野馬 Wild horse at a run
+  beat: 4
+  colors:
+    coat: [white_terracotta, brown_terracotta, packed_mud, gray_terracotta, light_gray_terracotta]
+    mane: [black_terracotta, brown_wool, light_gray_wool]
+  joints:
+    legRB: {pivot: "-0.186 0.9 -0.49", axis: "x", swing: 42, every: 12}
+    legRF: {pivot: "-0.186 0.9 0.49", axis: "x", swing: -42, every: 12}
+    legLB: {pivot: "0.186 0.9 -0.49", axis: "x", swing: -42, every: 12}
+    legLF: {pivot: "0.186 0.9 0.49", axis: "x", swing: 42, every: 12}
+    neck: {pivot: "0 1.38 0.648", axis: "x", swing: 4, every: 12}
+    tail: {pivot: "0 1.5 -0.76", axis: "x", swing: 14, rest: 16, every: 18}
+  parts:
+    - "$coat; at -0.186 0.45 -0.49; size 0.139 0.9 0.139; on legRB"
+    - "$coat; at -0.186 0.45 0.49; size 0.139 0.9 0.139; on legRF"
+    - "$coat; at 0.186 0.45 -0.49; size 0.139 0.9 0.139; on legLB"
+    - "$coat; at 0.186 0.45 0.49; size 0.139 0.9 0.139; on legLF"
+    - "$coat; at 0 1.2 0; size 0.58 0.6 1.44"
+    - "$coat; at 0 1.72 0.78; size 0.28 0.8 0.36; turn 30 0 0; on neck"
+    - "$coat; at 0 2.1 1.14; size 0.26 0.3 0.6; turn 24 0 0; on neck"
+    - "$mane; at 0 1.88 0.6; size 0.1 0.82 0.14; turn 30 0 0; on neck"
+    - "$coat; at -0.09 2.32 0.94; size 0.07 0.15 0.06; on neck"
+    - "$coat; at 0.09 2.32 0.94; size 0.07 0.15 0.06; on neck"
+    - "$mane; at 0 1.16 -0.84; size 0.13 0.76 0.13; turn 12 0 0; on tail"
+
+foal_run:  # 小馬 Foal
+  beat: 4
+  colors:
+    coat: [white_terracotta, brown_terracotta, packed_mud, gray_terracotta, light_gray_terracotta]
+    mane: [black_terracotta, brown_wool, light_gray_wool]
+  joints:
+    legRB: {pivot: "-0.115 0.68 -0.286", axis: "x", swing: 44, every: 10}
+    legRF: {pivot: "-0.115 0.68 0.286", axis: "x", swing: -44, every: 10}
+    legLB: {pivot: "0.115 0.68 -0.286", axis: "x", swing: -44, every: 10}
+    legLF: {pivot: "0.115 0.68 0.286", axis: "x", swing: 44, every: 10}
+    neck: {pivot: "0 0.968 0.378", axis: "x", swing: 4, every: 10}
+  parts:
+    - "$coat; at -0.115 0.34 -0.286; size 0.086 0.68 0.086; on legRB"
+    - "$coat; at -0.115 0.34 0.286; size 0.086 0.68 0.086; on legRF"
+    - "$coat; at 0.115 0.34 -0.286; size 0.086 0.68 0.086; on legLB"
+    - "$coat; at 0.115 0.34 0.286; size 0.086 0.68 0.086; on legLF"
+    - "$coat; at 0 0.86 0; size 0.36 0.36 0.84"
+    - "$coat; at 0 1.16 0.5; size 0.18 0.48 0.22; turn 30 0 0; on neck"
+    - "$coat; at 0 1.4 0.72; size 0.17 0.2 0.38; turn 24 0 0; on neck"
+    - "$mane; at 0 1.26 0.39; size 0.07 0.46 0.08; turn 30 0 0; on neck"
+
+rabbit_run:  # 逃跑的兔子 Rabbit on the run
+  beat: 4
+  colors:
+    fur: [packed_mud, light_gray_terracotta, white_wool]
+  joints:
+    hop: {pivot: "0 0 -0.5", axis: "x", swing: 20, rest: -12, every: 10}
+  parts:
+    - "$fur; at 0 0.22 -0.02; size 0.2 0.2 0.36; turn -8 0 0; on hop"
+    - "$fur; at 0 0.35 0.2; size 0.16 0.16 0.18; on hop"
+    - "$fur; at -0.05 0.48 0.1; size 0.05 0.24 0.04; turn -38 0 0; on hop"
+    - "$fur; at 0.05 0.48 0.1; size 0.05 0.24 0.04; turn -38 0 0; on hop"
+    - "white_wool; at 0 0.28 -0.22; size 0.1 0.1 0.08; on hop"
+    - "$fur; at -0.08 0.07 -0.12; size 0.06 0.12 0.16; on hop"
+    - "$fur; at 0.08 0.07 -0.12; size 0.06 0.12 0.16; on hop"
+
+starlings_a:  # 黃昏的鳥群 Starlings at dusk
+  beat: 6
+  joints:
+    turn: {pivot: "0 0 0", axis: "y", swing: 58, every: 150}
+    fold: {in: turn, pivot: "0 0 0", axis: "z", swing: 34, every: 110}
+    left: {in: fold, pivot: "-1.4 0 0", axis: "x", swing: 66, every: 96, phase: 0.15}
+    right: {in: fold, pivot: "1.4 0 0", axis: "x", swing: -66, every: 104, phase: 0.4}
+  parts:
+    - "gray_terracotta; at -4.162 0.422 1.198; size 0.34 0.05 0.3; turn 18.472 59.789 0; kite; on left"
+    - "black_terracotta; at 0.34 0.512 1.002; size 0.34 0.05 0.3; turn 15.19 39.669 0; kite; on fold"
+    - "black_terracotta; at 4.398 0.305 1.472; size 0.34 0.05 0.3; turn 4.783 41.46 0; kite; on right"
+    - "gray_terracotta; at 2.19 0.484 -0.221; size 0.34 0.05 0.3; turn 4.19 10.224 0; kite; on right"
+    - "black_terracotta; at 1.147 -0.096 -2.827; size 0.34 0.05 0.3; turn 15.33 8.781 0; kite; on right"
+    - "black_terracotta; at -0.325 1.103 -2.01; size 0.34 0.05 0.3; turn -7.369 68.083 0; kite; on fold"
+    - "gray_terracotta; at 0.174 0.458 0.673; size 0.34 0.05 0.3; turn 13.05 41.564 0; kite; on fold"
+    - "black_terracotta; at 1.539 1.69 -0.219; size 0.34 0.05 0.3; turn -11.582 39.008 0; kite; on right"
+    - "black_terracotta; at 2.556 0.417 -1.539; size 0.34 0.05 0.3; turn -16.456 55.023 0; kite; on right"
+    - "gray_terracotta; at -1.766 1.168 1.865; size 0.34 0.05 0.3; turn -1.546 8.936 0; kite; on left"
+    - "black_terracotta; at 4.997 -0.258 -1.698; size 0.34 0.05 0.3; turn -8.599 48 0; kite; on right"
+    - "black_terracotta; at 4.213 -1.269 -1.172; size 0.34 0.05 0.3; turn -17.207 3.342 0; kite; on right"
+    - "gray_terracotta; at 1.231 0.634 0.691; size 0.34 0.05 0.3; turn -15.685 66.093 0; kite; on right"
+    - "black_terracotta; at -3.224 0.058 0.275; size 0.34 0.05 0.3; turn -0.831 81.886 0; kite; on left"
+    - "black_terracotta; at 1.879 -0.48 0.295; size 0.34 0.05 0.3; turn -13.616 86.253 0; kite; on right"
+    - "gray_terracotta; at -1.315 -0.234 -0.813; size 0.34 0.05 0.3; turn -6.506 69.552 0; kite; on left"
+
+starlings_b:  # 黃昏的鳥群 Starlings at dusk
+  beat: 6
+  joints:
+    turn: {pivot: "0 0 0", axis: "y", swing: 58, every: 172, phase: 0.3}
+    fold: {in: turn, pivot: "0 0 0", axis: "z", swing: 34, every: 126, phase: 0.21}
+    left: {in: fold, pivot: "-1.4 0 0", axis: "x", swing: 66, every: 110, phase: 0.15}
+    right: {in: fold, pivot: "1.4 0 0", axis: "x", swing: -66, every: 116, phase: 0.4}
+  parts:
+    - "gray_terracotta; at -1.115 0.394 1.672; size 0.34 0.05 0.3; turn 3.118 62.112 0; kite; on left"
+    - "black_terracotta; at 4.018 -0.744 -0.483; size 0.34 0.05 0.3; turn 9.265 51.879 0; kite; on right"
+    - "black_terracotta; at 0.602 -1.155 0.859; size 0.34 0.05 0.3; turn -13.798 13.485 0; kite; on fold"
+    - "gray_terracotta; at -1.913 -0.081 -0.895; size 0.34 0.05 0.3; turn 6.186 55.87 0; kite; on left"
+    - "black_terracotta; at 3.424 0.512 2.948; size 0.34 0.05 0.3; turn 13.642 19.429 0; kite; on right"
+    - "black_terracotta; at 0.868 -0.193 -2.408; size 0.34 0.05 0.3; turn -15 60.296 0; kite; on right"
+    - "gray_terracotta; at 3.309 1.241 -1.573; size 0.34 0.05 0.3; turn -17.859 28.602 0; kite; on right"
+    - "black_terracotta; at -5.446 -0.799 -1.405; size 0.34 0.05 0.3; turn -12.716 79.9 0; kite; on left"
+    - "black_terracotta; at 1.014 -0.557 1.355; size 0.34 0.05 0.3; turn -3.712 59.701 0; kite; on right"
+    - "gray_terracotta; at 2.474 -0.801 0.064; size 0.34 0.05 0.3; turn -19.133 12.145 0; kite; on right"
+    - "black_terracotta; at -3.275 0.334 -2.212; size 0.34 0.05 0.3; turn 1.591 79.232 0; kite; on left"
+    - "black_terracotta; at 1.562 -0.396 -1.094; size 0.34 0.05 0.3; turn -14.448 5.916 0; kite; on right"
+    - "gray_terracotta; at 4.054 0.392 1.765; size 0.34 0.05 0.3; turn -15.627 59.445 0; kite; on right"
+    - "black_terracotta; at -2.484 1.166 2.261; size 0.34 0.05 0.3; turn 6.218 67.466 0; kite; on left"
+    - "black_terracotta; at -1.693 -0.527 2.221; size 0.34 0.05 0.3; turn -10.33 39.365 0; kite; on left"
+    - "gray_terracotta; at -4.371 -0.126 -2.252; size 0.34 0.05 0.3; turn -3.575 40.501 0; kite; on left"
+
+starlings_c:  # 黃昏的鳥群 Starlings at dusk
+  beat: 6
+  joints:
+    turn: {pivot: "0 0 0", axis: "y", swing: 58, every: 194, phase: 0.6}
+    fold: {in: turn, pivot: "0 0 0", axis: "z", swing: 34, every: 142, phase: 0.42}
+    left: {in: fold, pivot: "-1.4 0 0", axis: "x", swing: 66, every: 124, phase: 0.15}
+    right: {in: fold, pivot: "1.4 0 0", axis: "x", swing: -66, every: 128, phase: 0.4}
+  parts:
+    - "gray_terracotta; at -0.303 -0.138 -0.167; size 0.34 0.05 0.3; turn 9.459 60.903 0; kite; on fold"
+    - "black_terracotta; at 1.474 0.266 -0.401; size 0.34 0.05 0.3; turn -3.123 2.682 0; kite; on right"
+    - "black_terracotta; at 0.488 0.931 0.985; size 0.34 0.05 0.3; turn 5.995 49.045 0; kite; on fold"
+    - "gray_terracotta; at 0.232 0.197 1.967; size 0.34 0.05 0.3; turn 12.377 0.585 0; kite; on fold"
+    - "black_terracotta; at 1.117 -1.163 -0.468; size 0.34 0.05 0.3; turn 18.289 30.294 0; kite; on right"
+    - "black_terracotta; at 1.03 0.301 0.372; size 0.34 0.05 0.3; turn 13.9 54.335 0; kite; on right"
+    - "gray_terracotta; at 1.193 -1.212 -3.93; size 0.34 0.05 0.3; turn -4.859 49.684 0; kite; on right"
+    - "black_terracotta; at -1.274 0.531 -1.829; size 0.34 0.05 0.3; turn 14.468 51.962 0; kite; on left"
+    - "black_terracotta; at -0.181 -0.235 0.172; size 0.34 0.05 0.3; turn -16.808 20.951 0; kite; on fold"
+    - "gray_terracotta; at 1.719 0.52 0.718; size 0.34 0.05 0.3; turn 5.427 32.835 0; kite; on right"
+    - "black_terracotta; at -0.987 0.399 -0.375; size 0.34 0.05 0.3; turn 5.921 54.822 0; kite; on left"
+    - "black_terracotta; at 4.905 0.615 2.133; size 0.34 0.05 0.3; turn -13.464 34.151 0; kite; on right"
+    - "gray_terracotta; at 2.995 -0.075 -2.134; size 0.34 0.05 0.3; turn 13.714 69.84 0; kite; on right"
+    - "black_terracotta; at -1.117 0.027 0.38; size 0.34 0.05 0.3; turn -7.382 24.097 0; kite; on left"
+    - "black_terracotta; at 1.22 1.857 0.93; size 0.34 0.05 0.3; turn 6.218 35.607 0; kite; on right"
+    - "gray_terracotta; at -1.28 0.762 -0.85; size 0.34 0.05 0.3; turn -9.405 22.196 0; kite; on left"
+
+bat:  # 蝙蝠 Bat
+  beat: 4
+  joints:
+    bob: {pivot: "0 0 0", axis: "x", swing: 10, every: 14}
+    wingR: {in: bob, pivot: "-0.05 0.04 0", axis: "z", swing: -52, every: 8}
+    wingL: {in: bob, pivot: "0.05 0.04 0", axis: "z", swing: 52, every: 8}
+  parts:
+    - "black_terracotta; at 0 0 0; size 0.13 0.15 0.24; on bob"
+    - "black_terracotta; at 0 0.09 0.15; size 0.13 0.12 0.12; on bob"
+    - "black_terracotta; at -0.05 0.18 0.14; size 0.04 0.09 0.03; on bob"
+    - "black_terracotta; at 0.05 0.18 0.14; size 0.04 0.09 0.03; on bob"
+    - "gray_terracotta; at -0.25 0.04 -0.02; size 0.4 0.025 0.26; turn 0 -10 0; on wingR"
+    - "gray_terracotta; at 0.25 0.04 -0.02; size 0.4 0.025 0.26; turn 0 10 0; on wingL"
+
+salmon_leap:  # 逆流跳起來的鮭魚 Salmon leaping upstream
+  beat: 4
+  joints:
+    leap: {pivot: "1.4 0.2 0", axis: "z", swing: 36, rest: 14, every: 44}
+    tail: {in: leap, pivot: "0 0.2 -0.3", axis: "y", swing: 30, every: 8}
+  parts:
+    - "red_terracotta; at 0 0.2 0; size 0.15 0.24 0.62; on leap"
+    - "green_terracotta; at 0 0.19 0.39; size 0.14 0.19 0.22; on leap"
+    - "red_terracotta; at 0 0.2 -0.44; size 0.04 0.3 0.3; kite; on tail"
+    - "red_terracotta; at 0 0.35 -0.02; size 0.03 0.1 0.2; on leap"
+
+otter:  # 仰著漂的水獺 Otter floating on its back
+  beat: 10
+  joints:
+    bob: {pivot: "0 0.1 0", axis: "x", swing: 4, every: 70}
+    roll: {in: bob, pivot: "0 0.1 0", axis: "z", swing: 7, every: 110}
+    paws: {in: roll, pivot: "0 0.22 0.18", axis: "x", swing: 14, every: 22}
+  parts:
+    - "brown_terracotta; at 0 0.1 0; size 0.3 0.22 0.8; on roll"
+    - "packed_mud; at 0 0.19 0.04; size 0.22 0.08 0.6; on roll"
+    - "brown_terracotta; at 0 0.2 0.5; size 0.24 0.22 0.22; turn -22 0 0; on roll"
+    - "smooth_sandstone; at 0 0.28 0.44; size 0.15 0.1 0.1; on roll"
+    - "black_terracotta; at 0 0.335 0.46; size 0.05 0.03 0.05; on roll"
+    - "brown_terracotta; at 0 0.1 -0.58; size 0.12 0.08 0.42; turn 8 0 0; on roll"
+    - "brown_terracotta; at -0.1 0.22 -0.36; size 0.09 0.1 0.14; on roll"
+    - "brown_terracotta; at 0.1 0.22 -0.36; size 0.09 0.1 0.14; on roll"
+    - "brown_terracotta; at -0.09 0.28 0.22; size 0.07 0.07 0.16; on paws"
+    - "brown_terracotta; at 0.09 0.28 0.22; size 0.07 0.07 0.16; on paws"
+    - "white_terracotta; at 0 0.33 0.26; size 0.12 0.06 0.1; on paws"
+
 rocket:  # 一支煙火 A firework rocket
   beat: 4
   parts:

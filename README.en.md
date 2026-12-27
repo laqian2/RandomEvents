@@ -16,7 +16,7 @@ Everything uses vanilla mechanics, so players install nothing.
 
 ## Features
 
-- **130 events, 202 variants**: in the sky, on the road, small creatures, distant sounds, strong winds and blowing snow, and traces of people who just left
+- **139 events, 212 variants**: in the sky, on the road, small creatures, distant sounds, strong winds and blowing snow, and traces of people who just left
 - **The Nether and the End have their own**: a serpent in the lava, a stone ferry, a ship on the void, somebody fishing off a drifting rock
 - **Nothing pops out of sight**: nothing leaves while somebody is looking, and when it must, it fades
 - **Causes and effects**: wind rises before rain and takes somebody's washing, with somebody chasing it. Frogs and rainbows follow rain. A meteorite may turn up the day after shooting stars
@@ -54,7 +54,7 @@ Admins (permission `event.admin`, given to operators):
 | `/event come [event] [variant]` | Make one happen now, with Tab completion |
 | `/event song <link>` | Add a song from a link to a `.mid` or `.nbs` file |
 | `/event song [name]` | Have it played, or see every song |
-| `/event stage` | Type it on a stage, facing the audience, and a house band plays there. `come` calls them now, `remove` takes the stage away |
+| `/event stage` | Type it on a stage, facing the audience, and a house band plays there. `pick` lets you point out a spot for each player, `come` calls them now, `skip` moves on to the next song, `remove` takes the stage away |
 | `/event tour [sort]` | Show them one by one |
 | `/event today` | What is still planned today |
 | `/event recent` | What happened lately and who saw it |

@@ -27,7 +27,9 @@ final class Stage extends Show {
     private static final int BEAT = 10;
 
     private static final class One {
+        /** 樂手會什麼，來聽的人是 null。 */
         final Library.Player who;
+        final String walks, sits, claps;
         final Location spot;
         final List<Location> path;
         final float yaw;
@@ -35,10 +37,19 @@ final class Stage extends Show {
         /** 走了幾格。負的是還沒輪到他出發。 */
         double gone;
         int noted = -100, faded = -1;
-        boolean there;
+        boolean there, leaving;
+        /** 來聽的人：再聽幾首走、拍手拍到什麼時候。 */
+        int songs, clap = -1;
 
         One(Library.Player who, Location spot, List<Location> path, float yaw, double wait) {
+            this(who, who.walks(), who.sits().equals("same") ? who.walks() : who.sits(), "", spot, path, yaw, wait);
+        }
+
+        One(Library.Player who, String walks, String sits, String claps, Location spot, List<Location> path, float yaw, double wait) {
             this.who = who;
+            this.walks = walks;
+            this.sits = sits;
+            this.claps = claps;
             this.spot = spot;
             this.path = path;
             this.yaw = yaw;
@@ -50,14 +61,16 @@ final class Stage extends Show {
     private record Wish(String id, UUID who, String name) {}
 
     final Stages.Place place;
-    private final List<One> all = new ArrayList<>();
+    private final List<One> all = new ArrayList<>(), crowd = new ArrayList<>(), free = new ArrayList<>();
     private final Deque<Wish> line = new ArrayDeque<>();
     private final Deque<String> sung = new ArrayDeque<>();
     private final Set<UUID> told = new HashSet<>();
     private final boolean asked;
     private Wish now;
     private Song song;
-    private int next, start, played, quiet;
+    /** 改給整團演奏的音。 */
+    private List<Beat> tune = List.of();
+    private int next, start, played, quiet, invite;
     private boolean going, home;
 
     static Stage find(EventsPlugin plugin, Kind.Pick p, Stand who) {
@@ -67,6 +80,15 @@ final class Stage extends Show {
         Way way = new Way(at);
         List<Library.Player> band = band(plugin, p.kind());
         List<Location> spots = spots(way, at, WIDE);
+        if (!place.spots().isEmpty()) {
+            spots = new ArrayList<>();
+            // 後來被擋住走不到的，那個人就不來
+            for (Stages.Spot o : place.spots()) {
+                Way.Cell c = way.at(o.x(), o.y(), o.z());
+                spots.add(c == null ? null : new Location(at.getWorld(), o.x(), c.feet(), o.z(), o.yaw(), 0));
+            }
+            if (spots.stream().allMatch(java.util.Objects::isNull)) return null;
+        }
         if (spots.isEmpty() || band.isEmpty()) return null;
         // 從沒人看得到的地方走進來，近的先挑
         List<Way.Cell> far = new ArrayList<>(way.all.stream().filter(c -> c.steps() >= AWAY).toList());
@@ -117,23 +139,96 @@ final class Stage extends Show {
         for (int i = 0; i < Math.min(band.size(), spots.size()); i++) {
             Library.Player who = band.get(i);
             Location s = spots.get(i);
-            float yaw = place.yaw();
-            if (who.turn() != 0) {
-                boolean left = room(way, s, yaw + who.turn()), right = room(way, s, yaw - who.turn());
-                // 兩邊都放不下大的樂器，這個人就不來
-                if (!left && !right) continue;
-                double side = (s.getX() - center.getX()) * -Math.sin(Math.toRadians(yaw + who.turn())) + (s.getZ() - center.getZ()) * Math.cos(Math.toRadians(yaw + who.turn()));
-                yaw += (float) (left && (side >= 0 || !right) ? who.turn() : -who.turn());
-            }
+            if (s == null) continue;
+            Float yaw = facing(way, who, s, place.spots().isEmpty() ? place.yaw() : s.getYaw(), center);
+            // 兩邊都放不下大的樂器，這個人就不來
+            if (yaw == null) continue;
             in.add(new One(who, s, way.path(from, s), yaw, 0));
         }
         // 坐外側的先走，才不會從坐好的人身上穿過去
-        in.sort(java.util.Comparator.comparingDouble((One o) -> -flat(o.spot, center)));
+        in.sort(java.util.Comparator.comparingDouble((One o) -> place.spots().isEmpty() ? -flat(o.spot, center) : -o.path.size()));
         for (int i = 0; i < in.size(); i++) {
             in.get(i).gone = -i * 2.0;
             all.add(in.get(i));
         }
+        seats(way, from);
     }
+
+    /** 坐在這裡要朝哪邊。鋼琴這種大的側著放，往比較空的那一邊轉，兩邊都放不下就是 null。 */
+    static Float facing(Way way, Library.Player who, Location s, float yaw, Location middle) {
+        if (who.turn() == 0) return yaw;
+        boolean left = room(way, s, yaw + who.turn()), right = room(way, s, yaw - who.turn());
+        if (!left && !right) return null;
+        double side = (s.getX() - middle.getX()) * -Math.sin(Math.toRadians(yaw + who.turn())) + (s.getZ() - middle.getZ()) * Math.cos(Math.toRadians(yaw + who.turn()));
+        return yaw + (float) (left && (side >= 0 || !right) ? who.turn() : -who.turn());
+    }
+
+    /** 先替來聽的人挑好位置和路線。free 是還沒有人用的。 */
+    private void seats(Way way, Way.Cell from) {
+        List<String> looks = pick.list("guests");
+        int most = (int) Math.round(num("crowd", 0));
+        if (looks.isEmpty() || most <= 0) return;
+        double r = Math.toRadians(place.yaw()), fx = -Math.sin(r), fz = Math.cos(r), front = Math.max(0, all.stream().mapToDouble(o -> (o.spot.getX() - center.getX()) * fx + (o.spot.getZ() - center.getZ()) * fz).max().orElse(0));
+        List<Way.Cell> near = new ArrayList<>(way.all.stream().filter(c -> {
+            double x = c.x() + 0.5 - center.getX(), z = c.z() + 0.5 - center.getZ(), ahead = x * fx + z * fz - front, side = Math.abs(x * fz - z * fx);
+            return ahead > 2.6 && ahead < 8 && side < ahead * 0.9 + 1 && Math.abs(c.feet() - center.getY()) < 1.6 && world.getBlockAt(c.x(), c.y(), c.z()).isEmpty();
+        }).toList());
+        Collections.shuffle(near, rng);
+        for (Way.Cell c : near) {
+            if (free.size() >= most + 2) break;
+            Location q = new Location(world, c.x() + rng.nextDouble(0.3, 0.7), c.feet(), c.z() + rng.nextDouble(0.3, 0.7));
+            if (free.stream().anyMatch(o -> flat(o.spot, q) < 1.4) || all.stream().anyMatch(o -> flat(o.spot, q) < 1.8)) continue;
+            String[] w = looks.get(rng.nextInt(looks.size())).trim().split("\\s+");
+            if (w.length < 2 || !java.util.Arrays.stream(w).allMatch(plugin.library.models::containsKey)) continue;
+            float yaw = Ground.yaw(center.getX() - q.getX(), center.getZ() - q.getZ()) + rng.nextInt(-12, 13);
+            free.add(new One(null, w[0], w[1], w.length > 2 ? w[2] : w[1], q, way.path(from, q), yaw, 0));
+        }
+        seated = Math.min(most, free.size());
+    }
+
+    private int seated;
+
+    /** 有人路過聽到就過來，聽幾首再走。 */
+    private void crowd() {
+        for (One o : crowd) {
+            if (o.old != null) drop(o.old);
+            o.old = null;
+            if (o.it != null) o.it.pose(age);
+            if (o.there && !o.leaving && o.clap >= 0) {
+                if (age % 4 == 0 && !o.claps.equals(o.sits) && rng.nextInt(3) > 0) plugin.noise.play(o.it.at.clone().add(0, 1.2, 0), "minecraft:block.bamboo.hit 0.45 1.5~1.9");
+                if (age >= o.clap) {
+                    o.clap = -1;
+                    change(o, o.sits, o.yaw);
+                    if (--o.songs <= 0 || home) go(o, rng.nextInt(4));
+                }
+            }
+            if (home && o.there && !o.leaving && o.clap < 0) go(o, 3 + rng.nextInt(10));
+        }
+        crowd.removeIf(o -> {
+            if (o.faded < 0 || age < o.faded) return false;
+            drop(o.it);
+            return true;
+        });
+        // 還沒出門就收工了，就不用來了
+        if (home) crowd.removeIf(o -> o.it == null);
+        if (age % BEAT == 0) for (One o : crowd) walk(o);
+        if (home || song == null || crowd.size() >= seated || free.isEmpty() || age < invite) return;
+        One o = free.remove(rng.nextInt(free.size()));
+        o.gone = -1;
+        o.songs = rng.nextInt(2, 6);
+        // 有玩家站在那裡就算了
+        if (closest(o.spot, near(30)) > 1.3 && Ground.hidden(world, o.path.get(0).getX(), o.path.get(0).getY(), o.path.get(0).getZ(), 2, 78)) crowd.add(o);
+        else free.add(o);
+        invite = age + rng.nextInt(120, 700);
+    }
+
+    private void go(One o, int wait) {
+        o.leaving = true;
+        o.gone = o.path.size() - 1 + 1 + wait;
+    }
+
+    @Override
+    List<Model.Puppet> targets() { return all.stream().map(o -> o.it).filter(java.util.Objects::nonNull).toList(); }
 
     private static boolean room(Way way, Location s, double yaw) {
         double r = Math.toRadians(yaw);
@@ -146,13 +241,14 @@ final class Stage extends Show {
     @Override
     boolean step() {
         List<Player> l = near(64);
-        if (near(150).isEmpty() || all.isEmpty()) return false;
+        if (near(150).isEmpty() || all.isEmpty() && !home) return false;
         for (One o : all) {
             if (o.old != null) drop(o.old);
             o.old = null;
             if (o.it != null && !o.it.alive()) return false;
             if (o.it != null) o.it.pose(age);
         }
+        crowd();
         if (age % BEAT == 0) for (One o : all) walk(o);
         if (home) {
             all.removeIf(o -> {
@@ -160,7 +256,7 @@ final class Stage extends Show {
                 drop(o.it);
                 return true;
             });
-            return !all.isEmpty();
+            return !all.isEmpty() || !crowd.isEmpty();
         }
         if (all.stream().allMatch(o -> o.there)) {
             going = true;
@@ -171,35 +267,35 @@ final class Stage extends Show {
     }
 
     private void walk(One o) {
-        if (o.there && !home || o.faded >= 0) return;
+        if (o.there && !o.leaving || o.faded >= 0) return;
         double most = o.path.size() - 1;
         if (o.it == null) {
             o.gone += 1;
             if (o.gone < 0) return;
             o.gone = 0;
-            o.it = put(o.who.walks(), o.path.get(0), 1, true);
+            o.it = put(o.walks, o.path.get(0), 1, true);
             return;
         }
-        o.gone += home ? -1 : 1;
+        o.gone += o.leaving ? -1 : 1;
         // 回家的從最後一個開始等，gone 比路還長的還在等
-        if (home && o.gone > most) return;
-        if (home && o.who != null && o.there) {
-            change(o, o.who.walks(), o.path.get(o.path.size() - 1).getYaw() + 180);
+        if (o.leaving && o.gone > most) return;
+        if (o.leaving && o.there) {
+            change(o, o.walks, o.path.get(o.path.size() - 1).getYaw() + 180);
             o.there = false;
         }
         double d = Math.max(0, Math.min(most, o.gone));
         int i = (int) Math.min(most - 1, Math.floor(d));
         Location a = o.path.get(i), b = o.path.get(i + 1), to = a.clone().add(b.clone().subtract(a).toVector().multiply(d - i));
-        to.setYaw(a.getYaw() + (home ? 180 : 0));
+        to.setYaw(a.getYaw() + (o.leaving ? 180 : 0));
         if (!Ground.loaded(world, to.getX(), to.getZ())) return;
-        if (!home && d >= most) {
+        if (!o.leaving && d >= most) {
             o.there = true;
             o.it.move(o.spot, BEAT);
-            change(o, o.who.sits().equals("same") ? o.who.walks() : o.who.sits(), o.yaw);
+            change(o, o.sits, o.yaw);
             return;
         }
         o.it.move(to, BEAT);
-        if (home && d <= 0) {
+        if (o.leaving && d <= 0) {
             fade(o.it, 24, 1);
             o.faded = age + 26;
         }
@@ -229,8 +325,7 @@ final class Stage extends Show {
         speak("bye");
         // 坐中間的先走，最外側的墊後
         for (int i = 0; i < all.size(); i++) {
-            One o = all.get(all.size() - 1 - i);
-            o.gone = o.path.size() - 1 + 3 + i * 2.0;
+            go(all.get(all.size() - 1 - i), 2 + i * 2);
         }
     }
 
@@ -257,12 +352,22 @@ final class Stage extends Show {
             sung.remove(now.id);
             sung.add(now.id);
             while (sung.size() > plugin.library.known().size() / 2) sung.poll();
+            tune = song.beats.stream().map(b -> new Beat(b.at(), voice(b.sound()))).toList();
+            if (pick.yes("arrange")) {
+                Set<String> have = new HashSet<>();
+                for (One o : all) have.addAll(o.who.plays());
+                tune = Arrange.fill(tune, have, song.meter);
+            }
             speak(now.name == null ? "next" : "wish", title(now.id), now.name);
             return;
         }
-        next = sound(song.beats, next, age - start, this::from);
-        if (next >= song.beats.size()) {
+        next = sound(tune, next, age - start, this::from);
+        if (next >= tune.size()) {
             song = null;
+            for (One o : crowd) if (o.there && !o.leaving) {
+                o.clap = age + rng.nextInt(50, 90);
+                change(o, o.claps, o.yaw);
+            }
             quiet = age + (int) num("pause", 80);
         }
     }
@@ -359,6 +464,9 @@ final class Stage extends Show {
         // 自己加的排前面
         ids.sort(java.util.Comparator.comparing((String s) -> !plugin.library.boxes.containsKey(s)));
         List<Chest.Slot> l = new ArrayList<>();
+        if (song != null) l.add(Chest.act(o, () -> Chest.icon(Material.ARROW, Text.say("stage-skip"), Text.say("stage-now", now == null ? "-" : title(now.id)), now == null || now.name == null ? "" : Text.say("stage-by", now.name)), () -> {
+            if (skip(p)) Text.send(p, "stage-skipped");
+        }, null));
         for (String id : ids) {
             Song s = known.get(id);
             Material m = Chest.material(Material.MUSIC_DISC_13, DISCS[Math.floorMod(id.hashCode(), DISCS.length)]);
@@ -388,13 +496,22 @@ final class Stage extends Show {
     @Override
     boolean scold(Player p) {
         if (!talks() || song == null || age - start < 20) return false;
+        if (skip(p)) grumble(p);
+        return true;
+    }
+
+    /** 換下一首。別人點的只有管理員能換。回傳有沒有換。 */
+    boolean skip(Player p) {
+        if (home || song == null) {
+            Text.send(p, home ? "stage-over" : "stage-between");
+            return false;
+        }
         if (now.who != null && !now.who.equals(p.getUniqueId()) && !p.hasPermission("event.admin")) {
             Text.send(p, "stage-theirs", now.name);
-            return true;
+            return false;
         }
         song = null;
-        quiet = age + 60;
-        grumble(p);
+        quiet = age + 40;
         return true;
     }
 

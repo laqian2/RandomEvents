@@ -570,6 +570,45 @@ person('keys_walker', '背著鍵盤的人 Carrying a keyboard', lambda m, b: key
 m = F('stand_keys', '站著彈鍵盤的人 Standing at a keyboard', 6); folk(m, sit=False, hat='hood', arm=(-56, -56), move=(9, 9), every=16, lean=6); keys(m, None, .98, .52, -8); [m.box('polished_basalt', (0, .48, .52+z), (.92, .06, .06), (0, 0, t), on=None) for t, z in ((44, .05), (-44, -.05))]
 person('walk_keys', '邊走邊彈鍵盤的人 Playing a keyboard on the move', lambda m, b: (reach(m, b, 1.16, .26), keys(m, b, 1.02, .46, -14), [m.box('brown_terracotta', (s*.24, 1.26, .2), (.05, .05, .42), (34, 0, 0), on=b) for s in S]), hat='hood', arms=False)
 
+# 來聽歌的人和貓
+for hat in ('hair', 'straw', 'hood'):
+    person(f'guest_{hat}', '路過的人 Passer-by', hat=hat)
+    folk(F(f'guest_{hat}_stand', '停下來聽的人 Stopping to listen'), sit=False, hat=hat, arm=(-8, -8), move=(3, 3), every=60, lean=2)
+    folk(F(f'guest_{hat}_clap', '拍手的人 Clapping', 4), sit=False, hat=hat, arm=(-82, -82), move=(16, 16), every=8, lean=3, ph=.5)
+m = M('cat_sit', 10, '坐著的貓 Sitting cat', fur=['black_wool', 'orange_terracotta', 'white_wool', 'gray_wool', 'light_gray_terracotta']); m.box('$fur', (0, .22, -.04), (.24, .42, .28), (-14, 0, 0)); [m.box('$fur', (s*.07, .1, .13), (.07, .2, .08)) for s in S]; n = m.j('neck', (0, .42, .06), 'y', swing=16, every=130); ch(m, n) if 0 else None
+m.box('$fur', (0, .53, .08), (.24, .22, .22), on=n); [m.box('$fur', (s*.08, .67, .06), (.07, .09, .05), on=n) for s in S]; [m.box('ochre_froglight', (s*.06, .55, .195), (.04, .04, .01), on=n, glow=True) for s in S]; m.box('pink_terracotta', (0, .5, .195), (.04, .03, .01), on=n); q = m.j('tail', (0, .06, -.2), 'y', swing=30, every=70); m.box('$fur', (0, .05, -.36), (.07, .07, .36), on=q)
+
+# ---------- 動物過境 ----------
+DEER = dict(fur=['brown_terracotta', 'packed_mud'])
+def deer_head(big, horn):
+    def f(m, n):
+        m.box('$fur', (0, 1.5*big, .58*big), (.2*big, .62*big, .24*big), (24, 0, 0), on=n); m.box('$fur', (0, 1.8*big, .8*big), (.22*big, .24*big, .3*big), on=n); m.box('$fur', (0, 1.75*big, 1.0*big), (.13*big, .13*big, .18*big), on=n); m.box('black_terracotta', (0, 1.77*big, 1.1*big), (.08*big, .06*big, .03*big), on=n); [m.box('$fur', (s*.17*big, 1.93*big, .7*big), (.16*big, .07*big, .07*big), (0, 0, s*24), on=n) for s in S]
+        if horn:
+            for s in S: m.box('stripped_spruce_wood', (s*.19, 2.16, .66), (.055, .6, .055), (-12, 0, -s*30), on=n); m.box('stripped_spruce_wood', (s*.24, 2.36, .73), (.045, .36, .045), (40, 0, -s*20), on=n); m.box('stripped_spruce_wood', (s*.38, 2.54, .58), (.045, .4, .045), (-16, 0, -s*12), on=n); m.box('stripped_spruce_wood', (s*.44, 2.42, .6), (.045, .3, .045), (10, 0, -s*62), on=n)
+    return f
+def deer_tail(k): return lambda m: m.box('white_wool', (0, 1.08*k, -.6*k), (.12*k, .16*k, .08*k), (20, 0, 0))
+beast('deer', '公鹿 Stag', '$fur', '$fur', (.46, .5, 1.14), .82, None, deer_head(1, True), beat=6, every=20, extra=deer_tail(1), stride=26, **DEER); beast('doe', '母鹿 Doe', '$fur', '$fur', (.42, .46, 1.04), .78, None, deer_head(.94, False), beat=6, every=18, extra=deer_tail(.94), stride=26, **DEER)
+beast('fawn', '小鹿 Fawn', '$fur', '$fur', (.27, .29, .62), .5, None, deer_head(.6, False), beat=6, every=12, extra=lambda m: (deer_tail(.6)(m), [m.box('white_terracotta', (s*.137, .7+(i%2)*.07, -.2+i*.12), (.01, .04, .04)) for s in S for i in range(3)]), stride=28, **DEER)
+def bear_head(k):
+    def f(m, n): m.box('$fur', (0, 1.02*k, .92*k), (.5*k, .46*k, .42*k), on=n); m.box('packed_mud', (0, .93*k, 1.2*k), (.26*k, .22*k, .22*k), on=n); m.box('black_terracotta', (0, 1.0*k, 1.315*k), (.12*k, .07*k, .02*k), on=n); [m.box('$fur', (s*.19*k, 1.28*k, .86*k), (.14*k, .13*k, .08*k), on=n) for s in S]; [m.box('black_concrete', (s*.12*k, 1.09*k, 1.135*k), (.05*k, .05*k, .01*k), on=n) for s in S]
+    return f
+beast('bear', '熊 Bear', '$fur', '$fur', (.86, .76, 1.4), .5, None, bear_head(1), beat=10, every=36, extra=lambda m: m.box('$fur', (0, 1.24, .3), (.7, .2, .6)), stride=20, fur=['brown_terracotta', 'spruce_planks'] if 0 else ['brown_terracotta', 'gray_terracotta']); beast('bear_cub', '小熊 Bear cub', '$fur', '$fur', (.44, .4, .7), .26, None, bear_head(.56), beat=6, every=16, stride=26, fur=['brown_terracotta', 'gray_terracotta'])
+def horse_h(m, n): m.box('$coat', (0, 1.72, .78), (.28, .8, .36), (30, 0, 0), on=n); m.box('$coat', (0, 2.1, 1.14), (.26, .3, .6), (24, 0, 0), on=n); m.box('$mane', (0, 1.88, .6), (.1, .82, .14), (30, 0, 0), on=n); [m.box('$coat', (s*.09, 2.32, .94), (.07, .15, .06), on=n) for s in S]
+def horse_t(m): q = m.j('tail', (0, 1.5, -.76), 'x', swing=14, rest=16, every=18); m.box('$mane', (0, 1.16, -.84), (.13, .76, .13), (12, 0, 0), on=q)
+COAT = dict(coat=['white_terracotta', 'brown_terracotta', 'packed_mud', 'gray_terracotta', 'light_gray_terracotta'], mane=['black_terracotta', 'brown_wool', 'light_gray_wool'])
+beast('horse_run', '奔跑的野馬 Wild horse at a run', '$coat', '$coat', (.58, .6, 1.44), .9, None, horse_h, beat=4, every=12, extra=horse_t, stride=42, **COAT); beast('foal_run', '小馬 Foal', '$coat', '$coat', (.36, .36, .84), .68, None, lambda m, n: (m.box('$coat', (0, 1.16, .5), (.18, .48, .22), (30, 0, 0), on=n), m.box('$coat', (0, 1.4, .72), (.17, .2, .38), (24, 0, 0), on=n), m.box('$mane', (0, 1.26, .39), (.07, .46, .08), (30, 0, 0), on=n)), beat=4, every=10, stride=44, **COAT)
+m = M('rabbit_run', 4, '逃跑的兔子 Rabbit on the run', fur=['packed_mud', 'light_gray_terracotta', 'white_wool']); f = m.j('hop', (0, 0, -.5), 'x', swing=20, rest=-12, every=10); m.box('$fur', (0, .22, -.02), (.2, .2, .36), (-8, 0, 0), on=f); m.box('$fur', (0, .35, .2), (.16, .16, .18), on=f); [m.box('$fur', (s*.05, .48, .1), (.05, .24, .04), (-38, 0, 0), on=f) for s in S]; m.box('white_wool', (0, .28, -.22), (.1, .1, .08), on=f); [m.box('$fur', (s*.08, .07, -.12), (.06, .12, .16), on=f) for s in S]
+for i in range(3):
+    m = M('starlings_'+'abc'[i], 6, '黃昏的鳥群 Starlings at dusk'); a = m.j('turn', (0, 0, 0), 'y', swing=58, every=150+i*22, phase=i*.3); b = m.j('fold', (0, 0, 0), 'z', swing=34, every=110+i*16, phase=i*.21, on='turn')
+    c = m.j('left', (-1.4, 0, 0), 'x', swing=66, every=96+i*14, phase=.15, on='fold'); d = m.j('right', (1.4, 0, 0), 'x', swing=-66, every=104+i*12, phase=.4, on='fold')
+    import random as _r; g = _r.Random(40+i)
+    for n in range(16): x, y, z = (g.gauss(0, 2.1), g.gauss(0, .8), g.gauss(0, 1.5)); m.kite('black_terracotta' if n % 3 else 'gray_terracotta', (x, y, z), (.34, .05, .3), (g.uniform(-20, 20), g.uniform(0, 90), 0), on=c if x < -.7 else d if x > .7 else b)
+m = M('bat', 4, '蝙蝠 Bat'); q = m.j('bob', (0, 0, 0), 'x', swing=10, every=14); m.box('black_terracotta', (0, 0, 0), (.13, .15, .24), on=q); m.box('black_terracotta', (0, .09, .15), (.13, .12, .12), on=q); [m.box('black_terracotta', (s*.05, .18, .14), (.04, .09, .03), on=q) for s in S]
+for s in S: w = m.j('wing'+'LR'[s < 0], (s*.05, .04, 0), 'z', swing=s*52, every=8, on=q); m.box('gray_terracotta', (s*.25, .04, -.02), (.4, .025, .26), (0, s*10, 0), on=w)
+m = M('salmon_leap', 4, '逆流跳起來的鮭魚 Salmon leaping upstream'); q = m.j('leap', (1.4, .2, 0), 'z', swing=36, rest=14, every=44); m.box('red_terracotta', (0, .2, 0), (.15, .24, .62), on=q); m.box('green_terracotta', (0, .19, .39), (.14, .19, .22), on=q); w = m.j('tail', (0, .2, -.3), 'y', swing=30, every=8, on=q); m.kite('red_terracotta', (0, .2, -.44), (.04, .3, .3), on=w); m.box('red_terracotta', (0, .35, -.02), (.03, .1, .2), on=q)
+m = M('otter', 10, '仰著漂的水獺 Otter floating on its back'); f = m.j('bob', (0, .1, 0), 'x', swing=4, every=70); r2 = m.j('roll', (0, .1, 0), 'z', swing=7, every=110, on=f); m.box('brown_terracotta', (0, .1, 0), (.3, .22, .8), on=r2); m.box('packed_mud', (0, .19, .04), (.22, .08, .6), on=r2); m.box('brown_terracotta', (0, .2, .5), (.24, .22, .22), (-22, 0, 0), on=r2); m.box('smooth_sandstone', (0, .28, .44), (.15, .1, .1), on=r2); m.box('black_terracotta', (0, .335, .46), (.05, .03, .05), on=r2); m.box('brown_terracotta', (0, .1, -.58), (.12, .08, .42), (8, 0, 0), on=r2); [m.box('brown_terracotta', (s*.1, .22, -.36), (.09, .1, .14), on=r2) for s in S]
+h = m.j('paws', (0, .22, .18), 'x', swing=14, every=22, on=r2); [m.box('brown_terracotta', (s*.09, .28, .22), (.07, .07, .16), on=h) for s in S]; m.box('white_terracotta', (0, .33, .26), (.12, .06, .1), on=h)
+
 m = M('rocket', 4, '一支煙火 A firework rocket'); m.box('stripped_birch_wood', (0, .35, 0), (.07, .7, .07)); m.box('red_terracotta', (0, .85, 0), (.26, .6, .26)); m.box('white_terracotta', (0, .72, 0), (.27, .1, .27)); m.box('white_terracotta', (0, .98, 0), (.27, .1, .27)); m.box('gold_block', (0, 1.2, 0), (.2, .14, .2)); m.box('gold_block', (0, 1.32, 0), (.1, .12, .1)); m.box('ochre_froglight', (0, .5, 0), (.18, .1, .18), glow=True)
 
 # 以前站在乾草和石頭上，現在直接站在地上

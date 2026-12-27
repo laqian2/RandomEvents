@@ -100,6 +100,7 @@ Defaults are in brackets.
 | Option | Meaning |
 | --- | --- |
 | `units`, `gap` | The group, in order; blocks between them (1.8) |
+| `spread` | Blocks to either side (0.25). In a wide group each one follows the ground under its own feet |
 | `speed` | Blocks per second (2) |
 | `from` | How far away they start (32) |
 | `pass`, `keep` | How close they come to you; never closer than `keep` (7) |
@@ -245,6 +246,8 @@ People nearby see the game's own light rain while the real weather stays the sam
 
 An admin stands on the stage facing the audience and types `/event stage`. At night, with somebody within 40 blocks, the band walks in from outside, even through closed doors. Up to 16 places are kept in `stages.yml`. The band itself is in `events/stage.yml`.
 
+To place them yourself, type `/event stage pick`. Look at the floor and click to put somebody there, even from afar, and click again to take one away. The first is the lead, the rest follow the order of `band`. Then stand where the audience will be and sneak, and they all turn to face you.
+
 | Option | Meaning |
 | --- | --- |
 | `band` | Who comes, by their names under `players` in `advanced.yml`. The first sits in the middle, and those without room stay away |
@@ -252,6 +255,8 @@ An admin stands on the stage facing the audience and types `/event stage`. At ni
 | `set` | Songs they play when nobody asks for any (6) |
 | `pause` | Ticks between songs (80) |
 | `carry` | How far it carries, 1 is 16 blocks (3) |
+| `arrange` | `true` shares piano pieces out among the whole band (`false`) |
+| `crowd`, `guests` | How many listeners stop by (0), and how they look: `walking listening clapping` |
 | `each`, `line` | Requests waiting for one player (2), and altogether (12) |
 | `next`, `wish`, `bye` | What they say before a song, before a request and on leaving. `{song}` is the song, `{player}` whoever asked |
 
@@ -291,7 +296,7 @@ Make the last three yourself if they are not there. Other folders are only for k
 - Sites that want a login do not work. Download the file yourself, put it on Discord and copy the link of the file
 - YouTube, Spotify and mp3 do not work, as they hold sound, not notes. Search for the song name and "midi"
 - Adding a song with the same name replaces it. `/event song rename <name> <new name>` renames one
-- Do not like it? `/event song remove <name>` moves the files to `backup/songs`
+- Do not like it? `/event song remove <name>` deletes it, files and all. `/event song remove all` deletes every song you added, after asking once more
 
 The songs stay on your server. Mind the copyright of other people's music if you play it in public.
 
@@ -334,6 +339,7 @@ For the `.yml` of a note block file and for songs you write. All are optional:
 | `volume` | Volume, which is also how far it carries | 1 |
 | `off-key` | Out of tune by this many semitones. `0` for never, `-1` for whatever the event does, now and then | -1 |
 | `players` | `all` for everyone, `mixed` for sometimes only a few, `alone` for just the melody | `mixed` |
+| `meter` | Beats in a bar, for the drums on a stage: 3, 4, 1 for loose, 0 to work it out | 0 |
 | `lead` | Which instrument has the melody, such as `flute`. Whoever plays it always turns up | Worked out |
 
 ### Writing one

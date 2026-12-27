@@ -32,6 +32,8 @@ final class Song {
     String name;
     /** 主旋律是哪個樂器，拿它的人一定會來。只有鼓的是空的。 */
     String lead;
+    /** 幾拍子，0 是自己判斷，1 是不分。改給整團演奏時鼓要用。 */
+    final int meter;
     private final double speed, loud;
     private final int up;
 
@@ -49,6 +51,7 @@ final class Song {
         if (speed <= 0) throw new IllegalArgumentException("speed: " + speed);
         loud = Math.max(0, c.getDouble("volume", 1));
         up = c.getInt("transpose");
+        meter = c.getInt("meter");
     }
 
     /** 整首幾刻。 */

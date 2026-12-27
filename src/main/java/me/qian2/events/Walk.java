@@ -292,7 +292,7 @@ final class Walk extends Show {
         super(plugin, p, me.clone());
         this.path = path;
         speed = Math.max(0.02, num("speed", 2) / 20);
-        double gap = num("gap", 1.8) * close, scale = num("scale", 1), back = 0;
+        double wide = num("spread", 0.25), gap = num("gap", 1.8) * close, scale = num("scale", 1), back = 0;
         // 先排好隊的，領頭的一開始就在隊伍那麼長的地方
         gone = 0;
         if (formed) for (String s : units(p, cast)) {
@@ -306,7 +306,7 @@ final class Walk extends Show {
             int n = w.length > 1 ? (int) Math.round(Kind.range(w[1], rng)) : 1;
             for (int i = 0; i < n; i++, back += gap) {
                 double k = scale * (w.length > 2 ? Kind.range(w[2], rng) : 1);
-                all.add(new One(put(w[0], at(gone - back), k, true), back, all.isEmpty() ? 0 : rng.nextDouble(-0.25, 0.25), w[0], k, all.size() < cast.size() ? cast.get(all.size()) : plugin.library.players.get(w[0])));
+                all.add(new One(put(w[0], at(gone - back), k, true), back, all.isEmpty() ? 0 : rng.nextDouble(-wide, wide), w[0], k, all.size() < cast.size() ? cast.get(all.size()) : plugin.library.players.get(w[0])));
             }
         }
         this.me = me.clone();
@@ -325,6 +325,24 @@ final class Walk extends Show {
         Location l = a.clone().add((b.getX() - a.getX()) * k, 0, (b.getZ() - a.getZ()) * k);
         l.setY(k < 0.5 ? a.getY() : b.getY());
         return l;
+    }
+
+    /** 這一格和下一格高低不同。 */
+    private boolean slope(double d) {
+        int i = (int) Math.floor(Math.max(0, Math.min(path.size() - 1.001, d)));
+        return path.get(i).getY() != path.get(Math.min(path.size() - 1, i + 1)).getY();
+    }
+
+    /** 高度改成腳下那一格的，差太多就不動。 */
+    private boolean tread(Location to) {
+        if (!Ground.loaded(world, to.getX(), to.getZ())) return true;
+        Ground.level(to.getY(), 4, 4);
+        int y = Ground.top(world, to.getX(), to.getZ(), false);
+        if (y == Ground.NONE || Math.abs(y + 1 - to.getY()) > 1.1) return false;
+        org.bukkit.block.Block b = world.getBlockAt(to.getBlockX(), y, to.getBlockZ());
+        if (b.isLiquid()) return false;
+        to.setY(Ground.surface(b));
+        return true;
     }
 
     @Override
@@ -350,6 +368,11 @@ final class Walk extends Show {
                 Location to = at(gone - o.back);
                 double r = Math.toRadians(to.getYaw());
                 to.add(Math.cos(r) * o.side, 0, Math.sin(r) * o.side);
+                // 走在旁邊的踩自己腳下的地，那邊太高太低就靠回來
+                if (Math.abs(o.side) > 0.4 && !tread(to)) {
+                    to.subtract(Math.cos(r) * o.side, 0, Math.sin(r) * o.side);
+                    tread(to);
+                } else if (Math.abs(o.side) <= 0.4 && slope(gone - o.back)) tread(to);
                 if (!o.it.alive() || !Ground.loaded(world, to.getX(), to.getZ())) return false;
                 o.it.move(to, BEAT);
             }

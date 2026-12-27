@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 130 種、202 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 139 種、212 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -67,6 +67,10 @@
 量終界的人 | 終界 | 1 | `/event come surveyor`
 散步的紫頌樹 | 終界 | 1 | `/event come chorus_walkers`
 沒有風的風鈴 | 終界 | 1 | `/event come wind_chime`
+鹿群過境 ◈ | 清晨、白天、傍晚 | 1 | `/event come deer_herd`
+熊帶著小熊 ◈ | 清晨、白天、傍晚 | 1 | `/event come bear_family`
+野馬群 ◈ | 清晨、白天、傍晚 | 1 | `/event come wild_horses`
+狐狸追兔子 ◈ | 清晨、傍晚、晚上 | 2 | `/event come fox_chase`
 
 ## 小動靜
 
@@ -111,6 +115,10 @@
 石頭小蟲 | 終界 | 1 | `/event come stone_mites`
 紫頌蛾 | 終界 | 1 | `/event come chorus_moths`
 浮起來的小石頭 | 終界 | 1 | `/event come float_stones`
+黃昏的鳥群 | 傍晚 | 1 | `/event come starlings`
+蝙蝠出門 | 傍晚、晚上 | 1 | `/event come bats_out`
+逆流的鮭魚 ◈ | 清晨、白天、傍晚 | 1 | `/event come salmon_run`
+漂著的水獺 ◈ | 清晨、白天、傍晚 | 1 | `/event come otters`
 
 ## 聲音
 
@@ -151,6 +159,7 @@
 孢子霧 ◈ | 地獄 | 1 | `/event come spore_night`
 星塵 | 終界 | 1 | `/event come star_dust`
 虛空的風 | 終界 | 1 | `/event come void_wind`
+漫出來的晨霧 ◈ | 清晨 | 1 | `/event come valley_mist`
 
 ## 接著發生的
 

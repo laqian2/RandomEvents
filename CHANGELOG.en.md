@@ -2,6 +2,17 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.18.0
+
+- The band on a stage shares piano pieces out: the flute takes the melody, the guitar the chords, and the drums keep the beat, in three or four. Where that is guessed wrong, set `meter` in the song's `.yml`
+- Music draws a crowd: passers-by and cats come over, clap after a song and move on after a few
+- `/event stage pick`: point out where each musician goes, the lead first, then sneak and they all face you
+- Skip a song with the first button in the song list, or `/event stage skip`
+- New animals: a herd of deer, a bear with cubs, wild horses, a fox after a rabbit, starlings at dusk, bats going out, salmon heading upstream and otters afloat. And mist spilling over at dawn
+- `/event song remove <name>` now deletes a song for good, without a backup. `/event song remove all` deletes every song you added. `songs/.original` is no longer kept
+- Messages laid out anew, so lines no longer break in odd places
+- `walk` takes `spread` for a looser group
+
 ## 1.17.1
 
 - Tells floating islands from the ground. Under an island, passers-by and animals walk on the ground below it. On an island, things happen on the island and not far below where you cannot see them

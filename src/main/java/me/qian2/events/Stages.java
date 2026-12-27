@@ -16,14 +16,31 @@ import java.util.Map;
 
 /** 管理員設好的舞台，存在 stages.yml。晚上有人在附近，樂手就會走過來。 */
 final class Stages {
-    /** 面向觀眾的方向寫在 yaw。 */
-    record Place(String world, double x, double y, double z, float yaw) {
+    /** 面向觀眾的方向寫在 yaw。spots 是一個一個點的位置，第一個是主唱；空的就照左右排開。 */
+    record Place(String world, double x, double y, double z, float yaw, List<Spot> spots) {
         Location at() {
             World w = Bukkit.getWorld(world);
             return w == null ? null : new Location(w, x, y, z, yaw, 0);
         }
 
-        String text() { return world + " " + String.format(java.util.Locale.ROOT, "%.1f %.2f %.1f %.0f", x, y, z, yaw); }
+        String text() { return world + " " + String.format(java.util.Locale.ROOT, "%.1f %.2f %.1f %.0f", x, y, z, yaw) + (spots.isEmpty() ? "" : " | " + String.join(" ", spots.stream().map(Spot::text).toList())); }
+
+        static Place of(String s) {
+            int bar = s.indexOf(" | ");
+            List<Spot> l = new ArrayList<>();
+            if (bar >= 0) for (String q : s.substring(bar + 3).trim().split(" +")) {
+                String[] v = q.split(",");
+                l.add(new Spot(Double.parseDouble(v[0]), Double.parseDouble(v[1]), Double.parseDouble(v[2]), Float.parseFloat(v[3])));
+            }
+            // 世界的名字可能有空白，從後面數
+            String[] p = (bar < 0 ? s : s.substring(0, bar)).trim().split(" ");
+            int n = p.length;
+            return new Place(String.join(" ", java.util.Arrays.copyOf(p, n - 4)), Double.parseDouble(p[n - 4]), Double.parseDouble(p[n - 3]), Double.parseDouble(p[n - 2]), Float.parseFloat(p[n - 1]), List.copyOf(l));
+        }
+    }
+
+    record Spot(double x, double y, double z, float yaw) {
+        String text() { return String.format(java.util.Locale.ROOT, "%.1f,%.2f,%.1f,%.0f", x, y, z, yaw); }
     }
 
     static final String KIND = "house_band";
@@ -42,10 +59,7 @@ final class Stages {
     void load() {
         all.clear();
         for (String s : YamlConfiguration.loadConfiguration(file).getStringList("stages")) try {
-            // 世界的名字可能有空白，從後面數
-            String[] p = s.trim().split(" ");
-            int n = p.length;
-            all.add(new Place(String.join(" ", java.util.Arrays.copyOf(p, n - 4)), Double.parseDouble(p[n - 4]), Double.parseDouble(p[n - 3]), Double.parseDouble(p[n - 2]), Float.parseFloat(p[n - 1])));
+            all.add(Place.of(s));
         } catch (RuntimeException e) {
             plugin.getLogger().warning("stages.yml 看不懂，先略過｜not valid, skipped: " + s);
         }
@@ -53,7 +67,7 @@ final class Stages {
 
     private boolean save() {
         YamlConfiguration y = new YamlConfiguration();
-        y.options().setHeader(List.of("舞台的位置，用 /event stage 設  Where the stages are, set with /event stage", "世界 x y z 面向  world x y z facing"));
+        y.options().setHeader(List.of("舞台的位置，用 /event stage 設  Where the stages are, set with /event stage", "世界 x y z 面向 | 每個人的 x,y,z,面向，第一個是主唱  world x y z facing | x,y,z,facing for each, the lead first"));
         y.set("stages", all.stream().map(Place::text).toList());
         try {
             y.save(file);
@@ -123,6 +137,7 @@ final class Stages {
         String what = a.length > 1 ? a[1].toLowerCase(java.util.Locale.ROOT) : "";
         switch (what) {
             case "" -> set(p);
+            case "pick" -> plugin.spots.start(p);
             case "remove" -> {
                 Place near = nearest(p.getLocation(), 24);
                 if (near == null) {
@@ -134,6 +149,11 @@ final class Stages {
                 all.remove(near);
                 save();
                 Text.send(p, "stage-removed");
+            }
+            case "skip" -> {
+                Stage s = near(p.getLocation(), 64);
+                if (s == null) Text.send(p, "stage-none");
+                else if (s.skip(p)) Text.send(p, "stage-skipped");
             }
             case "come" -> {
                 Place near = nearest(p.getLocation(), 64);
@@ -157,18 +177,45 @@ final class Stages {
             return;
         }
         Location l = p.getLocation();
-        Place here = new Place(l.getWorld().getName(), Math.round(l.getX() * 10) / 10.0, Math.round(l.getY() * 100) / 100.0, Math.round(l.getZ() * 10) / 10.0, Math.round(l.getYaw()));
+        Place here = new Place(l.getWorld().getName(), Math.round(l.getX() * 10) / 10.0, Math.round(l.getY() * 100) / 100.0, Math.round(l.getZ() * 10) / 10.0, Math.round(l.getYaw()), List.of());
         Way way = new Way(here.at());
         int room = Stage.spots(way, here.at(), Stage.WIDE).size();
         if (room == 0) {
             Text.send(p, "stage-stand");
             return;
         }
+        if (!swap(p, here)) return;
+        Text.send(p, "stage-set", Math.min(room, Stage.band(plugin, k).size()));
+        if (way.far() < Stage.AWAY) Text.send(p, "stage-shut");
+        Text.send(p, "stage-next");
+    }
+
+    /** 用點的設好了，每個人都面向 p。 */
+    void put(Player p, List<Location> at, Way way) {
+        Kind k = plugin.library.kinds.get(KIND);
+        if (k != null && !k.belongs(p.getWorld())) {
+            Text.send(p, "only-overworld", Text.pick(k.name));
+            return;
+        }
+        Location me = p.getLocation(), a = at.get(0);
+        List<Spot> l = new ArrayList<>();
+        for (Location o : at) l.add(new Spot(o.getX(), Math.round(o.getY() * 100) / 100.0, o.getZ(), Show.flat(o, me) < 0.8 ? Math.round(me.getYaw()) : Math.round(Ground.yaw(me.getX() - o.getX(), me.getZ() - o.getZ()))));
+        Place here = new Place(a.getWorld().getName(), a.getX(), Math.round(a.getY() * 100) / 100.0, a.getZ(), l.get(0).yaw, List.copyOf(l));
+        if (!swap(p, here)) return;
+        List<Library.Player> band = Stage.band(plugin, k);
+        for (int i = 0; i < Math.min(l.size(), band.size()); i++) if (Stage.facing(way, band.get(i), at.get(i), l.get(i).yaw, a) == null) Text.send(p, "spots-tight", i + 1, Spots.role(band.get(i)));
+        Text.send(p, "spots-done", l.size());
+        if (way.far() < Stage.AWAY) Text.send(p, "stage-shut");
+        Text.send(p, "stage-next");
+    }
+
+    /** 換掉旁邊舊的，存起來。 */
+    private boolean swap(Player p, Place here) {
         // 站在舊的旁邊重設，就是換位置
-        Place old = nearest(l, 6);
+        Place old = nearest(here.at(), 6);
         if (old == null && all.size() >= MOST) {
             Text.send(p, "stage-full", MOST);
-            return;
+            return false;
         }
         if (old != null) {
             Stage s = on(old);
@@ -178,10 +225,8 @@ final class Stages {
         all.add(here);
         if (!save()) {
             Text.send(p, "song-failed");
-            return;
+            return false;
         }
-        Text.send(p, "stage-set", Math.min(room, Stage.band(plugin, k).size()));
-        if (way.far() < Stage.AWAY) Text.send(p, "stage-shut");
-        Text.send(p, "stage-next");
+        return true;
     }
 }

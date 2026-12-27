@@ -52,7 +52,10 @@ final class Jukebox {
             l.add("remove");
             l.add("rename");
             l.addAll(plugin.library.known().keySet());
-        } else if (a.length == 3 && (a[1].equalsIgnoreCase("remove") || a[1].equalsIgnoreCase("rename"))) l.addAll(plugin.library.boxes.keySet());
+        } else if (a.length == 3 && (a[1].equalsIgnoreCase("remove") || a[1].equalsIgnoreCase("rename"))) {
+            l.addAll(plugin.library.boxes.keySet());
+            if (a[1].equalsIgnoreCase("remove")) l.add("all");
+        } else if (a.length == 4 && a[1].equalsIgnoreCase("remove") && a[2].equalsIgnoreCase("all")) l.add("confirm");
         return l;
     }
 
@@ -180,19 +183,11 @@ final class Jukebox {
         String base = clean(wanted.isBlank() ? own : wanted), name = same != null ? same.getName().substring(0, same.getName().length() - 4) : base;
         if (same == null) for (int i = 2; taken.contains(name.toLowerCase(Locale.ROOT)); i++) name = base + "_" + i;
         Files.createDirectories(dir);
-        Path box = same != null ? same.toPath() : dir.resolve(name + ".nbs"), set = box.resolveSibling(name + ".yml"), first = dir.resolve(".original");
-        if (same != null) {
-            Path old = plugin.getDataFolder().toPath().resolve("backup/songs");
-            Files.createDirectories(old);
-            for (Path p : List.of(box, set)) if (Files.exists(p)) Files.move(p, old.resolve(p.getFileName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        }
+        Path box = same != null ? same.toPath() : dir.resolve(name + ".nbs"), set = box.resolveSibling(name + ".yml");
+        // 換掉舊的，不留備份
+        if (same != null) wipe(same);
         Files.write(box, d, StandardOpenOption.CREATE_NEW);
         plugin.library.settings(set.toFile(), name + ".nbs", song, lead);
-        // 原檔留著，以後換得更好時不用再抓一次
-        if (Midi.is(f.data())) {
-            Files.createDirectories(first);
-            Files.write(first.resolve(name + ".mid"), f.data());
-        }
         String id = name.toLowerCase(Locale.ROOT), secs = String.format(Locale.ROOT, "%d:%02d", song.ticks() / 1200, song.ticks() / 20 % 60);
         boolean shorter = cut;
         return () -> {
@@ -217,7 +212,7 @@ final class Jukebox {
         String n = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFC).replaceAll("[^\\p{L}\\p{M}\\p{N}-]+", "_").replaceAll("^[_-]+|[_-]+$", "");
         if (n.codePointCount(0, n.length()) > 40) n = n.substring(0, n.offsetByCodePoints(0, 40));
         // Windows 不能用的名字，和指令、範例會撞到的
-        return n.isEmpty() ? "song" : n.matches("(?i)con|prn|aux|nul|com\\d|lpt\\d|add|remove|rename|example") ? n + "_song" : n;
+        return n.isEmpty() ? "song" : n.matches("(?i)con|prn|aux|nul|com\\d|lpt\\d|add|remove|rename|example|all|all_confirm") ? n + "_song" : n;
     }
 
     // ==================== 改名、拿掉 ====================
@@ -251,28 +246,73 @@ final class Jukebox {
         Text.send(s, "song-renamed", id, name);
     }
 
+    /** 真的刪掉，不留備份。all 是把自己加的全部刪掉，要再打一次 confirm 才算數。 */
     private void remove(CommandSender s, String said) {
         String id = said.trim().toLowerCase(Locale.ROOT).replaceAll("[\\s.]+", "_");
-        File box = plugin.library.boxes.get(id);
-        if (box == null) {
-            Text.send(s, plugin.library.known().containsKey(id) ? "song-built-in" : "song-none", id);
+        if (id.isEmpty()) {
+            Text.send(s, "song-remove-how");
             return;
         }
-        // 不刪，搬到 backup，後悔了可以搬回來
-        Path to = plugin.getDataFolder().toPath().resolve("backup/songs");
-        String bare = box.getName().substring(0, box.getName().length() - 4);
-        File[] l = box.getParentFile().listFiles((d, n) -> n.toLowerCase(Locale.ROOT).matches(java.util.regex.Pattern.quote(bare.toLowerCase(Locale.ROOT)) + "\\.(nbs|yml|midi?|kar)"));
-        try {
-            Files.createDirectories(to);
-            Path first = box.toPath().resolveSibling(".original").resolve(bare + ".mid");
-            if (Files.exists(first)) Files.move(first, to.resolve(bare + ".mid"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-            if (l != null) for (File f : l) Files.move(f.toPath(), to.resolve(f.getName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e) {
-            plugin.getLogger().warning("songs/" + box.getName() + "：" + e.getMessage());
-            Text.send(s, "song-failed");
+        if (id.equals("all") || id.equals("all_confirm")) {
+            Set<File> mine = new HashSet<>(plugin.library.boxes.values());
+            Path sample = plugin.getDataFolder().toPath().resolve("songs/example");
+            for (File f : plugin.library.written.values()) if (!f.toPath().startsWith(sample)) mine.add(f);
+            if (mine.isEmpty()) Text.send(s, "song-none-added");
+            else if (id.equals("all")) Text.send(s, "song-remove-all", mine.size());
+            else {
+                boolean ok = true;
+                for (File f : mine) ok &= wipe(f);
+                for (String d : List.of("songs/.original", "backup/songs")) ok &= empty(plugin.getDataFolder().toPath().resolve(d));
+                plugin.reload();
+                Text.send(s, ok ? "song-removed-all" : "song-failed", mine.size());
+            }
             return;
         }
+        String found = find(said);
+        File f = found == null ? null : plugin.library.boxes.getOrDefault(found, plugin.library.written.get(found));
+        if (f == null) {
+            Text.send(s, "song-none");
+            return;
+        }
+        String name = plugin.library.known().get(found).name;
+        boolean ok = wipe(f);
         plugin.reload();
-        Text.send(s, "song-removed", id);
+        Text.send(s, ok ? "song-removed" : "song-failed", name.isEmpty() ? found : Text.pick(name));
+    }
+
+    /** 同名的音符盒檔、設定、MIDI 和以前留的備份都刪掉。 */
+    private boolean wipe(File f) {
+        String bare = f.getName().replaceFirst("\\.[^.]*$", "");
+        Path data = plugin.getDataFolder().toPath();
+        boolean ok = true;
+        for (Path d : List.of(f.getParentFile().toPath(), data.resolve("songs/.original"), data.resolve("backup/songs"))) for (String end : List.of("nbs", "yml", "mid", "midi", "kar")) {
+            File[] l = d.toFile().listFiles((x, n) -> n.equalsIgnoreCase(bare + "." + end));
+            if (l != null) for (File x : l) ok &= delete(x);
+        }
+        for (String d : List.of("songs/.original", "backup/songs")) {
+            String[] left = data.resolve(d).toFile().list();
+            if (left != null && left.length == 0) delete(data.resolve(d).toFile());
+        }
+        return ok;
+    }
+
+    /** 清空我們自己放備份的資料夾，只刪歌的檔案。 */
+    private boolean empty(Path d) {
+        File[] l = d.toFile().listFiles((x, n) -> n.toLowerCase(Locale.ROOT).matches(".*\\.(nbs|yml|midi?|kar)"));
+        boolean ok = true;
+        if (l != null) for (File x : l) ok &= delete(x);
+        String[] left = d.toFile().list();
+        if (left != null && left.length == 0) delete(d.toFile());
+        return ok;
+    }
+
+    private boolean delete(File f) {
+        try {
+            Files.deleteIfExists(f.toPath());
+            return true;
+        } catch (IOException e) {
+            plugin.getLogger().warning(f.getName() + "：" + e.getMessage());
+            return false;
+        }
     }
 }

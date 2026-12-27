@@ -45,13 +45,14 @@ import java.util.logging.Level;
 public final class EventsPlugin extends JavaPlugin implements Listener {
     /** 裝好後自己會生出來的事件檔。使用者刪掉的不會再長回來。 */
     /** 內建的事件檔，照字母排。新的檔案要加在這裡。 */
-    static final List<String> EVENTS = java.util.stream.Stream.of("days", "end", "moods", "nether", "road", "sky", "small", "sounds", "traces", "weather", "stage", "example").map(f -> "events/" + f + ".yml").toList();
+    static final List<String> EVENTS = java.util.stream.Stream.of("days", "end", "moods", "nether", "road", "sky", "small", "sounds", "traces", "weather", "wildlife", "stage", "example").map(f -> "events/" + f + ".yml").toList();
 
     final Random rng = new Random();
     final List<Show> shows = new ArrayList<>();
     final Noise noise = new Noise(this);
     final Chat chat = new Chat(this);
     Stages stages;
+    Spots spots;
     private final Jukebox jukebox = new Jukebox(this);
     Library library;
     Memory memory;
@@ -72,6 +73,8 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         auto = new AutoUpdate(this, getFile(), this::getConfig, "event.admin", (to, k, a) -> Text.say(k, a));
         read();
         memory = new Memory(this);
+        spots = new Spots(this);
+        getServer().getPluginManager().registerEvents(spots, this);
         stages = new Stages(this);
         stages.load();
         director = new Director(this);
@@ -353,7 +356,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void swing(org.bukkit.event.player.PlayerAnimationEvent e) {
         Player p = e.getPlayer();
-        if (shows.isEmpty() || p.getGameMode() == GameMode.SPECTATOR) return;
+        if (shows.isEmpty() || p.getGameMode() == GameMode.SPECTATOR || spots.busy(p)) return;
         org.bukkit.Location eye = p.getEyeLocation();
         for (Show s : new ArrayList<>(shows)) {
             if (s.world != p.getWorld()) continue;
@@ -526,7 +529,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             if (a.length == 2) out.addAll(library.kinds.keySet());
             else if (a.length == 3 && library.kinds.containsKey(a[1].toLowerCase(Locale.ROOT))) out.addAll(library.kinds.get(a[1].toLowerCase(Locale.ROOT)).variants());
         } else if (admin && a[0].equalsIgnoreCase("song")) out.addAll(jukebox.complete(a));
-        else if (admin && a[0].equalsIgnoreCase("stage") && a.length == 2) out.addAll(List.of("come", "remove"));
+        else if (admin && a[0].equalsIgnoreCase("stage") && a.length == 2) out.addAll(List.of("pick", "come", "skip", "remove"));
         else if (admin && a[0].equalsIgnoreCase("tour") && a.length == 2) out.addAll(List.of("big", "road", "small", "sound", "weather", "later"));
         String typed = a[a.length - 1].toLowerCase(Locale.ROOT);
         return out.stream().filter(x -> x.startsWith(typed)).sorted().toList();

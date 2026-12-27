@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.17.1'
+version: '1.18.0'
 needs: '26.3'
-sha256: 479c08b87ae478a678d88232dac201242f3f2ddd9edf2dc90977de7b2e4f2bf9
+sha256: 1a676cbddac96da75a5016ea2348561453289a69c25ea6e4d1b2928e5408fcfb
 notes:
-  zh: ["有空島的地方分得出島和地面，事件在你站的那一層發生"]
-  en: ["Tells floating islands from the ground, so events happen on the level you are standing on"]
+  zh: ["舞台上的鋼琴曲改由整團演奏，有人會過來聽", "舞台可以自己點每個人的位置，也能換歌", "刪歌真的刪乾淨，還有鹿群、野馬和晨霧"]
+  en: ["The band shares out piano pieces, and people come to listen", "Point out where each musician stands, and skip songs", "Songs delete for good. Deer, wild horses and morning mist"]

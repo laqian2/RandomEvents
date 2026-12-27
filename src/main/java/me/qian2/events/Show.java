@@ -251,7 +251,7 @@ abstract class Show {
     /** 視線先碰到這裡的哪一個，離多遠。沒碰到是 -1。 */
     double aimed(org.bukkit.util.Vector eye, org.bukkit.util.Vector look, double reach) {
         double best = -1;
-        for (Model.Puppet p : puppets) {
+        for (Model.Puppet p : targets()) {
             if (p.faded || p.at.toVector().distanceSquared(eye) > (reach + 3) * (reach + 3)) continue;
             double w = Math.max(0.35, Math.min(0.9, p.span() * 0.8));
             org.bukkit.util.RayTraceResult r = org.bukkit.util.BoundingBox.of(p.at.clone().add(-w, -0.1, -w), p.at.clone().add(w, Math.max(0.5, p.tall()), w)).rayTrace(eye, look, reach);
@@ -260,6 +260,9 @@ abstract class Show {
         }
         return best;
     }
+
+    /** 哪些是點得到、打得到的。 */
+    List<Model.Puppet> targets() { return puppets; }
 
     /** 是不是有人可以搭話。 */
     boolean talks() { return false; }

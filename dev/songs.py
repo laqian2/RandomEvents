@@ -196,6 +196,8 @@ FOLDERS = {
     'end': (('終界看星星的人', 'the stargazer in the End'), 'moonlight', 'harp')}
 # 安靜的晚上，熱鬧的白天，沒寫的都可以
 WHEN = {**dict.fromkeys('canon gymnopedie prelude elise farewell after_the_snow silent_night lullaby swan_lake twinkle auld_lang_syne'.split(), 'dusk, night'), **dict.fromkeys('minuet ode jasmine sakura jingle_bells turkish_march the_saints can_can amazing_grace'.split(), 'dawn, day, dusk')}
+# 自己判斷會猜錯的
+METER = {'minuet': 3, 'elise': 1}
 EXAMPLE = """# 範本，給「{zh}」演奏的。你自己的歌放到 {put}，不用放在 example 裡
 # 有 .mid 或 .nbs 的不用看這份：丟進去打 /event reload 就會演奏，旁邊會多一個同名的 .yml 可以調設定
 # 想自己寫一首：把這個檔複製過去、改檔名（檔名就是曲子的代號）、把 enabled 改成 true，再打 /event reload
@@ -227,6 +229,8 @@ volume: 1
 off-key: -1
 # all 全部湊齊、mixed 有時少幾個、alone 只來拿主旋律的  all: everyone, mixed: sometimes a few are missing, alone: just the melody
 players: mixed
+# 幾拍子，舞台上的鼓會用：3、4，1 是不分，0 是自己判斷  Beats in a bar for the drums on a stage: 3, 4, 1 for loose, 0 to work it out
+meter: 0
 """
 
 if __name__ == '__main__':
@@ -242,7 +246,7 @@ if __name__ == '__main__':
     for id, s in SONGS.items():
         n = notes(s); s['secs'] = n[-1][0]/20+1.5
         o = open(R+where[id], 'w', encoding='utf-8')
-        o.write(f'name: "{s["name"]}"\nbeat: {s["beat"]}\n'+(f'transpose: {s["up"]}\n' if s['up'] else '')+(f'when: [{WHEN[id]}]\n' if id in WHEN else '')+(f'months: {s["months"]}\n' if s['months'] else '')+'parts:\n')
+        o.write(f'name: "{s["name"]}"\nbeat: {s["beat"]}\n'+(f'transpose: {s["up"]}\n' if s['up'] else '')+(f'when: [{WHEN[id]}]\n' if id in WHEN else '')+(f'months: {s["months"]}\n' if s['months'] else '')+(f'meter: {METER[id]}\n' if id in METER else '')+'parts:\n')
         for ins, vol, text in s['parts']: o.write(f'  - "{ins} {vol} : {" ".join(text.replace("|", " ").split())}"\n')
         o.close()
         busy = {}

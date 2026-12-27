@@ -29,3 +29,5 @@ volume: 1
 off-key: -1
 # all 全部湊齊、mixed 有時少幾個、alone 只來拿主旋律的  all: everyone, mixed: sometimes a few are missing, alone: just the melody
 players: mixed
+# 幾拍子，舞台上的鼓會用：3、4，1 是不分，0 是自己判斷  Beats in a bar for the drums on a stage: 3, 4, 1 for loose, 0 to work it out
+meter: 0

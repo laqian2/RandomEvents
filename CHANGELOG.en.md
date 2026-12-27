@@ -2,6 +2,14 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.13.0
+
+- Sunshowers use the game's own rain, light enough to keep the sun and reaching as far as you can see. It is only on screen. The real weather, crops, mobs and redstone builds are untouched
+- Strong wind is remade. Gusts roll in from afar: distant trees shed first, then those around you, then it passes and goes quiet. It no longer follows you about like a bubble
+- Leaves only come off real trees and look like the tree they left. Dandelion fluff comes off flowers and grass. The white smoke is gone, with bits of grass along the ground instead
+- Wind now reaches 38 blocks instead of 15. Sandstorms, blowing snow, forest fog, the glowing sea, light in the woods and diamond dust reach further too
+- New type `rain`; `wind` can use `from`, `over`, `calm`, `steady`, `gust` and `particle-high`
+
 ## 1.12.0
 
 - The `events` folder takes subfolders and has an `example.yml` to copy

@@ -146,7 +146,7 @@ final class Library {
             }
             for (String s : List.of("model", "flies")) if (p.text(s, null) != null && !models.containsKey(p.text(s, null))) throw new IllegalArgumentException(s + ": " + p.text(s, null));
             if (k.type.equals("meteor") && !models.containsKey(p.text("model", "meteor"))) throw new IllegalArgumentException("model");
-            if (List.of("fly", "walk", "drift", "perch", "flutter", "still", "wind").contains(k.type) && p.list("units").isEmpty()) throw new IllegalArgumentException("units");
+            if (List.of("fly", "walk", "drift", "perch", "flutter", "still").contains(k.type) && p.list("units").isEmpty()) throw new IllegalArgumentException("units");
             for (String s : List.of("noise", "finish", "bang")) for (String n : p.list(s)) Noise.check(n);
             for (String n : p.list("steps")) Noise.check(n.trim().split("\\s+", 2)[1]);
             if (p.text("startled", null) != null) Noise.check(p.text("startled", null));

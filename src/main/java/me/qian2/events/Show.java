@@ -393,11 +393,12 @@ abstract class Show {
             case "flutter" -> Flutter.find(plugin, p, who);
             case "air" -> Air.find(plugin, p, who);
             case "wind" -> Wind.find(plugin, p, who.player());
+            case "rain" -> Rain.find(plugin, p, who.player());
             case "arc" -> Arc.find(plugin, p, who);
             case "still" -> Still.find(plugin, p, who);
             default -> throw new IllegalArgumentException("type: " + p.kind().type);
         };
     }
 
-    static final List<String> TYPES = List.of("fly", "meteor", "walk", "drift", "sound", "perch", "flutter", "air", "arc", "still", "wind");
+    static final List<String> TYPES = List.of("rain", "fly", "meteor", "walk", "drift", "sound", "perch", "flutter", "air", "arc", "still", "wind");
 }

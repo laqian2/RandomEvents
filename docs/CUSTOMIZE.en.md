@@ -37,7 +37,7 @@ The quickest way to learn is to copy: every built-in event is written this way.
 | Option | Meaning | If left out |
 | --- | --- | --- |
 | `name` | The name, "Chinese \| English". Writing just one is fine | The id |
-| `type` | `fly` `walk` `drift` `perch` `flutter` `still` `sound` `air` `wind` `meteor` `arc` | Required |
+| `type` | `fly` `walk` `drift` `perch` `flutter` `still` `sound` `air` `wind` `rain` `meteor` `arc` | Required |
 | `size` | Which schedule it follows: `big` `road` `small` `sound` `weather`. `later` only happens after another event | `small` |
 | `weight` | How common it is within its size | 10 |
 | `absurd` | `true` for the absurd ones, see the chance in `config.yml` | No |
@@ -208,13 +208,28 @@ It follows the bends of a river and fades at the end. Without water nearby it do
 
 ### wind: gusts
 
+They come from upwind: trees far off shed first, then those around the player, and then it has passed. Everything stays put in the world and does not follow anyone.
+
 | Option | Meaning |
 | --- | --- |
-| `units` | What gets carried along. The number stays fixed, 24 at most is best |
-| `particles`, `count` | Particles in the wind; how many at once (3) |
+| `units`, `from` | What gets carried off and how many at once, 32 at most is best; the blocks they come from, such as `*_leaves`. Leaves look like the tree they came from. Without `from` they arrive from far upwind |
+| `particles`, `count` | Particles along the ground; how many at once (3) |
+| `over`, `particle-high` | Blocks the particles appear on, any if left out; highest above the ground (same as `high`) |
 | `speed` | Blocks per second (7) |
-| `radius`, `high` | Range (15); highest (6) |
-| `minutes`, `noise` | Minutes (2.5); the sound of it |
+| `radius`, `high` | Range (38, up to 48); highest (6) |
+| `calm` | Seconds between gusts (7) |
+| `steady` | How much wind is left between gusts, 0 to 1 (0). For sandstorms and blowing snow |
+| `gust`, `noise` | Sound of a gust arriving, heard from afar first; sounds while it blows |
+| `minutes` | Minutes (2.5) |
+
+### rain: a sunshower
+
+People nearby see the game's own light rain while the real weather stays the same. It gives way when it really rains.
+
+| Option | Meaning |
+| --- | --- |
+| `rain` | How heavy, 0 to 1 (0.3). Below 0.2 there is no sound, and too much hides the sun |
+| `minutes` | Minutes (1.5) |
 
 ### meteor: shooting stars, arc: rainbows
 

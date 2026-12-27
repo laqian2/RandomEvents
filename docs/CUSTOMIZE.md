@@ -37,7 +37,7 @@ my_dogs:
 | 參數 | 意思 | 沒寫的話 |
 | --- | --- | --- |
 | `name` | 名字，寫「中文 \| English」，只寫一種也可以 | 代號 |
-| `type` | 種類：`fly` `walk` `drift` `perch` `flutter` `still` `sound` `air` `wind` `meteor` `arc` | 一定要寫 |
+| `type` | 種類：`fly` `walk` `drift` `perch` `flutter` `still` `sound` `air` `wind` `rain` `meteor` `arc` | 一定要寫 |
 | `size` | 多久一次照哪一類算：`big` `road` `small` `sound` `weather`。`later` 是只會接在別的事件後面 | `small` |
 | `weight` | 同一類裡的比重，越大越常出現 | 10 |
 | `absurd` | `true` 算離譜的，機率看 `config.yml` | 否 |
@@ -205,15 +205,30 @@ my_dogs:
 | `gap`、`bang` | `burst` 幾刻一次（40）、散開時的聲音 |
 | `units`、`noise` | 煙底下真的有什麼；聲音 |
 
-### wind 一陣一陣的大風
+### wind 一波一波的大風
+
+從上風處吹過來：遠的樹先掉葉子，再輪到玩家身邊，然後過去。位置固定在世界上，不會跟著人跑。
 
 | 參數 | 意思 |
 | --- | --- |
-| `units` | 被吹著跑的東西，片數固定，建議 24 以內 |
-| `particles`、`count` | 風裡的粒子；一次幾個（3） |
+| `units`、`from` | 被吹走的東西，最多同時幾個，建議 32 以內；從哪些方塊上飛出來，例如 `*_leaves`。葉子會用那棵樹的樣子。沒寫 `from` 就從上風處的遠方來 |
+| `particles`、`count` | 貼著地的粒子；一次幾個（3） |
+| `over`、`particle-high` | 粒子只出現在哪些方塊上，不寫就都可以；離地最高幾格（跟 `high` 一樣） |
 | `speed` | 一秒幾格（7） |
-| `radius`、`high` | 範圍（15）；最高幾格（6） |
-| `minutes`、`noise` | 幾分鐘（2.5）；風聲 |
+| `radius`、`high` | 範圍（38，最多 48）；最高幾格（6） |
+| `calm` | 兩波之間停幾秒（7） |
+| `steady` | 兩波之間還剩多少風，0 到 1（0）。沙塵暴、風雪才需要 |
+| `gust`、`noise` | 風到的聲音，會先從遠處聽到；風大時一直有的聲音 |
+| `minutes` | 幾分鐘（2.5） |
+
+### rain 太陽雨
+
+附近的人看得到遊戲原本的小雨，伺服器的天氣不會變。真的下雨時會自己讓開。
+
+| 參數 | 意思 |
+| --- | --- |
+| `rain` | 雨多大，0 到 1（0.3）。0.2 以下沒有雨聲，太大會看不到太陽 |
+| `minutes` | 幾分鐘（1.5） |
 
 ### meteor 流星、arc 彩虹
 

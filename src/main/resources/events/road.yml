@@ -200,6 +200,10 @@ band:
   units: ["trumpeter 1"]
   players: true
   songs: [main]
+  # 十次有一次會走音，走音的時候自己會講一句。用 /event song 點的不會  One time in ten they play out of tune, and say so. Songs asked for with /event song never are
+  off-key: 0.35
+  off-key-chance: 0.1
+  off-key-say: ["剛剛那個音不是我。 | That note was not me.", "邊走邊奏很難的，你試試看。 | It is hard to play and walk. You try it.", "走音的那個，今天沒有晚餐。 | Whoever is out of tune gets no supper.", "別停，走快一點就聽不出來了。 | Keep going. If we walk faster, nobody will notice."]
   gap: 1.8
   speed: 1.8
   speaker: "樂隊的人 | Band member"

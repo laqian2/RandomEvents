@@ -17,6 +17,10 @@ music:
   stops: ["sit_lute"]
   players: true
   songs: [main]
+  # 十次有一次會走音，走音的時候自己會講一句。用 /event song 點的不會  One time in ten they play out of tune, and say so. Songs asked for with /event song never are
+  off-key: 0.35
+  off-key-chance: 0.1
+  off-key-say: ["咦，出門忘了調音。……將就一下。 | Oh. Forgot to tune before we left. ...Bear with us.", "手凍僵了，音自己跑掉的。 | Cold fingers. The notes got away by themselves.", "這是即興。對，即興。 | That was improvised. Yes. Improvised.", "昨晚淋了雨，琴還在鬧脾氣。 | It got rained on last night and it is still sulking."]
   gap: 1.7
   stop-at: 18~30
   speaker: "演奏的人 | Musician"

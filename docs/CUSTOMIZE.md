@@ -110,6 +110,7 @@ my_dogs:
 | `players` | `true` 會照曲子用到的樂器湊人。誰會什麼寫在 `advanced.yml` 的 `players`（否，用 `units`） |
 | `full` | `players` 的，全部湊齊的機率（0.5）。其他時候只來幾個，拿主旋律的一定在，沒來的樂器不會出聲 |
 | `off-key`、`off-key-chance` | 走音，每個音大約偏幾個半音（0）；多少機率走音（1） |
+| `off-key-say` | 走音的時候自己講的話，一場一次。要有 `speaker` |
 | `click` | 右鍵他時說的話，不寫就用 `talk.yml` 的 `passing`。要有 `speaker` 才會回話 |
 | `hit` | 被打時說的話，不寫就用 `talk.yml` 的 `hit`。被打就不演了，快步走掉 |
 | `climb` | `true` 只走往高處的路，附近沒有坡就不會發生 |

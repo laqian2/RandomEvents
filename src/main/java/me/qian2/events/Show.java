@@ -232,6 +232,7 @@ abstract class Show {
 
     /** 放第 next 個音，回傳下一個是第幾個。事件每兩刻才動一次，單數刻的音晚一刻放，快的曲子才不會忽快忽慢。 */
     int sound(List<Beat> l, int next, int now, java.util.function.Function<String, Location> at) {
+        if (sour && now >= 70) excuse();
         for (; next < l.size() && l.get(next).at() <= now + 1; next++) {
             String s = voice(l.get(next).sound());
             // 沒有人拿這種樂器，就沒有這個聲音
@@ -279,6 +280,21 @@ abstract class Show {
 
     private int answered = -1;
 
+    /** 這次會走音，還沒跟人解釋過。 */
+    private boolean sour;
+
+    /** 走音的時候自己講一句，讓人知道是他手生，不是聲音壞掉。一場一次，附近沒人聽就先不講。 */
+    private void excuse() {
+        List<String> l = pick.list("off-key-say");
+        String who = Text.pick(pick.text("speaker", ""));
+        List<Player> to = near(24).stream().filter(p -> !plugin.muted(p)).toList();
+        if (to.isEmpty()) return;
+        sour = false;
+        if (l.isEmpty() || who.isEmpty()) return;
+        String s = Text.pick(l.get(rng.nextInt(l.size())));
+        for (Player p : to) p.sendMessage("§f" + who + "§7" + Text.colon() + s);
+    }
+
     /** 被打的那個人回一句。 */
     void grumble(Player p) {
         List<String> l = pick.list("hit").isEmpty() ? plugin.library.talk.getStringList("hit") : pick.list("hit");
@@ -289,12 +305,14 @@ abstract class Show {
 
     /** 要演奏的東西：寫了 tune 就是曲子，不然就是 steps 一個一個的聲音。 */
     List<Beat> beats() {
+        sour = false;
         Song song = song();
         if (song != null) {
             // 曲子自己有寫就照它的，不然看事件：off-key-chance 的機率才走音
             double off = song.off >= 0 ? song.off : pick.full ? 0 : rng.nextDouble() < num("off-key-chance", 1) ? num("off-key", 0) : 0;
             if (off <= 0) return song.beats;
             // 走音的：每個音都偏一點，鼓不會
+            sour = true;
             List<Beat> l = new ArrayList<>();
             for (Beat b : song.beats) {
                 String[] w = b.sound().split(" ");

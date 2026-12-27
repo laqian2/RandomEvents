@@ -111,6 +111,7 @@ Defaults are in brackets.
 | `players` | `true` to bring people for the instruments the song needs, as listed under `players` in `advanced.yml` (no, uses `units`) |
 | `full` | With `players`, the chance that everyone turns up (0.5). Otherwise only a few do, always with whoever has the melody, and missing instruments stay silent |
 | `off-key`, `off-key-chance` | Out of tune by roughly this many semitones per note (0); how likely that is (1) |
+| `off-key-say` | What they say about it while playing, once. Needs a `speaker` |
 | `click` | What they say when right-clicked, or `passing` in `talk.yml` if left out. Needs a `speaker` |
 | `hit` | What they say when hit, or `hit` in `talk.yml` if left out. They stop and hurry off |
 | `climb` | `true` only takes ways that go uphill, so nothing happens without a slope |

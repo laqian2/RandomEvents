@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.19.0'
+version: '1.19.1'
 needs: '26.3'
-sha256: 0c3f332d9f71b18b87bfa70c8eccfde98023902f447107e4598a1b31b3ed0137
+sha256: 359a9fe4df4e5d019f08e35900f7b986b1124c8b67445b9ef4480576884c5a7e
 notes:
-  zh: ["舞台有光帶、光圈和螢火蟲，可以點到十個人的大樂團", "不會走音了，MIDI 也轉得更準", "路人不再滑進地裡變黑"]
-  en: ["Ribbons of light, rings and fireflies on the stage, and bands of up to ten", "No more wrong notes, and better MIDI", "Passers-by no longer slide into the ground and turn black"]
+  zh: ["路上的樂手偶爾走音，會自己講一句"]
+  en: ["Musicians on the road are out of tune now and then, and say so"]

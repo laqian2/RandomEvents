@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.19.1
+
+- Musicians on the road are out of tune again now and then, one time in ten, and say so themselves. Songs you ask for and the band on a stage never are
+- `off-key-say`: what they say about it
+
 ## 1.19.0
 
 - The stage has a mood: the melody draws two ribbons of light above the band, higher for higher notes. Bass and drums push rings across the floor, fireflies and motes drift around, and petals fall at the end. Each song has its own colour. Turn it off with `glow` in `events/stage.yml`

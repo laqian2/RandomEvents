@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.10.1'
+version: '1.11.0'
 needs: '26.3'
-sha256: 83fc00f102ea81462ac4e3d8f893c838b9cf5e8c03ea28bf6e50cc98c05a9345
+sha256: 9fe34764a9d715a609dee176581138af5876789a47422cb38cd7b9c5c34aa86c
 notes:
-  zh: ["演奏的人頭上會冒音符", "曲子全部丟進 songs 就好，歌決定誰來演奏，有時湊齊有時只來幾個", "音符盒檔旁邊會自動多一份設定檔", "每種人被趕走都有自己的台詞"]
-  en: ["Notes rise above the people playing", "Put every song in the songs folder. The song decides who comes, sometimes all, sometimes a few", "Note block files get their own settings file", "Everyone has their own lines when chased off"]
+  zh: ["右鍵路上的人，他會回你一句"]
+  en: ["Right-click somebody on the road and they answer"]

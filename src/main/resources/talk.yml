@@ -32,3 +32,11 @@ hit:
   - "好啦好啦，我走。 | Fine, fine. I am going."
   - "嘿！……不喜歡可以用說的。 | Hey! ...You could just say so."
   - "我什麼都沒做欸。 | I was not even doing anything."
+
+# 走在路上的人被右鍵搭話，讓人知道他只是路過，沒有賣東西。事件可以寫自己的 click
+# When somebody on the road is right-clicked, so players can tell they are only passing by. Events can have their own click
+passing:
+  - "我只是路過，沒有賣東西。 | Just passing through. Nothing to sell."
+  - "趕路呢，改天聊。 | On my way somewhere. Another time."
+  - "要買東西去找商團，我只有鞋子，還在穿。 | Try a caravan if you want to buy something. I only have shoes, and I am using them."
+  - "你好你好。……就這樣，我走了。 | Hello, hello. ...That was all. I am off."

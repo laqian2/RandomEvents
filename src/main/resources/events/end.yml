@@ -164,6 +164,7 @@ stargazer:
   gap: 1.7
   view: 1.3
   speaker: "看星星的人 | Stargazer"
+  click: ["噓，快要有星星了。 | Shh. The stars are nearly here."]
   say: ["這裡看出去沒有星星。所以我自己畫。 | There are no stars out there. So I draw my own.", "你往那邊看……對，什麼都沒有。很漂亮吧？ | Look that way... yes, nothing at all. Beautiful, is it not?"]
   hit: ["害我看到星星了。……謝謝。 | You made me see stars. ...Thank you.", "我換個地方看。那邊也什麼都沒有。 | I will watch from elsewhere. There is nothing there either.", "噓，你把它們嚇跑了。 | Shh. You have scared them off."]
   stop-at: 18~28

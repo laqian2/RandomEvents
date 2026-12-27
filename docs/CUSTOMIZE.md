@@ -109,6 +109,7 @@ my_dogs:
 | `players` | `true` 會照曲子用到的樂器湊人。誰會什麼寫在 `advanced.yml` 的 `players`（否，用 `units`） |
 | `full` | `players` 的，全部湊齊的機率（0.5）。其他時候只來幾個，拿主旋律的一定在，沒來的樂器不會出聲 |
 | `off-key`、`off-key-chance` | 走音，每個音大約偏幾個半音（0）；多少機率走音（1） |
+| `click` | 右鍵他時說的話，不寫就用 `talk.yml` 的 `passing`。要有 `speaker` 才會回話 |
 | `hit` | 被打時說的話，不寫就用 `talk.yml` 的 `hit`。被打就不演了，快步走掉 |
 | `climb` | `true` 只走往高處的路，附近沒有坡就不會發生 |
 
@@ -324,7 +325,7 @@ my_bird:
 | --- | --- |
 | `config.yml` | 語言、多久一次、離譜的機率、不要哪些事件（`never`）、哪些世界（`worlds`）、地獄和終界（`nether-and-end`）、屋裡的聲音（`indoors-sounds`）、白氣和滴水（`cold-breath`、`dripping`）、人物聊天（`npc-talk`）、更新（`updates`） |
 | `advanced.yml` | 同時最多幾件、幾片（`most-at-once`、`most-pieces`）、掛機判定（`idle-minutes`）、音量（`sound`）、聊天頻率（`talk`）、天然地面（`ground`、`ground-nether-end`）、怎樣算有人住（`built`、`built-count`）、全部文字（`messages`） |
-| `talk.yml` | 其他插件的人物通用的台詞：`seen` 有人看到、`missed` 沒人看到、`replies` 接話、`hit` 路上的人被打 |
+| `talk.yml` | 其他插件的人物通用的台詞：`seen` 有人看到、`missed` 沒人看到、`replies` 接話、`hit` 路上的人被打、`passing` 路上的人被右鍵 |
 
 每一項的說明都寫在檔案裡，中英對照。
 

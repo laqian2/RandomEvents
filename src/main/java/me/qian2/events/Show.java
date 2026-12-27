@@ -254,6 +254,21 @@ abstract class Show {
         return best;
     }
 
+    /** 是不是有人可以搭話。 */
+    boolean talks() { return false; }
+
+    /** 被右鍵搭話，回一句。事件自己寫了 click 就用它的，同一句不連著講。 */
+    void answer(Player p) {
+        List<String> l = pick.list("click").isEmpty() ? plugin.library.talk.getStringList("passing") : pick.list("click");
+        if (l.isEmpty()) return;
+        int i = l.size() == 1 ? 0 : rng.nextInt(l.size());
+        if (i == answered && l.size() > 1) i = (i + 1) % l.size();
+        answered = i;
+        p.sendMessage("§f" + Text.pick(pick.text("speaker", "")) + "§7" + Text.colon() + Text.pick(l.get(i)));
+    }
+
+    private int answered = -1;
+
     /** 被打的那個人回一句。 */
     void grumble(Player p) {
         List<String> l = pick.list("hit").isEmpty() ? plugin.library.talk.getStringList("hit") : pick.list("hit");

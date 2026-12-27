@@ -109,6 +109,7 @@ Defaults are in brackets.
 | `players` | `true` to bring people for the instruments the song needs, as listed under `players` in `advanced.yml` (no, uses `units`) |
 | `full` | With `players`, the chance that everyone turns up (0.5). Otherwise only a few do, always with whoever has the melody, and missing instruments stay silent |
 | `off-key`, `off-key-chance` | Out of tune by roughly this many semitones per note (0); how likely that is (1) |
+| `click` | What they say when right-clicked, or `passing` in `talk.yml` if left out. Needs a `speaker` |
 | `hit` | What they say when hit, or `hit` in `talk.yml` if left out. They stop and hurry off |
 | `climb` | `true` only takes ways that go uphill, so nothing happens without a slope |
 
@@ -325,7 +326,7 @@ Models face +z and y 0 is the ground. `item:apple` uses an item instead of a blo
 | --- | --- |
 | `config.yml` | Language, how often things happen, absurd chance, events you do not want (`never`), worlds (`worlds`), Nether and End (`nether-and-end`), sounds indoors (`indoors-sounds`), breath and dripping (`cold-breath`, `dripping`), people talking (`npc-talk`), updates (`updates`) |
 | `advanced.yml` | Most events and pieces at once (`most-at-once`, `most-pieces`), idle players (`idle-minutes`), loudness (`sound`), how often people talk (`talk`), natural ground (`ground`, `ground-nether-end`), what counts as lived in (`built`, `built-count`), every text (`messages`) |
-| `talk.yml` | General lines for people from other plugins: `seen`, `missed` and `replies`, and `hit` for people on the road |
+| `talk.yml` | General lines for people from other plugins: `seen`, `missed` and `replies`, and `hit` for people on the road, and `passing` for when they are right-clicked |
 
 Every setting is explained in the file itself, in both languages.
 

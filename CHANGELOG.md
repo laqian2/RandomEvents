@@ -2,6 +2,11 @@
 
 **繁體中文** | [English](CHANGELOG.en.md)
 
+## 1.11.0
+
+- 對路上的人按右鍵，他會回你一句，讓人知道他只是路過，沒有賣東西。演奏的人會請你等他奏完
+- 事件可以寫 `click`，共用的在 `talk.yml` 的 `passing`
+
 ## 1.10.1
 
 - 演奏的人頭上會冒音符，顏色照音高。不想要可以把 `advanced.yml` 的 `music-notes` 改成 `false`

@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.11.0
+
+- Right-click somebody on the road and they answer, so it is clear they are only passing by and have nothing to sell. Musicians ask you to let them finish
+- Events can have `click`. The shared lines are `passing` in `talk.yml`
+
 ## 1.10.1
 
 - Notes rise above the people playing, coloured by pitch. Set `music-notes` in `advanced.yml` to `false` to turn them off

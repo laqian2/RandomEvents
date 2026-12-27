@@ -439,6 +439,9 @@ final class Walk extends Show {
         return true;
     }
 
+    @Override
+    boolean talks() { return !hurt && !pick.text("speaker", "").isBlank(); }
+
     private Location ear() { return center.clone().add(0, 1, 0); }
 
     @Override

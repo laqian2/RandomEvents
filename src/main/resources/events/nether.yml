@@ -77,6 +77,7 @@ gold_sneak:
   speed: 2.9
   noise: ["minecraft:block.netherrack.step 0.5 1.1 6~9", "minecraft:block.chain.step 0.8 1.4~1.7 14~30"]
   speaker: "背著袋子的人 | The one with the sack"
+  click: ["你沒看到我，我也沒看到你。 | You did not see me. I did not see you."]
   say: ["噓！這是石頭。黃色的石頭。 | Shh! These are rocks. Yellow rocks.", "豬有沒有跟來？不要回頭看，用感覺的。 | Are the pigs behind me? Do not turn round. Just feel it."]
   hit: ["小聲一點！會被豬布林聽到！ | Quiet! The piglins will hear!", "不要打袋子！……我是說，不要打石頭！ | Not the sack! ...I mean, not the rocks!", "好好好，分你一塊。下次。 | All right, you can have one. Next time."]
   tell: ["{when}有人在地獄背了一大袋金子，走得很快。後面跟了一排豬，走得更快。 | Somebody hurried through the Nether with a sack of gold {when}. The pigs behind him hurried more."]

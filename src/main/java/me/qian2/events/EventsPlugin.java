@@ -48,6 +48,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     final Random rng = new Random();
     final List<Show> shows = new ArrayList<>();
     final Noise noise = new Noise(this);
+    final Chat chat = new Chat(this);
     Library library;
     Memory memory;
     Director director;
@@ -71,6 +72,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         for (World w : Bukkit.getWorlds()) for (Entity e : w.getEntities()) if (stray(e)) e.remove();
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(new Chest.Guard(), this);
+        getServer().getPluginManager().registerEvents(chat, this);
         Bukkit.getScheduler().runTaskTimer(this, this::often, 200, 200);
         Bukkit.getScheduler().runTaskTimer(this, () -> { if (!Bukkit.getOnlinePlayers().isEmpty()) self.tick(); }, 40, 40);
         Bukkit.getScheduler().runTaskTimer(this, auto::check, 1200, 20L * 60 * 60 * 12);
@@ -254,6 +256,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     }
 
     private void tick() {
+        chat.tick();
         for (Show s : new ArrayList<>(shows)) {
             boolean stay = false;
             try {
@@ -269,6 +272,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         if (shows.isEmpty() && ticking != null) {
             ticking.cancel();
             ticking = null;
+            chat.clear();
         }
     }
 
@@ -278,6 +282,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     void clear() {
         for (Show s : shows) s.end();
         shows.clear();
+        chat.clear();
         if (ticking != null) ticking.cancel();
         ticking = null;
     }
@@ -291,7 +296,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     boolean stray(Entity e) {
         if (!e.getScoreboardTags().contains(Show.TAG)) return false;
         for (Show s : shows) if (s.owns(e)) return false;
-        return true;
+        return !chat.owns(e);
     }
 
     // ==================== 事件 ====================

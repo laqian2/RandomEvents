@@ -6,20 +6,22 @@
 
 new_year:
   name: "跨年煙火 | New Year fireworks"
-  type: air
+  type: walk
   size: big
   weight: 60
   when: [night, dusk]
   dates: ["12-31~01-01", "2027-02-05~2027-02-07", "2028-01-25~2028-01-27"]
-  shape: burst
-  distance: 46~60
-  units: ["rocket_stand", "cheerer at -1.6 0 0.8 face 0", "cheerer at 1.7 0 1.2 face -20"]
+  stop-at: 42~54
+  units: ["rocket_carrier 2"]
+  stops: ["cheerer", "cheerer"]
+  gap: 1.6
+  speed: 2.8
   view: 1.4
   speaker: "放煙火的人 | Setting off fireworks"
   say: ["新年快樂！退後一點！ | Happy New Year! Stand back!"]
-  gap: 14~70
-  minutes: 4
-  particles: ["firework 70 0.1 0.1 0.1 0.28", "end_rod 50 0.1 0.1 0.1 0.24", "dust:#d9a441:3 60 3.4 3.4 3.4 0", "dust:#a85a48:3 60 3.4 3.4 3.4 0", "dust:#8fae9f:3 60 3.4 3.4 3.4 0"]
+  burst-every: 14~70
+  stay: 240
+  burst: ["firework 70 0.1 0.1 0.1 0.28", "end_rod 50 0.1 0.1 0.1 0.24", "dust:#d9a441:3 60 3.4 3.4 3.4 0", "dust:#a85a48:3 60 3.4 3.4 3.4 0", "dust:#8fae9f:3 60 3.4 3.4 3.4 0"]
   bang: ["minecraft:entity.firework_rocket.large_blast_far 6 0.8~1.2", "minecraft:entity.firework_rocket.twinkle_far 5 0.8~1.2"]
   tell: ["{when}{dir}放煙火，我的羊駝躲在我後面。牠比我重。 | They let off fireworks {dir} {when}. My llama hid behind me. It weighs more than I do."]
   see: ["新年快樂！……大概是吧，我沒帶日曆。 | Happy New Year! ...I think. I have no calendar."]
@@ -85,20 +87,3 @@ sleigh:
   noise: ["minecraft:block.note_block.bell 2.6 1.4 7~9", "minecraft:block.note_block.bell 2.2 1.8 11~15"]
   tell: ["{when}有雪橇從天上過去，掉了一張清單。上面有我的名字，旁邊寫「再看看」。 | A sleigh crossed the sky {when} and dropped a list. My name was on it. Beside it: \"we shall see\"."]
   see: ["快裝睡！ | Quick, pretend to be asleep!"]
-
-winter_smoke:
-  name: "冬至的炊煙 | Midwinter cooking"
-  type: air
-  size: small
-  weight: 40
-  dates: ["12-21~12-22"]
-  shape: column
-  particles: ["campfire_signal_smoke 0 0 0.08 0 1"]
-  distance: 40~56
-  units: ["fire_pot", "sit_warm at 1.9 0 0 face 90", "sit_laugh at -1.9 0 0 face -90"]
-  view: 1.4
-  speaker: "煮湯圓的人 | The cook"
-  say: ["吃了就多一歲喔。 | Eat one and you are a year older."]
-  beat: 8
-  minutes: 4
-  tell: ["{when}每一家都在煮東西。沒有人請我進去，但是聞得到。 | Every house was cooking {when}. Nobody asked me in, but I could smell it."]

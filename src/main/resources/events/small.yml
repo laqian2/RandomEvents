@@ -245,3 +245,43 @@ fireflies:
   minutes: 3~5
   noise: ["minecraft:block.firefly_bush.idle 0.8 1 80~160"]
   tell: ["{when}螢火蟲多到不用點燈，我省了一根火把。 | There were so many fireflies {when} that I saved a torch."]
+
+pigeons:
+  name: "廣場的鴿子 | Pigeons in the square"
+  type: perch
+  size: small
+  weight: 16
+  when: [day, dawn]
+  town: true
+  spots: ["*stone_bricks", "*cobblestone", "smooth_stone", "*andesite", "bricks", "gravel", "dirt_path", "grass_block", "*_slab"]
+  units: ["pigeon 4~7"]
+  flies: pigeon_fly
+  shy: 5
+  distance: 16
+  view: 0.9
+  noise: ["minecraft:entity.parrot.ambient 0.5 0.5~0.6 40~90"]
+  startled: "minecraft:entity.parrot.fly 1.2 1"
+  tell: ["{when}廣場又有一群鴿子，走路都不讓人。牠們大概有繳稅。 | Pigeons in the square again {when}. They do not make way. Perhaps they pay taxes."]
+
+swallows:
+  name: "繞著鎮上飛的燕子 | Swallows over the town"
+  type: fly
+  size: small
+  weight: 12
+  when: [dusk, dawn]
+  town: true
+  form: ring
+  ring: 9
+  turn: 42
+  tilt: 10
+  nose: true
+  units: ["swallow 5~7", "swallow 2~4"]
+  reach: 56
+  speed: 2.4
+  pace: 8
+  height: 11~16
+  aside: 0~10
+  wave: 0.8
+  view: 1.4
+  noise: ["minecraft:entity.bat.ambient 0.4 1.6~2 40~90"]
+  tell: ["{when}燕子繞著鎮上飛了好幾圈才走，好像在數屋頂。 | Swallows circled the town {when} before moving on, as if counting roofs."]

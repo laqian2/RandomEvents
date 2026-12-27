@@ -96,21 +96,6 @@ shroom_family:
     mixed: {weight: 4, units: ["shroom_red 1", "shroom_blue 1", "shroom_red 1 0.5", "shroom_blue 1 0.5"], tell: ["{when}地獄的紅蕈菇和藍蕈菇走在一起，還帶小孩。兩邊的長輩應該還不知道。 | A red fungus and a blue one were out walking {when}, with children. I doubt the families know."]}
   tell: ["地獄的蕈菇會自己換位置。{when}我親眼看到的，牠們有腳。 | The fungi in the Nether move by themselves. I saw it {when}. They have feet."]
 
-giant_ribs:
-  name: "很大的骨頭 | Very large bones"
-  type: still
-  size: road
-  weight: 8
-  when: [nether]
-  biomes: ["soul_sand_valley", "nether_wastes", "basalt_deltas"]
-  units: ["giant_ribs"]
-  distance: 18~38
-  view: 1.6
-  minutes: 14
-  particles: ["soul 1 1.4 0.6 2 0.01"]
-  noise: ["minecraft:particle.soul_escape 1.2 0.5 120~260"]
-  tell: ["地獄那副肋骨你看到了嗎？{when}還在。那麼大，牠生前是怎麼轉彎的？ | Did you see those ribs in the Nether? Still there {when}. A thing that size, how did it ever turn round?"]
-
 cinder_birds:
   name: "灰燼鳥 | Cinder birds"
   type: perch
@@ -187,16 +172,16 @@ lava_fish:
 
 bone_drum:
   name: "遠處的鼓聲 | Drums in the distance"
-  type: sound
+  type: walk
   size: sound
   weight: 15
   when: [nether]
-  units: ["bone_drummer face 60"]
+  units: ["drum_walker 1"]
+  stops: ["sit_drum"]
   view: 1.3
   speaker: "打鼓的人 | Drummer"
   say: ["有人在跳舞嗎？……沒有？那我再打一下。 | Is anybody dancing? ...No? I will keep going then.", "心跳就是這個拍子。你聽聽看你的。 | This is how a heart goes. Listen to yours."]
-  shy: 0
-  distance: 24~38
+  stop-at: 20~32
   lasts: 60
   repeat: 5~8
   pause: 20
@@ -205,16 +190,16 @@ bone_drum:
 
 bone_horn:
   name: "骨號角 | A bone horn"
-  type: sound
+  type: walk
   size: sound
   weight: 10
   when: [nether]
-  units: ["horn_blower"]
+  units: ["horn_walker 1"]
+  stops: ["stand_horn"]
   view: 1.4
   speaker: "吹號角的人 | Horn blower"
   say: ["在叫誰？我也在等答案。 | Who am I calling? I am waiting to find out.", "以前吹一聲，四面八方都有人回。 | One call used to be answered from every side."]
-  shy: 0
-  distance: 28~42
+  stop-at: 22~34
   repeat: 2~3
   pause: 150~240
   steps: ["0 minecraft:item.goat_horn.sound.1 2.8 0.6"]

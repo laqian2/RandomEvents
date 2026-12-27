@@ -294,3 +294,82 @@ chair_owner:
   say: ["不好意思，你有沒有看到一張椅子？它平常不會這樣。 | Excuse me, have you seen a chair? It does not usually do this.", "它是用飛的，應該很好認。 | It flies. It should be easy to spot."]
   tell: ["{when}有人在找椅子，說它是用飛的。我說我看到了，他就哭了。 | A man was looking for his chair {when}. He said it flies. I said I had seen it, and he wept."]
 
+sneeze:
+  name: "一直打噴嚏的人 | Somebody with a cold"
+  type: walk
+  size: road
+  weight: 8
+  absurd: true
+  units: ["walker 1"]
+  speed: 1.8
+  noise: ["minecraft:entity.panda.sneeze 1.6 0.6 90~200"]
+  speaker: "感冒的人 | Somebody with a cold"
+  say: ["謝謝。……你還沒說保重？那我先謝。 | Thank you. ...You have not said bless you yet? I am early, then."]
+  tell: ["{when}有人一路打噴嚏往{dir}走，我說「保重」，整條街都說「謝謝」。 | Somebody sneezed all the way {dir} {when}. I said bless you, and the whole street said thank you."]
+
+chime_seller:
+  name: "賣風鈴的人 | The chime seller"
+  type: walk
+  size: road
+  weight: 9
+  when: [day, dusk]
+  units: ["chime_seller 1"]
+  speed: 1.6
+  noise: ["minecraft:block.amethyst_block.chime 1.4 0.9~1.6 12~30"]
+  speaker: "賣風鈴的人 | Chime seller"
+  say: ["不用叫賣，走路就會響。 | No need to shout. Walking does it.", "今天賣掉零個。輕鬆。 | Sold none today. Easy work."]
+  tell: ["{when}賣風鈴的往{dir}走了。他走多快，生意就有多吵。 | The chime seller went {dir} {when}. The faster he walks, the louder his trade."]
+
+two_friends:
+  name: "坐下來聊天的兩個人 | Two friends having a sit"
+  type: walk
+  size: road
+  weight: 9
+  when: [day, dusk]
+  units: ["walker 2"]
+  gap: 1.5
+  speed: 1.7
+  stops: ["sit_talk", "sit_listen"]
+  face-each-other: true
+  stop-at: 14~24
+  stay: 45
+  repeat: 3~5
+  pause: 60~120
+  steps: ["0 minecraft:entity.villager.ambient 0.8 0.9", "46 minecraft:entity.villager.yes 0.7 1.1", "90 minecraft:entity.villager.ambient 0.8 1"]
+  speaker: "講話的人 | The one talking"
+  say: ["我們剛剛講到哪？……算了，重頭講。 | Where were we? ...Never mind, from the top.", "腳痠，坐一下。五分鐘。 | Sore feet. Five minutes."]
+  tell: ["{when}有兩個人走到一半坐下來聊天，說五分鐘就走。我看了，不只。 | Two people sat down to talk {when}. Five minutes, they said. It was not."]
+
+night_watch:
+  name: "打更的人 | The night watch"
+  type: walk
+  size: road
+  weight: 12
+  when: [night]
+  town: true
+  units: ["watchman 1"]
+  speed: 1.6
+  tune: "minecraft:block.note_block.xylophone 1.8 8 : 0 . . 0 0"
+  pause: 110
+  speaker: "打更的人 | Night watch"
+  say: ["天乾物燥，小心……你家岩漿有蓋好吧？ | Dry weather. Mind your... you did cover that lava?", "平安無事。跟昨天一樣。 | All is well. Same as yesterday."]
+  tell: ["{when}聽到打更的走過去，敲三下。鎮上只有他知道現在幾點。 | The night watch went past {when}. Three knocks. Nobody else in town knows what time it is."]
+
+town_cat:
+  name: "巡邏的貓 | A cat on its rounds"
+  type: walk
+  size: road
+  weight: 12
+  when: [dusk, night, dawn]
+  town: true
+  units: ["cat 1"]
+  speed: 1.7
+  from: 20
+  keep: 4
+  pass: 5~10
+  view: 0.9
+  noise: ["minecraft:entity.cat.ambient 0.7 1~1.2 160~320"]
+  variants:
+    alone: {weight: 12}
+    kittens: {weight: 4, units: ["cat 1", "cat 2~3 0.55"], gap: 0.7}
+  tell: ["{when}那隻貓又在巡街，每一家門口都停一下。查什麼牠不說。 | That cat was on its rounds again {when}. It checks every door and will not say what for."]

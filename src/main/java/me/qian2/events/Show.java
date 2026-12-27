@@ -215,6 +215,24 @@ abstract class Show {
 
     record Beat(int at, String sound) {}
 
+    /** 要演奏的東西：寫了 tune 就是曲子，不然就是 steps 一個一個的聲音。 */
+    List<Beat> beats() {
+        if (pick.text("tune", null) != null) return tune(pick.text("tune", null));
+        List<Beat> l = new ArrayList<>();
+        for (String s : pick.list("steps")) {
+            String[] w = s.trim().split("\\s+", 2);
+            l.add(new Beat((int) Kind.range(w[0], rng), w[1]));
+        }
+        return l;
+    }
+
+    /** 在天上散開的一朵煙火。 */
+    void burst(Location at, List<Noise.Puff> puffs, List<Player> l) {
+        Location s = at.clone().add(rng.nextDouble(-14, 14), rng.nextDouble(26, 44), rng.nextDouble(-14, 14));
+        puffs.get(rng.nextInt(puffs.size())).show(s, l, true);
+        for (String n : pick.list("bang")) plugin.noise.play(s, n);
+    }
+
     /** 「樂器 音量 幾 tick 一個音 : 音 音 . 音」，數字是半音，. 是休息，+ 是一起彈。 */
     List<Beat> tune(String tune) {
         List<Beat> l = new ArrayList<>();

@@ -35,7 +35,7 @@ washing_away:
   pace: 10
   view: 1.4
   noise: ["minecraft:entity.phantom.flap 0.8 1.6 30~60"]
-  then: ["washing_chase 0 80", "lost_shoe 1 40"]
+  then: ["washing_chase 0 80"]
   tell: ["{when}起風，有人的衣服全飛了。襪子永遠只回來一隻。 | The wind took somebody's washing {when}. Only one sock ever comes back."]
   see: ["那是誰的襯衫？ | Whose shirt is that?"]
 
@@ -177,23 +177,6 @@ mirage:
   view: 2
   tell: ["{when}我看到綠洲，跑過去就沒了。連續三天，我還是會跑。 | I saw an oasis {when}. I ran and it was gone. Three days in a row. I still run."]
   see: ["水！……算了，每次都這樣。 | Water! ...Never mind. It is always like this."]
-
-chimney_smoke:
-  name: "遠處的炊煙 | Smoke in the distance"
-  type: air
-  size: small
-  weight: 14
-  when: [dusk, dawn]
-  shape: column
-  particles: ["campfire_signal_smoke 0 0 0.07 0 1"]
-  distance: 40~56
-  units: ["fire_pot", "sit_warm at 1.9 0 0 face 90", "sit_drink at -1.9 0 0 face -90"]
-  view: 1.4
-  speaker: "煮飯的人 | The cook"
-  say: ["馬鈴薯。今天也是馬鈴薯。 | Potatoes. It is potatoes again.", "聞到煙走過來的？大家都這樣。 | Followed the smoke? Everyone does."]
-  beat: 12
-  minutes: 2.5
-  tell: ["{when}{dir}有炊煙。聞起來像馬鈴薯。 | Smoke went up {dir} {when}. It smelled of potatoes.", "我每次看到炊煙就餓。{when}也是。 | Chimney smoke always makes me hungry. {when} too."]
 
 petals:
   name: "飄來的花瓣 | Petals on the breeze"

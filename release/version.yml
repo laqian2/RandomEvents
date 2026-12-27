@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.7.0'
+version: '1.8.0'
 needs: '26.3'
-sha256: d566d95b1bdfeb867280b7deeee683848c7bd801f2d8fd3ce024200edb61935a
+sha256: e183f41e39d4866fce6ea9068be5d9f7543201786cf19ececdcc7f1692d063e6
 notes:
-  zh: ["放水燈、滿月的聚會、提燈上山、迎親隊伍、晨昏的鐘聲", "地獄的靈魂船和終界的光環", "拿掉地底會嚇到人的聲音"]
-  en: ["Water lanterns, a full moon gathering, lanterns up the hill, a wedding and a bell at dawn and dusk", "Boats of souls in the Nether and a ring over the void", "No more underground sounds that startle you"]
+  zh: ["停下來的人都是自己走過來的，坐下彈完琴再走掉", "城鎮街上有人了，還有打更的、巡邏的貓、鴿子和燕子", "隕石這類留下來的東西可以撿，不再有東西沒頭沒尾冒出來"]
+  en: ["Anyone who stops has walked there first, plays, and walks off again", "People in town streets, with a night watch, a cat, pigeons and swallows", "Pick up what is left behind, such as a meteorite. Nothing turns up for no reason"]

@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 130 種、160 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 132 種、163 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -55,15 +55,19 @@
 自己走路的雪人 ★ | 雪地 | 1 | `/event come snowman_walk`
 殼上有門的大蝸牛 ★ | 白天、傍晚、下雨 | 1 | `/event come snail`
 背著一扇門的人 ★ | 白天、傍晚 | 1 | `/event come door_man`
+一直打噴嚏的人 ★ | 都可以 | 1 | `/event come sneeze`
+賣風鈴的人 | 白天、傍晚 | 1 | `/event come chime_seller`
+坐下來聊天的兩個人 | 白天、傍晚 | 1 | `/event come two_friends`
+打更的人 | 晚上 | 1 | `/event come night_watch`
+巡邏的貓 | 傍晚、晚上、清晨 | 2 | `/event come town_cat`
 海市蜃樓 ◈ | 炎熱的地方、白天 | 1 | `/event come mirage`
 岩漿上的渡船 | 地獄 | 1 | `/event come lava_ferry`
 灰衣人 | 地獄 | 1 | `/event come ash_walkers`
 偷搬金子的人 | 地獄 | 1 | `/event come gold_sneak`
 搬家的蕈菇 ◈ | 地獄 | 3 | `/event come shroom_family`
-很大的骨頭 ◈ | 地獄 | 1 | `/event come giant_ribs`
 量終界的人 | 終界 | 1 | `/event come surveyor`
 散步的紫頌樹 | 終界 | 1 | `/event come chorus_walkers`
-等船的行李 | 終界 | 1 | `/event come luggage`
+沒有風的風鈴 | 終界 | 1 | `/event come wind_chime`
 
 ## 小動靜
 
@@ -90,6 +94,8 @@
 蜻蜓 | 白天、傍晚 | 1 | `/event come dragonflies`
 繞著燈飛的蛾 | 晚上 | 1 | `/event come moths`
 螢火蟲 | 晚上 | 1 | `/event come fireflies`
+廣場的鴿子 | 白天、清晨 | 1 | `/event come pigeons`
+繞著鎮上飛的燕子 | 傍晚、清晨 | 1 | `/event come swallows`
 被風吹走的衣服 | 快下雨 | 1 | `/event come washing_away`
 彩虹 | 雨剛停、白天 | 1 | `/event come rainbow`
 樹還在滴水 | 雨剛停 | 1 | `/event come drip_after`
@@ -97,11 +103,8 @@
 水上的薄霧 | 清晨 | 1 | `/event come mist`
 雪地上的小旋風 | 雪地 | 1 | `/event come snow_swirl`
 沙塵小旋風 ◈ | 炎熱的地方、白天 | 1 | `/event come dust_devil`
-遠處的炊煙 | 傍晚、清晨 | 1 | `/event come chimney_smoke`
 飄來的花瓣 ◈ | 白天、傍晚、清晨 | 1 | `/event come petals`
 一陣落葉 ◈ | 白天、傍晚 | 1 | `/event come autumn`
-一隻鞋 | 都可以 | 1 | `/event come lost_shoe`
-冬至的炊煙 | 12-21~12-22 | 1 | `/event come winter_smoke`
 灰燼鳥 | 地獄 | 1 | `/event come cinder_birds`
 餘燼蛾 | 地獄 | 1 | `/event come ember_moths`
 玄武岩螃蟹 ◈ | 地獄 | 1 | `/event come basalt_crabs`
@@ -116,18 +119,16 @@
 --- | --- | --- | ---
 遠方的琴聲 | 晚上、傍晚 | 4 | `/event come piano`
 山谷裡的笛聲 | 白天、清晨、傍晚 | 2 | `/event come flute`
-不知道哪來的音樂盒 | 晚上 | 1 | `/event come music_box`
+坐下來聽音樂盒的人 | 晚上 | 1 | `/event come music_box`
 晨昏的鐘聲 | 清晨、傍晚 | 1 | `/event come temple_bell`
 遠處的狗叫 | 晚上、傍晚 | 1 | `/event come dogs`
 公雞叫 | 清晨 | 1 | `/event come rooster`
 啄木鳥 ◈ | 白天、清晨 | 1 | `/event come woodpecker`
 蟋蟀 ◈ | 晚上、傍晚 | 1 | `/event come crickets`
 狼嚎 ◈ | 晚上 | 1 | `/event come wolves`
-有人打噴嚏 ★ | 都可以 | 1 | `/event come sneeze`
 遠處的鼓聲 | 地獄 | 1 | `/event come bone_drum`
 骨號角 | 地獄 | 1 | `/event come bone_horn`
 看星星的人 | 終界 | 2 | `/event come stargazer`
-沒有風的風鈴 | 終界 | 1 | `/event come wind_chime`
 
 ## 天氣和氣氛
 
@@ -163,3 +164,4 @@
 涼掉的隕石 | 都可以 | 1 | `/event come meteorite`
 落單的紙鶴 | 都可以 | 1 | `/event come fallen_crane`
 降落的椅子 ★ | 都可以 | 1 | `/event come chair_landed`
+等船的行李 | 終界 | 1 | `/event come luggage`

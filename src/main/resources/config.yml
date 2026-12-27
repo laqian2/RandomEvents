@@ -24,6 +24,10 @@ big-per-day: 1
 # 路過的人和痕跡，平均一天幾次  Travellers and traces per in-game day
 road-per-day: 3
 
+# 路過的人可以走城鎮的街道嗎。只是畫面，沒有碰撞，不進屋子，也會避開紅石和機器
+# May travellers use the streets of a town. They are only seen, bump into nothing, stay out of houses and keep clear of redstone
+walk-in-town: true
+
 # 身邊的小動靜，平均幾分鐘一次  Minutes between small things around you
 small-minutes: 1.5
 

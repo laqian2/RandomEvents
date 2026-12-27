@@ -1,11 +1,12 @@
-# 有人來過的痕跡。只是擺著，不是真的方塊，過一陣子就會消失
-# Traces of somebody. They are only displays, not real blocks, and they go away after a while
+# 有人來過的痕跡。不是真的方塊，過一陣子就會消失。有寫 loot 的可以撿走
+# Traces of somebody. They are not real blocks and go away after a while. Those with loot can be picked up
 
 meteorite:
   name: "涼掉的隕石 | A cold meteorite"
   type: still
   size: later
   units: ["meteorite"]
+  loot: ["raw_iron 1~3", "iron_nugget 5~9", "glowstone_dust 2~4"]
   distance: 26~40
   particles: ["campfire_cosy_smoke 0 0 0.02 0 1", "smoke 2 0.3 0.2 0.3 0.01"]
   noise: ["minecraft:block.lava.extinguish 0.5 0.6 160~300"]
@@ -17,6 +18,7 @@ fallen_crane:
   size: later
   when: [clear]
   units: ["crane_still 0.8"]
+  loot: ["paper 1~3"]
   distance: 14~26
   view: 0.9
   noise: ["minecraft:item.book.page_turn 0.6 1.7 100~260"]
@@ -28,18 +30,7 @@ chair_landed:
   size: later
   absurd: true
   units: ["chair"]
+  loot: ["oak_stairs 1", "stick 2~5"]
   distance: 16~30
   then: ["chair_owner 1 90"]
   tell: ["{dir}有張椅子站在草地上。它看起來很累。 | There is a chair standing in the grass {dir}. It looks tired."]
-
-lost_shoe:
-  name: "一隻鞋 | One shoe"
-  type: still
-  size: small
-  weight: 4
-  units: ["lost_shoe"]
-  distance: 12~24
-  view: 0.7
-  minutes: 5
-  tell: ["{dir}有一隻鞋。只有一隻。那個人現在走路是怎樣？ | There is a shoe {dir}. One shoe. How is that person walking now?"]
-

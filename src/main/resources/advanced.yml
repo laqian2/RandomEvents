@@ -45,6 +45,11 @@ built: ["*_planks", "*_stairs", "*_slab", "*bricks", "*_wall", "*_door", "*_trap
 # 地獄和終界的天然地面  Natural ground in the Nether and the End
 ground-nether-end: [netherrack, crimson_nylium, warped_nylium, soul_sand, soul_soil, basalt, smooth_basalt, blackstone, magma_block, nether_wart_block, warped_wart_block, nether_gold_ore, nether_quartz_ore, gilded_blackstone, end_stone]
 
+# 哪些方塊算街道。底下是空的（屋頂、橋）不算  Blocks that count as a street. Hollow underneath, such as roofs and bridges, does not
+streets: [dirt_path, coarse_dirt, packed_mud, gravel, "*cobblestone", "*cobblestone_slab", "*cobblestone_stairs", "*stone_bricks", "*stone_brick_slab", "*stone_brick_stairs", smooth_stone, smooth_stone_slab, stone_slab, "*andesite", "*andesite_slab", "*granite", "*diorite", bricks, brick_slab, mud_bricks, "*deepslate_bricks", "*deepslate_tiles", "*tuff_bricks", polished_tuff, polished_deepslate, cut_sandstone, smooth_sandstone, "*sandstone_slab", white_concrete, light_gray_concrete, gray_concrete]
+# 旁邊有這些的街道不走  Streets next to any of these are left alone
+machines: [redstone_wire, redstone_torch, redstone_wall_torch, redstone_block, repeater, comparator, observer, piston, sticky_piston, piston_head, moving_piston, hopper, dropper, dispenser, crafter, slime_block, honey_block, "*rail", tripwire, tripwire_hook, target, "*sculk_sensor", daylight_detector, note_block, tnt, spawner]
+
 messages:
   menu-title: "測試箱子 | Test chest"
   menu-how: "怎麼用 | How it works"

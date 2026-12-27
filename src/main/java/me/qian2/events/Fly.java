@@ -168,7 +168,11 @@ final class Fly extends Show {
         r *= 1 + 1.6 * end * end;
         double p = Math.cos(a) * r, q = Math.sin(a) * r, side = aside + p, front = along + q * Math.cos(tilt);
         Location l = new Location(world, from.getX() + dx * front - dz * side, base + q * Math.sin(tilt) + wave * Math.sin(t / 60 + u.x * 3), from.getZ() + dz * front + dx * side);
-        l.setYaw((float) Math.toDegrees(a));
+        if (nose) {
+            // 會飛的要朝著前進的方向
+            double w = u.y > 0 ? -1 : 1, s = -Math.sin(a) * w, f = Math.cos(a) * Math.cos(tilt) * w;
+            l.setYaw(Ground.yaw(dx * f - dz * s, dz * f + dx * s));
+        } else l.setYaw((float) Math.toDegrees(a));
         return l;
     }
 

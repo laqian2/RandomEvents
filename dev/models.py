@@ -282,9 +282,10 @@ beast('reindeer', '馴鹿 Reindeer', 'brown_terracotta', 'brown_terracotta', (.6
 # ---------- 聲音的來源：走過去真的看得到 ----------
 def folk(m, sit=True, hat='hair', arm=(-40, -40), move=(0, 0), every=30, lean=4, k='', ph=.5):
     """坐著或站著做事的人，兩手各自會動。回傳 (身體, 左手, 右手)"""
-    h = .5 if sit else .74
+    h = .13 if sit == 'floor' else .5 if sit else .74
     for s in S:
-        if sit: m.box('$pants', (s*.13, h, .24), (.22, .22, .56)); m.box('$pants', (s*.13, .25, .44), (.2, .5, .2))
+        if sit == 'floor': m.box('$pants', (s*.17, .12, .36), (.22, .22, .72), (0, s*14, 0))
+        elif sit: m.box('$pants', (s*.13, h, .24), (.22, .22, .56)); m.box('$pants', (s*.13, .25, .44), (.2, .5, .2))
         else: m.box('$pants', (s*.13, .37, 0), (.22, .74, .22))
     b = m.j('body'+k, (0, h, 0), 'x', swing=2, rest=lean, every=max(40, every*2)); m.box('$cloth', (0, h+.36, 0), (.52, .74, .3), on=b)
     n = m.j('neck'+k, (0, h+.74, 0), 'y', swing=10, every=170, on=b); m.box('$skin', (0, h+.95, .02), (.42, .44, .42), on=n); m.box('$skin', (0, h+.89, .27), (.1, .18, .1), on=n)
@@ -313,9 +314,9 @@ for id, hat, arm, mv, note in (('sit_laugh', 'hair', (-40, -120), (6, 26), '坐�
     m = F(id, note); b, l, r_ = folk(m, hat=hat, arm=arm, move=mv, every=26); m.box('stripped_spruce_log[axis=x]', (0, .2, -.05), (1.1, .42, .46))
     if id == 'sit_drink': m.box('flower_pot', (-.34, .62, .12), (.34, .34, .34), on=r_)
 m = M('fire_pot', note='煮著東西的營火 Fire with a pot'); m.box('campfire[lit=true]', (0, .5, 0), (1, 1, 1), glow=True); [m.box('stripped_oak_wood', (math.sin(t)*.42, .85, math.cos(t)*.42), (.06, 1.8, .06), (-26*math.cos(t), 0, 26*math.sin(t))) for t in (.3, 2.4, 4.5)]; m.box('cauldron', (0, 1, 0), (.5, .44, .5))
-m = M('rooster', 10, '公雞 Rooster'); m.box('hay_block', (0, .5, 0), (1, 1, 1), (0, 20, 0)); q = m.j('neck', (0, 1.4, .12), 'x', swing=14, rest=-10, every=60); m.box('brown_terracotta', (0, 1.34, 0), (.34, .34, .5)); m.box('orange_terracotta', (0, 1.6, .22), (.2, .4, .2), on=q); m.box('red_terracotta', (0, 1.86, .22), (.05, .14, .22), on=q); m.box('red_terracotta', (0, 1.58, .34), (.08, .12, .05), on=q); m.box('yellow_terracotta', (0, 1.7, .36), (.08, .07, .12), on=q); [m.box('green_terracotta', (0, 1.55+i*.05, -.3-i*.07), (.06, .42, .14), (-28-i*18, 0, 0)) for i in range(3)]; [m.box('yellow_terracotta', (s*.08, 1.08, 0), (.04, .18, .04)) for s in S]
-m = M('woodpecker', 4, '啄木鳥 Woodpecker'); m.box('stripped_oak_log', (0, 1.2, 0), (.56, 2.4, .56), (0, 12, 2)); m.box('oak_log', (.08, .2, .05), (.8, .4, .8), (0, 30, 0)); m.box('stripped_oak_wood', (.4, 1.75, 0), (.6, .12, .12), (0, 0, 24)); q = m.j('peck', (0, 1.58, .34), 'x', swing=16, rest=-4, every=8); m.box('black_concrete', (0, 1.68, .42), (.15, .36, .16), (-14, 0, 0), on=q); m.box('white_concrete', (0, 1.66, .36), (.12, .26, .1), (-14, 0, 0), on=q); m.box('black_concrete', (0, 1.94, .46), (.14, .13, .16), on=q); m.box('red_terracotta', (0, 2.03, .47), (.1, .08, .16), on=q); m.box('gray_concrete', (0, 1.94, .34), (.03, .03, .14), on=q)
-m = M('wolf_howl', 20, '嚎叫的狼 Howling wolf', fur=['light_gray_terracotta', 'light_gray_wool', 'gray_wool']); m.box('stone', (0, .25, 0), (1.5, .6, 1.7), (0, 22, 0)); m.box('andesite', (.4, .2, -.4), (1.2, .5, 1.1), (0, 50, 0)); [m.box('$fur', (s*.14, .85, .28), (.13, .62, .13)) for s in S]; m.box('$fur', (0, .92, -.12), (.4, .42, .8), (-34, 0, 0)); m.box('$fur', (0, .68, -.4), (.42, .3, .42)); q = m.j('howl', (0, 1.25, .26), 'x', swing=9, rest=-46, every=100); m.box('$fur', (0, 1.36, .32), (.34, .34, .32), on=q); m.box('$fur', (0, 1.32, .58), (.16, .16, .26), on=q); m.box('black_concrete', (0, 1.37, .72), (.07, .07, .04), on=q); [m.box('$fur', (s*.11, 1.58, .24), (.09, .14, .06), on=q) for s in S]; m.box('$fur', (0, .66, -.76), (.14, .14, .46), (18, 0, 0))
+m = M('rooster', 10, '公雞 Rooster'); q = m.j('neck', (0, 1.4, .12), 'x', swing=14, rest=-10, every=60); m.box('brown_terracotta', (0, 1.34, 0), (.34, .34, .5)); m.box('orange_terracotta', (0, 1.6, .22), (.2, .4, .2), on=q); m.box('red_terracotta', (0, 1.86, .22), (.05, .14, .22), on=q); m.box('red_terracotta', (0, 1.58, .34), (.08, .12, .05), on=q); m.box('yellow_terracotta', (0, 1.7, .36), (.08, .07, .12), on=q); [m.box('green_terracotta', (0, 1.55+i*.05, -.3-i*.07), (.06, .42, .14), (-28-i*18, 0, 0)) for i in range(3)]; [m.box('yellow_terracotta', (s*.08, 1.08, 0), (.04, .18, .04)) for s in S]
+m = M('woodpecker', 4, '啄木鳥 Woodpecker'); q = m.j('peck', (0, 1.58, .34), 'x', swing=16, rest=-4, every=8); m.box('black_concrete', (0, 1.68, .42), (.15, .36, .16), (-14, 0, 0), on=q); m.box('white_concrete', (0, 1.66, .36), (.12, .26, .1), (-14, 0, 0), on=q); m.box('black_concrete', (0, 1.94, .46), (.14, .13, .16), on=q); m.box('red_terracotta', (0, 2.03, .47), (.1, .08, .16), on=q); m.box('gray_concrete', (0, 1.94, .34), (.03, .03, .14), on=q)
+m = M('wolf_howl', 20, '嚎叫的狼 Howling wolf', fur=['light_gray_terracotta', 'light_gray_wool', 'gray_wool']); [m.box('$fur', (s*.14, .85, .28), (.13, .62, .13)) for s in S]; m.box('$fur', (0, .92, -.12), (.4, .42, .8), (-34, 0, 0)); m.box('$fur', (0, .68, -.4), (.42, .3, .42)); q = m.j('howl', (0, 1.25, .26), 'x', swing=9, rest=-46, every=100); m.box('$fur', (0, 1.36, .32), (.34, .34, .32), on=q); m.box('$fur', (0, 1.32, .58), (.16, .16, .26), on=q); m.box('black_concrete', (0, 1.37, .72), (.07, .07, .04), on=q); [m.box('$fur', (s*.11, 1.58, .24), (.09, .14, .06), on=q) for s in S]; m.box('$fur', (0, .66, -.76), (.14, .14, .46), (18, 0, 0))
 m = M('cricket', 6, '蟋蟀 Cricket'); m.box('brown_terracotta', (0, .06, 0), (.07, .06, .16)); m.box('black_terracotta', (0, .07, .1), (.06, .05, .05)); [m.box('brown_terracotta', (s*.05, .08, -.03), (.02, .02, .14), (32, 0, 0)) for s in S]; [m.box('black_terracotta', (s*.02, .11, .17), (.008, .008, .12), (-30, s*16, 0)) for s in S]
 m = M('bush_person', 20, '草叢裡的人 Somebody in a bush', skin=SKIN); m.box('azalea_leaves', (0, .5, 0), (1.6, 1, 1.4), (0, 14, 0)); m.box('azalea_leaves', (.5, .4, .2), (1.1, .8, 1.1), (0, 40, 0)); m.box('oak_leaves[persistent=true]', (-.5, .4, -.1), (1.1, .8, 1.2), (0, -24, 0)); q = m.j('peek', (0, .8, 0), 'y', swing=26, every=120); m.box('$skin', (0, 1.12, .1), (.42, .44, .42), on=q); m.box('$skin', (0, 1.08, .36), (.12, .2, .12), on=q); m.box('red_terracotta', (0, 1.04, .43), (.1, .08, .03), on=q); m.box('azalea_leaves', (0, 1.42, .06), (.6, .26, .6), (0, 30, 0), on=q)
 m = M('rocket_stand', note='煙火架 Firework stand'); m.box('oak_planks', (0, .2, 0), (1.5, .12, .5)); [m.box('red_terracotta' if i % 2 else 'yellow_terracotta', (-.55+i*.37, .55, 0), (.18, .6, .18), (0, 0, (i-1.5)*-7)) for i in range(4)]; [m.box('stripped_oak_wood', (s*.6, .08, 0), (.1, .16, .5)) for s in S]; m.box('barrel', (1.2, .35, -.2), (.7, .7, .7)); [m.box('item:firework_rocket', (1.2+x, .85, -.2), (.5, .5, .5), (0, x*200, 0)) for x in (-.12, .14)]
@@ -478,6 +479,48 @@ m = M('soul_boat', 20, '靈魂船 Soul boat'); q = m.j('rock', (0, 0, 0), 'z', s
 m = M('soul_boat_flame', 20, '載著火的靈魂船 Soul boat with a flame'); q = m.j('rock', (0, 0, 0), 'z', swing=5, every=100); m.box('blackstone', (0, .06, 0), (.5, .16, 1.1), on=q); [m.box('polished_basalt[axis=z]', (s*.27, .2, 0), (.09, .2, 1.04), (0, 0, -s*14), on=q) for s in S]; m.box('basalt', (0, .3, .62), (.3, .5, .14), (-24, 0, 0), on=q); m.box('soul_soil', (0, .2, -.05), (.34, .14, .5), on=q); m.box('soul_fire', (0, .5, -.05), (.44, .56, .44), on=q, glow=True)
 m = M('ring_stone', 20, '光環上的石頭 Stone of the ring'); q = m.j('turn', (0, 0, 0), 'y', swing=30, every=300); m.box('end_stone_bricks', (0, 0, 0), (.62, 1.5, .5), (0, 0, 10), on=q); m.box('end_stone', (.05, -.7, .03), (.46, .5, .42), (14, 20, 10), on=q); m.box('pearlescent_froglight', (0, .12, 0), (.2, .8, .56), (0, 0, 10), on=q, glow=True)
 m = M('ring_light', 20, '光環裡的光 Light of the ring'); q = m.j('turn', (0, 0, 0), 'y', swing=60, every=200); m.box('pearlescent_froglight', (0, 0, 0), (.26, .26, .26), (45, 0, 45), on=q, glow=True); m.box('purple_stained_glass', (0, 0, 0), (.46, .46, .46), (45, 0, 45), on=q, glow=True)
+
+# ---------- 走過來坐下的人：走路的樣子和坐著的樣子，帽子要一樣，手上只拿一樣東西 ----------
+def lute(m, on, at, turn): m.box('stripped_spruce_wood', at, (.46, .4, .16), turn, on=on); m.box('black_terracotta', (at[0]+.02, at[1]+.01, at[2]+(.085 if turn[1] == 0 else -.085)), (.13, .13, .01), turn, on=on); r = math.radians(turn[2]); [m.box('stripped_dark_oak_wood', (at[0]+math.cos(r)*d, at[1]+math.sin(r)*d, at[2]), (w, h, .06), turn, on=on) for d, w, h in ((.48, .62, .07), (.82, .14, .13))]
+person('lutist', '背著琴的人 Walking with a lute', lambda m, b: lute(m, b, (0, 1.05, -.26), (0, 0, 58)), hat='hair')
+m = F('sit_lute', '坐在地上彈琴的人 Sitting with a lute', 6); b, l, r_ = folk(m, sit='floor', arm=(-52, -78), move=(9, 3), every=14, lean=4); lute(m, b, (-.1, .4, .3), (0, 0, 20))
+person('piper', '拿著笛子的人 Walking with a flute', lambda m, b: m.box('stripped_oak_wood', (.2, 1.1, .36), (.8, .06, .06), (0, 0, 32), on=b), hat='straw')
+m = F('sit_flute', '坐在地上吹笛子的人 Sitting with a flute'); b, l, r_ = folk(m, sit='floor', hat='straw', arm=(-112, -104), move=(3, 3), every=24, lean=3); m.box('stripped_oak_wood', (.24, 1.03, .36), (.8, .06, .06), (0, 12, 0), on=b)
+def tune_box(m, b, y, z): m.box('dark_oak_planks', (0, y, z), (.42, .22, .32), on=b); m.box('gold_block', (0, y+.01, z+.165), (.1, .08, .01), on=b)
+person('box_walker', '抱著音樂盒的人 Carrying a music box', lambda m, b: tune_box(m, b, 1.12, .42), hat='hood')
+m = F('sit_box', '坐著聽音樂盒的人 Listening to a music box'); b, l, r_ = folk(m, sit='floor', hat='hood', arm=(-46, -40), move=(2, 6), every=40, lean=9); tune_box(m, None, .35, .46); m.box('dark_oak_planks', (0, .6, .62), (.42, .3, .04), (16, 0, 0)); q = m.j('spin', (0, .5, .46), 'y', swing=170, every=160); m.box('white_wool', (0, .54, .46), (.09, .15, .09), on=q); m.box('pink_terracotta', (0, .5, .46), (.18, .04, .18), on=q); m.box('white_terracotta', (0, .65, .46), (.07, .07, .07), on=q); m.box('pink_terracotta', (.08, .58, .46), (.12, .03, .03), on=q)
+for id, arm, mv, ev, note in (('sit_talk', (-30, -70), (8, 30), 22, '坐在地上講話的人 Sitting and talking'), ('sit_listen', (-34, -34), (3, 3), 50, '坐在地上聽的人 Sitting and listening')): m = F(id, note); folk(m, sit='floor', arm=arm, move=mv, every=ev, lean=2)
+def bundle(m, b): m.box('barrel', (0, 1.12, -.36), (.46, .56, .4), on=b); [m.box(c, (x, 1.6, -.36+z), (.1, .5, .1), (z*60, 0, -x*60), on=b) for c, x, z in (('red_terracotta', -.12, .06), ('yellow_terracotta', .1, .08), ('red_terracotta', .02, -.1))]
+person('rocket_carrier', '背著煙火的人 Carrying fireworks', bundle, hat='cap')
+def drum_back(m, b): m.box('crimson_stem', (0, 1.12, -.42), (.6, .6, .5), on=b); m.box('smooth_sandstone', (0, 1.12, -.69), (.62, .62, .05), on=b); m.box('bone_block', (0, 1.12, -.62), (.66, .66, .05), on=b)
+m = person('drum_walker', '背著鼓的人 Carrying a drum', drum_back, hat='hood', cloth=ASH)
+m = F('sit_drum', '坐在地上打鼓的人 Sitting with a drum', 6); m.colors['cloth'] = ASH; folk(m, sit='floor', hat='hood', arm=(-58, -58), move=(24, 24), every=20, lean=8); m.box('crimson_stem', (0, .27, .62), (.6, .52, .6)); m.box('smooth_sandstone', (0, .55, .62), (.62, .05, .62)); m.box('bone_block', (0, .48, .62), (.66, .05, .66))
+def horn(m, b, y, z, k): [m.box('bone_block[axis=z]', (0, y+a*k, z+c*k), (w*k, w*k, .58*k), (t, 0, 0), on=b) for a, c, w, t in ((0, 0, .16, -8), (.04, .45, .24, -16), (.22, .92, .34, -34), (.54, 1.28, .46, -52))]
+person('horn_walker', '扛著骨號角的人 Carrying a bone horn', lambda m, b: horn(m, b, 1.05, .1, .7), hat='hood', cloth=ASH)
+m = F('stand_horn', '站著吹骨號角的人 Blowing a bone horn, standing'); m.colors['cloth'] = ASH; b, l, r_ = folk(m, sit=False, hat='hood', arm=(-108, -100), move=(4, 4), every=60, lean=-6); horn(m, b, 1.62, .45, .7)
+person('scope_walker', '帶著望遠鏡的人 Walking with a spyglass', lambda m, b: (m.box('waxed_cut_copper', (.06, 1.14, .42), (.7, .15, .15), (0, 0, 16), on=b), m.box('gold_block', (-.31, 1.03, .42), (.1, .18, .18), (0, 0, 16), on=b)), hat='cap')
+m = F('sit_scope', '坐在地上看星星的人 Watching the stars'); b, l, r_ = folk(m, sit='floor', hat='cap', arm=(-124, -20), move=(3, 4), every=70, lean=-12); m.box('waxed_cut_copper', (-.08, 1.22, .55), (.15, .15, .7), (-26, 0, 0), on=b); m.box('gold_block', (-.08, 1.38, .87), (.19, .19, .1), (-26, 0, 0), on=b)
+def chimes(m, b):
+    m.box('stripped_spruce_wood', (0, 1.98, .1), (1.9, .07, .07), on=b)
+    for i, (x, h) in enumerate(((-.85, .3), (-.68, .42), (-.51, .26), (.51, .36), (.68, .24), (.85, .44))): q = m.j(f'c{i}', (x, 1.96, .1), 'x', swing=15, every=24+i*6, phase=i*.17, on=b); m.box('white_wool', (x, 1.84, .1), (.02, .24, .02), on=q); m.box('amethyst_block', (x, 1.72-h/2, .1), (.09, h, .09), on=q)
+person('chime_seller', '扛著風鈴的人 Carrying wind chimes', chimes, hat='hair')
+def clapper(m, b): lamp(m, b); m.box('stripped_spruce_wood', (-.3, 1.24, .42), (.12, .34, .12), (0, 0, 10), on=b); m.box('stripped_dark_oak_wood', (-.14, 1.24, .48), (.06, .38, .06), (0, 0, -24), on=b)
+person('watchman', '打更的人 Night watch', clapper, hat='straw')
+
+# ---------- 城鎮裡的動物 ----------
+def ch(m, n): m.box('$fur', (0, .5, .32), (.24, .22, .22), on=n); [m.box('$fur', (s*.08, .64, .3), (.07, .09, .05), on=n) for s in S]; [m.box('ochre_froglight', (s*.06, .52, .435), (.04, .04, .01), on=n, glow=True) for s in S]; m.box('pink_terracotta', (0, .47, .435), (.04, .03, .01), on=n)
+def ct(m): q = m.j('tail', (0, .44, -.3), 'z', swing=16, every=50); m.box('$fur', (0, .62, -.36), (.06, .44, .06), (-14, 0, 0), on=q)
+beast('cat', '貓 Cat', '$fur', '$fur', (.2, .2, .62), .24, None, ch, beat=6, every=16, extra=ct, stride=20, fur=['black_wool', 'orange_terracotta', 'white_wool', 'gray_wool', 'light_gray_terracotta'])
+PG = dict(body=['light_gray_wool', 'light_gray_wool', 'gray_wool', 'white_wool'])
+sitter('pigeon', '$body', '鴿子 Pigeon', .46, None, 'gray_terracotta', .05, 'gray_terracotta', **PG); flier('pigeon_fly', PG, '$body', '飛走的鴿子 Pigeon in flight', .5, 10)
+m = flier('swallow', 'black_terracotta', 'black_terracotta', '燕子 Swallow', .42, 10, belly='white_wool')
+
+# 以前站在乾草和石頭上，現在直接站在地上
+import re as _re
+def lower(id, d):
+    m = O[id]; f = lambda t: f'at {t[1]} {r(float(t[2])-d)} {t[3]}'; m.parts = [_re.sub(r'at (\S+) (\S+) ([^\s;]+)', f, p) for p in m.parts]
+    m.joints = [(j[0], (j[1][0], j[1][1]-d, j[1][2]), *j[2:]) for j in m.joints]
+lower('rooster', .99); lower('wolf_howl', .54)
 
 o = open('src/main/resources/models.yml', 'w')
 o.write('''# 每個東西長什麼樣子，用方塊拼的  What things look like, built from blocks

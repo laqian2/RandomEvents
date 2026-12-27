@@ -48,7 +48,7 @@ final class Kind {
     }
 
     final String id, name, type, size;
-    final boolean absurd, indoors;
+    final boolean absurd, indoors, town;
     /** 測試箱子裡的圖示，沒寫是 null。 */
     final org.bukkit.Material icon;
     final double weight;
@@ -67,8 +67,9 @@ final class Kind {
         absurd = c.getBoolean("absurd");
         icon = org.bukkit.Material.matchMaterial(c.getString("icon", ""));
         // 在屋裡也聽得到的。沒寫就是：遠處的、走過去真的有東西的聲音
-        indoors = type.equals("sound") && c.getBoolean("indoors", size.equals("sound") && c.contains("units"));
+        indoors = (type.equals("sound") || c.contains("stops")) && c.getBoolean("indoors", size.equals("sound") && c.contains("units"));
         weight = c.getDouble("weight", 10);
+        town = c.getBoolean("town");
         when = c.getStringList("when");
         for (String w : when) if (!TIMES.contains(w) && !WEATHERS.contains(w) && !PLACES.contains(w)) throw new IllegalArgumentException("when: " + w);
         biomes = c.getStringList("biomes");
@@ -158,7 +159,7 @@ final class Kind {
         double t = at.getBlock().getTemperature();
         // 沙漠不下雨，雪地下的是雪
         if ((when.contains("rain") && !when.contains("clear") || when.contains("after-rain") || when.contains("before-rain")) && (t < 0.15 || t > 0.95)) return false;
-        return (!when.contains("cold") || t < 0.15) && (!when.contains("hot") || t > 1.5);
+        return (!when.contains("cold") || t < 0.15) && (!when.contains("hot") || t > 1.5) && (!town || Ground.town(at));
     }
 
     static boolean any(List<String> patterns, String s) {

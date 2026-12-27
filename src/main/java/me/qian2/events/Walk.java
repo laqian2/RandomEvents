@@ -11,12 +11,16 @@ import java.util.List;
 /** 在地上趕路的人和東西。路線先走一遍看通不通，再照著走；沒有碰撞，不會踩到任何機關。 */
 final class Walk extends Show {
     private static final class One {
-        final Model.Puppet it;
+        Model.Puppet it;
+        final String walks;
+        final double scale;
         final double back, side;
-        One(Model.Puppet it, double back, double side) {
+        One(Model.Puppet it, double back, double side, String walks, double scale) {
             this.it = it;
             this.back = back;
             this.side = side;
+            this.walks = walks;
+            this.scale = scale;
         }
     }
 
@@ -33,6 +37,14 @@ final class Walk extends Show {
     private int more;
 
     static Walk find(EventsPlugin plugin, Kind.Pick p, Stand who) {
+        if (!p.list("stops").isEmpty()) {
+            int[] stop = new int[1];
+            List<Location> l = visit(plugin, p, who, stop);
+            if (l == null) return null;
+            Walk w = new Walk(plugin, p, l, who.getLocation(), false);
+            w.stop = stop[0];
+            return w;
+        }
         // 隊伍很長的要先在看不到的地方排好，不然會全部疊在起點
         double line = 0;
         for (String s : p.list("units")) {
@@ -42,6 +54,40 @@ final class Walk extends Show {
         line = (line - 1) * p.num("gap", 1.8, plugin.rng);
         List<Location> l = route(plugin, p, who, false, line > 9 ? (int) Math.ceil(line) : 0);
         return l == null ? null : new Walk(plugin, p, l, who.getLocation(), line > 9);
+    }
+
+    /** 走過來停一下再走的：先挑停的地方，再從那裡往兩邊找路，一邊是來的，一邊是走的。 */
+    private static List<Location> visit(EventsPlugin plugin, Kind.Pick p, Stand who, int[] stop) {
+        World w = who.getWorld();
+        Location me = who.getLocation(), eye = who.getEyeLocation();
+        double view = p.num("view", 1.2, plugin.rng);
+        // 地獄的平地小，路可以短一點
+        int least = Ground.nether(w) ? 8 : 14, tries = Ground.nether(w) ? 300 : 110;
+        for (int i = 0; i < tries; i++) {
+            double a = plugin.rng.nextDouble(Math.PI * 2), r = p.num("stop-at", 26, plugin.rng), x = me.getX() + Math.cos(a) * r, z = me.getZ() + Math.sin(a) * r;
+            Ground.level(me.getY());
+            int y = Ground.top(w, x, z, false);
+            if (y == Ground.NONE || Math.abs(y - me.getY()) > 24 || !Ground.flat(w, x, z, 1)) continue;
+            // 先挑看得到的，真的沒有才放在轉角後面
+            if (i < tries * 2 / 3 && !Ground.sees(eye, x, y + 1.3, z)) continue;
+            double h = plugin.rng.nextDouble(Math.PI * 2);
+            List<Location> in = go(w, x, z, h, 72, me, 5, false);
+            int j = least;
+            while (j < in.size() && !who.hides(in.get(j).getX(), in.get(j).getY(), in.get(j).getZ(), 2.2, view)) j++;
+            if (j >= in.size()) continue;
+            Ground.level(y);
+            List<Location> out = go(w, x, z, h + Math.PI + plugin.rng.nextDouble(-1, 1), 60, me, 5, false);
+            if (out.size() < least) continue;
+            List<Location> all = new ArrayList<>(in.subList(1, j + 1));
+            java.util.Collections.reverse(all);
+            for (Location q : all) q.setYaw(q.getYaw() + 180);
+            stop[0] = all.size();
+            all.addAll(out);
+            Ground.level(me.getY());
+            return all;
+        }
+        Ground.level(me.getY());
+        return null;
     }
 
     /** 找一條從旁邊經過的路。water 是水面，line 是隊伍多長，這一段都要在沒人看到的地方。 */
@@ -110,7 +156,7 @@ final class Walk extends Show {
                 int ny = Ground.top(w, nx, nz, false);
                 if (ny == Ground.NONE || Math.abs(ny - y) > (water ? 0 : 1) || !fine(w, nx, ny, nz, water)) continue;
                 if (me != null && Math.hypot(nx - me.getX(), nz - me.getZ()) < keep && Math.hypot(nx - me.getX(), nz - me.getZ()) < Math.hypot(x - me.getX(), z - me.getZ())) continue;
-                Location l = new Location(w, x, water ? Ground.surface(w.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z))) : y + 1, z);
+                Location l = new Location(w, x, water || !Ground.wild(w, x, y, z) ? Ground.surface(w.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z))) : y + 1, z);
                 l.setYaw(Ground.yaw(nx - x, nz - z));
                 out.add(l);
                 x = nx;
@@ -128,7 +174,7 @@ final class Walk extends Show {
     private static boolean fine(World w, double x, int y, double z, boolean water) {
         if (water) return w.getType((int) Math.floor(x), y, (int) Math.floor(z)) == (Ground.nether(w) ? Material.LAVA : Material.WATER) && w.getType((int) Math.floor(x), y + 1, (int) Math.floor(z)).isAir();
         Material m = w.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z)).getType();
-        return (Ground.wild(w, x, y, z) || m == Material.DIRT_PATH) && !m.name().endsWith("_LOG") && m != Material.WATER && m != Material.LAVA;
+        return (Ground.wild(w, x, y, z) || m == Material.DIRT_PATH || Ground.street(w, x, y, z)) && !m.name().endsWith("_LOG") && m != Material.WATER && m != Material.LAVA && Ground.quiet(w, x, y + 1, z);
     }
 
     private Walk(EventsPlugin plugin, Kind.Pick p, List<Location> path, Location me, boolean formed) {
@@ -146,8 +192,13 @@ final class Walk extends Show {
         for (String s : p.list("units")) {
             String[] w = s.trim().split("\\s+");
             int n = w.length > 1 ? (int) Math.round(Kind.range(w[1], rng)) : 1;
-            for (int i = 0; i < n; i++, back += gap) all.add(new One(put(w[0], at(gone - back), scale * (w.length > 2 ? Kind.range(w[2], rng) : 1), true), back, all.isEmpty() ? 0 : rng.nextDouble(-0.25, 0.25)));
+            for (int i = 0; i < n; i++, back += gap) {
+                double k = scale * (w.length > 2 ? Kind.range(w[2], rng) : 1);
+                all.add(new One(put(w[0], at(gone - back), k, true), back, all.isEmpty() ? 0 : rng.nextDouble(-0.25, 0.25), w[0], k));
+            }
         }
+        this.me = me.clone();
+        for (String s : p.list("burst")) puffs.add(Noise.Puff.of(s));
         hums = new Hums(20);
         for (String s : p.list("trail")) trail.add(Noise.Puff.of(s));
     }
@@ -166,9 +217,23 @@ final class Walk extends Show {
 
     @Override
     boolean step() {
+        while (!old.isEmpty()) drop(old.remove(0));
         for (One o : all) o.it.pose(age);
+        if (sat >= 0) {
+            if (stay()) return true;
+            if (all.stream().anyMatch(o -> !o.it.alive())) return false;
+            for (One o : all) change(o, o.walks, at(gone - o.back).getYaw());
+            rested = age - sat;
+            sat = -1;
+            stop = -1;
+        }
         if (age % BEAT == 0) {
+            if (stop >= 0 && gone >= stop) {
+                sit();
+                return true;
+            }
             gone += speed * BEAT;
+            if (stop >= 0) gone = Math.min(gone, stop);
             for (One o : all) {
                 Location to = at(gone - o.back);
                 double r = Math.toRadians(to.getYaw());
@@ -181,10 +246,10 @@ final class Walk extends Show {
         }
         List<Player> l = near(150);
         hums.tick(center);
-        melody.tick(center.clone().add(0, 1.5, 0));
+        if (walks) melody.tick(center.clone().add(0, 1.5, 0));
         if (age % 20 == 0) greet(l, 8);
         double end = path.size() - 1 + all.get(all.size() - 1).back;
-        if (gone < path.size() - 2) return !l.isEmpty() && age < 20 * 60 * 6;
+        if (gone < path.size() - 2) return !l.isEmpty() && age - rested < 20 * 60 * 6;
         // 走到底了還有人在看，就再往前走一段
         if (more < 14 && (more < 4 && closest(center, l) < 46 || watched())) {
             more++;
@@ -199,6 +264,88 @@ final class Walk extends Show {
         }
         return gone < end && closest(center, l) > 30;
     }
+
+    // ==================== 停下來 ====================
+
+    /** 走到路線的第幾格停，-1 是不停。sat 是什麼時候坐下的。 */
+    private int stop = -1, sat = -1, rested, next, start, round, ended = -1, flash;
+    private final Location me;
+    private final List<Beat> score = new ArrayList<>();
+    private final List<Noise.Puff> puffs = new ArrayList<>();
+    private final List<Model.Puppet> old = new ArrayList<>();
+    private final boolean walks = pick.list("stops").isEmpty();
+
+    private void sit() {
+        sat = age;
+        start = age + 40;
+        flash = age + 60;
+        score.addAll(beats());
+        List<String> as = pick.list("stops");
+        double x = 0, z = 0;
+        for (One o : all) {
+            x += o.it.at.getX() / all.size();
+            z += o.it.at.getZ() / all.size();
+        }
+        boolean each = pick.yes("face-each-other") && all.size() > 1;
+        for (int i = 0; i < all.size(); i++) {
+            One o = all.get(i);
+            String m = i < as.size() ? as.get(i) : "same";
+            Location at = o.it.at;
+            change(o, m.equals("same") ? o.walks : m, each ? Ground.yaw(x - at.getX(), z - at.getZ()) : Ground.yaw(me.getX() - at.getX(), me.getZ() - at.getZ()));
+        }
+    }
+
+    /** 同一個人換一個姿勢，衣服不變。舊的晚一拍才收，中間不會空掉。 */
+    private void change(One o, String model, float yaw) {
+        Model.Puppet was = o.it;
+        Location at = was.at.clone();
+        at.setYaw(yaw);
+        if (plugin.library.models.get(model) == was.model()) {
+            was.move(at, 8);
+            return;
+        }
+        o.it = plugin.library.models.get(model).new Puppet(at, (float) o.scale, (float) num("view", 1.2), false, 0, (int) num("light", 0), rng, was.picked);
+        puppets.add(o.it);
+        old.add(was);
+    }
+
+    /** 演奏、聊天、放煙火。回傳還要不要待著。 */
+    private boolean stay() {
+        for (One o : all) if (!o.it.alive()) return false;
+        List<Player> l = near(150);
+        if (l.isEmpty()) return false;
+        if (age % 20 == 0) greet(l, 8);
+        double secs = (age - sat) / 20.0;
+        if (!puffs.isEmpty() && ended < 0 && age >= flash) {
+            flash = age + (int) num("burst-every", 40);
+            burst(center, puffs, l);
+        }
+        if (ended >= 0) return age - ended < 100;
+        while (next < score.size() && age - start >= score.get(next).at()) {
+            // 偶爾彈錯，會停一下從頭來
+            if (pick.yes("mistakes") && next > 3 && rng.nextInt(40) == 0) {
+                plugin.noise.play(ear(), score.get(next).sound().split(" ")[0], 2, 0.62);
+                next = 0;
+                start = age + 34;
+                return true;
+            }
+            plugin.noise.play(ear(), score.get(next++).sound());
+        }
+        if (next < score.size()) return true;
+        if (!score.isEmpty()) {
+            next = 0;
+            start = age + (int) num("pause", 40);
+            round++;
+        }
+        // 有人在附近聽，就多待一會兒
+        if (secs >= num("stay", 0) && (score.isEmpty() || round >= num("repeat", 1)) && !(secs < num("lasts", pick.text("tune", null) == null ? 0 : 150) && closest(center, l) < 50)) {
+            for (String s : pick.list("finish")) plugin.noise.play(ear(), s);
+            ended = age;
+        }
+        return true;
+    }
+
+    private Location ear() { return center.clone().add(0, 1, 0); }
 
     @Override
     boolean patient() { return false; }

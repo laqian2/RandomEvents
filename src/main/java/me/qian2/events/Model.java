@@ -126,6 +126,7 @@ final class Model {
     /** 擺在世界裡的一個。所有片都在同一個位置，靠各自的變形撐開，所以搬動只要一起傳送。 */
     final class Puppet {
         final List<Display> parts = new ArrayList<>();
+        final Map<String, String> picked = new HashMap<>();
         private final float scale, offset, view, lean;
         private final int light;
         private final Quaternionf tilt;
@@ -138,7 +139,10 @@ final class Model {
         boolean faded;
 
         /** grow 是要不要從小慢慢長出來，遠處出現時比較不突兀。 */
-        Puppet(Location at, float scale, float view, boolean grow, float lean, int light, Random rng) {
+        Puppet(Location at, float scale, float view, boolean grow, float lean, int light, Random rng) { this(at, scale, view, grow, lean, light, rng, Map.of()); }
+
+        /** like 是同一個人換姿勢時，原本那身衣服的顏色。 */
+        Puppet(Location at, float scale, float view, boolean grow, float lean, int light, Random rng, Map<String, String> like) {
             tilt = lean == 0 ? null : new Quaternionf().rotateZ(rad(lean));
             this.at = at.clone();
             this.scale = scale;
@@ -147,8 +151,7 @@ final class Model {
             this.light = light;
             grown = !grow;
             offset = rng.nextFloat();
-            Map<String, String> picked = new HashMap<>();
-            colors.forEach((k, l) -> picked.put(k, l.get(rng.nextInt(l.size()))));
+            colors.forEach((k, l) -> picked.put(k, like.getOrDefault(k, l.get(rng.nextInt(l.size())))));
             for (Piece p : pieces) {
                 String b = p.block.startsWith("$") ? picked.get(p.block.substring(1)) : p.block;
                 java.util.function.Consumer<Display> set = d -> {
@@ -220,7 +223,11 @@ final class Model {
             return p;
         }
 
+        Model model() { return Model.this; }
+
         double span() { return span * scale; }
+
+        double tall() { return tall * scale; }
 
         Location middle() { return at.clone().add(0, middle * scale, 0); }
 

@@ -150,7 +150,7 @@ final class Talk {
             if (can.isEmpty()) continue;
             boolean here = h.where().getWorld() == from.getWorld();
             if (here && Show.flat(from, h.where()) < 40 && can.stream().anyMatch(s -> !s.contains("{dir}"))) can.removeIf(s -> s.contains("{dir}"));
-            if (!k.type.equals("sound") && plugin.rng.nextInt(4) == 0) can.addAll(plugin.library.talk.getStringList(h.seenBy().isEmpty() ? "missed" : "seen"));
+            if (!k.size.equals("sound") && plugin.rng.nextInt(4) == 0) can.addAll(plugin.library.talk.getStringList(h.seenBy().isEmpty() ? "missed" : "seen"));
             String who = h.seenBy().stream().filter(n -> to == null || !n.equals(to.getName())).findAny().orElse(null);
             if (who == null) can.removeIf(s -> s.contains("{who}"));
             if (can.isEmpty()) continue;

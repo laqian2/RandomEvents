@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-130 events, 160 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+132 events, 163 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -55,15 +55,19 @@ A scarecrow going home ★ | dusk, night | 1 | `/event come scarecrow_home`
 A snowman on the move ★ | cold places | 1 | `/event come snowman_walk`
 A snail with a front door ★ | day, dusk, rain | 1 | `/event come snail`
 The man with a door ★ | day, dusk | 1 | `/event come door_man`
+Somebody with a cold ★ | any time | 1 | `/event come sneeze`
+The chime seller | day, dusk | 1 | `/event come chime_seller`
+Two friends having a sit | day, dusk | 1 | `/event come two_friends`
+The night watch | night | 1 | `/event come night_watch`
+A cat on its rounds | dusk, night, dawn | 2 | `/event come town_cat`
 A mirage ◈ | hot places, day | 1 | `/event come mirage`
 A ferry on the lava | the Nether | 1 | `/event come lava_ferry`
 The grey walkers | the Nether | 1 | `/event come ash_walkers`
 Somebody moving gold | the Nether | 1 | `/event come gold_sneak`
 Fungi on the move ◈ | the Nether | 3 | `/event come shroom_family`
-Very large bones ◈ | the Nether | 1 | `/event come giant_ribs`
 Measuring the End | the End | 1 | `/event come surveyor`
 Chorus trees out walking | the End | 1 | `/event come chorus_walkers`
-Luggage, waiting | the End | 1 | `/event come luggage`
+Chimes with no wind | the End | 1 | `/event come wind_chime`
 
 ## Small things
 
@@ -90,6 +94,8 @@ Butterflies | day | 1 | `/event come butterflies`
 Dragonflies | day, dusk | 1 | `/event come dragonflies`
 Moths around a light | night | 1 | `/event come moths`
 Fireflies | night | 1 | `/event come fireflies`
+Pigeons in the square | day, dawn | 1 | `/event come pigeons`
+Swallows over the town | dusk, dawn | 1 | `/event come swallows`
 Washing on the wind | before rain | 1 | `/event come washing_away`
 A rainbow | after rain, day | 1 | `/event come rainbow`
 Trees still dripping | after rain | 1 | `/event come drip_after`
@@ -97,11 +103,8 @@ Frogs after rain | after rain | 1 | `/event come frog_chorus`
 Mist on the water | dawn | 1 | `/event come mist`
 Swirling snow | cold places | 1 | `/event come snow_swirl`
 A dust devil ◈ | hot places, day | 1 | `/event come dust_devil`
-Smoke in the distance | dusk, dawn | 1 | `/event come chimney_smoke`
 Petals on the breeze ◈ | day, dusk, dawn | 1 | `/event come petals`
 Falling leaves ◈ | day, dusk | 1 | `/event come autumn`
-One shoe | any time | 1 | `/event come lost_shoe`
-Midwinter cooking | 12-21~12-22 | 1 | `/event come winter_smoke`
 Cinder birds | the Nether | 1 | `/event come cinder_birds`
 Ember moths | the Nether | 1 | `/event come ember_moths`
 Basalt crabs ◈ | the Nether | 1 | `/event come basalt_crabs`
@@ -116,18 +119,16 @@ Event | When | Variants | Command
 --- | --- | --- | ---
 A distant piano | night, dusk | 4 | `/event come piano`
 A flute across the valley | day, dawn, dusk | 2 | `/event come flute`
-A music box somewhere | night | 1 | `/event come music_box`
+Somebody with a music box | night | 1 | `/event come music_box`
 The bell at dawn and dusk | dawn, dusk | 1 | `/event come temple_bell`
 Dogs in the distance | night, dusk | 1 | `/event come dogs`
 A rooster | dawn | 1 | `/event come rooster`
 A woodpecker ◈ | day, dawn | 1 | `/event come woodpecker`
 Crickets ◈ | night, dusk | 1 | `/event come crickets`
 Howling ◈ | night | 1 | `/event come wolves`
-Somebody sneezed ★ | any time | 1 | `/event come sneeze`
 Drums in the distance | the Nether | 1 | `/event come bone_drum`
 A bone horn | the Nether | 1 | `/event come bone_horn`
 The stargazer | the End | 2 | `/event come stargazer`
-Chimes with no wind | the End | 1 | `/event come wind_chime`
 
 ## Weather and moods
 
@@ -163,3 +164,4 @@ Chasing the washing | rain | 1 | `/event come washing_chase`
 A cold meteorite | any time | 1 | `/event come meteorite`
 A paper crane, resting | any time | 1 | `/event come fallen_crane`
 The chair, landed ★ | any time | 1 | `/event come chair_landed`
+Luggage, waiting | the End | 1 | `/event come luggage`

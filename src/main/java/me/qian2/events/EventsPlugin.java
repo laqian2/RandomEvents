@@ -171,7 +171,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             for (Show s : shows) {
                 if (k.size.equals("weather") && s.pick.kind().size.equals("weather") && s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 200) return null;
                 if (k.size.equals("big") && s.pick.kind().size.equals("big")) return null;
-                if (s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 110 && (s.pick.kind().id.equals(k.id) || s.pick.kind().type.equals("sound") && k.type.equals("sound"))) return null;
+                if (s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 110 && (s.pick.kind().id.equals(k.id) || s.pick.kind().size.equals("sound") && k.size.equals("sound"))) return null;
             }
         }
         List<String> seen = new ArrayList<>();
@@ -258,6 +258,22 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void load(EntitiesLoadEvent e) { for (Entity x : e.getEntities()) if (stray(x)) x.remove(); }
+
+    /** 撿起別人留下的東西，右鍵或打都可以。 */
+    @EventHandler(ignoreCancelled = true)
+    public void take(PlayerInteractEntityEvent e) { if (take(e.getPlayer(), e.getRightClicked(), e.getHand() == EquipmentSlot.HAND)) e.setCancelled(true); }
+
+    @EventHandler(ignoreCancelled = true)
+    public void take(org.bukkit.event.entity.EntityDamageByEntityEvent e) { if (e.getDamager() instanceof Player p && take(p, e.getEntity(), true)) e.setCancelled(true); }
+
+    private boolean take(Player p, Entity e, boolean main) {
+        if (!(e instanceof org.bukkit.entity.Interaction)) return false;
+        for (Show s : shows) if (s instanceof Still t && t.owns(e)) {
+            if (main && p.getGameMode() != GameMode.SPECTATOR) t.take(p);
+            return true;
+        }
+        return false;
+    }
 
     /** 不管對方有沒有取消這次點擊都聽，因為我們只是跟著講一句話。 */
     @EventHandler(priority = EventPriority.MONITOR)

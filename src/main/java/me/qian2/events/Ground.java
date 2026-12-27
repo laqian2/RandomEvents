@@ -15,9 +15,15 @@ import java.util.Set;
 /** 只看已經載入的區塊，從不為了找地方去載入。 */
 final class Ground {
     static final int NONE = Integer.MIN_VALUE;
-    private static final Set<Material> WILD = EnumSet.noneOf(Material.class), BUILT = EnumSet.noneOf(Material.class);
+    private static final Set<Material> WILD = EnumSet.noneOf(Material.class), BUILT = EnumSet.noneOf(Material.class), STREET = EnumSet.noneOf(Material.class), MACHINE = EnumSet.noneOf(Material.class);
 
     private Ground() {}
+
+    /** 城鎮的街道，清單空的就是不走。旁邊有 machines 的不算街道。 */
+    static void town(List<String> streets, List<String> machines) {
+        fill(STREET, streets);
+        fill(MACHINE, machines);
+    }
 
     static void load(List<String> wild, List<String> built) {
         fill(WILD, wild);
@@ -64,6 +70,24 @@ final class Ground {
 
     static boolean wild(World w, double x, int y, double z) { return WILD.contains(w.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z)).getType()); }
 
+    /** 可以走的街道：底下是實心的（不是屋頂和橋），旁邊沒有紅石和機器。 */
+    static boolean street(World w, double x, int y, double z) {
+        int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+        if (STREET.isEmpty() || !STREET.contains(w.getType(bx, y, bz)) || w.getType(bx, y - 1, bz).isAir() || w.getType(bx, y - 2, bz).isAir()) return false;
+        for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+            if (!loaded(w, bx + i, bz + j)) return false;
+            for (int k = 0; k <= 2; k += 2) if (MACHINE.contains(w.getType(bx + i, y + k, bz + j))) return false;
+        }
+        return true;
+    }
+
+    /** 腳邊一圈沒有紅石和機器。 */
+    static boolean quiet(World w, double x, int y, double z) {
+        int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+        for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) if (!loaded(w, bx + i, bz + j) || MACHINE.contains(w.getType(bx + i, y, bz + j))) return false;
+        return true;
+    }
+
     /** 地是天然的、平的、周圍沒有人造的東西。 */
     static boolean open(World w, double x, double z, int radius) {
         int y = top(w, x, z, true);
@@ -81,7 +105,7 @@ final class Ground {
         if (y == NONE) return false;
         for (int i = -radius; i <= radius; i++) for (int j = -radius; j <= radius; j++) {
             int h = top(w, x + i, z + j, false);
-            if (h == NONE || Math.abs(h - y) > 1 || !wild(w, x + i, h, z + j) || !w.getBlockAt((int) Math.floor(x + i), h + 2, (int) Math.floor(z + j)).isPassable()) return false;
+            if (h == NONE || Math.abs(h - y) > 1 || !wild(w, x + i, h, z + j) && !(street(w, x + i, h, z + j) && surface(w.getBlockAt((int) Math.floor(x + i), h, (int) Math.floor(z + j))) > h + 0.99) || !w.getBlockAt((int) Math.floor(x + i), h + 2, (int) Math.floor(z + j)).isPassable()) return false;
         }
         return true;
     }
@@ -169,6 +193,9 @@ final class Ground {
         }
         return false;
     }
+
+    /** 這裡算不算城鎮：四周有不少人蓋的東西。 */
+    static boolean town(Location l) { return settled(l, 12); }
 
     /** 水面多高，流動的水比較低。 */
     private static double water(Block b) {

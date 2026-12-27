@@ -34,6 +34,8 @@ final class Library {
         List<String> wild = new ArrayList<>(plugin.advanced().getStringList("ground"));
         wild.addAll(plugin.advanced().getStringList("ground-nether-end"));
         Ground.load(wild, plugin.advanced().getStringList("built"));
+        boolean town = plugin.getConfig().getBoolean("walk-in-town", true);
+        Ground.town(town ? plugin.advanced().getStringList("streets") : List.of(), plugin.advanced().getStringList("machines"));
         YamlConfiguration m = open(new File(dir, "models.yml"));
         for (String id : m.getKeys(false)) try {
             models.put(id, new Model(id, m.getConfigurationSection(id)));
@@ -69,6 +71,12 @@ final class Library {
         for (String v : vs) {
             Kind.Pick p = k.pick(v, plugin.rng);
             for (String u : p.list("units")) if (!models.containsKey(u.trim().split("\\s+")[0])) throw new IllegalArgumentException("units: " + u);
+            for (String u : p.list("stops")) if (!u.equals("same") && !models.containsKey(u)) throw new IllegalArgumentException("stops: " + u);
+            for (String s : p.list("loot")) try {
+                Still.item(s, plugin.rng);
+            } catch (RuntimeException x) {
+                throw new IllegalArgumentException("loot: " + s);
+            }
             for (String s : List.of("model", "flies")) if (p.text(s, null) != null && !models.containsKey(p.text(s, null))) throw new IllegalArgumentException(s + ": " + p.text(s, null));
             if (k.type.equals("meteor") && !models.containsKey(p.text("model", "meteor"))) throw new IllegalArgumentException("model");
             if (List.of("fly", "walk", "drift", "perch", "flutter", "still", "wind").contains(k.type) && p.list("units").isEmpty()) throw new IllegalArgumentException("units");

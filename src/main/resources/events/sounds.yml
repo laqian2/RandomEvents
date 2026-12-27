@@ -8,19 +8,18 @@
 
 piano:
   name: "遠方的琴聲 | A distant piano"
-  type: sound
+  type: walk
   size: sound
-  units: ["pianist face 70"]
-  view: 1.3
+  units: ["lutist 1"]
+  stops: ["sit_lute"]
   speaker: "彈琴的人 | Pianist"
   say: ["……你都聽到了？ | ...You heard all that?", "別看我，看月亮。 | Do not look at me. Look at the moon."]
   weight: 3
   when: [night, dusk]
   mistakes: true
-  shy: 6
   repeat: 2
   pause: 60~100
-  distance: 28~40
+  stop-at: 20~32
   variants:
     slow: {tune: "minecraft:block.note_block.harp 3 7 : 0+12 . 7 . 12 16 14 . 12 . 7 . . . 5+9 . 12 . 16 . 14 12 7 . . . 0+12 . . ."}
     turning: {tune: "minecraft:block.note_block.harp 3 5 : 9 12 16 12 9 12 16 12 7 11 14 11 7 11 14 11 5 9 12 9 5 9 12 9 4 7 11 7 4+16 . . ."}
@@ -34,47 +33,47 @@ piano:
 
 flute:
   name: "山谷裡的笛聲 | A flute across the valley"
-  type: sound
+  type: walk
   size: sound
-  units: ["flutist"]
+  units: ["piper 1"]
+  stops: ["sit_flute"]
   speaker: "吹笛子的人 | Flute player"
   say: ["這首還沒有名字。你想一個？ | This one has no name yet. Any ideas?", "羊都很捧場。 | The sheep are a good audience."]
   weight: 3
   when: [day, dawn, dusk]
-  shy: 0
   repeat: 2
   pause: 80~140
-  distance: 34~46
+  stop-at: 24~36
   variants:
     high: {tune: "minecraft:block.note_block.flute 3.4 8 : 12 . 14 16 . 19 . . 16 14 12 . 14 . . . 9 . 12 14 . 12 . . ."}
     call: {tune: "minecraft:block.note_block.flute 3.6 10 : 7 12 . . 7 14 . . 7 16 14 12 . . . ."}
   tell: ["{when}{dir}有人吹笛子，我的羊駝跟著點頭。 | Somebody played a flute {dir} {when}. My llama nodded along."]
 
 music_box:
-  name: "不知道哪來的音樂盒 | A music box somewhere"
-  type: sound
+  name: "坐下來聽音樂盒的人 | Somebody with a music box"
+  type: walk
   size: sound
-  units: ["music_box"]
-  view: 0.9
+  units: ["box_walker 1"]
+  stops: ["sit_box"]
+  speaker: "抱著音樂盒的人 | Somebody with a music box"
+  say: ["轉到底就回家。……再轉一次就好。 | Home when it runs down. ...Just once more."]
   weight: 5
   when: [night]
-  shy: 0
-  distance: 22~32
+  stop-at: 18~28
   tune: "minecraft:block.note_block.chime 2.2 6 : 12 16 19 16 21 19 16 . 14 17 21 17 19 16 12 . 12 . . 7 . . 12 . . . ."
-  tell: ["{when}有音樂盒的聲音，越轉越慢，然後就停了。我把被子拉高。 | I heard a music box {when}. It got slower and slower and stopped. I pulled the blanket up."]
+  tell: ["{when}有人坐在路邊聽音樂盒，聽完抱起來走了。我也想知道那是誰送的。 | Somebody sat by the road with a music box {when}, then picked it up and left. I wonder who gave it to them."]
 
 temple_bell:
   name: "晨昏的鐘聲 | The bell at dawn and dusk"
-  type: sound
+  type: walk
   size: sound
   weight: 34
   when: [dawn, dusk]
   icon: bell
-  units: ["bell_ringer"]
-  room: 3
+  units: ["hill_bell 1"]
+  stops: ["same"]
+  stop-at: 24~38
   view: 1.4
-  distance: 32~46
-  shy: 0
   repeat: 5~7
   pause: 0
   lasts: 60
@@ -114,7 +113,7 @@ woodpecker:
   type: sound
   size: sound
   units: ["woodpecker"]
-  room: 1
+  on-trunk: true
   view: 1
   weight: 14
   when: [day, dawn]
@@ -156,19 +155,3 @@ wolves:
   repeat: 1~2
   pause: 120~200
   steps: ["0 minecraft:entity.wolf.whine 4 0.5", "26 minecraft:entity.wolf.whine 3.6 0.6"]
-
-sneeze:
-  name: "有人打噴嚏 | Somebody sneezed"
-  type: sound
-  size: sound
-  indoors: false
-  units: ["bush_person"]
-  room: 1
-  speaker: "草叢 | The bush"
-  say: ["謝謝。……我是說，沙沙沙。 | Thank you. ...I mean, rustle rustle."]
-  absurd: true
-  weight: 10
-  shy: 0
-  distance: 12~20
-  steps: ["0 minecraft:entity.panda.pre_sneeze 2 0.7", "24 minecraft:entity.panda.sneeze 2.4 0.6"]
-  tell: ["{when}草叢裡有人打噴嚏，我說「保重」，草叢說「謝謝」。 | Something sneezed in the bushes {when}. I said bless you. The bushes said thank you."]

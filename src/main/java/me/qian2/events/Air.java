@@ -126,9 +126,7 @@ final class Air extends Show {
             case "burst" -> {
                 if (age < next) return true;
                 next = age + (int) num("gap", 40);
-                Location s = at.clone().add(rng.nextDouble(-14, 14), rng.nextDouble(26, 44), rng.nextDouble(-14, 14));
-                puffs.get(rng.nextInt(puffs.size())).show(s, l, true);
-                for (String n : pick.list("bang")) plugin.noise.play(s, n);
+                burst(at, puffs, l);
             }
             default -> { return false; }
         }

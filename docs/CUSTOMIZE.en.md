@@ -42,6 +42,7 @@ The quickest way to learn is to copy: every built-in event is written this way.
 | `weight` | How common it is within its size | 10 |
 | `absurd` | `true` for the absurd ones, see the chance in `config.yml` | No |
 | `when` | When it can happen, see below | Any time |
+| `town` | `true` only in towns, judged by how much around you is built | No |
 | `biomes`, `not-in` | Only in, or never in, these biomes. `*` matches anything, as in `"*forest*"` | Anywhere |
 | `dates` | Real dates: `12-24~12-26` every year, `2027-02-20~2027-02-22` once. `big` and `road` ones are sure to happen once a day on their date | Every day |
 | `variants` | Variants, each with an id of your own. What they set wins over the event, `weight` included | None |
@@ -86,7 +87,7 @@ Defaults are in brackets.
 | `reach` | How far away it starts and ends (104) |
 | `bend`, `wave`, `wave-length` | How much the path curves (6); blocks it bobs (0.6) and how long one bob is (40) |
 | `rise`, `sink`, `spin` | Climbs, sinks or turns along the way (0) |
-| `nose` | `true` to tip up and down with the bobbing |
+| `nose` | `true` to tip up and down with the bobbing; with `form: ring`, to face the way they circle |
 | `lean` | Degrees it leans towards the player, so high flyers show their back (0) |
 | `over-water` | `true` to follow the water, or lava in the Nether |
 | `late` | `true` for a last one that falls behind and catches up |
@@ -106,7 +107,19 @@ Defaults are in brackets.
 | `tune`, `pause` | A tune played on the way, written as for `sound`; ticks between rounds (40) |
 | `climb` | `true` only takes ways that go uphill, so nothing happens without a slope |
 
-They only walk on natural ground and stay out of builds. A line longer than 9 blocks forms up out of sight before it walks out.
+With `stops`, they walk up, stop, do their thing and walk off again:
+
+| Option | Meaning |
+| --- | --- |
+| `stops` | The model each one turns into while stopped, in the order of `units`, keeping their colours. `same` leaves them as they are |
+| `stop-at` | Blocks from the player where they stop (26) |
+| `face-each-other` | `true` to face one another, otherwise they face the player |
+| `stay` | Seconds they stay at least (0) |
+| `tune`, `steps`, `repeat`, `pause`, `lasts`, `mistakes`, `finish` | Played only while stopped, written as for `sound` |
+| `burst`, `burst-every`, `bang` | For fireworks: particles, ticks between them (40), sounds |
+| `indoors` | Whether people inside hear it. On by default with `size: sound` |
+
+They keep to natural ground and streets, stay out of houses and keep clear of redstone. `streets` and `machines` in `advanced.yml` say which blocks count, and `walk-in-town: false` in `config.yml` keeps them out of towns. A line longer than 9 blocks forms up out of sight before it walks out.
 
 ### drift  Floating along the water
 
@@ -152,6 +165,8 @@ It follows the bends of a river and fades at the end. Without water nearby it do
 | `minutes` | Minutes it stays (12), longer while somebody looks |
 | `vanish` | Vanishes when you come this close, for mirages (0 is never) |
 | `ahead` | `true` to appear only in front |
+| `loot` | Right-click or hit to pick it up and get one of these at random: `item amount`, such as `bone 4~8`. Only the first person gets it |
+| `touch` | Size you can click, `width height`, worked out from the model if left out |
 | `particles`, `noise` | Particles and sounds it gives off |
 
 ### sound: something in the distance
@@ -168,6 +183,7 @@ It follows the bends of a river and fades at the end. Without water nearby it do
 | `distance` | Blocks away (34, or 14 in caves) |
 | `mistakes`, `finish` | `true` to hit a wrong note now and then; sounds at the end |
 | `indoors` | Whether people inside hear it. Left out, those with `units` are heard |
+| `on-trunk` | `true` to sit on the trunk of a real tree nearby |
 | `under`, `in-wall` | Comes from this far below ground (0); `true` for only from inside rock |
 
 ### air: particles only

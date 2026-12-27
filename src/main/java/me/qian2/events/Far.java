@@ -1,6 +1,7 @@
 package me.qian2.events;
 
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 
 import java.util.List;
@@ -22,6 +23,7 @@ final class Far extends Show {
 
     private static Location place(EventsPlugin plugin, Kind.Pick p, Stand who) {
         Location me = who.getLocation();
+        if (p.yes("on-trunk")) return trunk(plugin, p, who);
         boolean cave = p.kind().cave(), scene = !p.list("units").isEmpty(), wall = p.yes("in-wall");
         double under = p.num("under", 0, plugin.rng);
         for (int i = 0; i < (scene || wall ? 60 : 12); i++) {
@@ -48,21 +50,42 @@ final class Far extends Show {
         return null;
     }
 
+    /** 附近一棵真的樹，樹幹上看得到的那一面。 */
+    private static Location trunk(EventsPlugin plugin, Kind.Pick p, Stand who) {
+        Location me = who.getLocation();
+        for (int i = 0; i < 400; i++) {
+            double a = plugin.rng.nextDouble(Math.PI * 2), r = p.num("distance", 24, plugin.rng);
+            int x = (int) Math.floor(me.getX() + Math.cos(a) * r), z = (int) Math.floor(me.getZ() + Math.sin(a) * r), y = Ground.top(me.getWorld(), x, z, false);
+            if (y == Ground.NONE || Math.abs(y - me.getY()) > 20 || !log(me.getWorld(), x, y, z)) continue;
+            // 面向人的那一側，樹葉底下露出來的樹幹
+            boolean east = Math.abs(me.getX() - x) > Math.abs(me.getZ() - z);
+            int dx = east ? (int) Math.signum(me.getX() - x) : 0, dz = east ? 0 : (int) Math.signum(me.getZ() - z);
+            int h = y - 1;
+            while (h > y - 14 && log(me.getWorld(), x, h, z) && !bare(me.getWorld(), x + dx, h, z + dz)) h--;
+            if (h <= y - 14 || !log(me.getWorld(), x, h, z) || !who.hides(x + dx, h, z + dz, 0.6, p.num("view", 1, plugin.rng))) continue;
+            Location l = new Location(me.getWorld(), x + 0.5 + dx * 0.22, h - 1.25, z + 0.5 + dz * 0.22);
+            l.setYaw(Ground.yaw(dx, dz));
+            return l;
+        }
+        return null;
+    }
+
+    private static boolean bare(World w, int x, int y, int z) { return w.getType(x, y, z).isAir(); }
+
+    private static boolean log(World w, int x, int y, int z) { return w.getType(x, y, z).name().endsWith("_LOG"); }
+
     private Far(EventsPlugin plugin, Kind.Pick p, Location at, Location me) {
         super(plugin, p, at);
         // 有人在那裡的，就真的擺出來，面向聽到的人
-        if (!p.list("units").isEmpty()) scene(at, Ground.yaw(me.getX() - at.getX(), me.getZ() - at.getZ()));
+        if (p.yes("on-trunk")) put(p.list("units").get(0).trim().split("\\s+")[0], at, num("scale", 1), true);
+        else if (!p.list("units").isEmpty()) scene(at, Ground.yaw(me.getX() - at.getX(), me.getZ() - at.getZ()));
         seen = !puppets.isEmpty();
         rounds = (int) Math.max(1, Math.round(num("repeat", 1)));
         shy = num("shy", 10);
         String tune = p.text("tune", null);
         // 有人在附近時，次數到了還可以再做到第幾秒。同一種聲音很快就聽煩了，預設只有曲子會多奏一會兒
         lasts = num("lasts", tune == null ? 0 : 150);
-        if (tune == null) for (String s : p.list("steps")) {
-            String[] w = s.trim().split("\\s+", 2);
-            score.add(new Beat((int) Kind.range(w[0], rng), w[1]));
-        }
-        else score.addAll(tune(tune));
+        score.addAll(beats());
         start = 10;
     }
 

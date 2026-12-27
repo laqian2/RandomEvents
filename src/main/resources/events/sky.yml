@@ -301,20 +301,22 @@ lantern_climb:
 
 fireworks:
   name: "有人在放煙火 | Somebody's fireworks"
-  type: air
+  type: walk
   size: big
   weight: 9
   when: [night, dusk]
-  notice: 300
-  shape: burst
-  distance: 46~60
-  units: ["rocket_stand", "cheerer at -1.6 0 0.8 face 0", "cheerer at 1.7 0 1.2 face -20"]
+  notice: 900
+  stop-at: 42~54
+  units: ["rocket_carrier 2"]
+  stops: ["cheerer", "cheerer"]
+  gap: 1.6
+  speed: 2.8
   view: 1.4
   speaker: "放煙火的人 | Setting off fireworks"
   say: ["今天沒有什麼日子，就是想放。 | It is no special day. We just felt like it.", "退後一點！這支我自己做的，我也不知道會怎樣。 | Stand back! I made this one myself. No idea what it does."]
-  gap: 24~90
-  minutes: 2.5
-  particles: ["firework 60 0.1 0.1 0.1 0.26", "end_rod 40 0.1 0.1 0.1 0.22", "dust:#d9a441:3 50 3.2 3.2 3.2 0", "dust:#a85a48:3 50 3.2 3.2 3.2 0", "dust:#8fae9f:3 50 3.2 3.2 3.2 0"]
+  burst-every: 24~90
+  stay: 150
+  burst: ["firework 60 0.1 0.1 0.1 0.26", "end_rod 40 0.1 0.1 0.1 0.22", "dust:#d9a441:3 50 3.2 3.2 3.2 0", "dust:#a85a48:3 50 3.2 3.2 3.2 0", "dust:#8fae9f:3 50 3.2 3.2 3.2 0"]
   bang: ["minecraft:entity.firework_rocket.large_blast_far 6 0.8~1.2", "minecraft:entity.firework_rocket.twinkle_far 5 0.8~1.2"]
   tell: ["{when}{dir}有人放煙火，問他慶祝什麼，他想了很久，說「星期三」。 | Somebody set off fireworks {dir} {when}. I asked what for. They thought it over and said \"Wednesday\"."]
   see: ["哇……再一個！再一個！ | Oh... another! Another!"]

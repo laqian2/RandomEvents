@@ -2,6 +2,16 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.8.0
+
+- Anyone who stops has walked there first. The lute player arrives with the lute on their back, sits down, plays and walks off. So do the flute, the bell, the music box, the fireworks, the drum and horn in the Nether and the stargazer in the End, each carrying one thing
+- Town streets have people in them: somebody with a lantern, a wedding, the band that is out of tune. They stay out of houses and off roofs, and keep clear of redstone. Set `walk-in-town` to `false` to keep them out
+- New: a night watch, a cat on its rounds, pigeons in the square, swallows over the town, a chime seller, and two friends who sit down to talk. Events are no more frequent than before
+- What an event leaves behind can be picked up: the meteorite, the paper crane, the chair that landed and the luggage in the End. Right-click or hit it. The first person gets it
+- Nothing turns up for no reason any more: removed the one shoe, the large bones in the Nether, the smoke in the distance and the midwinter cooking
+- The woodpecker sits on a real tree, and the rooster and the wolf no longer bring hay and rocks along
+- New settings `walk-in-town`, and `streets` and `machines` in advanced.yml; events can use `stops`, `town`, `loot`, `touch` and `on-trunk`
+
 ## 1.7.0
 
 - Lanterns on the water: a long line of lights drifting down rivers and along the sea

@@ -110,6 +110,23 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         }
     }
 
+    /** 1.15.0 起內建的曲子都收在 songs/example，外面只留使用者自己的。改過的一起搬，刪掉的還是刪掉。 */
+    private void tuck(List<String> all) throws java.io.IOException {
+        java.nio.file.Path mine = getDataFolder().toPath().resolve("songs"), kept = getDataFolder().toPath().resolve(".defaults/songs");
+        for (String f : all) {
+            String old = f.substring("example/".length());
+            if (java.nio.file.Files.exists(kept.resolve(f)) || !java.nio.file.Files.isRegularFile(kept.resolve(old))) continue;
+            for (java.nio.file.Path p : List.of(kept, mine)) {
+                java.nio.file.Files.createDirectories(p.resolve(f).getParent());
+                if (java.nio.file.Files.isRegularFile(p.resolve(old)) && !java.nio.file.Files.exists(p.resolve(f))) java.nio.file.Files.move(p.resolve(old), p.resolve(f));
+            }
+        }
+        for (java.nio.file.Path p : List.of(kept, mine)) for (String d : List.of("wedding", "nether", "end")) {
+            String[] left = p.resolve(d).toFile().list();
+            if (left != null && left.length == 0) java.nio.file.Files.delete(p.resolve(d));
+        }
+    }
+
     /** 內建的曲子一首一個檔。刪掉的不會再長回來。 */
     private void songs() {
         File old = new File(getDataFolder(), "songs.yml"), kept = new File(getDataFolder(), ".defaults/songs.yml"), note = new File(getDataFolder(), "songs/README.txt");
@@ -120,7 +137,9 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             java.nio.file.Files.deleteIfExists(note.toPath());
             // 1.9.1 分成四種人的資料夾，現在都放在一起。使用者改過的、自己放的也搬過來
             for (String d : List.of("piano", "flute", "music_box", "band")) gather(d);
-            for (String f : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim().split("\\s+")) {
+            List<String> all = List.of(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim().split("\\s+"));
+            tuck(all);
+            for (String f : all) {
                 String name = "songs/" + f;
                 if (new File(getDataFolder(), name).exists() || !new File(getDataFolder(), ".defaults/" + name).exists()) updates.sync(name);
             }

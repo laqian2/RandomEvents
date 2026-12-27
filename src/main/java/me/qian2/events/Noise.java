@@ -31,13 +31,32 @@ final class Noise {
             p.playSound(at, sound, SoundCategory.AMBIENT, muffled(p, at, loud), (float) Math.max(0.5, Math.min(2, pitch)));
     }
 
+    /** 曲子裡的一個音。每個音都傳一樣遠，只有大小聲不同；直接照音量放的話，輕的音遠一點就全部不見，歌會缺一塊一塊的。 */
+    void note(Location at, String s) {
+        String[] p = s.trim().split("\\s+");
+        double volume = Double.parseDouble(p[1]), all = plugin.advanced().getDouble("sound.volume", 1), far = Math.max(3, volume), share = Math.min(1, volume / 3);
+        float pitch = (float) Math.max(0.5, Math.min(2, Double.parseDouble(p[2])));
+        if (all <= 0 || share <= 0) return;
+        for (Player o : at.getWorld().getPlayers()) {
+            double d = o.getEyeLocation().distance(at);
+            if (d >= 16 * far * all || plugin.muted(o)) continue;
+            float loud = hushed(far * all, d, share * inside(o, at));
+            if (loud > 0) o.playSound(at, p[0], SoundCategory.AMBIENT, loud, pitch);
+        }
+    }
+
     /** 人在屋裡、聲音在外面，就隔著牆變小。越靠近窗邊、門口越清楚。 */
     private float muffled(Player p, Location at, float loud) {
-        Location me = p.getEyeLocation();
-        int sky = me.getBlock().getLightFromSky();
-        if (sky >= 9 || !Ground.loaded(at.getWorld(), at.getX(), at.getZ()) || at.getBlock().getLightFromSky() < 9) return loud;
+        double share = inside(p, at);
+        return share >= 1 ? loud : hushed(loud, p.getEyeLocation().distance(at), share);
+    }
+
+    /** 隔著牆剩下幾成，沒隔著就是 1。 */
+    private double inside(Player p, Location at) {
+        int sky = p.getEyeLocation().getBlock().getLightFromSky();
+        if (sky >= 9 || !Ground.loaded(at.getWorld(), at.getX(), at.getZ()) || at.getBlock().getLightFromSky() < 9) return 1;
         double least = Math.max(0, Math.min(1, plugin.advanced().getDouble("sound.indoors", 0.5)));
-        return hushed(loud, me.distance(at), least + (1 - least) * sky / 9);
+        return least + (1 - least) * sky / 9;
     }
 
     /** 音量超過 1 是傳得更遠，不是更大聲，直接乘會變成完全聽不到。所以先算聽起來多大，再換回音量。 */

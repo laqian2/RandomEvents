@@ -196,12 +196,12 @@ FOLDERS = {
     'end': (('終界看星星的人', 'the stargazer in the End'), 'moonlight', 'harp')}
 # 安靜的晚上，熱鬧的白天，沒寫的都可以
 WHEN = {**dict.fromkeys('canon gymnopedie prelude elise farewell after_the_snow silent_night lullaby swan_lake twinkle auld_lang_syne'.split(), 'dusk, night'), **dict.fromkeys('minuet ode jasmine sakura jingle_bells turkish_march the_saints can_can amazing_grace'.split(), 'dawn, day, dusk')}
-EXAMPLE = """# 範本。這個資料夾裡的曲子由「{zh}」演奏
-# 有音符盒檔（.nbs）的不用看這份：丟進來打 /event reload 就會演奏，旁邊會多一個同名的 .yml 可以調設定
-# 想自己寫一首：複製這個檔、改檔名（檔名就是曲子的代號）、把 enabled 改成 true，再打 /event reload
-# An example. Songs in this folder are played by {en}
-# With a Note Block Studio file (.nbs) you can skip this: put it here and run /event reload. A .yml of the same name appears next to it for its settings
-# To write one yourself: copy this file, rename it (the name is the song's id), set enabled to true and run /event reload
+EXAMPLE = """# 範本，給「{zh}」演奏的。你自己的歌放到 {put}，不用放在 example 裡
+# 有 .mid 或 .nbs 的不用看這份：丟進去打 /event reload 就會演奏，旁邊會多一個同名的 .yml 可以調設定
+# 想自己寫一首：把這個檔複製過去、改檔名（檔名就是曲子的代號）、把 enabled 改成 true，再打 /event reload
+# An example for {en}. Your own songs go into {put}, not into example
+# With a .mid or .nbs you can skip this: put it there and run /event reload. A .yml of the same name appears next to it for its settings
+# To write one yourself: copy this file there, rename it (the name is the song's id), set enabled to true and run /event reload
 enabled: false
 name: "範本 | Example"
 # 一拍幾刻，20 刻是一秒  Ticks per beat, 20 ticks are a second
@@ -225,7 +225,7 @@ transpose: 0
 volume: 1
 # 走音幾個半音。0 是永遠不走音，-1 是偶爾走音  Out of tune by this many semitones. 0 for never, -1 for now and then
 off-key: -1
-# all 全部湊齊、mixed 有時只來幾個、alone 只來拿主旋律的  all: everyone, mixed: sometimes only a few, alone: just the melody
+# all 全部湊齊、mixed 有時少幾個、alone 只來拿主旋律的  all: everyone, mixed: sometimes a few are missing, alone: just the melody
 players: mixed
 """
 
@@ -233,10 +233,10 @@ if __name__ == '__main__':
     import shutil
     R = 'src/main/resources/songs/'; shutil.rmtree(R, ignore_errors=True); files = []
     for d, (who, ids, ins) in FOLDERS.items():
-        os.makedirs(R+d, exist_ok=True); d += '/' if d else ''
+        d = 'example/'+d+('/' if d else ''); os.makedirs(R+d, exist_ok=True)
         files += [f'{d}example.yml']+[f'{d}{x}.yml' for x in ids.split()]
-        open(f'{R}{d}example.yml', 'w', encoding='utf-8').write(EXAMPLE.format(zh=who[0], en=who[1], ins=ins))
-    assert sorted(x.split('/')[-1][:-4] for x in files if 'example' not in x) == sorted(SONGS), '有曲子沒分到資料夾'
+        open(f'{R}{d}example.yml', 'w', encoding='utf-8').write(EXAMPLE.format(put="songs"+("/"+d.split("/")[1] if d.count("/") > 1 else ""), zh=who[0], en=who[1], ins=ins))
+    assert sorted(x.split('/')[-1][:-4] for x in files if not x.endswith('example.yml')) == sorted(SONGS), '有曲子沒分到資料夾'
     open(R+'files.txt', 'w').write('\n'.join(files)+'\n')
     where = {x.split('/')[-1][:-4]: x for x in files}
     for id, s in SONGS.items():

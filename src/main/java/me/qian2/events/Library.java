@@ -15,8 +15,8 @@ import java.util.Map;
 final class Library {
     final Map<String, Model> models = new LinkedHashMap<>();
     final Map<String, Kind> kinds = new LinkedHashMap<>();
-    /** 誰會什麼樂器，照設定檔的順序。walks 是趕路，sits 是停下來演奏，marches 是邊走邊奏。 */
-    record Player(String walks, String sits, String marches, List<String> plays) {}
+    /** 誰會什麼樂器，照設定檔的順序。walks 是趕路，sits 是停下來演奏，marches 是邊走邊奏，none 是那時候不來。turn 是側身幾度。 */
+    record Player(String walks, String sits, String marches, List<String> plays, double turn) {}
 
     final Map<String, Player> players = new LinkedHashMap<>();
     /** songs 裡的每個資料夾和裡面的曲子。直接放在 songs 底下的是 main，路上的樂手都會。 */
@@ -54,7 +54,7 @@ final class Library {
         ConfigurationSection who = plugin.advanced().getConfigurationSection("players");
         if (who != null) for (String id : who.getKeys(false)) {
             String sits = who.getString(id + ".sits", "same"), marches = who.getString(id + ".marches", id);
-            if (!who.getStringList(id + ".plays").isEmpty() && models.containsKey(id) && (sits.equals("same") || models.containsKey(sits)) && models.containsKey(marches)) players.put(id, new Player(id, sits, marches, who.getStringList(id + ".plays")));
+            if (!who.getStringList(id + ".plays").isEmpty() && models.containsKey(id) && (List.of("same", "none").contains(sits) || models.containsKey(sits)) && (marches.equals("none") || models.containsKey(marches))) players.put(id, new Player(id, sits, marches, who.getStringList(id + ".plays"), who.getDouble(id + ".turn")));
             else plugin.getLogger().warning("advanced.yml 的 players：沒有這個模型｜players: no such model " + id + " " + sits);
         }
         talk = open(new File(dir, "talk.yml"));
@@ -71,22 +71,12 @@ final class Library {
             if (!kinds.containsKey(t.split("\\s+")[0].split("\\.")[0])) plugin.getLogger().warning(k.id + " then：沒有｜no such event " + t);
     }
 
+    /** 名字有特別意思的資料夾：迎親、地獄、終界的人才會。放在哪一層都算。 */
+    private static final List<String> OWN = List.of("nether", "end", "wedding");
+
     private void songs(File dir, File old) {
-        File[] l = dir.listFiles();
-        if (l == null) return;
-        Arrays.sort(l);
         Map<String, Song> main = songs.computeIfAbsent("main", x -> new LinkedHashMap<>());
-        for (File f : l) if (f.isDirectory()) {
-            String name = f.getName().toLowerCase(java.util.Locale.ROOT);
-            Map<String, Song> m = songs.computeIfAbsent(name, x -> new LinkedHashMap<>());
-            File[] in = f.listFiles();
-            if (in == null) continue;
-            Arrays.sort(in);
-            for (File x : in) song(x, m);
-            // 自己開的資料夾只是拿來整理，一樣大家都會
-            if (!List.of("nether", "end", "wedding").contains(name)) m.forEach(main::putIfAbsent);
-        }
-        for (File f : l) if (f.isFile()) song(f, main);
+        songs(dir, main, 0);
         // 1.9.0 的 songs.yml 有改過的才會留著，照樣算數
         if (!old.exists()) return;
         YamlConfiguration y = open(old);
@@ -112,8 +102,11 @@ final class Library {
     /** 不能再用的代號：每一首曲子，和 songs 裡已經有的檔案，關掉的也算。 */
     java.util.Set<String> taken() {
         java.util.Set<String> out = new java.util.HashSet<>(known().keySet());
-        String[] l = new File(plugin.getDataFolder(), "songs").list();
-        if (l != null) for (String n : l) out.add(n.replaceFirst("\\.[^.]*$", "").toLowerCase(java.util.Locale.ROOT));
+        try (java.util.stream.Stream<java.nio.file.Path> l = java.nio.file.Files.walk(new File(plugin.getDataFolder(), "songs").toPath(), 6)) {
+            l.forEach(f -> out.add(f.getFileName().toString().replaceFirst("\\.[^.]*$", "").toLowerCase(java.util.Locale.ROOT)));
+        } catch (java.io.IOException | java.io.UncheckedIOException e) {
+            // 讀不到就只看已經認得的
+        }
         return out;
     }
 
@@ -122,6 +115,20 @@ final class Library {
         songs.computeIfAbsent("main", x -> new LinkedHashMap<>()).put(id, s);
         boxes.put(id, box);
         for (Kind k : kinds.values()) k.sing(songs);
+    }
+
+    /** 自己開的資料夾只是拿來整理，裡面的一樣大家都會。內建的在 example，最先讀，同一個代號寫了兩次時用後面的，所以使用者的會贏。 */
+    private void songs(File dir, Map<String, Song> to, int deep) {
+        File[] l = dir.listFiles();
+        if (l == null || deep > 5) return;
+        Arrays.sort(l, java.util.Comparator.comparing((File f) -> !f.getName().equalsIgnoreCase("example")).thenComparing(f -> f));
+        for (File f : l) if (f.isDirectory() && !f.getName().startsWith(".")) {
+            String name = f.getName().toLowerCase(java.util.Locale.ROOT);
+            Map<String, Song> m = songs.computeIfAbsent(name, x -> new LinkedHashMap<>());
+            songs(f, m, deep + 1);
+            if (!OWN.contains(name)) to.putAll(m);
+        }
+        for (File f : l) if (f.isFile()) song(f, to);
     }
 
     private void song(File f, Map<String, Song> to) { song(f, to, ""); }

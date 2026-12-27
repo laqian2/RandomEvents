@@ -53,6 +53,10 @@ final class Song {
     /** 整首幾刻。 */
     int ticks() { return beats.get(beats.size() - 1).at(); }
 
+    /** 每種樂器佔幾成的音。 */
+    final Map<String, Double> part = new java.util.HashMap<>();
+    /** 是不是音符盒檔。那種是照原曲寫的，少了哪一部都聽得出來。 */
+    boolean box;
     /** 用到哪些樂器。 */
     final java.util.Set<String> needs = new java.util.LinkedHashSet<>();
 
@@ -118,7 +122,10 @@ final class Song {
             return now[1] > CHORD;
         });
         if (beats.isEmpty()) throw new IllegalArgumentException("沒有音符 no notes");
-        for (Show.Beat b : beats) needs.add(instrument(b.sound()));
+        for (Show.Beat b : beats) {
+            needs.add(instrument(b.sound()));
+            part.merge(instrument(b.sound()), 1.0 / beats.size(), Double::sum);
+        }
         if (!needs.contains(lead)) lead = first != null && needs.contains(first) ? first : highest();
         return this;
     }
@@ -211,6 +218,7 @@ final class Song {
             // 有些工具最後這段寫得不完整，音符都讀到了就好
         }
         Song s = new Song(c);
+        s.box = true;
         for (Raw r : raw) {
             double loud = r.loud / 100.0 * (r.layer < layers ? volume[r.layer] : 100) / 100, k = r.key - 45 + s.up;
             if (loud < 0.05) continue;

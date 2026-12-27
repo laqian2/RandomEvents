@@ -54,14 +54,20 @@ machines: [redstone_wire, redstone_torch, redstone_wall_torch, redstone_block, r
 music-notes: true
 
 # 誰會什麼樂器：趕路的模型、停下來演奏的（sits，沒寫就站著）、邊走邊奏的（marches，沒寫就用趕路的）、音符盒的哪些樂器
+# 寫 none 是那種時候不來；turn 是演奏時側身幾度；會得越少的越優先
 # 事件寫 players: true 就會照曲子用到的樂器湊人；聲音從拿那個樂器的人身上發出來
 # Who plays what: the walking model, the one while stopped (sits), the one playing on the move (marches) and which note block instruments
 # An event with players: true brings people for the instruments the song needs. Each sound comes from whoever plays it
+# none means they stay away at such times, turn is how many degrees they sit sideways, and whoever knows fewest instruments goes first
 players:
   piper: {sits: sit_flute, marches: walk_flute, plays: [flute]}
+  piano_pusher: {sits: sit_piano, marches: none, plays: [harp, bass, bell], turn: 65}
+  bass_walker: {sits: stand_bass, marches: none, plays: [bass]}
+  xylo_walker: {sits: sit_xylo, marches: walk_xylo, plays: [xylophone, iron_xylophone]}
+  keys_walker: {sits: stand_keys, marches: walk_keys, plays: [pling, bit]}
   lutist: {sits: sit_lute, marches: walk_lute, plays: [harp, bass, bell, pling, bit]}
   guitarist: {sits: sit_guitar, marches: walk_guitar, plays: [guitar, banjo]}
-  box_walker: {sits: sit_box, plays: [chime, xylophone, iron_xylophone, cow_bell]}
+  box_walker: {sits: sit_box, plays: [chime, cow_bell, xylophone, iron_xylophone]}
   trumpeter: {sits: stand_trumpet, plays: [trumpet]}
   musician: {sits: stand_tuba, plays: [didgeridoo]}
   drummer: {sits: stand_drum, plays: [basedrum]}

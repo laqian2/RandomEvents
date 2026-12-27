@@ -536,6 +536,40 @@ standing('stand_tuba', '站著吹大號的人 Standing with a tuba', tuba, (-60,
 standing('stand_drum', '站著打大鼓的人 Standing with a drum', drum, (-62, -62), (18, 18), 20)
 standing('stand_snare', '站著打小鼓的人 Standing with a snare drum', lambda m, b: (m.box('white_wool', (0, 1.06, .46), (.5, .06, .44), on=b), m.box('red_terracotta', (0, .94, .46), (.52, .18, .46), on=b)), (-58, -58), (16, 16), 10)
 
+# 鋼琴手、貝斯手、木琴手、鍵盤手。走路時帶著、停下來才擺好，一個人只有一樣樂器
+def reach(m, b, y, z, y2=None): [m.box('$cloth', (s*.31, y, z/2+.06), (.17, .17, z), (0 if y2 is None else y2, 0, 0), on=b) for s in S]; [m.box('$skin', (s*.31, y, z+.1), (.15, .15, .12), on=b) for s in S]
+def piano(m, z):
+    m.box('dark_oak_planks', (0, .64, z), (1.46, 1.04, .34)); m.box('stripped_dark_oak_wood', (0, 1.19, z-.01), (1.56, .06, .42)); m.box('dark_oak_planks', (0, .77, z-.3), (1.46, .11, .32)); m.box('white_concrete', (0, .84, z-.33), (1.26, .04, .2))
+    [m.box('black_concrete', (x*.13, .865, z-.28), (.06, .04, .12)) for x in (-4, -3, -1, 0, 1, 3, 4)]; [m.box('stripped_dark_oak_wood', (s*.68, .84, z-.31), (.1, .12, .3)) for s in S]; [m.box('stripped_dark_oak_wood', (s*.67, .4, z-.4), (.08, .64, .08)) for s in S]
+    m.box('white_terracotta', (0, 1.02, z-.19), (.44, .26, .02), (-8, 0, 0)); [m.box('black_terracotta', (s*.64, .06, z+w), (.07, .13, .13)) for s in S for w in (-.4, .08)]
+def push(m, b): reach(m, b, 1.12, .46); piano(m, .92); m.box('spruce_planks', (0, 1.26, .92), (.48, .08, .34)); [m.box('stripped_spruce_wood', (s*.19, 1.45, .92), (.06, .32, .26)) for s in S]
+person('piano_pusher', '推著鋼琴走的人 Pushing a piano along', push, hat='hair', arms=False)
+m = F('sit_piano', '坐著彈鋼琴的人 Sitting at a piano', 6); folk(m, arm=(-62, -62), move=(8, 8), every=14, lean=5); piano(m, .8); m.box('spruce_planks', (0, .35, -.02), (.48, .08, .36)); [m.box('stripped_spruce_wood', (s*.19, .16, -.02), (.06, .32, .28)) for s in S]
+def bass(m, on, x, y, z, d=1):
+    W, D = 'packed_mud', 'stripped_dark_oak_wood'
+    m.box(W, (x, y+.36, z), (.68, .5, .24), on=on); m.box(W, (x, y+.36, z), (.54, .62, .22), on=on); m.box(W, (x, y+.76, z), (.42, .3, .2), on=on); m.box(W, (x, y+1.0, z), (.52, .3, .22), on=on); m.box(W, (x, y+1.0, z), (.4, .4, .2), on=on)
+    m.box(D, (x, y+1.5, z+d*.06), (.1, .84, .09), on=on); m.box(D, (x, y+1.98, z), (.16, .2, .12), on=on); m.box('white_concrete', (x, y+1.18, z+d*.128), (.07, 1.4, .012), on=on); m.box(D, (x, y+.5, z+d*.13), (.2, .05, .03), on=on); m.box(D, (x, y+.03, z), (.05, .1, .05), on=on)
+person('bass_walker', '背著低音大提琴的人 Carrying a double bass', lambda m, b: bass(m, b, 0, .42, -.36, -1), hat='cap')
+m = F('stand_bass', '站著彈低音大提琴的人 Playing a double bass, standing', 6); b, l, r_ = folk(m, sit=False, hat='cap', arm=(-64, -128), move=(12, 4), every=20, lean=1); m.parts = [x for x in m.parts if not x.endswith('on armR')]; m.joints = [x for x in m.joints if x[0] != 'armR']; q = m.j('pluck', (-.34, 1.36, 0), 'y', swing=5, every=20, on=b); m.box('$cloth', (-.05, 1.18, .28), (.17, .17, .72), (18, 58, 0), on=q); m.box('$skin', (.27, 1.05, .49), (.15, .13, .14), (18, 58, 0), on=q); q = m.j('sway', (.48, 0, .46), 'z', swing=1.6, rest=2, every=60); bass(m, q, .48, 0, .46)
+def bars(m, on, y, z, n=8):
+    for i in range(n): m.box('stripped_oak_wood' if i % 2 else 'stripped_spruce_wood', ((i-(n-1)/2)*.135, y, z), (.115, .05, .56-i*.036), on=on)
+    [m.box('dark_oak_planks', (0, y-.06, z+s*.15), (n*.137, .06, .06), on=on) for s in S]
+def rack(m, b):
+    for i in range(7): m.box('stripped_oak_wood' if i % 2 else 'stripped_spruce_wood', (0, .74+i*.14, -.34), (.84-i*.07, .11, .05), on=b)
+    [m.box('dark_oak_planks', (s*.17, 1.16, -.28), (.06, 1, .06), on=b) for s in S]
+def mallets(m, l, r_, h, n=.42): [(m.box('stripped_birch_wood', (s*.34, h+.2-n/2, 0), (.035, n, .035), on=a), m.box('red_terracotta', (s*.34, h+.2-n, 0), (.09, .09, .09), on=a)) for s, a in ((1, l), (-1, r_))]
+person('xylo_walker', '背著木琴的人 Carrying a xylophone', rack, hat='straw')
+m = F('sit_xylo', '坐在地上敲木琴的人 Sitting with a xylophone', 6); b, l, r_ = folk(m, sit='floor', hat='straw', arm=(-60, -60), move=(13, 13), every=12, lean=6); bars(m, None, .34, .78); [m.box('dark_oak_planks', (s*.5, .15, .78), (.06, .3, .42)) for s in S]; mallets(m, l, r_, .13)
+m = person('walk_xylo', '邊走邊敲木琴的人 Playing a xylophone on the move', lambda m, b: (reach(m, b, 1.16, .3), bars(m, b, 1, .62, 7), [m.box('brown_terracotta', (s*.2, 1.24, .3), (.05, .05, .5), (32, 0, 0), on=b) for s in S], [(m.box('stripped_birch_wood', (s*.24, 1.18, .56), (.035, .035, .34), (12, -s*16, 0), on=b), m.box('red_terracotta', (s*.19, 1.13, .74), (.09, .09, .09), on=b)) for s in S]), hat='straw', arms=False)
+def keys(m, on, y, z, t=0, back=False):
+    if back:
+        m.box('polished_blackstone', (0, y, z), (.3, 1.1, .1), (0, 0, 24), on=on); m.box('white_concrete', (.05, y-.03, z-.055), (.15, .86, .02), (0, 0, 24), on=on); m.box('redstone_block', (-.1, y+.1, z-.055), (.05, .3, .02), (0, 0, 24), on=on); return
+    m.box('polished_blackstone', (0, y, z), (1.16, .1, .36), (t, 0, 0), on=on); c, d = math.cos(math.radians(t)), math.sin(math.radians(t)); at = lambda x, u, w: (x, y+u*c-w*d, z+w*c+u*d)
+    m.box('white_concrete', at(0, .055, -.07), (1.04, .03, .18), (t, 0, 0), on=on); [m.box('black_concrete', at(x*.13, .075, -.03), (.06, .03, .1), (t, 0, 0), on=on) for x in (-3, -2, 0, 1, 2)]; [m.box('redstone_block', at(x*.12-.34, .055, .11), (.07, .03, .06), (t, 0, 0), on=on) for x in range(3)]; m.box('shroomlight', at(.3, .055, .11), (.3, .03, .07), (t, 0, 0), on=on, glow=True)
+person('keys_walker', '背著鍵盤的人 Carrying a keyboard', lambda m, b: keys(m, b, 1.12, -.32, back=True), hat='hood')
+m = F('stand_keys', '站著彈鍵盤的人 Standing at a keyboard', 6); folk(m, sit=False, hat='hood', arm=(-56, -56), move=(9, 9), every=16, lean=6); keys(m, None, .98, .52, -8); [m.box('polished_basalt', (0, .48, .52+z), (.92, .06, .06), (0, 0, t), on=None) for t, z in ((44, .05), (-44, -.05))]
+person('walk_keys', '邊走邊彈鍵盤的人 Playing a keyboard on the move', lambda m, b: (reach(m, b, 1.16, .26), keys(m, b, 1.02, .46, -14), [m.box('brown_terracotta', (s*.24, 1.26, .2), (.05, .05, .42), (34, 0, 0), on=b) for s in S]), hat='hood', arms=False)
+
 m = M('rocket', 4, '一支煙火 A firework rocket'); m.box('stripped_birch_wood', (0, .35, 0), (.07, .7, .07)); m.box('red_terracotta', (0, .85, 0), (.26, .6, .26)); m.box('white_terracotta', (0, .72, 0), (.27, .1, .27)); m.box('white_terracotta', (0, .98, 0), (.27, .1, .27)); m.box('gold_block', (0, 1.2, 0), (.2, .14, .2)); m.box('gold_block', (0, 1.32, 0), (.1, .12, .1)); m.box('ochre_froglight', (0, .5, 0), (.18, .1, .18), glow=True)
 
 # 以前站在乾草和石頭上，現在直接站在地上

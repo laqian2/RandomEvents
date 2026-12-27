@@ -256,16 +256,16 @@ Spots work for `fly`, `sound` and `air`. Model names are in `models.yml`.
 
 ## Songs
 
-Everything goes in `songs`, and any musicians on the road can play it. Only three occasions have their own folder:
+Your own songs go straight into `songs`, and every musician on the road knows them. The built-in ones are in `songs/example`. Delete the ones you do not like, and they stay gone.
 
-| Where | Played by |
+| Where | Who plays |
 | --- | --- |
 | `songs/` | Musicians on the road, sitting down or on the move |
 | `songs/wedding/` | The wedding procession |
 | `songs/nether/` | The drummers in the Nether |
 | `songs/end/` | The stargazer in the End |
 
-You can add folders of your own to keep things tidy. Songs in them count as musicians on the road.
+Make the last three yourself if they are not there. Other folders are only for keeping things tidy, and their songs count for the musicians on the road. A song of yours wins over a built-in one of the same name.
 
 ### Add a song from a link
 
@@ -321,7 +321,7 @@ For the `.yml` of a note block file and for songs you write. All are optional:
 
 ### Writing one
 
-Copy `songs/example.yml`. The file name is the song's id:
+Copy `songs/example/example.yml` into `songs`. The file name is the song's id:
 
 ```yaml
 enabled: true
@@ -334,6 +334,19 @@ parts:            # one instrument per line, all starting together, melody first
 
 - A line is `instrument volume : notes`. A note is `name octave:beats`, with one beat if left out, such as `c4`, `f#4:0.5` or `bb3:2`. `.` rests, `+` plays together, `|` is only there for reading, and `@8` makes a beat 8 ticks from there on
 - Instruments: `piano` (switches by pitch), `harp`, `bass`, `guitar`, `flute`, `bell`, `chime`, `xylophone`, `iron_xylophone`, `cow_bell`, `didgeridoo`, `bit`, `banjo`, `pling`, `trumpet`. Each covers two octaves, and notes beyond that move by an octave. Drums are `basedrum`, `snare` and `hat`, with `x` as the note
+
+### Who plays what
+
+Under `players` in `advanced.yml`, named after the walking model:
+
+| Option | Meaning | Default |
+| --- | --- | --- |
+| `plays` | Instruments. Whoever knows fewest goes first | Required |
+| `sits` | The model that plays while stopped, `none` to stay away then | Standing |
+| `marches` | The model that plays on the move, `none` to stay away then | The walking model |
+| `turn` | Degrees they sit sideways, so a big piano does not hide its player | 0 |
+
+A song one person can manage mostly brings one person. When somebody is missing, whoever can play chords covers for them. Instruments with a tenth or more of the notes in a `.mid` or `.nbs` always come.
 
 ## Your own models
 

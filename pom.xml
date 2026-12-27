@@ -7,7 +7,7 @@
   <groupId>me.qian2</groupId>
   <artifactId>RandomEvents</artifactId>
   <!-- 要跟 src/main/resources/plugin.yml 一樣 Keep in step with plugin.yml -->
-  <version>1.14.1</version>
+  <version>1.15.0</version>
   <packaging>jar</packaging>
   <name>RandomEvents</name>
   <url>https://github.com/laqian2/RandomEvents</url>

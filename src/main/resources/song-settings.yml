@@ -21,7 +21,7 @@ transpose: 0
 volume: 1
 # 走音幾個半音。0 是永遠不走音，-1 是偶爾走音  Out of tune by this many semitones. 0 for never, -1 for now and then
 off-key: -1
-# all 全部湊齊、mixed 有時只來幾個、alone 只來拿主旋律的  all: everyone, mixed: sometimes only a few, alone: just the melody
+# all 全部湊齊、mixed 有時少一兩個配角、alone 只來拿主旋律的  all: everyone, mixed: sometimes a minor part is missing, alone: just the melody
 players: mixed
 # 主旋律是哪個樂器，空的會自己判斷  Which instrument has the melody, empty to work it out
 lead: ""

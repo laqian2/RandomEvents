@@ -232,8 +232,9 @@ abstract class Show {
             Location from = at.apply(s);
             if (from == null) continue;
             played(s);
-            if (l.get(next).at() <= now) plugin.noise.play(from, s);
-            else org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.noise.play(from, s), 1);
+            Runnable go = song() != null ? () -> plugin.noise.note(from, s) : () -> plugin.noise.play(from, s);
+            if (l.get(next).at() <= now) go.run();
+            else org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, go, 1);
         }
         return next;
     }

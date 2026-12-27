@@ -2,6 +2,15 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.15.0
+
+- Four new musicians: a pianist pushing the piano along, a double bass player, a xylophone player and a keyboard player. Songs with many instruments bring up to 11 people
+- Songs one person can manage, such as piano solos, mostly bring one person
+- Fixed MIDI and nbs songs often missing notes: soft notes now carry as far as loud ones, important instruments always come, and whoever can play chords covers for anyone missing
+- Large bands no longer stand on top of each other
+- Built-in songs moved to `songs/example`, so `songs` only holds your own. Songs you changed, turned off or deleted stay that way
+- `players` in `advanced.yml` takes `turn` and `none`
+
 ## 1.14.1
 
 - Fixed the lava ferry sometimes floating in the air or sinking. It now sits on the lava and its pole reaches in. The ship in the mist and the leaping lava fish are fixed too

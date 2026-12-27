@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** 在地上趕路的人和東西。路線先走一遍看通不通，再照著走；沒有碰撞，不會踩到任何機關。 */
 final class Walk extends Show {
@@ -46,9 +47,12 @@ final class Walk extends Show {
         List<Library.Player> cast = cast(plugin, p);
         if (!p.list("stops").isEmpty()) {
             int[] stop = new int[1];
-            List<Location> l = visit(plugin, p, who, stop);
+            // 人多的隊伍要走得夠遠才坐得開；附近沒有那麼長的路，就站近一點
+            double line = (Math.max(1, cast.size()) - 1) * p.num("gap", 1.8, plugin.rng);
+            List<Location> l = visit(plugin, p, who, stop, (int) Math.ceil(line));
+            if (l == null && line > 8) l = visit(plugin, p, who, stop, 0);
             if (l == null) return null;
-            Walk w = new Walk(plugin, p, l, who.getLocation(), false, cast);
+            Walk w = new Walk(plugin, p, l, who.getLocation(), false, cast, line <= stop[0] ? 1 : stop[0] / line);
             w.stop = stop[0];
             return w;
         }
@@ -60,7 +64,7 @@ final class Walk extends Show {
         }
         line = (line - 1) * p.num("gap", 1.8, plugin.rng);
         List<Location> l = route(plugin, p, who, false, line > 9 ? (int) Math.ceil(line) : 0);
-        return l == null ? null : new Walk(plugin, p, l, who.getLocation(), line > 9, cast);
+        return l == null ? null : new Walk(plugin, p, l, who.getLocation(), line > 9, cast, 1);
     }
 
     /** 照曲子用到的樂器湊人，有幾種就幾個人。有時全部湊齊，有時只來幾個，拿主旋律的一定會來。不用湊的是空的。 */
@@ -69,18 +73,48 @@ final class Walk extends Show {
         if (song == null || !p.yes("players")) return List.of();
         List<Library.Player> l = new ArrayList<>();
         Library.Player first = null;
-        for (String i : song.needs) for (Library.Player x : plugin.library.players.values()) if (x.plays().contains(i)) {
+        boolean stops = !p.list("stops").isEmpty();
+        List<Library.Player> all = plugin.library.players.values().stream().filter(x -> !(stops ? x.sits() : x.marches()).equals("none")).toList();
+        // 一個人就奏得完的，例如鋼琴獨奏，多半只來一個，會的人輪流。有鼓的是樂團，各找各的
+        List<String> tune = song.needs.stream().filter(i -> !Song.DRUMS.contains(i)).toList();
+        List<Library.Player> solo = tune.isEmpty() || tune.size() < song.needs.size() || plugin.rng.nextInt(3) == 0 ? List.of() : all.stream().filter(x -> x.plays().containsAll(tune)).toList();
+        if (!solo.isEmpty()) l.add(solo.get(plugin.rng.nextInt(solo.size())));
+        for (String i : song.needs) {
+            Library.Player x = tune.contains(i) && !solo.isEmpty() ? l.get(0) : best(all, i, l, plugin.rng);
+            if (x == null) continue;
             if (!l.contains(x)) l.add(x);
             if (i.equals(song.lead)) first = x;
-            break;
         }
         if (l.isEmpty()) return l;
         Library.Player lead = first == null ? l.get(0) : first;
         l.remove(lead);
         if (song.players.equals("alone")) l.clear();
-        else if (song.players.equals("mixed") && !p.full && plugin.rng.nextDouble() >= p.num("full", 0.5, plugin.rng)) l.removeIf(x -> plugin.rng.nextBoolean());
+        else if (song.players.equals("mixed") && !p.full && plugin.rng.nextDouble() >= p.num("full", 0.5, plugin.rng)) l.removeIf(x -> plugin.rng.nextBoolean() && !(song.box && song.part.entrySet().stream().filter(e -> x.plays().contains(e.getKey())).mapToDouble(Map.Entry::getValue).sum() >= 0.1));
         l.add(0, lead);
         return l;
+    }
+
+    /** 這個樂器找誰：專門的優先，再來是已經要來的人，都沒有就從會的人裡抽一個。 */
+    private static Library.Player best(List<Library.Player> all, String i, List<Library.Player> coming, java.util.Random rng) {
+        List<Library.Player> can = all.stream().filter(x -> x.plays().contains(i)).toList();
+        for (Library.Player x : can) if (x.plays().size() <= 2) return x;
+        for (Library.Player x : can) if (coming.contains(x)) return x;
+        if (can.isEmpty()) return null;
+        // 鼓只認第一個，其他的是迎親和地獄的
+        return Song.DRUMS.contains(i) ? can.get(0) : can.get(rng.nextInt(can.size()));
+    }
+
+    /** 有人沒來時，那一部由在場能彈和弦的人補上。只有吹的和打的就不補，一支笛子吹不出兩個音。 */
+    private String cover() {
+        for (String i : List.of("harp", "guitar", "pling", "iron_xylophone", "chime")) if (plays(i) != null) return i;
+        return "";
+    }
+
+    /** 在場的人裡，這個聲音歸誰。會的樂器少的是專門的，讓他來。 */
+    private One plays(String i) {
+        One best = null;
+        for (One o : all) if (o.who != null && o.who.plays().contains(i) && (best == null || o.who.plays().size() < best.who.plays().size())) best = o;
+        return best;
     }
 
     private static List<String> units(Kind.Pick p, List<Library.Player> cast) {
@@ -103,8 +137,10 @@ final class Walk extends Show {
             long can = tune.stream().filter(i -> here.stream().anyMatch(x -> x.plays().contains(i))).count();
             if (cast.isEmpty() && !here.isEmpty() && can < tune.size() * 0.4) lead = here.stream().map(x -> x.plays().get(0)).filter(i -> !Song.DRUMS.contains(i)).findFirst().orElse("");
         }
-        String i = lead.isEmpty() ? "" : Song.instrument(sound);
-        return lead.isEmpty() || Song.DRUMS.contains(i) ? sound : sound.replace("note_block." + i + " ", "note_block." + lead + " ");
+        String i = Song.instrument(sound);
+        if (Song.DRUMS.contains(i)) return sound;
+        String as = lead.isEmpty() && !cast.isEmpty() && plays(i) == null ? cover() : lead;
+        return as.isEmpty() ? sound : sound.replace("note_block." + i + " ", "note_block." + as + " ");
     }
 
     /** 奏的人頭上冒一個音符，顏色照音高，跟音符盒一樣。快的曲子不用每個音都冒。 */
@@ -112,32 +148,26 @@ final class Walk extends Show {
     void played(String sound) {
         if (!sound.contains("note_block.") || !plugin.advanced().getBoolean("music-notes", true)) return;
         String i = Song.instrument(sound);
-        for (One o : all) if (o.who != null && o.who.plays().contains(i)) {
-            if (age - o.noted < 6) return;
-            o.noted = age;
-            double note = Song.DRUMS.contains(i) ? rng.nextInt(25) : 12 + 12 * Math.log(Double.parseDouble(sound.substring(sound.lastIndexOf(' ') + 1))) / Math.log(2);
-            Location at = o.it.at.clone().add(rng.nextDouble(-0.25, 0.25), o.it.tall() + 0.35, rng.nextDouble(-0.25, 0.25));
-            for (Player p : near(48)) p.spawnParticle(org.bukkit.Particle.NOTE, at, 0, Math.max(0, Math.min(24, note)) / 24, 0, 0, 1, null, true);
-            return;
-        }
+        One o = plays(i);
+        if (o == null || age - o.noted < 6) return;
+        o.noted = age;
+        double note = Song.DRUMS.contains(i) ? rng.nextInt(25) : 12 + 12 * Math.log(Double.parseDouble(sound.substring(sound.lastIndexOf(' ') + 1))) / Math.log(2);
+        Location at = o.it.at.clone().add(rng.nextDouble(-0.25, 0.25), o.it.tall() + 0.35, rng.nextDouble(-0.25, 0.25));
+        for (Player p : near(48)) p.spawnParticle(org.bukkit.Particle.NOTE, at, 0, Math.max(0, Math.min(24, note)) / 24, 0, 0, 1, null, true);
     }
 
     /** 這個聲音從誰身上發出來。 */
     private Location from(String sound) {
         String i = sound.contains("note_block.") ? Song.instrument(sound) : "";
-        boolean known = false;
-        for (One o : all) {
-            Library.Player x = o.who;
-            if (x == null) continue;
-            known = true;
-            if (x.plays().contains(i)) return o.it.at.clone().add(0, 1, 0);
-        }
+        One by = plays(i);
+        if (by != null) return by.it.at.clone().add(0, 1, 0);
+        boolean known = all.stream().anyMatch(o -> o.who != null);
         // 只有一個人，就只有他手上那種樂器的聲音
         return known && !i.isEmpty() ? null : ear();
     }
 
     /** 走過來停一下再走的：先挑停的地方，再從那裡往兩邊找路，一邊是來的，一邊是走的。 */
-    private static List<Location> visit(EventsPlugin plugin, Kind.Pick p, Stand who, int[] stop) {
+    private static List<Location> visit(EventsPlugin plugin, Kind.Pick p, Stand who, int[] stop, int line) {
         World w = who.getWorld();
         Location me = who.getLocation(), eye = who.getEyeLocation();
         double view = p.num("view", 1.2, plugin.rng);
@@ -152,7 +182,7 @@ final class Walk extends Show {
             if (i < tries * 2 / 3 && !Ground.sees(eye, x, y + 1.3, z)) continue;
             double h = plugin.rng.nextDouble(Math.PI * 2);
             List<Location> in = go(w, x, z, h, 72, me, 5, false);
-            int j = least;
+            int j = Math.max(least, line);
             while (j < in.size() && !who.hides(in.get(j).getX(), in.get(j).getY(), in.get(j).getZ(), 2.2, view)) j++;
             if (j >= in.size()) continue;
             Ground.level(y);
@@ -257,11 +287,11 @@ final class Walk extends Show {
         return (Ground.wild(w, x, y, z) || m == Material.DIRT_PATH || Ground.street(w, x, y, z)) && !m.name().endsWith("_LOG") && m != Material.WATER && m != Material.LAVA && Ground.quiet(w, x, y + 1, z);
     }
 
-    private Walk(EventsPlugin plugin, Kind.Pick p, List<Location> path, Location me, boolean formed, List<Library.Player> cast) {
+    private Walk(EventsPlugin plugin, Kind.Pick p, List<Location> path, Location me, boolean formed, List<Library.Player> cast, double close) {
         super(plugin, p, me.clone());
         this.path = path;
         speed = Math.max(0.02, num("speed", 2) / 20);
-        double gap = num("gap", 1.8), scale = num("scale", 1), back = 0;
+        double gap = num("gap", 1.8) * close, scale = num("scale", 1), back = 0;
         // 先排好隊的，領頭的一開始就在隊伍那麼長的地方
         gone = 0;
         if (formed) for (String s : units(p, cast)) {
@@ -374,8 +404,18 @@ final class Walk extends Show {
             One o = all.get(i);
             String m = i < as.size() ? as.get(i) : "same";
             Location at = o.it.at;
-            change(o, m.equals("same") ? o.walks : m, each ? Ground.yaw(x - at.getX(), z - at.getZ()) : Ground.yaw(me.getX() - at.getX(), me.getZ() - at.getZ()));
+            float yaw = each ? Ground.yaw(x - at.getX(), z - at.getZ()) : Ground.yaw(me.getX() - at.getX(), me.getZ() - at.getZ());
+            // 鋼琴這種大的要側著放，不然會把人擋住；往比較空的那一邊轉
+            if (o.who != null && o.who.turn() != 0) yaw += o.who.turn() * (room(o, yaw + o.who.turn()) >= room(o, yaw - o.who.turn()) ? 1 : -1);
+            change(o, m.equals("same") ? o.walks : m, yaw);
         }
+    }
+
+    /** 面向這邊的話，前面一格離其他人多遠。 */
+    private double room(One o, double yaw) {
+        double r = Math.toRadians(yaw), x = o.it.at.getX() - Math.sin(r), z = o.it.at.getZ() + Math.cos(r), least = 99;
+        for (One q : all) if (q != o) least = Math.min(least, Math.hypot(q.it.at.getX() - x, q.it.at.getZ() - z));
+        return least;
     }
 
     /** 同一個人換一個姿勢，衣服不變。舊的晚一拍才收，中間不會空掉。 */

@@ -140,7 +140,8 @@ final class Fly extends Show {
                         double r = gap * Math.sqrt(n);
                         x = Math.cos(n * 2.4) * r + rng.nextDouble(-0.4, 0.4) * gap;
                         z = Math.sin(n * 2.4) * r * 1.4;
-                        y = rng.nextDouble(-0.6, 0.6) * gap;
+                        // 在水面和岩漿面上的高度要一樣，不然會浮空或沉下去
+                        y = p.yes("over-water") ? 0 : rng.nextDouble(-0.6, 0.6) * gap;
                     }
                 }
                 units.add(new Unit(w[0], x, y, z - (late ? gap * 5 : 0), k * rng.nextDouble(0.94, 1.06), late));

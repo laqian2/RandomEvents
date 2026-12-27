@@ -40,7 +40,7 @@ lava_ferry:
   over-water: true
   units: ["lava_ferry 1"]
   speed: 1.7
-  height: 0.35
+  height: 0.12
   aside: 10~26
   width: 2
   bend: 3

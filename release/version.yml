@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.14.0'
+version: '1.14.1'
 needs: '26.3'
-sha256: be20a17c0d14e66d2db130a084bdd8ab72d22311a743482dab5f6e7f4820b73b
+sha256: a1a060e3ae1bc58be5657e38358f035b6fc96d375127854f0228bf24dac882e0
 notes:
-  zh: ["/event song 點歌，有人過來演奏", "/event song add <網址> 加歌，收 .mid 和 .nbs", ".mid 丟進 songs 會自動換成音符盒檔"]
-  en: ["/event song has a song played for you", "/event song add <link> adds a .mid or .nbs", ".mid files in songs become note block files"]
+  zh: ["修正岩漿上的渡船浮在半空"]
+  en: ["Fixed the lava ferry floating in the air"]

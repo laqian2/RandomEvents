@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.14.1
+
+- Fixed the lava ferry sometimes floating in the air or sinking. It now sits on the lava and its pole reaches in. The ship in the mist and the leaping lava fish are fixed too
+
 ## 1.14.0
 
 - New command `/event song`: click a song and the whole band comes to play it

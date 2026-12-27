@@ -3386,3 +3386,113 @@ swallow:  # 燕子 Swallow
     - "white_wool; at 0 -0.055 0.02; size 0.126 0.042 0.252"
     - "black_terracotta; at -0.26 0.034 -0.034; size 0.546 0.021 0.252; turn 0 -12 0; kite; on wingR"
     - "black_terracotta; at 0.26 0.034 -0.034; size 0.546 0.021 0.252; turn 0 12 0; kite; on wingL"
+
+guitarist:  # 背著吉他的人 Walking with a guitar
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "acacia_planks; at 0 1.05 -0.26; size 0.4 0.44 0.14; turn 0 0 122; on bob"
+    - "black_terracotta; at 0 1.05 -0.185; size 0.12 0.12 0.01; turn 0 0 122; on bob"
+    - "stripped_dark_oak_wood; at -0.244 1.44 -0.26; size 0.56 0.08 0.06; turn 0 0 122; on bob"
+    - "dark_oak_planks; at -0.413 1.711 -0.26; size 0.13 0.16 0.06; turn 0 0 122; on bob"
+
+sit_guitar:  # 坐在地上彈吉他的人 Sitting with a guitar
+  beat: 6
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.13 0", axis: "x", swing: 2, rest: 3, every: 40}
+    neck: {in: body, pivot: "0 0.87 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 0.77 0", axis: "x", swing: 4, rest: -50, every: 10}
+    armL: {in: body, pivot: "0.34 0.77 0", axis: "x", swing: 14, rest: -74, every: 10, phase: 0.5}
+  parts:
+    - "$pants; at -0.17 0.12 0.36; size 0.22 0.22 0.72; turn 0 -14 0"
+    - "$pants; at 0.17 0.12 0.36; size 0.22 0.22 0.72; turn 0 14 0"
+    - "$cloth; at 0 0.49 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.08 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.02 0.27; size 0.1 0.18 0.1; on neck"
+    - "red_terracotta; at 0 1.34 0.02; size 0.46 0.14 0.46; on neck"
+    - "red_terracotta; at 0 1.3 0.3; size 0.34 0.05 0.2; on neck"
+    - "$cloth; at -0.34 0.59 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.33 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 0.59 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.33 0; size 0.15 0.12 0.16; on armL"
+    - "acacia_planks; at -0.1 0.4 0.3; size 0.4 0.44 0.14; turn 0 0 16; on body"
+    - "black_terracotta; at -0.1 0.4 0.375; size 0.12 0.12 0.01; turn 0 0 16; on body"
+    - "stripped_dark_oak_wood; at 0.342 0.527 0.3; size 0.56 0.08 0.06; turn 0 0 16; on body"
+    - "dark_oak_planks; at 0.65 0.615 0.3; size 0.13 0.16 0.06; turn 0 0 16; on body"
+
+trumpeter:  # 吹小喇叭的人 Playing a trumpet
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [red_terracotta, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "gold_block; at 0 1.52 0.62; size 0.08 0.08 0.7; on bob"
+    - "gold_block; at 0 1.52 1; size 0.24 0.24 0.1; on bob"
+    - "gold_block; at 0 1.44 0.62; size 0.06 0.14 0.3; on bob"
+
+snare_player:  # 打小鼓的人 Playing a snare drum
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [red_terracotta, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "white_wool; at 0 1.06 0.46; size 0.5 0.06 0.44; on bob"
+    - "red_terracotta; at 0 0.94 0.46; size 0.52 0.18 0.46; on bob"
+    - "stripped_oak_wood; at -0.12 1.2 0.5; size 0.04 0.04 0.34; turn 24 -18 0; on bob"
+    - "stripped_oak_wood; at 0.12 1.2 0.5; size 0.04 0.04 0.34; turn 24 18 0; on bob"
+
+rocket:  # 一支煙火 A firework rocket
+  beat: 4
+  parts:
+    - "stripped_birch_wood; at 0 0.35 0; size 0.07 0.7 0.07"
+    - "red_terracotta; at 0 0.85 0; size 0.26 0.6 0.26"
+    - "white_terracotta; at 0 0.72 0; size 0.27 0.1 0.27"
+    - "white_terracotta; at 0 0.98 0; size 0.27 0.1 0.27"
+    - "gold_block; at 0 1.2 0; size 0.2 0.14 0.2"
+    - "gold_block; at 0 1.32 0; size 0.1 0.12 0.1"
+    - "ochre_froglight; at 0 0.5 0; size 0.18 0.1 0.18; glow"

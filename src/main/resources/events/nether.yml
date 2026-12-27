@@ -176,14 +176,15 @@ bone_drum:
   size: sound
   weight: 15
   when: [nether]
-  units: ["drum_walker 1"]
-  stops: ["sit_drum"]
+  units: ["horn_walker 1", "drum_walker 1", "horn_walker 1"]
+  stops: ["stand_horn", "sit_drum", "stand_horn"]
+  gap: 1.9
   view: 1.3
   speaker: "打鼓的人 | Drummer"
   say: ["有人在跳舞嗎？……沒有？那我再打一下。 | Is anybody dancing? ...No? I will keep going then.", "心跳就是這個拍子。你聽聽看你的。 | This is how a heart goes. Listen to yours."]
   stop-at: 18~28
-  songs: [mountain_king, ember_march]
-  tell: ["地獄那邊{when}有鼓聲，走過去只有一個人，打得很開心。 | There were drums in the Nether {when}. I followed them and found one person, having a lovely time."]
+  songs: [nether]
+  tell: ["地獄那邊{when}有鼓聲，走過去是三個人，一個打鼓兩個吹號角，吹得很開心。 | There were drums in the Nether {when}. I followed them and found three people, one drum and two horns, having a lovely time."]
 
 bone_horn:
   name: "骨號角 | A bone horn"

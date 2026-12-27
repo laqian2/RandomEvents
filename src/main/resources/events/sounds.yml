@@ -3,7 +3,7 @@
 # shy 是多近會停下來，0 就是不怕人。沒有 units 的，走近就停
 # shy is how close makes them stop, 0 for never. Without units the sound simply stops
 # indoors 是人在屋裡也聽得到嗎，沒寫的話，有 units 的就會  indoors is whether people inside hear it. Left out, those with units are
-# songs 是整首的曲子，在 songs.yml  songs are whole songs from songs.yml
+# songs 是 songs 裡的哪個資料夾，也可以寫單一首  songs names a folder inside songs, or a single song
 # tune：「樂器 音量 幾 tick 一個音 : 音符」，數字是半音（12 是原本的音高），. 是休息，+ 是一起彈
 # tune: "sound volume ticks-per-note : notes". Numbers are semitones (12 is normal pitch), . is a rest, + plays together
 
@@ -20,7 +20,9 @@ piano:
   repeat: 2
   pause: 60~100
   stop-at: 20~32
-  songs: [canon, gymnopedie, prelude, elise, minuet, ode, farewell, after_the_snow, silent_night, nbs]
+  players: true
+  gap: 1.7
+  songs: [piano]
   variants:
     scales:
       weight: 4
@@ -41,7 +43,10 @@ flute:
   weight: 3
   when: [day, dawn, dusk]
   stop-at: 20~32
-  songs: [greensleeves, scarborough, jasmine, sakura, auld_lang_syne, amazing_grace]
+  players: true
+  alone: 0.4
+  gap: 1.7
+  songs: [flute]
   tell: ["{when}{dir}有人吹笛子，我的羊駝跟著點頭。 | Somebody played a flute {dir} {when}. My llama nodded along."]
 
 music_box:
@@ -55,7 +60,7 @@ music_box:
   weight: 5
   when: [night]
   stop-at: 16~26
-  songs: [lullaby, swan_lake, twinkle, jingle_bells]
+  songs: [music_box]
   tell: ["{when}有人坐在路邊聽音樂盒，聽完抱起來走了。我也想知道那是誰送的。 | Somebody sat by the road with a music box {when}, then picked it up and left. I wonder who gave it to them."]
 
 temple_bell:

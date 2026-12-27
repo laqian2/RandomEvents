@@ -3,7 +3,7 @@
 import re, sys, os
 N = dict(c=0, d=2, e=4, f=5, g=7, a=9, b=11)
 # 每種樂器最低的音，往上兩個八度。piano 會照音高自己換 bass、harp、bell
-LOW = dict(bass=30, didgeridoo=30, guitar=42, harp=54, trumpet=54, flute=66, bell=78, chime=78, xylophone=78)
+LOW = dict(bass=30, didgeridoo=30, guitar=42, harp=54, trumpet=54, iron_xylophone=54, flute=66, bell=78, chime=78, xylophone=78)
 DRUMS = ('basedrum', 'snare', 'hat')
 SONGS = {}
 def midi(s): m = re.fullmatch(r'([a-g])([#b]?)(\d)', s); return 12*(int(m[3])+1)+N[m[1]]+{'#': 1, 'b': -1, '': 0}[m[2]]
@@ -26,6 +26,21 @@ def song(id, name, beat, bar, *parts, up=0, months=None):
     SONGS[id] = dict(name=name, beat=beat, up=up, months=months, parts=parts)
 def seq(p, names, table): return ' | '.join(p(table[n]) for n in names.split())
 def x(s, *notes): return s.format(*notes)
+
+def brass(vol, text, up=0):
+    """伴奏分給兩個人：單音給大號，和弦給第二支喇叭"""
+    def fold(q, lo):
+        o = int(q[-1])
+        while midi(q[:-1]+str(o))+up < lo: o += 1
+        while midi(q[:-1]+str(o))+up > lo+24: o -= 1
+        return q[:-1]+str(o)
+    low, high = [], []
+    for w in text.split():
+        p, _, l = w.partition(':'); l = ':'+l if l else ''
+        if w == '|' or p[0] in '.@': low.append(w); high.append(w)
+        elif '+' in p: low.append('.'+l); high.append('+'.join(fold(q, 54) for q in p.split('+'))+l)
+        else: low.append(fold(p, 30)+l); high.append('.'+l)
+    return ('didgeridoo', vol, ' '.join(low)), ('trumpet', vol-.2, ' '.join(high))
 
 # ---------- 鋼琴 ----------
 G = 'd3 a2 b2 f#2 g2 d2 g2 a2'.split(); CH = ['d4 f#4 a4', 'a3 c#4 e4', 'b3 d4 f#4', 'f#4 a3 c#4', 'b3 d4 g4', 'a3 d4 f#4', 'b3 d4 g4', 'a3 c#4 e4']
@@ -105,37 +120,37 @@ song('amazing_grace', '奇異恩典 美國聖詩 | Amazing Grace, American tradi
 # ---------- 音樂盒 ----------
 BR = 'g5:2 e5:.5 e5:.5 | g5:2 e5:.5 g5:.5 | c6 b5:1.5 a5:.5 | a5 g5 d5:.5 e5:.5 | f5 d5 d5:.5 e5:.5 | f5:2 d5:.5 f5:.5 | b5:.5 a5:.5 g5 b5 | c6:2 c5:.5 c5:.5 | c6:2 a5:.5 f5:.5 | g5:2 e5:.5 c5:.5 | f5 g5 a5 | g5:2 c5:.5 c5:.5 | c6:2 a5:.5 f5:.5 | g5:2 e5:.5 c5:.5 | f5 e5 d5 | '
 BC = {'C': 'c4 e4+g4 e4+g4', 'G': 'g3 d4+f4 d4+f4', 'F': 'f3 a3+c4 a3+c4'}
-song('lullaby', '搖籃曲 布拉姆斯 | Lullaby, Brahms', 13, 3, ('chime', 2.6, '.:2 e5:.5 e5:.5 | '+BR+'c5:2 e5:.5 e5:.5 | '+BR+'@17 c5:3'), ('harp', 1.8, seq(lambda t: t, 'C '+'C C C C G G G C F C G C F C G C '+'C C C C G G G C F C G C F C G', BC)+' | @17 c4+e4+g4:3'), up=7)
+song('lullaby', '搖籃曲 布拉姆斯 | Lullaby, Brahms', 13, 3, ('chime', 2.6, '.:2 e5:.5 e5:.5 | '+BR+'c5:2 e5:.5 e5:.5 | '+BR+'@17 c5:3'), ('iron_xylophone', 1.8, seq(lambda t: t, 'C '+'C C C C G G G C F C G C F C G C '+'C C C C G G G C F C G C F C G', BC)+' | @17 c4+e4+g4:3'), up=7)
 SW = 'f#5:2 b4:.5 c#5:.5 d5:.5 e5:.5 | f#5:1.5 d5:.5 f#5:1.5 d5:.5 | f#5:1.5 b4:.5 d5:.5 b4:.5 g4:.5 d5:.5 | b4:2 e5:.5 d5:.5 c#5:.5 b4:.5 | f#5:2 b4:.5 c#5:.5 d5:.5 e5:.5 | f#5:1.5 d5:.5 f#5:1.5 d5:.5 | f#5:1.5 b4:.5 d5:.5 b4:.5 g4:.5 d5:.5 | b4:4 | '
 ST = {'b': al('b3 d4 f#4 d4 b3 d4 f#4 d4'), 'g': al('b3 d4 g4 d4 b3 d4 g4 d4'), 'e': al('b3 d4 f#4 d4 g3 b3 e4 b3')}
-song('swan_lake', '天鵝湖 柴可夫斯基 | Swan Lake, Tchaikovsky', 12, 4, ('chime', 2.6, '.:4 | '+oct(SW, 0)+oct(SW, 1)+'.:4 | '+SW+'@17 b4:4'), ('harp', 1.8, oct(seq(lambda t: t, 'b '+'b b g e b b g b '*2+'b '+'b b g e b b g b', ST)+' | @17 b3+d4+f#4:4', -1)), up=12)
+song('swan_lake', '天鵝湖 柴可夫斯基 | Swan Lake, Tchaikovsky', 12, 4, ('chime', 2.6, '.:4 | '+oct(SW, 0)+oct(SW, 1)+'.:4 | '+SW+'@17 b4:4'), ('iron_xylophone', 1.8, oct(seq(lambda t: t, 'b '+'b b g e b b g b '*2+'b '+'b b g e b b g b', ST)+' | @17 b3+d4+f#4:4', -1)), up=12)
 TW = 'c5 c5 g5 g5 | a5 a5 g5:2 | f5 f5 e5 e5 | d5 d5 c5:2 | '; TM = 'g5 g5 f5 f5 | e5 e5 d5:2 | '*2
 TV = 'd5:.25 c5:.25 b4:.25 c5:.25 b4:.25 c5:.25 b4:.25 c5:.25 a5:.25 g5:.25 f#5:.25 g5:.25 f#5:.25 g5:.25 f#5:.25 g5:.25 | g#5:.25 a5:.25 c6:.25 b5:.25 d6:.25 c6:.25 b5:.25 a5:.25 g5:.5 e5:.5 g5 | g5:.5 f5:.5 f5:.5 d5:.5 f5:.5 e5:.5 e5:.5 c5:.5 | e5:.5 d5:.5 d5:.5 b4:.5 c5:2 | '
 TC = {'C': 'c4 e4+g4 c4 e4+g4', 'F': 'f3 a3+c4 e3 g3+c4', 'G': 'f3 a3+d4 c4 e4+g4', 'H': 'g3 b3+d4 c4 e4+g4', 'M': 'c4 e4+g4 b3 d4+g4'}
-song('twinkle', '小星星 法國民謠，照莫札特的變奏 | Twinkle Twinkle, French traditional after Mozart', 11, 4, ('chime', 2.6, '| '+TW+TM+TW+TV+TM+TV+'@16 c5:4'), ('harp', 1.8, '| '+seq(lambda t: t, 'C F G H M M M M C F G H '*2, TC)+' | @16 c4+e4+g4:4'), up=7)
+song('twinkle', '小星星 法國民謠，照莫札特的變奏 | Twinkle Twinkle, French traditional after Mozart', 11, 4, ('chime', 2.6, '| '+TW+TM+TW+TV+TM+TV+'@16 c5:4'), ('iron_xylophone', 1.8, '| '+seq(lambda t: t, 'C F G H M M M M C F G H '*2, TC)+' | @16 c4+e4+g4:4'), up=7)
 JB = 'e5 e5 e5:2 | e5 e5 e5:2 | e5 g5 c5:1.5 d5:.5 | e5:4 | f5 f5 f5:1.5 f5:.5 | f5 e5 e5 e5:.5 e5:.5 | '; JC = JB+'e5 d5 d5 e5 | d5:2 g5:2 | '+JB+'g5 g5 f5 d5 | c5:4 | '
 JD = 'g4 e5 d5 c5 | g4:3 g4:.5 g4:.5 | g4 e5 d5 c5 | a4:4 | a4 f5 e5 d5 | b4:4 | g5 g5 f5 d5 | e5:4 | g4 e5 d5 c5 | g4:4 | g4 e5 d5 c5 | a4:3 a4 | a4 f5 e5 d5 | g5 g5 g5 g5 | a5 g5 f5 d5 | c5:2 g5:2 | '
 JK = {'C': 'c4 e4+g4 c4 e4+g4', 'F': 'f3 a3+c4 f3 a3+c4', 'G': 'g3 b3+d4 g3 b3+d4'}
-song('jingle_bells', '聖誕鈴聲 皮爾彭特 | Jingle Bells, Pierpont', 8, 4, ('chime', 2.6, '| '+JC+JD+JC+'c5+c6:4'), ('harp', 1.8, '| '+seq(lambda t: t, 'C C C C F C G G C C C C F C G C '+'C C C F F G G C C C C F F G G C '+'C C C C F C G G C C C C F C G C', JK)+' | c4+e4+g4:4'), up=11, months=[12])
+song('jingle_bells', '聖誕鈴聲 皮爾彭特 | Jingle Bells, Pierpont', 8, 4, ('chime', 2.6, '| '+JC+JD+JC+'c5+c6:4'), ('iron_xylophone', 1.8, '| '+seq(lambda t: t, 'C C C C F C G G C C C C F C G C '+'C C C F F G G C C C C F F G G C '+'C C C C F C G G C C C C F C G C', JK)+' | c4+e4+g4:4'), up=11, months=[12])
 
 # ---------- 樂隊、迎親 ----------
 T1 = 'c5:2 .:2 d5 c5 b4 c5 | e5:2 .:2 f5 e5 d#5 e5 | b5 a5 g#5 a5 b5 a5 g#5 a5 | '; TA = T1+'c6:4 a5:2 c6:2 | b5:2 a5:2 g5:2 a5:2 | b5:2 a5:2 g5:2 a5:2 | b5:2 a5:2 g5:2 f#5:2 | '
 TB = 'g5:2 g5:2 a5 g5 f5 e5 | d5:4 e5:2 f5:2 | g5:2 g5:2 a5 g5 f5 e5 | d5:4 c5:2 d5:2 | e5:2 e5:2 f5 e5 d5 c5 | b4:4 c5:2 d5:2 | e5:2 e5:2 f5 e5 d5 c5 | b4:4 b4 a4 g#4 a4 | '+T1+'c6:4 a5:2 b5:2 | c6:2 b5:2 a5:2 g#5:2 | a5:2 e5:2 f5:2 d5:2 | c5:4 b4:4 | '
 pu = '| b4 a4 g#4 a4'; TD = {'A': 'a3:2 c4+e4:2 c4+e4:2 c4+e4:2', 'E': 'e3:2 b3+e4:2 b3+e4:2 b3+e4:2', 'C': 'c3:2 c4+e4:2 e3:2 c4+e4:2', 'G': 'g2:2 b3+d4:2 b2:2 b3+d4:2', 'e': 'e3:2 g#3+b3:2 e3:2 g#3+b3:2', 'D': 'd3:2 f3+a3:2 a2:2 f3+a3:2', 'x': 'a2:2 c4+e4:2 e3:2 g#3+b3:2'}
 song('turkish_march', '土耳其進行曲 莫札特 | Turkish March, Mozart', 3.5, 8, ('trumpet', 2.4, '.:4 '+oct('b4 a4 g#4 a4 | '+TA+'e5:4 b4 a4 g#4 a4 | '+TA+'e5:4 e5:2 f5:2 | '+TB+'a4:4 e5:2 f5:2 | '+TB+'a4:8', -1)),
-     ('piano', 1.8, '.:8 | '+seq(lambda t: t, 'A A A A E E E E '*2+'C G C G A e A e A A A A A D x A '*2, TD)), ('basedrum', 1.6, '.:8 | '+' | '.join(['x:4 x:4']*48)), ('snare', 1.3, '.:8 | '+' | '.join(['.:2 x:4 x:2']*48)))
+     *brass(1.8, '.:8 | '+seq(lambda t: t, 'A A A A E E E E '*2+'C G C G A e A e A A A A A D x A '*2, TD)), ('basedrum', 1.6, '.:8 | '+' | '.join(['x:4 x:4']*48)), ('snare', 1.3, '.:8 | '+' | '.join(['.:2 x:4 x:2']*48)))
 SA = 'g4:4 | . c4 e4 f4 | g4:4 | . c4 e4 f4 | g4:2 e4:2 | c4:2 e4:2 | d4:4 | . e4 e4 d4 | c4:3 c4 | e4:2 g4 g4 | f4:4 | . . e4 f4 | g4:2 e4:2 | c4:2 d4:2 | c4:4 | '
 SB = {'C': 'c3 e3+g3 g2 e3+g3', 'G': 'g2 d3+f3 d3 d3+f3', 'F': 'f2 c3+f3 c3 c3+f3', 'D': 'c3 e3+bb3 g2 e3+bb3'}
 SO = 'C C C C C C G G C D F F C G C C '
-song('the_saints', '聖者的行進 美國民謠 | When the Saints Go Marching In, American traditional', 7, 4, ('trumpet', 2.4, '. c4 e4 f4 | '+SA+'. c4 e4 f4 | '+SA+'. c4 e4 f4 | '+oct(SA, 0)+'c5:4'), ('piano', 1.8, 'c3:4 | '+seq(lambda t: t, SO*3, SB)), ('basedrum', 1.6, '.:4 | '+' | '.join(['x:2 x:2']*48)), ('snare', 1.3, '.:4 | '+' | '.join(['. x . x']*48)), up=3)
+song('the_saints', '聖者的行進 美國民謠 | When the Saints Go Marching In, American traditional', 7, 4, ('trumpet', 2.4, '. c4 e4 f4 | '+SA+'. c4 e4 f4 | '+SA+'. c4 e4 f4 | '+oct(SA, 0)+'c5:4'), *brass(1.8, 'c3:4 | '+seq(lambda t: t, SO*3, SB), 3), ('basedrum', 1.6, '.:4 | '+' | '.join(['x:2 x:2']*48)), ('snare', 1.3, '.:4 | '+' | '.join(['. x . x']*48)), up=3)
 CC = 'c4:4 | d4 f4 e4 d4 | g4:2 g4:2 | g4 a4 e4 f4 | d4:2 d4:2 | d4 f4 e4 d4 | c4 c5 b4 a4 | g4 f4 e4 d4 | '
 def tr(s, k):
     names = 'c c# d d# e f f# g g# a a# b'.split(); return re.sub(r'([a-g][#b]?\d)', lambda m: (lambda v: names[v % 12]+str(v//12-1))(midi(m[1])+k), s)
 CL = {'C': 'c3 e3+g3 g2 e3+g3', 'G': 'g2 d3+f3 d3 d3+f3'}; CB = seq(lambda t: t, 'C G C C G G C G', CL)+' | '
-song('can_can', '康康舞曲 奧芬巴哈 | Can-Can, Offenbach', 4, 4, ('trumpet', 2.4, '| '+CC*2+tr(CC, 2)*2+tr(CC, 5)*2+CC*2+'c5:4'), ('piano', 1.8, '| '+CB*2+tr(CB, 2)*2+tr(CB, 5)*2+CB*2+'c3:4'), ('basedrum', 1.6, '| '+' | '.join(['x:2 x:2']*64)+' | x:4'), ('snare', 1.3, '| '+' | '.join(['. x . x']*64)+' | x:4'))
+song('can_can', '康康舞曲 奧芬巴哈 | Can-Can, Offenbach', 4, 4, ('trumpet', 2.4, '| '+CC*2+tr(CC, 2)*2+tr(CC, 5)*2+CC*2+'c5:4'), *brass(1.8, '| '+CB*2+tr(CB, 2)*2+tr(CB, 5)*2+CB*2+'c3:4'), ('basedrum', 1.6, '| '+' | '.join(['x:2 x:2']*64)+' | x:4'), ('snare', 1.3, '| '+' | '.join(['. x . x']*64)+' | x:4'))
 BD = 'c4 f4:.75 f4:.25 f4:2 | c4 g4:.75 e4:.25 f4:2 | c4 f4:.75 bb4:.25 bb4 a4:.75 g4:.25 | f4 e4:.75 f4:.25 g4:2 | c4 f4:.75 f4:.25 f4:2 | c4 g4:.75 e4:.25 f4:2 | c4 f4:.75 a4:.25 c5 a4:.75 f4:.25 | d4 g4:.75 a4:.25 f4:2 | '
 BE = {'F': 'f2 a3+c4 c3 a3+c4', 'C': 'c3 bb3+e4 f2 a3+c4', 'B': 'f2 a3+c4 bb2 d4+f4', 'D': 'd3 a3+f4 c3 bb3+e4', 'G': 'g2 bb3+d4 f2 a3+c4'}; BS = seq(lambda t: t, 'F C B D F C F G', BE)+' | '
-song('bridal_chorus', '結婚進行曲 華格納 | Bridal Chorus, Wagner', 11, 4, ('trumpet', 2.2, '.:4 | '+BD*3+'f4+a4:4'), ('piano', 1.8, 'f2 a3+c4 c3 a3+c4 | '+BS*3+'f2+c3+a3:4'))
+song('bridal_chorus', '結婚進行曲 華格納 | Bridal Chorus, Wagner', 11, 4, ('trumpet', 2.2, '.:4 | '+BD*3+'f4+a4:4'), brass(1.8, 'f2 a3+c4 c3 a3+c4 | '+BS*3+'f2+c3+a3:4')[1], ('basedrum', 1.6, 'x:2 x:2 | '+'x:2 x:2 | '*24+'x:4'), ('snare', 1.2, '. x . x | '+'. x . x:.5 x:.5 | '*24+'x:4'))
 
 # ---------- 地獄 ----------
 def king(o): return oct('b1 c#2 d2 e2 f#2 d2 f#2:2 | f2 c#2 f2:2 e2 c2 e2:2 | b1 c#2 d2 e2 f#2 d2 f#2 b2 | a2 f#2 d2 f#2 a2:4 | ', o)
@@ -143,7 +158,7 @@ def kin2(o): return oct('f#2 g#2 a#2 b2 c#3 a#2 c#3:2 | d3 a#2 d3:2 c#3 a#2 c#3:
 SP = [9, 8, 7, 6, 5, 4]; dr = 'x:2 x:2 x:2 x:2 | '; d2 = 'x x x x x x x x | '
 song('mountain_king', '山魔王的宮殿 葛利格 | In the Hall of the Mountain King, Grieg', 9, 8,
      ('didgeridoo', 2.8, '| '+''.join(f'@{t} '+(king(0)*2 if i % 2 == 0 else kin2(0)+king(0)) for i, t in enumerate(SP))+'b1:2 .:6 | b1:2 .:6 | b1:8'),
-     ('guitar', 2.4, '| '+''.join(f'@{t} '+('.:8 | '*8 if i < 2 else (king(1)*2 if i % 2 == 0 else kin2(1)+king(1))) for i, t in enumerate(SP))+'b2+d3+f#3:2 .:6 | b2+d3+f#3:2 .:6 | b2+f#3:8'),
+     ('trumpet', 2.4, '| '+''.join(f'@{t} '+('.:8 | '*8 if i < 2 else (king(2)*2 if i % 2 == 0 else kin2(2)+king(2))) for i, t in enumerate(SP))+'b3+d4+f#4:2 .:6 | b3+d4+f#4:2 .:6 | b3+f#4:8'),
      ('basedrum', 2.4, '| '+''.join(f'@{t} '+(dr if i < 3 else d2)*8 for i, t in enumerate(SP))+'x:2 .:6 | x:2 .:6 | x:8'),
      ('snare', 1.6, '| '+''.join(f'@{t} '+('.:8 | ' if i < 2 else '. x . x . x . x | ')*8 for i, t in enumerate(SP))+'x:2 .:6 | x:2 .:6 | x x x x x:4'))
 EH = 'd2:3 d2:3 f2:2 | g2:3 f2:3 a2:2 | bb2:3 a2:3 f2:2 | e2:3 g2:3 e2:2 | '
@@ -173,16 +188,51 @@ def notes(s):
             t += (float(l) if l else 1)*unit
     return sorted(out, key=lambda n: n[0])
 
+# 哪個資料夾放哪些，資料夾就是誰會演奏
+FOLDERS = dict(
+    piano=(('彈琴的人', 'the lute player'), 'canon gymnopedie prelude elise minuet ode farewell after_the_snow silent_night', 'piano'),
+    flute=(('吹笛子的人', 'the flute player'), 'greensleeves scarborough jasmine sakura auld_lang_syne amazing_grace', 'flute'),
+    music_box=(('抱著音樂盒的人', 'the person with the music box'), 'lullaby swan_lake twinkle jingle_bells', 'chime'),
+    band=(('走音的樂隊', 'the band that is out of tune'), 'turkish_march the_saints can_can', 'trumpet'),
+    wedding=(('迎親隊伍', 'the wedding procession'), 'bridal_chorus', 'trumpet'),
+    nether=(('地獄的鼓隊', 'the drummers in the Nether'), 'mountain_king ember_march', 'trumpet'),
+    end=(('終界看星星的人', 'the stargazer in the End'), 'moonlight', 'piano'))
+EXAMPLE = """# 範本。這個資料夾裡的曲子由「{zh}」演奏
+# 做自己的：複製這個檔、改檔名（檔名就是曲子的代號）、把 enabled 那行刪掉，再打 /event reload
+# 音符盒檔（.nbs）不用改，直接丟進這個資料夾就好
+# An example. Songs in this folder are played by {en}
+# Your own: copy this file, rename it (the name is the song's id), delete the enabled line and run /event reload
+# Note Block Studio files (.nbs) work as they are. Just put them in this folder
+enabled: false
+name: "範本 | Example"
+# 一拍幾刻，20 刻是一秒  Ticks per beat, 20 ticks are a second
+beat: 10
+# 整首升降幾個半音  Semitones up or down for the whole song
+transpose: 0
+# 只在這幾個月演奏，要用就把 # 拿掉  Only in these months, remove the # to use it
+#months: [12]
+# 一行一個樂器：「樂器 音量 : 音名八度:幾拍」。. 休息，+ 一起彈，完整寫法在 docs/CUSTOMIZE.md 的「曲子」
+# One instrument per line: "instrument volume : note octave:beats". . rests, + plays together. See "Songs" in docs/CUSTOMIZE.en.md
+parts:
+  - "{ins} 3 : c{up} d{up} e{up} f{up} g{up}:2 . g{up} e{up} c{up}:2"
+"""
+
 if __name__ == '__main__':
-    o = open('src/main/resources/songs.yml', 'w', encoding='utf-8')
-    o.write('''# 路上的人會演奏的曲子。寫法在 docs/CUSTOMIZE.md 的「曲子」。想放自己的音符盒檔（.nbs），丟進 songs 資料夾就好
-# Songs people play on the road. See "Songs" in docs/CUSTOMIZE.en.md. To add your own Note Block Studio files (.nbs), put them in the songs folder
-# 都是版權過期的老曲子、民謠，或這個插件原創的。由 dev/songs.py 產生  All are out of copyright, traditional, or original to this plugin
-''')
+    import shutil
+    R = 'src/main/resources/songs/'; shutil.rmtree(R, ignore_errors=True); files = []
+    for d, (who, ids, ins) in FOLDERS.items():
+        os.makedirs(R+d)
+        files += [f'{d}/example.yml']+[f'{d}/{x}.yml' for x in ids.split()]
+        open(f'{R}{d}/example.yml', 'w', encoding='utf-8').write(EXAMPLE.format(zh=who[0], en=who[1], ins=ins, up='56'[ins in ('flute', 'chime')] if ins != 'trumpet' else '4'))
+    assert sorted(x.split('/')[1][:-4] for x in files if 'example' not in x) == sorted(SONGS), '有曲子沒分到資料夾'
+    open(R+'files.txt', 'w').write('\n'.join(files)+'\n')
+    where = {x.split('/')[1][:-4]: x for x in files}
     for id, s in SONGS.items():
         n = notes(s); s['secs'] = n[-1][0]/20+1.5
-        o.write(f'\n{id}:\n  name: "{s["name"]}"\n  beat: {s["beat"]}\n'+(f'  transpose: {s["up"]}\n' if s['up'] else '')+(f'  months: {s["months"]}\n' if s['months'] else '')+'  parts:\n')
-        for ins, vol, text in s['parts']: o.write(f'    - "{ins} {vol} : {" ".join(text.replace("|", " ").split())}"\n')
+        o = open(R+where[id], 'w', encoding='utf-8')
+        o.write(f'name: "{s["name"]}"\nbeat: {s["beat"]}\n'+(f'transpose: {s["up"]}\n' if s['up'] else '')+(f'months: {s["months"]}\n' if s['months'] else '')+'parts:\n')
+        for ins, vol, text in s['parts']: o.write(f'  - "{ins} {vol} : {" ".join(text.replace("|", " ").split())}"\n')
+        o.close()
         busy = {}
         for a in n: busy[a[0]] = busy.get(a[0], 0)+1
         # 重拍上旋律和伴奏差半音的地方，多半是寫錯
@@ -191,7 +241,6 @@ if __name__ == '__main__':
             if a[3]: sound.setdefault(a[0], set()).add(a[3] % 12)
         bad = [t for t, v in sound.items() if any((p+1) % 12 in v for p in v)]
         print(f'{id:16}{s["secs"]:6.0f} 秒 {len(n):5} 音 同刻最多 {max(busy.values())} 半音相撞 {len(bad)}')
-    o.close()
     if len(sys.argv) > 1:
         import numpy as np, subprocess
         SR = 32000
@@ -200,7 +249,7 @@ if __name__ == '__main__':
                 L = {'basedrum': .25, 'snare': .16, 'hat': .05}[ins]; t = np.arange(int(SR*L))/SR; e = np.exp(-t*(16 if ins == 'basedrum' else 26))
                 return (np.sin(2*np.pi*(60+70*np.exp(-t*40))*t) if ins == 'basedrum' else np.random.default_rng(1).normal(0, .5, len(t)))*e
             f = 440*2**((m-69)/12); L = 1.0 if ins in ('trumpet', 'didgeridoo', 'flute') else 1.6; t = np.arange(int(SR*L))/SR
-            d, r, a = dict(harp=(3.2, 1.7, .003), bass=(3.4, 1.3, .004), guitar=(4, 1.2, .003), bell=(2.4, 2.4, .002), chime=(1.9, 2.8, .002), flute=(2.8, 2.2, .03), trumpet=(3, .9, .02), didgeridoo=(3, .8, .02))[ins]
+            d, r, a = dict(harp=(3.2, 1.7, .003), bass=(3.4, 1.3, .004), guitar=(4, 1.2, .003), bell=(2.4, 2.4, .002), iron_xylophone=(2.2, 2.2, .002), chime=(1.9, 2.8, .002), flute=(2.8, 2.2, .03), trumpet=(3, .9, .02), didgeridoo=(3, .8, .02))[ins]
             return sum(np.sin(2*np.pi*f*k*t)*np.exp(-t*d*(1+.45*(k-1)))/k**r for k in range(1, 9) if f*k < SR/2)*np.minimum(1, t/a)*np.minimum(1, (L-t)/.05)
         os.makedirs(sys.argv[1], exist_ok=True)
         for id, s in SONGS.items():

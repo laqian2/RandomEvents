@@ -1,0 +1,18 @@
+# 範本。這個資料夾裡的曲子由「走音的樂隊」演奏
+# 做自己的：複製這個檔、改檔名（檔名就是曲子的代號）、把 enabled 那行刪掉，再打 /event reload
+# 音符盒檔（.nbs）不用改，直接丟進這個資料夾就好
+# An example. Songs in this folder are played by the band that is out of tune
+# Your own: copy this file, rename it (the name is the song's id), delete the enabled line and run /event reload
+# Note Block Studio files (.nbs) work as they are. Just put them in this folder
+enabled: false
+name: "範本 | Example"
+# 一拍幾刻，20 刻是一秒  Ticks per beat, 20 ticks are a second
+beat: 10
+# 整首升降幾個半音  Semitones up or down for the whole song
+transpose: 0
+# 只在這幾個月演奏，要用就把 # 拿掉  Only in these months, remove the # to use it
+#months: [12]
+# 一行一個樂器：「樂器 音量 : 音名八度:幾拍」。. 休息，+ 一起彈，完整寫法在 docs/CUSTOMIZE.md 的「曲子」
+# One instrument per line: "instrument volume : note octave:beats". . rests, + plays together. See "Songs" in docs/CUSTOMIZE.en.md
+parts:
+  - "trumpet 3 : c4 d4 e4 f4 g4:2 . g4 e4 c4:2"

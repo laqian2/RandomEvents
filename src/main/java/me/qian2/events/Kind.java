@@ -105,18 +105,19 @@ final class Kind {
         return new Pick(variants.keySet().iterator().next());
     }
 
-    /** 會演奏的曲子，每一首當成一種變化。nbs 是伺服器自己放的音符盒檔。 */
+    /** 會演奏的曲子，每一首當成一種變化。 */
     private final Map<String, Song> songs = new LinkedHashMap<>();
     private final java.util.ArrayDeque<String> sung = new java.util.ArrayDeque<>();
 
-    void sing(Map<String, Song> all, List<String> own) {
-        List<String> l = new java.util.ArrayList<>();
-        for (String s : base.getStringList("songs")) if (s.equals("nbs")) l.addAll(own); else l.add(s);
-        for (String s : l) {
-            if (!all.containsKey(s)) throw new IllegalArgumentException("songs: " + s);
-            songs.put(s, all.get(s));
-            if (odds.putIfAbsent(s, 10.0) == null) variants.put(s, new org.bukkit.configuration.file.YamlConfiguration());
+    /** songs 寫的是資料夾就整個都會，不然是單獨一首。 */
+    void sing(Map<String, Map<String, Song>> all) {
+        for (String s : base.isList("songs") ? base.getStringList("songs") : base.contains("songs") ? List.of(base.getString("songs")) : List.<String>of()) {
+            // 1.9.0 的寫法，自己的檔案現在跟資料夾走
+            if (s.equals("nbs")) continue;
+            if (all.containsKey(s)) songs.putAll(all.get(s));
+            else songs.put(s, all.values().stream().filter(m -> m.containsKey(s)).findFirst().orElseThrow(() -> new IllegalArgumentException("songs: " + s)).get(s));
         }
+        for (String s : songs.keySet()) if (odds.putIfAbsent(s, 10.0) == null) variants.put(s, new org.bukkit.configuration.file.YamlConfiguration());
     }
 
     /** 這個變化要演奏的曲子，沒有就是 null。 */

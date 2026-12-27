@@ -39,6 +39,7 @@ abstract class Show {
     final boolean tick() {
         age += 2;
         Ground.level(center.getY());
+        if (!rockets.isEmpty()) rockets();
         if (bowing >= 0) return (bowing -= 2) > 0;
         // 等的時候有人又走回來，就接著演
         if (step()) {
@@ -217,12 +218,18 @@ abstract class Show {
 
     Song song() { return pick.kind().song(pick.variant); }
 
+    /** 換成在場的人會的樂器。 */
+    String voice(String sound) { return sound; }
+
     /** 放第 next 個音，回傳下一個是第幾個。事件每兩刻才動一次，單數刻的音晚一刻放，快的曲子才不會忽快忽慢。 */
-    int sound(List<Beat> l, int next, int now, java.util.function.Supplier<Location> at) {
+    int sound(List<Beat> l, int next, int now, java.util.function.Function<String, Location> at) {
         for (; next < l.size() && l.get(next).at() <= now + 1; next++) {
-            String s = l.get(next).sound();
-            if (l.get(next).at() <= now) plugin.noise.play(at.get(), s);
-            else org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.noise.play(at.get(), s), 1);
+            String s = voice(l.get(next).sound());
+            // 沒有人拿這種樂器，就沒有這個聲音
+            Location from = at.apply(s);
+            if (from == null) continue;
+            if (l.get(next).at() <= now) plugin.noise.play(from, s);
+            else org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.noise.play(from, s), 1);
         }
         return next;
     }
@@ -274,11 +281,49 @@ abstract class Show {
         return l;
     }
 
-    /** 在天上散開的一朵煙火。 */
+    /** 一支煙火：在地上點燃，拖著火花升空，到頂才炸開。 */
+    private record Rocket(Model.Puppet it, Location from, Location to, int start, int life, Noise.Puff puff) {}
+
+    private final List<Rocket> rockets = new ArrayList<>();
+    private static final int FUSE = 12, HOP = 4;
+
     void burst(Location at, List<Noise.Puff> puffs, List<Player> l) {
-        Location s = at.clone().add(rng.nextDouble(-14, 14), rng.nextDouble(26, 44), rng.nextDouble(-14, 14));
-        puffs.get(rng.nextInt(puffs.size())).show(s, l, true);
-        for (String n : pick.list("bang")) plugin.noise.play(s, n);
+        double a = rng.nextDouble(Math.PI * 2);
+        Location from = at.clone().add(Math.cos(a) * 2.4, 0, Math.sin(a) * 2.4);
+        int y = Ground.loaded(world, from.getX(), from.getZ()) ? Ground.top(world, from.getX(), from.getZ(), false) : Ground.NONE;
+        if (y != Ground.NONE && Math.abs(y + 1 - at.getY()) < 3) from.setY(y + 1);
+        Location to = from.clone().add(rng.nextDouble(-9, 9), rng.nextDouble(26, 42), rng.nextDouble(-9, 9));
+        Model.Puppet it = plugin.library.models.containsKey("rocket") ? put("rocket", from, 1, false) : null;
+        rockets.add(new Rocket(it, from, to, age, (int) (to.getY() - from.getY()), puffs.get(rng.nextInt(puffs.size()))));
+        plugin.noise.play(from, "minecraft:entity.creeper.primed", 1.2, 1.6);
+    }
+
+    private void rockets() {
+        for (Rocket r : new ArrayList<>(rockets)) {
+            int t = age - r.start - FUSE;
+            List<Player> l = near(150);
+            if (t < 0) {
+                for (Player p : l) p.spawnParticle(org.bukkit.Particle.SMOKE, r.from.clone().add(0, 0.2, 0), 2, 0.05, 0.05, 0.05, 0.01, null, true);
+                continue;
+            }
+            if (t < 2) for (String n : pick.list("launch").isEmpty() ? List.of("minecraft:entity.firework_rocket.launch 5 0.9~1.1") : pick.list("launch")) plugin.noise.play(r.from, n);
+            if (t >= r.life) {
+                rockets.remove(r);
+                if (r.it != null) drop(r.it);
+                r.puff.show(r.to, l, true);
+                for (String n : pick.list("bang")) plugin.noise.play(r.to, n);
+                continue;
+            }
+            // 火花跟在火箭後面，兩格一點，遠遠看是一條線
+            for (int k = 0; k < 2; k++) {
+                Location s = r.from.clone().add(r.to.clone().subtract(r.from).toVector().multiply(Math.max(0, (t - HOP + k) / (double) r.life)));
+                for (Player p : l) {
+                    p.spawnParticle(org.bukkit.Particle.FIREWORK, s, 2, 0.05, 0.1, 0.05, 0.015, null, true);
+                    if (k == 0) p.spawnParticle(org.bukkit.Particle.FLAME, s, 2, 0.05, 0.1, 0.05, 0.005, null, true);
+                }
+            }
+            if (r.it != null && t % HOP < 2) r.it.move(r.from.clone().add(r.to.clone().subtract(r.from).toVector().multiply(Math.min(1, (t + HOP) / (double) r.life))), HOP);
+        }
     }
 
     /** 「樂器 音量 幾 tick 一個音 : 音 音 . 音」，數字是半音，. 是休息，+ 是一起彈。 */
@@ -300,10 +345,13 @@ abstract class Show {
         private int next, start = 20, round;
         boolean off;
 
-        void tick(Location at) {
+        /** 整首曲子還沒奏完。 */
+        boolean busy() { return song() != null && !off && round < rounds; }
+
+        void tick(java.util.function.Function<String, Location> at) {
             if (off || all.isEmpty() || round >= rounds) return;
             if (next == 0 && round == 0) pick.kind().sang(pick.variant);
-            next = sound(all, next, age - start, () -> at);
+            next = sound(all, next, age - start, at);
             if (next < all.size()) return;
             round++;
             next = 0;

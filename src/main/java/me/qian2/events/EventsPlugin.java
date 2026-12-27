@@ -83,14 +83,31 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         if (memory != null) memory.save(true);
     }
 
+    /** 內建的曲子一首一個檔。刪掉的不會再長回來。 */
+    private void songs() {
+        File old = new File(getDataFolder(), "songs.yml"), kept = new File(getDataFolder(), ".defaults/songs.yml"), note = new File(getDataFolder(), "songs/README.txt");
+        try (java.io.InputStream in = getResource("songs/files.txt")) {
+            // 1.9.0 全部寫在 songs.yml，沒改過的就換成分開的檔案
+            if (old.exists() && kept.exists() && java.nio.file.Files.mismatch(old.toPath(), kept.toPath()) < 0) java.nio.file.Files.delete(old.toPath());
+            if (!old.exists()) java.nio.file.Files.deleteIfExists(kept.toPath());
+            java.nio.file.Files.deleteIfExists(note.toPath());
+            for (String f : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim().split("\\s+")) {
+                String name = "songs/" + f;
+                if (new File(getDataFolder(), name).exists() || !new File(getDataFolder(), ".defaults/" + name).exists()) updates.sync(name);
+            }
+        } catch (java.io.IOException e) {
+            getLogger().warning("songs：" + e.getMessage());
+        }
+    }
+
     private void read() {
-        for (String f : List.of("config.yml", "advanced.yml", "models.yml", "talk.yml", "songs.yml")) updates.sync(f);
+        for (String f : List.of("config.yml", "advanced.yml", "models.yml", "talk.yml")) updates.sync(f);
         for (String f : BUILT_IN) {
             String name = "events/" + f + ".yml";
             boolean deleted = !new File(getDataFolder(), name).exists() && new File(getDataFolder(), ".defaults/" + name).exists();
             if (!deleted) updates.sync(name);
         }
-        if (!new File(getDataFolder(), "songs").exists()) saveResource("songs/README.txt", false);
+        songs();
         updates.report();
         reloadConfig();
         advanced = new YamlConfiguration();

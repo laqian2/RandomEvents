@@ -13,12 +13,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-/** 一首曲子：第幾刻放什麼聲音。來自 songs.yml，或 songs 資料夾裡的音符盒檔。 */
+/** 一首曲子：第幾刻放什麼聲音。來自 songs 資料夾裡的 .yml 或音符盒檔。 */
 final class Song {
     /** 每種樂器最低的音，往上兩個八度。 */
     private static final Map<String, Integer> LOW = Map.ofEntries(Map.entry("harp", 54), Map.entry("bass", 30), Map.entry("guitar", 42), Map.entry("flute", 66), Map.entry("bell", 78), Map.entry("chime", 78),
             Map.entry("xylophone", 78), Map.entry("iron_xylophone", 54), Map.entry("cow_bell", 66), Map.entry("didgeridoo", 30), Map.entry("bit", 54), Map.entry("banjo", 54), Map.entry("pling", 54), Map.entry("trumpet", 54));
-    private static final List<String> DRUMS = List.of("basedrum", "snare", "hat");
+    static final List<String> DRUMS = List.of("basedrum", "snare", "hat");
     private static final String[] NBS = {"harp", "bass", "basedrum", "snare", "hat", "guitar", "flute", "bell", "chime", "xylophone", "iron_xylophone", "cow_bell", "didgeridoo", "bit", "banjo", "pling"};
     /** 最長 6 分鐘，同一刻最多 8 個音。 */
     private static final int LONGEST = 20 * 60 * 6, CHORD = 8;
@@ -27,6 +27,11 @@ final class Song {
     private final List<Integer> months;
 
     private Song(List<Integer> months) { this.months = months; }
+
+    /** 用到哪些樂器。 */
+    final java.util.Set<String> needs = new java.util.LinkedHashSet<>();
+
+    static String instrument(String sound) { return sound.substring(sound.lastIndexOf('.', sound.indexOf(' ')) + 1, sound.indexOf(' ')); }
 
     /** 有些只在某幾個月彈。 */
     boolean now() { return months.isEmpty() || months.contains(LocalDate.now().getMonthValue()); }
@@ -85,6 +90,7 @@ final class Song {
             if (n > CHORD) beats.remove(i--);
         }
         if (beats.isEmpty()) throw new IllegalArgumentException("沒有音符 no notes");
+        for (Show.Beat b : beats) needs.add(instrument(b.sound()));
         return this;
     }
 

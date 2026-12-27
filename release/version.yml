@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.9.0'
+version: '1.9.1'
 needs: '26.3'
-sha256: 5ce127c689e55b377aa0986d17a1901dec14803ece44994bf0999179f9e612f5
+sha256: c0f567596c07d64f99d2da01ddb6658bb3d3c075450d12c52d09c16377bf2b72
 notes:
-  zh: ["演奏的人會奏完整首曲子，共 26 首", "可以把自己的音符盒檔放進 songs 資料夾", "覺得吵就打他一下，他會停下來走掉"]
-  en: ["Musicians play whole songs, 26 of them", "Put your own note block files in the songs folder", "Too loud? Hit them and they stop and leave"]
+  zh: ["有幾種樂器就有幾個人，聲音從那個人身上來", "煙火看得到火箭升空和火花", "曲子分好資料夾，放進哪個就由誰演奏"]
+  en: ["One person for every kind of instrument", "Fireworks climb on a trail of sparks before they burst", "Songs are sorted into folders, and the folder decides who plays"]

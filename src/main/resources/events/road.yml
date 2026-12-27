@@ -181,10 +181,10 @@ band:
   size: road
   weight: 5
   when: [day]
-  units: ["musician 1", "drummer 1", "musician 1", "drummer 1"]
+  units: ["trumpeter 2", "musician 1", "drummer 1", "snare_player 1"]
   gap: 1.8
   speed: 1.8
-  songs: [turkish_march, the_saints, can_can]
+  songs: [band]
   off-key: 0.35
   speaker: "吹喇叭的 | Horn player"
   say: ["我們沒有走音。是別的樂隊走音。 | We are not out of tune. Other bands are."]
@@ -205,7 +205,7 @@ wedding:
   view: 1.5
   trail: ["cherry_leaves 2 1.2 0.6 1.2 0", "cherry_leaves 1 2 0.8 2 0"]
   noise: ["minecraft:entity.horse.ambient 0.8 1 260~420"]
-  songs: [bridal_chorus]
+  songs: [wedding]
   variants:
     pipes: {weight: 10, tune: "minecraft:block.note_block.trumpet 1.7 4 : 14 . 14 16 19 . 16 . 14 16 12 . 9 . . . 12 . 12 14 16 . 14 12 9 12 7 . 9 . . . 19 . 21 19 16 . 19 . 14 16 14 12 9 . 12 . 14 . 12 9 7 . 9 12 14 . . . . . . .", pause: 30, repeat: 2~3, noise: ["minecraft:block.note_block.basedrum 1.5 0.9 16", "minecraft:block.note_block.hat 1 0.8 8", "minecraft:entity.horse.ambient 0.8 1 260~420"]}
   speaker: "迎親的人 | Wedding guest"

@@ -2,6 +2,17 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.9.1
+
+- One person for every kind of instrument, and each sound comes from whoever plays it. A guitarist joins the flute, a lute player joins the stargazer in the End, and the Nether has one drum and two horns
+- Now and then the flute player comes alone, and then you only hear the flute
+- Fireworks have rockets: lit beside them, climbing on a trail of sparks, and bursting at the top
+- The band finishes its piece before leaving
+- Songs are now one file each, sorted into folders inside `songs`, and the folder decides who plays them. Each has an `example.yml` to copy. A `songs.yml` you changed is kept
+- Your own note block songs bring the right people too
+- No more unseen piano in the band or the wedding. The band is now trumpets, a tuba, a bass drum and a snare. The music box accompanies itself
+- `players` in advanced.yml; events can use `players`, `alone` and `launch`
+
 ## 1.9.0
 
 - Musicians play whole songs, then leave, instead of repeating a few bars. There are 26: Canon in D, Fur Elise, Gymnopedie, Ode to Joy, Greensleeves, Jasmine Flower, Sakura, Swan Lake, Twinkle Twinkle, the Turkish March, In the Hall of the Mountain King, the Moonlight Sonata and more, with Silent Night and Jingle Bells in December

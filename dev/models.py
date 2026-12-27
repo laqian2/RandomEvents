@@ -515,6 +515,18 @@ PG = dict(body=['light_gray_wool', 'light_gray_wool', 'gray_wool', 'white_wool']
 sitter('pigeon', '$body', '鴿子 Pigeon', .46, None, 'gray_terracotta', .05, 'gray_terracotta', **PG); flier('pigeon_fly', PG, '$body', '飛走的鴿子 Pigeon in flight', .5, 10)
 m = flier('swallow', 'black_terracotta', 'black_terracotta', '燕子 Swallow', .42, 10, belly='white_wool')
 
+# 合奏的人，有幾種樂器就有幾個人
+def guitar(m, on, at, turn): m.box('acacia_planks', at, (.4, .44, .14), turn, on=on); r = math.radians(turn[2]); m.box('black_terracotta', (at[0], at[1], at[2]+.075), (.12, .12, .01), turn, on=on); m.box('stripped_dark_oak_wood', (at[0]+math.cos(r)*.46, at[1]+math.sin(r)*.46, at[2]), (.56, .08, .06), turn, on=on); m.box('dark_oak_planks', (at[0]+math.cos(r)*.78, at[1]+math.sin(r)*.78, at[2]), (.13, .16, .06), turn, on=on)
+person('guitarist', '背著吉他的人 Walking with a guitar', lambda m, b: guitar(m, b, (0, 1.05, -.26), (0, 0, 122)), hat='cap')
+m = F('sit_guitar', '坐在地上彈吉他的人 Sitting with a guitar', 6); b, l, r_ = folk(m, sit='floor', hat='cap', arm=(-50, -74), move=(4, 14), every=10, lean=3); guitar(m, b, (-.1, .4, .3), (0, 0, 16))
+BANDC = ['red_terracotta', 'blue_terracotta']
+def horn2(m, b): m.box('gold_block', (0, 1.52, .62), (.08, .08, .7), on=b); m.box('gold_block', (0, 1.52, 1.0), (.24, .24, .1), on=b); m.box('gold_block', (0, 1.44, .62), (.06, .14, .3), on=b)
+person('trumpeter', '吹小喇叭的人 Playing a trumpet', horn2, hat='cap', cloth=BANDC)
+def snare(m, b): m.box('white_wool', (0, 1.06, .46), (.5, .06, .44), on=b); m.box('red_terracotta', (0, .94, .46), (.52, .18, .46), on=b); [m.box('stripped_oak_wood', (s_*.12, 1.2, .5), (.04, .04, .34), (24, s_*18, 0), on=b) for s_ in S]
+person('snare_player', '打小鼓的人 Playing a snare drum', snare, hat='cap', cloth=BANDC)
+
+m = M('rocket', 4, '一支煙火 A firework rocket'); m.box('stripped_birch_wood', (0, .35, 0), (.07, .7, .07)); m.box('red_terracotta', (0, .85, 0), (.26, .6, .26)); m.box('white_terracotta', (0, .72, 0), (.27, .1, .27)); m.box('white_terracotta', (0, .98, 0), (.27, .1, .27)); m.box('gold_block', (0, 1.2, 0), (.2, .14, .2)); m.box('gold_block', (0, 1.32, 0), (.1, .12, .1)); m.box('ochre_froglight', (0, .5, 0), (.18, .1, .18), glow=True)
+
 # 以前站在乾草和石頭上，現在直接站在地上
 import re as _re
 def lower(id, d):

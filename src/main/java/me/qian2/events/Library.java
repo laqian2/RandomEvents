@@ -14,7 +14,12 @@ import java.util.Map;
 final class Library {
     final Map<String, Model> models = new LinkedHashMap<>();
     final Map<String, Kind> kinds = new LinkedHashMap<>();
-    final Map<String, Song> songs = new LinkedHashMap<>();
+    /** 誰會什麼樂器，照設定檔的順序。 */
+    record Player(String walks, String sits, List<String> plays) {}
+
+    final Map<String, Player> players = new LinkedHashMap<>();
+    /** songs 裡的每個資料夾和裡面的曲子。直接放在 songs 底下的算 piano。 */
+    private final Map<String, Map<String, Song>> songs = new LinkedHashMap<>();
     YamlConfiguration talk = new YamlConfiguration();
     private final EventsPlugin plugin;
 
@@ -43,25 +48,14 @@ final class Library {
         } catch (RuntimeException e) {
             plugin.getLogger().warning("models.yml 的 " + id + " 看不懂，先略過｜skipped: " + e.getMessage());
         }
+        ConfigurationSection who = plugin.advanced().getConfigurationSection("players");
+        if (who != null) for (String id : who.getKeys(false)) {
+            String sits = who.getString(id + ".sits", "same");
+            if (!who.getStringList(id + ".plays").isEmpty() && models.containsKey(id) && (sits.equals("same") || models.containsKey(sits))) players.put(id, new Player(id, sits, who.getStringList(id + ".plays")));
+            else plugin.getLogger().warning("advanced.yml 的 players：沒有這個模型｜players: no such model " + id + " " + sits);
+        }
         talk = open(new File(dir, "talk.yml"));
-        YamlConfiguration sung = open(new File(dir, "songs.yml"));
-        for (String id : sung.getKeys(false)) try {
-            if (sung.getBoolean(id + ".enabled", true)) songs.put(id, Song.of(sung.getConfigurationSection(id)));
-        } catch (RuntimeException e) {
-            plugin.getLogger().warning("songs.yml 的 " + id + " 看不懂，先略過｜skipped: " + e.getMessage());
-        }
-        List<String> own = new ArrayList<>();
-        File[] mine = new File(dir, "songs").listFiles((d, n) -> n.toLowerCase(java.util.Locale.ROOT).endsWith(".nbs"));
-        if (mine != null) {
-            Arrays.sort(mine);
-            for (File f : mine) try {
-                String id = f.getName().substring(0, f.getName().length() - 4).trim().toLowerCase(java.util.Locale.ROOT).replaceAll("[\\s.]+", "_");
-                songs.put(id, Song.nbs(f));
-                own.add(id);
-            } catch (java.io.IOException | RuntimeException e) {
-                plugin.getLogger().warning("songs/" + f.getName() + " 看不懂，先略過｜skipped: " + e.getMessage());
-            }
-        }
+        songs(new File(dir, "songs"), new File(dir, "songs.yml"));
         File[] files = new File(dir, "events").listFiles((d, n) -> n.endsWith(".yml"));
         if (files == null) return;
         Arrays.sort(files);
@@ -72,7 +66,7 @@ final class Library {
                 if (c == null) throw new IllegalArgumentException("not a section");
                 if (!c.getBoolean("enabled", true)) continue;
                 Kind k = new Kind(id.toLowerCase(java.util.Locale.ROOT), c);
-                k.sing(songs, own);
+                k.sing(songs);
                 check(k);
                 if (kinds.putIfAbsent(k.id, k) != null) throw new IllegalArgumentException("重複的名字 duplicate");
             } catch (RuntimeException e) {
@@ -81,6 +75,48 @@ final class Library {
         }
         for (Kind k : kinds.values()) for (String v : k.variants().isEmpty() ? List.of("") : k.variants()) for (String t : k.then(v))
             if (!kinds.containsKey(t.split("\\s+")[0].split("\\.")[0])) plugin.getLogger().warning(k.id + " then：沒有｜no such event " + t);
+    }
+
+    private void songs(File dir, File old) {
+        File[] l = dir.listFiles();
+        if (l == null) return;
+        Arrays.sort(l);
+        for (File f : l) if (f.isDirectory()) {
+            Map<String, Song> m = songs.computeIfAbsent(f.getName().toLowerCase(java.util.Locale.ROOT), x -> new LinkedHashMap<>());
+            File[] in = f.listFiles();
+            if (in == null) continue;
+            Arrays.sort(in);
+            for (File x : in) song(x, m);
+        }
+        for (File f : l) if (f.isFile()) song(f, songs.computeIfAbsent("piano", x -> new LinkedHashMap<>()));
+        // 1.9.0 的 songs.yml 有改過的才會留著，照樣算數
+        if (!old.exists()) return;
+        YamlConfiguration y = open(old);
+        File kept = new File(old.getParentFile(), ".defaults/songs.yml");
+        YamlConfiguration was = kept.exists() ? open(kept) : new YamlConfiguration();
+        for (String id : y.getKeys(false)) try {
+            if (was.isConfigurationSection(id) && y.isConfigurationSection(id) && was.getConfigurationSection(id).getValues(true).toString().equals(y.getConfigurationSection(id).getValues(true).toString())) continue;
+            Map<String, Song> m = songs.values().stream().filter(x -> x.containsKey(id)).findFirst().orElseGet(() -> songs.computeIfAbsent("piano", x -> new LinkedHashMap<>()));
+            if (y.getBoolean(id + ".enabled", true)) m.put(id, Song.of(y.getConfigurationSection(id)));
+            else m.remove(id);
+        } catch (RuntimeException e) {
+            plugin.getLogger().warning("songs.yml 的 " + id + " 看不懂，先略過｜skipped: " + e.getMessage());
+        }
+    }
+
+    private void song(File f, Map<String, Song> to) {
+        String n = f.getName(), low = n.toLowerCase(java.util.Locale.ROOT);
+        if (!low.endsWith(".nbs") && !low.endsWith(".yml")) return;
+        String id = low.substring(0, low.length() - 4).trim().replaceAll("[\\s.]+", "_");
+        try {
+            if (low.endsWith(".nbs")) to.put(id, Song.nbs(f));
+            else {
+                YamlConfiguration y = open(f);
+                if (!y.getKeys(false).isEmpty() && y.getBoolean("enabled", true)) to.put(id, Song.of(y));
+            }
+        } catch (java.io.IOException | RuntimeException e) {
+            plugin.getLogger().warning("songs/" + f.getParentFile().getName() + "/" + n + " 看不懂，先略過｜skipped: " + e.getMessage());
+        }
     }
 
     /** 載入時就檢查聲音、粒子、模型都存在，不要等到演到一半才出錯。 */

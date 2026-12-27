@@ -120,7 +120,7 @@ final class Far extends Show {
             start = age + 34;
             return true;
         }
-        next = sound(score, next, age - start, this::ear);
+        next = sound(score, next, age - start, s -> ear());
         if (next >= score.size()) {
             next = 0;
             start = age + (int) num("pause", 40);

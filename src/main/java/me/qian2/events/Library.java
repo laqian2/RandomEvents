@@ -14,11 +14,11 @@ import java.util.Map;
 final class Library {
     final Map<String, Model> models = new LinkedHashMap<>();
     final Map<String, Kind> kinds = new LinkedHashMap<>();
-    /** 誰會什麼樂器，照設定檔的順序。 */
-    record Player(String walks, String sits, List<String> plays) {}
+    /** 誰會什麼樂器，照設定檔的順序。walks 是趕路，sits 是停下來演奏，marches 是邊走邊奏。 */
+    record Player(String walks, String sits, String marches, List<String> plays) {}
 
     final Map<String, Player> players = new LinkedHashMap<>();
-    /** songs 裡的每個資料夾和裡面的曲子。直接放在 songs 底下的算 piano。 */
+    /** songs 裡的每個資料夾和裡面的曲子。直接放在 songs 底下的是 main，路上的樂手都會。 */
     private final Map<String, Map<String, Song>> songs = new LinkedHashMap<>();
     YamlConfiguration talk = new YamlConfiguration();
     private final EventsPlugin plugin;
@@ -50,8 +50,8 @@ final class Library {
         }
         ConfigurationSection who = plugin.advanced().getConfigurationSection("players");
         if (who != null) for (String id : who.getKeys(false)) {
-            String sits = who.getString(id + ".sits", "same");
-            if (!who.getStringList(id + ".plays").isEmpty() && models.containsKey(id) && (sits.equals("same") || models.containsKey(sits))) players.put(id, new Player(id, sits, who.getStringList(id + ".plays")));
+            String sits = who.getString(id + ".sits", "same"), marches = who.getString(id + ".marches", id);
+            if (!who.getStringList(id + ".plays").isEmpty() && models.containsKey(id) && (sits.equals("same") || models.containsKey(sits)) && models.containsKey(marches)) players.put(id, new Player(id, sits, marches, who.getStringList(id + ".plays")));
             else plugin.getLogger().warning("advanced.yml 的 players：沒有這個模型｜players: no such model " + id + " " + sits);
         }
         talk = open(new File(dir, "talk.yml"));
@@ -81,14 +81,18 @@ final class Library {
         File[] l = dir.listFiles();
         if (l == null) return;
         Arrays.sort(l);
+        Map<String, Song> main = songs.computeIfAbsent("main", x -> new LinkedHashMap<>());
         for (File f : l) if (f.isDirectory()) {
-            Map<String, Song> m = songs.computeIfAbsent(f.getName().toLowerCase(java.util.Locale.ROOT), x -> new LinkedHashMap<>());
+            String name = f.getName().toLowerCase(java.util.Locale.ROOT);
+            Map<String, Song> m = songs.computeIfAbsent(name, x -> new LinkedHashMap<>());
             File[] in = f.listFiles();
             if (in == null) continue;
             Arrays.sort(in);
             for (File x : in) song(x, m);
+            // 自己開的資料夾只是拿來整理，一樣大家都會
+            if (!List.of("nether", "end", "wedding").contains(name)) m.forEach(main::putIfAbsent);
         }
-        for (File f : l) if (f.isFile()) song(f, songs.computeIfAbsent("piano", x -> new LinkedHashMap<>()));
+        for (File f : l) if (f.isFile()) song(f, main);
         // 1.9.0 的 songs.yml 有改過的才會留著，照樣算數
         if (!old.exists()) return;
         YamlConfiguration y = open(old);
@@ -96,7 +100,7 @@ final class Library {
         YamlConfiguration was = kept.exists() ? open(kept) : new YamlConfiguration();
         for (String id : y.getKeys(false)) try {
             if (was.isConfigurationSection(id) && y.isConfigurationSection(id) && was.getConfigurationSection(id).getValues(true).toString().equals(y.getConfigurationSection(id).getValues(true).toString())) continue;
-            Map<String, Song> m = songs.values().stream().filter(x -> x.containsKey(id)).findFirst().orElseGet(() -> songs.computeIfAbsent("piano", x -> new LinkedHashMap<>()));
+            Map<String, Song> m = songs.values().stream().filter(x -> x.containsKey(id)).findFirst().orElseGet(() -> main);
             if (y.getBoolean(id + ".enabled", true)) m.put(id, Song.of(y.getConfigurationSection(id)));
             else m.remove(id);
         } catch (RuntimeException e) {
@@ -106,16 +110,31 @@ final class Library {
 
     private void song(File f, Map<String, Song> to) {
         String n = f.getName(), low = n.toLowerCase(java.util.Locale.ROOT);
-        if (!low.endsWith(".nbs") && !low.endsWith(".yml")) return;
-        String id = low.substring(0, low.length() - 4).trim().replaceAll("[\\s.]+", "_");
+        boolean box = low.endsWith(".nbs");
+        if (!box && !low.endsWith(".yml")) return;
+        String id = low.substring(0, low.length() - 4).trim().replaceAll("[\\s.]+", "_"), bare = n.substring(0, n.length() - 4);
+        // 音符盒檔的設定寫在同名的 .yml，沒有就幫他放一份
+        File set = box ? new File(f.getParentFile(), bare + ".yml") : f;
         try {
-            if (low.endsWith(".nbs")) to.put(id, Song.nbs(f));
-            else {
-                YamlConfiguration y = open(f);
-                if (!y.getKeys(false).isEmpty() && y.getBoolean("enabled", true)) to.put(id, Song.of(y));
-            }
+            YamlConfiguration y = set.exists() ? open(set) : new YamlConfiguration();
+            if (!y.getBoolean("enabled", true)) return;
+            if (box) {
+                Song s = Song.nbs(f, y);
+                to.put(id, s);
+                if (!set.exists()) settings(set, n, s);
+            } else if (y.contains("parts")) {
+                if (!new File(f.getParentFile(), bare + ".nbs").exists()) to.put(id, Song.of(y));
+            } else if (!y.getKeys(false).isEmpty() && !new File(f.getParentFile(), bare + ".nbs").exists() && !new File(f.getParentFile(), bare + ".NBS").exists()) throw new IllegalArgumentException("沒有 parts，也沒有同名的 .nbs｜no parts and no .nbs of that name");
         } catch (java.io.IOException | RuntimeException e) {
-            plugin.getLogger().warning("songs/" + f.getParentFile().getName() + "/" + n + " 看不懂，先略過｜skipped: " + e.getMessage());
+            plugin.getLogger().warning("songs/" + plugin.getDataFolder().toPath().resolve("songs").relativize(f.toPath()).toString().replace('\\', '/') + " 看不懂，先略過｜skipped: " + e.getMessage());
+        }
+    }
+
+    private void settings(File to, String name, Song s) {
+        try (java.io.InputStream in = plugin.getResource("song-settings.yml")) {
+            java.nio.file.Files.writeString(to.toPath(), new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).replace("{name}", name).replace("{plays}", String.join(", ", s.needs)).replace("{lead}", s.lead.isEmpty() ? "-" : s.lead));
+        } catch (java.io.IOException e) {
+            plugin.getLogger().warning(to.getName() + "：" + e.getMessage());
         }
     }
 

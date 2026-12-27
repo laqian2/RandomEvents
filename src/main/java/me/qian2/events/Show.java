@@ -262,7 +262,8 @@ abstract class Show {
     List<Beat> beats() {
         Song song = song();
         if (song != null) {
-            double off = num("off-key", 0);
+            // 曲子自己有寫就照它的，不然看事件：off-key-chance 的機率才走音
+            double off = song.off >= 0 ? song.off : rng.nextDouble() < num("off-key-chance", 1) ? num("off-key", 0) : 0;
             if (off <= 0) return song.beats;
             // 走音的：每個音都偏一點，鼓不會
             List<Beat> l = new ArrayList<>();

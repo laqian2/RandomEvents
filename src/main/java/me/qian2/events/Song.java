@@ -24,28 +24,52 @@ final class Song {
     private static final int LONGEST = 20 * 60 * 6, CHORD = 8;
 
     final List<Show.Beat> beats = new ArrayList<>();
+    /** 什麼時候演奏、多常抽到、走音多少（負的是看事件）、來多少人。 */
     private final List<Integer> months;
+    private final List<String> when;
+    final double weight, off;
+    final String players;
+    /** 主旋律是哪個樂器，拿它的人一定會來。只有鼓的是空的。 */
+    String lead;
+    private final double speed, loud;
+    private final int up;
 
-    private Song(List<Integer> months) { this.months = months; }
+    private Song(ConfigurationSection c) {
+        months = c.getIntegerList("months");
+        when = c.getStringList("when");
+        for (String w : when) if (!List.of("day", "night", "dusk", "dawn").contains(w)) throw new IllegalArgumentException("when: " + w);
+        weight = Math.max(0, c.getDouble("weight", 10));
+        off = c.getDouble("off-key", -1);
+        players = c.getString("players", "mixed");
+        if (!List.of("all", "mixed", "alone").contains(players)) throw new IllegalArgumentException("players: " + players);
+        lead = c.getString("lead", "");
+        speed = c.getDouble("speed", 1);
+        if (speed <= 0) throw new IllegalArgumentException("speed: " + speed);
+        loud = Math.max(0, c.getDouble("volume", 1));
+        up = c.getInt("transpose");
+    }
 
     /** 用到哪些樂器。 */
     final java.util.Set<String> needs = new java.util.LinkedHashSet<>();
 
     static String instrument(String sound) { return sound.substring(sound.lastIndexOf('.', sound.indexOf(' ')) + 1, sound.indexOf(' ')); }
 
-    /** 有些只在某幾個月彈。 */
-    boolean now() { return months.isEmpty() || months.contains(LocalDate.now().getMonthValue()); }
+    /** 有些只在某幾個月、某個時段演奏。 */
+    boolean now(String time) { return (months.isEmpty() || months.contains(LocalDate.now().getMonthValue())) && (when.isEmpty() || when.contains(time)); }
 
     /** 「樂器 音量 : 音:幾拍 音+音:幾拍 .:幾拍」，@數字 是從這裡開始改快慢。 */
     static Song of(ConfigurationSection c) {
-        Song s = new Song(c.getIntegerList("months"));
+        Song s = new Song(c);
         double beat = c.getDouble("beat", 10);
-        int up = c.getInt("transpose");
+        int up = s.up;
+        String first = null;
         if (c.getStringList("parts").isEmpty()) throw new IllegalArgumentException("parts");
         for (String p : c.getStringList("parts")) {
             int i = p.indexOf(" : ");
             if (i < 0) throw new IllegalArgumentException("parts: " + p.substring(0, Math.min(30, p.length())));
             String[] h = p.substring(0, i).trim().split("\\s+");
+            // 沒寫的話，第一行就是主旋律
+            if (first == null && !DRUMS.contains(h[0])) first = h[0].equals("piano") ? "harp" : h[0];
             double at = 0, unit = beat, volume = h.length > 1 ? Double.parseDouble(h[1]) : 3;
             for (String w : p.substring(i + 3).trim().split("\\s+")) {
                 if (w.equals("|")) continue;
@@ -58,7 +82,7 @@ final class Song {
                 at += (n.length > 1 ? Double.parseDouble(n[1]) : 1) * unit;
             }
         }
-        return s.done();
+        return s.done(first);
     }
 
     private void add(int at, String instrument, double volume, Integer key) {
@@ -77,9 +101,9 @@ final class Song {
         beats.add(beat(at, i, volume, pitch));
     }
 
-    private static Show.Beat beat(int at, String i, double volume, double pitch) { return new Show.Beat(at, String.format(java.util.Locale.ROOT, "minecraft:block.note_block.%s %.2f %.4f", i, volume, pitch)); }
+    private Show.Beat beat(int at, String i, double volume, double pitch) { return new Show.Beat((int) Math.round(at / speed), String.format(java.util.Locale.ROOT, "minecraft:block.note_block.%s %.2f %.4f", i, volume * loud, pitch)); }
 
-    private Song done() {
+    private Song done(String first) {
         beats.removeIf(b -> b.at() > LONGEST);
         beats.sort(Comparator.comparingInt(Show.Beat::at));
         // 同一刻太多音只會糊成一團
@@ -91,7 +115,29 @@ final class Song {
         }
         if (beats.isEmpty()) throw new IllegalArgumentException("沒有音符 no notes");
         for (Show.Beat b : beats) needs.add(instrument(b.sound()));
+        if (!needs.contains(lead)) lead = first != null && needs.contains(first) ? first : highest();
         return this;
+    }
+
+    /** 猜主旋律：不是鼓、音夠多、平均音最高的那個樂器。 */
+    private String highest() {
+        Map<String, double[]> m = new java.util.LinkedHashMap<>();
+        double all = 0;
+        for (Show.Beat b : beats) {
+            String i = instrument(b.sound());
+            if (DRUMS.contains(i)) continue;
+            double[] x = m.computeIfAbsent(i, k -> new double[2]);
+            x[0]++;
+            x[1] += LOW.get(i) + 12 + 12 * Math.log(Double.parseDouble(b.sound().substring(b.sound().lastIndexOf(' ') + 1))) / Math.log(2);
+            all++;
+        }
+        String best = "";
+        double high = -1;
+        for (Map.Entry<String, double[]> e : m.entrySet()) if (e.getValue()[0] >= all * 0.15 && e.getValue()[1] / e.getValue()[0] > high) {
+            high = e.getValue()[1] / e.getValue()[0];
+            best = e.getKey();
+        }
+        return best;
     }
 
     /** 「c4」「f#5」「bb3」。 */
@@ -103,7 +149,7 @@ final class Song {
 
     // ==================== 音符盒檔 ====================
 
-    static Song nbs(File f) throws IOException {
+    static Song nbs(File f, ConfigurationSection c) throws IOException {
         if (f.length() > 4_000_000) throw new IllegalArgumentException("太大 too large");
         ByteBuffer b = ByteBuffer.wrap(Files.readAllBytes(f.toPath())).order(ByteOrder.LITTLE_ENDIAN);
         int version = 0, own = 10;
@@ -142,15 +188,15 @@ final class Song {
             volume[i] = b.get();
             if (version >= 2) b.get();
         }
-        Song s = new Song(List.of());
+        Song s = new Song(c);
         for (Raw r : raw) {
-            double loud = r.loud / 100.0 * (r.layer < layers ? volume[r.layer] : 100) / 100, k = r.key - 45;
+            double loud = r.loud / 100.0 * (r.layer < layers ? volume[r.layer] : 100) / 100, k = r.key - 45 + s.up;
             if (loud < 0.05) continue;
             while (k < -12) k += 12;
             while (k > 12) k -= 12;
-            s.beats.add(beat(r.at, NBS[r.instrument], 1.2 + 1.8 * Math.min(1, loud), Math.pow(2, k / 12)));
+            s.beats.add(s.beat(r.at, NBS[r.instrument], 1.2 + 1.8 * Math.min(1, loud), Math.pow(2, k / 12)));
         }
-        return s.done();
+        return s.done(null);
     }
 
     private static void text(ByteBuffer b) {

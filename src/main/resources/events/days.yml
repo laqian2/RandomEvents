@@ -19,6 +19,7 @@ new_year:
   view: 1.4
   speaker: "放煙火的人 | Setting off fireworks"
   say: ["新年快樂！退後一點！ | Happy New Year! Stand back!"]
+  hit: ["新年第一個願望：你站遠一點。 | First wish of the year: that you stand further away.", "好，明年再放。……就是明天。 | Fine, next year then. ...That is tomorrow.", "打人的話，今年會長不高喔。 | Hit people and you will not grow this year."]
   burst-every: 14~70
   stay: 240
   burst: ["firework 70 0.1 0.1 0.1 0.28", "end_rod 50 0.1 0.1 0.1 0.24", "dust:#d9a441:3 60 3.4 3.4 3.4 0", "dust:#a85a48:3 60 3.4 3.4 3.4 0", "dust:#8fae9f:3 60 3.4 3.4 3.4 0"]

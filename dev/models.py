@@ -525,6 +525,17 @@ person('trumpeter', '吹小喇叭的人 Playing a trumpet', horn2, hat='cap', cl
 def snare(m, b): m.box('white_wool', (0, 1.06, .46), (.5, .06, .44), on=b); m.box('red_terracotta', (0, .94, .46), (.52, .18, .46), on=b); [m.box('stripped_oak_wood', (s_*.12, 1.2, .5), (.04, .04, .34), (24, s_*18, 0), on=b) for s_ in S]
 person('snare_player', '打小鼓的人 Playing a snare drum', snare, hat='cap', cloth=BANDC)
 
+# 邊走邊彈的，和站著吹打的
+person('walk_lute', '邊走邊彈琴的人 Playing a lute on the move', lambda m, b: lute(m, b, (-.08, 1.02, .34), (0, 0, 22)), hat='hair')
+person('walk_guitar', '邊走邊彈吉他的人 Playing a guitar on the move', lambda m, b: guitar(m, b, (-.08, 1.02, .34), (0, 0, 18)), hat='cap')
+person('walk_flute', '邊走邊吹笛子的人 Playing a flute on the move', lambda m, b: m.box('stripped_oak_wood', (.24, 1.52, .36), (.8, .06, .06), (0, 12, 0), on=b), hat='straw')
+def standing(id, note, put, arm, mv, ev):
+    m = F(id, note); m.colors['cloth'] = BANDC; b, l, r_ = folk(m, sit=False, hat='cap', arm=arm, move=mv, every=ev, lean=2); put(m, b)
+standing('stand_trumpet', '站著吹小喇叭的人 Standing with a trumpet', horn2, (-100, -92), (3, 3), 40)
+standing('stand_tuba', '站著吹大號的人 Standing with a tuba', tuba, (-60, -60), (3, 3), 40)
+standing('stand_drum', '站著打大鼓的人 Standing with a drum', drum, (-62, -62), (18, 18), 20)
+standing('stand_snare', '站著打小鼓的人 Standing with a snare drum', lambda m, b: (m.box('white_wool', (0, 1.06, .46), (.5, .06, .44), on=b), m.box('red_terracotta', (0, .94, .46), (.52, .18, .46), on=b)), (-58, -58), (16, 16), 10)
+
 m = M('rocket', 4, '一支煙火 A firework rocket'); m.box('stripped_birch_wood', (0, .35, 0), (.07, .7, .07)); m.box('red_terracotta', (0, .85, 0), (.26, .6, .26)); m.box('white_terracotta', (0, .72, 0), (.27, .1, .27)); m.box('white_terracotta', (0, .98, 0), (.27, .1, .27)); m.box('gold_block', (0, 1.2, 0), (.2, .14, .2)); m.box('gold_block', (0, 1.32, 0), (.1, .12, .1)); m.box('ochre_froglight', (0, .5, 0), (.18, .1, .18), glow=True)
 
 # 以前站在乾草和石頭上，現在直接站在地上

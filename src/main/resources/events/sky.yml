@@ -296,6 +296,7 @@ lantern_climb:
   noise: ["minecraft:block.note_block.bell 1.6 0.6 78~82", "minecraft:block.gravel.step 0.5 0.7~0.9 9~15"]
   speaker: "提燈的人 | One of them"
   say: ["…… | ...", "上面看得比較遠。 | You can see further from up there.", "每年走一次。去年他還走在我前面。 | We walk it once a year. Last year he was in front of me."]
+  hit: ["……（他把燈提高了一點，繼續走） | ... (They lift the lantern a little and walk on.)", "……沒關係。 | ...It is all right.", "……你也有放不下的事嗎。 | ...Is there something you cannot let go of, too?"]
   tell: ["{when}有一排人提著燈往山上走，遠遠看像一條會發光的線。 | A line of people climbed the hill with lanterns {when}. From far off it looked like a glowing thread.", "提燈上山的人從來不說去做什麼。{when}我問了，他把燈借我提了一段。 | They never say what they climb for. I asked {when}, and he let me carry the lantern for a while."]
   see: ["讓路，小聲一點。 | Make way. Softly."]
 
@@ -314,6 +315,7 @@ fireworks:
   view: 1.4
   speaker: "放煙火的人 | Setting off fireworks"
   say: ["今天沒有什麼日子，就是想放。 | It is no special day. We just felt like it.", "退後一點！這支我自己做的，我也不知道會怎樣。 | Stand back! I made this one myself. No idea what it does."]
+  hit: ["你點到我的引信了。 | You have lit my fuse.", "別打！我身上全是火藥！ | Do not! I am covered in gunpowder!", "好啦好啦，不放了。剩下的明年放。 | All right, all right. We will keep the rest for next year."]
   burst-every: 24~90
   stay: 150
   burst: ["firework 60 0.1 0.1 0.1 0.26", "end_rod 40 0.1 0.1 0.1 0.22", "dust:#d9a441:3 50 3.2 3.2 3.2 0", "dust:#a85a48:3 50 3.2 3.2 3.2 0", "dust:#8fae9f:3 50 3.2 3.2 3.2 0"]

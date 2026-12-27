@@ -48,6 +48,7 @@ washing_chase:
   speed: 4.4
   speaker: "追衣服的人 | Chasing the washing"
   say: ["站住！那件是新的！ | Stop! That one is new!", "有沒有看到一隻襪子？藍的！ | Seen a sock? A blue one!"]
+  hit: ["不要攔我！那件是新的！ | Do not stop me! That one is new!", "你打我，衣服也不會回來！ | Hitting me will not bring it back!", "再晚一點它就飛到隔壁村了！ | Any later and it will be in the next village!"]
   tell: ["{when}有人拿掃把追襯衫，襯衫比較快。 | Somebody chased a shirt with a broom {when}. The shirt was faster."]
 
 rainbow:

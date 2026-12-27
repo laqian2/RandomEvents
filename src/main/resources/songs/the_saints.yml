@@ -1,6 +1,7 @@
 name: "聖者的行進 美國民謠 | When the Saints Go Marching In, American traditional"
 beat: 7
 transpose: 3
+when: [dawn, day, dusk]
 parts:
   - "trumpet 2.4 : . c4 e4 f4 g4:4 . c4 e4 f4 g4:4 . c4 e4 f4 g4:2 e4:2 c4:2 e4:2 d4:4 . e4 e4 d4 c4:3 c4 e4:2 g4 g4 f4:4 . . e4 f4 g4:2 e4:2 c4:2 d4:2 c4:4 . c4 e4 f4 g4:4 . c4 e4 f4 g4:4 . c4 e4 f4 g4:2 e4:2 c4:2 e4:2 d4:4 . e4 e4 d4 c4:3 c4 e4:2 g4 g4 f4:4 . . e4 f4 g4:2 e4:2 c4:2 d4:2 c4:4 . c4 e4 f4 g4:4 . c4 e4 f4 g4:4 . c4 e4 f4 g4:2 e4:2 c4:2 e4:2 d4:4 . e4 e4 d4 c4:3 c4 e4:2 g4 g4 f4:4 . . e4 f4 g4:2 e4:2 c4:2 d4:2 c4:4 c5:4"
   - "didgeridoo 1.8 : c3:4 c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . g2 . d3 . g2 . d3 . c3 . g2 . c3 . g2 . f2 . c3 . f2 . c3 . c3 . g2 . g2 . d3 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . g2 . d3 . g2 . d3 . c3 . g2 . c3 . g2 . f2 . c3 . f2 . c3 . c3 . g2 . g2 . d3 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . c3 . g2 . g2 . d3 . g2 . d3 . c3 . g2 . c3 . g2 . f2 . c3 . f2 . c3 . c3 . g2 . g2 . d3 . c3 . g2 . c3 . g2 ."

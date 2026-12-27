@@ -13,6 +13,7 @@ lamp_walker:
   noise: ["minecraft:block.grass.step 0.5 0.9~1.1 8~12"]
   speaker: "趕路的人 | Traveller"
   say: ["晚安，前面的路還很遠。 | Good night. A long way to go yet.", "你也睡不著？ | Cannot sleep either?", "別擔心，我認得路。……大概。 | Do not worry, I know the way. ...Mostly."]
+  hit: ["別打，燈會熄的。 | Do not. The lamp will go out.", "好，我走快一點就是了。 | All right, I will walk faster.", "前面的路還很遠，現在更想走了。 | A long way to go, and now I want to go it."]
   variants:
     alone: {weight: 12}
     two: {weight: 5, units: ["walker_lamp 1", "walker 1"]}
@@ -31,6 +32,7 @@ moving_house:
   noise: ["minecraft:block.wood.step 0.6 0.8~1 9~14", "minecraft:entity.wolf.ambient 1 1.2 160~300"]
   speaker: "搬家的人 | The one moving"
   say: ["借過借過，衣櫃看不到路。 | Coming through! The wardrobe cannot see.", "這附近哪裡採光好？ | Where do you get good light around here?", "我們是要搬去哪？……誰有帶地圖？ | Where are we moving to again? ...Who has the map?"]
+  hit: ["不要碰！那個櫃子還沒付完錢！ | Hands off! That wardrobe is not paid for!", "難怪這一區房子比較便宜。 | No wonder houses are cheap around here.", "快走快走，不要住這裡。 | Move along. We are not living here."]
   tell: ["{when}有一家人搬家經過，衣櫃頂在頭上，裡面好像還有人。 | A family moved past {when} with a wardrobe on somebody's head. I think there was a person in it.", "頂著衣櫃的那家人往{dir}搬了，說這邊羊駝太多。 | The family with the wardrobe moved {dir}. Too many llamas here, they said."]
   see: ["又搬？他們上個月才搬。 | Moving again? They moved last month."]
 
@@ -47,6 +49,7 @@ shepherd:
   noise: ["minecraft:entity.sheep.ambient 1.2 0.9~1.2 50~110", "minecraft:entity.wolf.ambient 1 1 200~360", "minecraft:block.grass.step 0.4 1 10~16"]
   speaker: "趕羊的人 | Shepherd"
   say: ["十一、十二……你一講話我又忘了。 | Eleven, twelve... now you have made me lose count.", "牠們認得路，我只是跟著。 | They know the way. I just follow."]
+  hit: ["……二十三？還是三十二？你看你。 | ...Twenty-three? Or thirty-two? Now look.", "羊都沒說話了，你在急什麼。 | Even the sheep are calm. What is your hurry?", "走了走了，這邊的草不友善。 | Come on, girls. Unfriendly grass."]
   tell: ["趕羊的說他少一隻。{when}經過的時候我數，是多一隻。 | The shepherd says he is one short. I counted {when}. He is one over."]
 
 llama_man:
@@ -61,6 +64,7 @@ llama_man:
   noise: ["minecraft:entity.llama.ambient 1.2 0.9~1.1 90~180", "minecraft:entity.llama.step 0.6 1 9~13"]
   speaker: "遛羊駝的人 | Llama walker"
   say: ["小心，中間那隻會吐口水。 | Careful, the middle one spits.", "不是我在遛牠，是牠在遛我。 | I am not walking them. They are walking me."]
+  hit: ["我不會還手。牠會。 | I will not hit back. She will.", "快走，牠在瞄準了。 | Go. She is taking aim.", "牠在記你的臉。牠記性很好。 | She is memorising your face. She has a good memory."]
   tell: ["{when}有人帶羊駝往{dir}走，每一隻都比我們的乖。 | Somebody took llamas {dir} {when}. Every one better behaved than ours."]
 
 postman:
@@ -74,6 +78,7 @@ postman:
   noise: ["minecraft:block.gravel.step 0.7 1.1~1.3 5~7", "minecraft:item.book.page_turn 0.8 1.4 40~80"]
   speaker: "郵差 | Postman"
   say: ["沒有你的信！借過！ | Nothing for you! Coming through!", "遲到了遲到了，這封是去年的！ | Late, late! This one is from last year!"]
+  hit: ["所以我才說沒有你的信。 | And this is why you get no letters.", "這會寫進投遞紀錄：收件人兇。 | That goes in the notes: recipient bites.", "我已經遲到了，不用趕我！ | I am late already. No need to chase me!"]
   tell: ["{when}郵差用跑的，往{dir}去了。一定是把誰的信弄丟了。 | The postman was running {dir} {when}. He has lost somebody's letter.", "我三年前寄的信，郵差說「快了」。 | I posted a letter three years ago. The postman says \"soon\"."]
 
 woodcutter:
@@ -87,6 +92,7 @@ woodcutter:
   speed: 1.7
   speaker: "背柴的人 | Woodcutter"
   say: ["今晚會冷，多撿一點。 | It will be cold tonight. Gather plenty.", "肩膀喔……習慣了。 | My shoulders? ...You get used to it."]
+  hit: ["要柴就說嘛！ | You could just ask for some wood!", "哎，我的腰。……本來就痛，不怪你。 | Ow, my back. ...It hurt before. Not your fault.", "劈柴的人是我，不要搶工作。 | I do the chopping around here."]
   tell: ["背柴的{when}說今晚會冷。他每天都這樣說。 | The woodcutter said {when} that it would be a cold night. He says so every day."]
 
 fisher_home:
@@ -100,6 +106,7 @@ fisher_home:
   noise: ["minecraft:entity.cod.flop 0.7 1 60~120", "minecraft:block.grass.step 0.5 1 9~13"]
   speaker: "釣魚的人 | Angler"
   say: ["今天很好，一條都沒有，但是很好。 | A good day. Not one fish, but a good day.", "桶子裡？水。 | In the bucket? Water."]
+  hit: ["今天終於有東西上鉤了，是我。 | Something finally got a bite today. Me.", "魚沒來，你倒是來了。 | No fish came. But you did.", "沒有魚可以搶啦！桶子是空的！ | There are no fish to steal! The bucket is empty!"]
   tell: ["{when}釣魚的回家了，說跑掉一條這麼大的。手比得比上次更開。 | The angler went home {when} and said a huge one got away. His hands were further apart than last time."]
 
 ladder_men:
@@ -113,6 +120,7 @@ ladder_men:
   speed: 1.6
   speaker: "扛梯子的人 | Man with a ladder"
   say: ["你有沒有看到一棟很高的房子？……沒有喔。 | Have you seen a very tall house? ...No?", "轉彎的時候麻煩蹲下。 | Please duck when we turn."]
+  hit: ["別鬧，我們兩個要一起轉彎很難！ | Stop it! Turning is hard enough with two of us!", "左邊！不是，你的左邊！快走！ | Left! No, your left! Go!", "再打，梯子就留給你扛。 | Once more and you carry the ladder."]
   tell: ["{when}兩個人扛梯子往{dir}去，說要去修月亮。 | Two men with ladders went {dir} {when}. Off to mend the moon, they said."]
 
 children:
@@ -127,6 +135,7 @@ children:
   noise: ["minecraft:entity.villager.celebrate 0.8 1.7~2 60~140", "minecraft:block.grass.step 0.6 1.3 4~7"]
   speaker: "小孩 | Child"
   say: ["最後一個到的是苦力怕！ | Last one there is a creeper!", "你好高喔。 | You are really tall."]
+  hit: ["我要跟我媽講！ | I am telling my mum!", "打不到打不到！……好啦打到了。 | Missed me, missed me! ...Fine, you did not.", "快跑！大人生氣了！ | Run! A grown-up is angry!"]
   tell: ["{when}一群小孩跑過去，說最後一個是苦力怕。結果真的炸了，是哭炸了。 | Children ran past {when}, shouting that the last one is a creeper. The last one did explode. Into tears."]
 
 ducks:
@@ -173,23 +182,27 @@ kite_child:
   speed: 4
   speaker: "小孩 | Child"
   say: ["你有沒有看到我的風箏！有一條尾巴的！ | Have you seen my kite? It has a tail!", "它自己要走的！ | It wanted to leave!"]
+  hit: ["不是我弄丟的，是風！ | I did not lose it. The wind did!", "你是不是有看到我的風箏，不敢說？ | Did you see my kite and not dare to say?", "好啦，我去別的天空找。 | Fine. I will look in another sky."]
   tell: ["{when}有個小孩在追風箏，跑得比馬快。 | A child was chasing a kite {when}, faster than a horse."]
 
 band:
-  name: "走音的樂隊 | A marching band, out of tune"
+  name: "邊走邊奏的樂隊 | A band on the move"
   type: walk
   size: road
   weight: 5
-  when: [day]
-  units: ["trumpeter 2", "musician 1", "drummer 1", "snare_player 1"]
+  when: [day, dusk]
+  units: ["trumpeter 1"]
+  players: true
+  songs: [main]
+  off-key: 0.35
+  off-key-chance: 0.1
   gap: 1.8
   speed: 1.8
-  songs: [band]
-  off-key: 0.35
-  speaker: "吹喇叭的 | Horn player"
-  say: ["我們沒有走音。是別的樂隊走音。 | We are not out of tune. Other bands are."]
-  tell: ["{when}樂隊往{dir}去了。謝天謝地。 | The band went {dir} {when}. Thank goodness.", "那個樂隊今天換了一首，還是沒有人聽得出是哪一首。 | That band has a new piece today. Nobody has worked out which."]
-  see: ["喔不，他們又來了。 | Oh no. Them again."]
+  speaker: "樂隊的人 | Band member"
+  say: ["我們沒有走音。是別的樂隊走音。 | We are not out of tune. Other bands are.", "下一站還沒決定，下一首決定了。 | We have not settled on where next. Only on what next."]
+  hit: ["好好好，下一首是退場曲。 | All right. Next up, the exit march.", "是鼓手！走音的是鼓手！ | It was the drummer! The drummer was out of tune!", "這條街不懂音樂，換一條。 | This street does not get music. On to the next."]
+  tell: ["{when}樂隊往{dir}去了，一路奏過去，整條街的狗都跟著走。 | The band went {dir} {when}, playing all the way, with every dog in the street behind them.", "那個樂隊每次來的人都不一樣，歌倒是都聽過。 | That band never has the same people twice. I always know the tunes, though."]
+  see: ["他們又來了。快，搬椅子。 | They are back. Quick, fetch a chair."]
 
 wedding:
   name: "迎親隊伍 | A wedding procession"
@@ -210,6 +223,7 @@ wedding:
     pipes: {weight: 10, tune: "minecraft:block.note_block.trumpet 1.7 4 : 14 . 14 16 19 . 16 . 14 16 12 . 9 . . . 12 . 12 14 16 . 14 12 9 12 7 . 9 . . . 19 . 21 19 16 . 19 . 14 16 14 12 9 . 12 . 14 . 12 9 7 . 9 12 14 . . . . . . .", pause: 30, repeat: 2~3, noise: ["minecraft:block.note_block.basedrum 1.5 0.9 16", "minecraft:block.note_block.hat 1 0.8 8", "minecraft:entity.horse.ambient 0.8 1 260~420"]}
   speaker: "迎親的人 | Wedding guest"
   say: ["借過借過！吉時要到了！ | Make way! The hour is nearly here!", "一起走嘛，反正菜多。 | Walk with us. There is plenty of food.", "新郎從昨天就沒說過話，緊張的。 | The groom has not spoken since yesterday. Nerves."]
+  hit: ["今天不能生氣，今天不能生氣…… | Not angry today. Not angry today...", "搶親啊？後面還有菜，先吃再說！ | Stealing the bride? Eat first, there is food at the back!", "快走快走，誤了吉時你賠！ | Hurry! If we miss the hour, you are paying!"]
   tell: ["{when}有人娶親，嗩吶吹到{dir}都聽得到。轎子裡面在笑。 | There was a wedding {when}. You could hear the pipes all the way {dir}. Somebody was laughing inside the sedan.", "{when}迎親的往{dir}走，塞了一把糖給我的羊駝。牠現在每天都在等下一對。 | A wedding passed {dir} {when} and gave my llama sweets. It has been waiting for the next one ever since."]
   see: ["恭喜恭喜！ | Congratulations!"]
 
@@ -226,6 +240,7 @@ king:
   noise: ["minecraft:block.note_block.trumpet 2 1 40~60", "minecraft:entity.chicken.ambient 2 0.8 70~130", "minecraft:block.note_block.basedrum 1.6 0.8 20"]
   speaker: "抬轎的 | Bearer"
   say: ["陛下說：咕。 | His Majesty says: cluck.", "低頭低頭！陛下經過！ | Heads down! His Majesty is passing!"]
+  hit: ["陛下說：咕！！（意思是你完了） | His Majesty says: CLUCK!! (That means you are done for.)", "不要打抬轎的，打了轎子會掉。 | Do not hit the bearers. That is how kings fall.", "護駕！……對喔，我們就是護衛。快跑！ | Guards! ...Oh. That is us. Run!"]
   tell: ["{when}國王出巡，我低頭了。抬起來才發現是一隻雞。 | The king passed {when} and I bowed. Then I looked up and it was a chicken.", "我們國王雖然是雞，但是稅真的降了。 | Our king may be a chicken, but taxes did go down."]
   see: ["快低頭！……不要笑。 | Bow, quick! ...Do not laugh."]
 
@@ -241,6 +256,7 @@ scarecrow_home:
   noise: ["minecraft:block.grass.step 0.9 0.7 20"]
   speaker: "稻草人 | Scarecrow"
   say: ["今天站了一整天，腳都……我沒有腳。 | On my feet all day. Well. Foot.", "明天見。烏鴉也辛苦了。 | See you tomorrow. The crows work hard too."]
+  hit: ["我是稻草做的，你打的是午餐。 | I am made of straw. You just hit somebody's lunch.", "烏鴉都沒你這麼兇。 | Even the crows are nicer than you.", "下班了還要被打，這要算加班。 | Hit after hours. That is overtime."]
   tell: ["{when}稻草人下班了，手上還提著公事包。 | The scarecrow finished work {when}. It had a briefcase."]
 
 snowman_walk:
@@ -255,6 +271,7 @@ snowman_walk:
   noise: ["minecraft:block.snow.step 0.9 0.7 20"]
   speaker: "雪人 | Snowman"
   say: ["往北走比較安全。你懂的。 | Safer to head north. You know how it is."]
+  hit: ["你把我打扁了。……幫我看一下，還圓嗎？ | You have flattened me. ...Have a look, am I still round?", "別打了，摩擦會熱。 | Stop. Friction is warm.", "好，我用滾的比較快。 | Right. I am quicker rolling."]
   tell: ["{when}雪人自己往{dir}走了，沒有回頭。 | The snowman walked off {dir} {when} and did not look back."]
 
 snail:
@@ -282,6 +299,7 @@ door_man:
   speed: 1.8
   speaker: "背門的人 | Man with a door"
   say: ["房子？房子還沒有，先有門。 | The house? No house yet. Door first.", "這樣我到哪裡都算在家門口。 | This way I am always on my own doorstep."]
+  hit: ["要進來請先敲門。你剛剛那個不算。 | Knock if you want to come in. That did not count.", "我要把門關上了。 | I am closing the door on you.", "門外有壞人！我先走了！ | There is a bad one outside! I am off!"]
   tell: ["{when}有人背著一扇門走路。我敲了，他說請進。 | A man was walking with a door on his back {when}. I knocked. He said come in."]
 
 chair_owner:
@@ -294,6 +312,7 @@ chair_owner:
   keep: 4
   speaker: "找椅子的人 | Looking for a chair"
   say: ["不好意思，你有沒有看到一張椅子？它平常不會這樣。 | Excuse me, have you seen a chair? It does not usually do this.", "它是用飛的，應該很好認。 | It flies. It should be easy to spot."]
+  hit: ["難怪它要離家出走，外面的人都這麼兇。 | No wonder it ran away. Everyone is so rough out here.", "你打我，是不是因為你坐了它？ | Are you hitting me because you sat on it?", "好，我去那邊找。它可能怕你。 | All right, I will look over there. It may be scared of you."]
   tell: ["{when}有人在找椅子，說它是用飛的。我說我看到了，他就哭了。 | A man was looking for his chair {when}. He said it flies. I said I had seen it, and he wept."]
 
 chime_seller:
@@ -307,6 +326,7 @@ chime_seller:
   noise: ["minecraft:block.amethyst_block.chime 1.4 0.9~1.6 40~80"]
   speaker: "賣風鈴的人 | Chime seller"
   say: ["不用叫賣，走路就會響。 | No need to shout. Walking does it.", "今天賣掉零個。輕鬆。 | Sold none today. Easy work."]
+  hit: ["打破要買喔！……沒破？那算了。 | You break it, you buy it! ...Not broken? Never mind.", "叮。……這聲是我。 | Ding. ...That was me.", "不買就不買，不用動手嘛。 | Just say no. No need for that."]
   tell: ["{when}賣風鈴的往{dir}走了。他走多快，生意就有多吵。 | The chime seller went {dir} {when}. The faster he walks, the louder his trade."]
 
 two_friends:
@@ -327,6 +347,7 @@ two_friends:
   steps: ["0 minecraft:entity.villager.ambient 0.8 0.9", "46 minecraft:entity.villager.yes 0.7 1.1", "90 minecraft:entity.villager.ambient 0.8 1"]
   speaker: "講話的人 | The one talking"
   say: ["我們剛剛講到哪？……算了，重頭講。 | Where were we? ...Never mind, from the top.", "腳痠，坐一下。五分鐘。 | Sore feet. Five minutes."]
+  hit: ["你看，我就說不要坐這裡。 | See, I told you not to sit here.", "好啦，我們去別的地方講你。 | Fine. We will go and talk about you somewhere else.", "剛剛講到哪？……講到有人打人。走吧。 | Where were we? ...Somebody hitting people. Let us go."]
   tell: ["{when}有兩個人走到一半坐下來聊天，說五分鐘就走。我看了，不只。 | Two people sat down to talk {when}. Five minutes, they said. It was not."]
 
 night_watch:
@@ -343,6 +364,7 @@ night_watch:
   pause: 160
   speaker: "打更的人 | Night watch"
   say: ["天乾物燥，小心……你家岩漿有蓋好吧？ | Dry weather. Mind your... you did cover that lava?", "平安無事。跟昨天一樣。 | All is well. Same as yesterday."]
+  hit: ["平安無……有事！這裡有事！ | All is w... no! All is not well here!", "三更半夜不睡覺，出來打打更的。 | Up at midnight, watching the watchman. With your fists.", "好，下次你家著火，我小聲一點敲。 | Fine. Next time your house is on fire, I will knock quietly."]
   tell: ["{when}聽到打更的走過去，敲三下。鎮上只有他知道現在幾點。 | The night watch went past {when}. Three knocks. Nobody else in town knows what time it is."]
 
 town_cat:

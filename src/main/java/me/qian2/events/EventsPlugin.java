@@ -83,6 +83,26 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         if (memory != null) memory.save(true);
     }
 
+    private void gather(String d) throws java.io.IOException {
+        File mine = new File(getDataFolder(), "songs/" + d), was = new File(getDataFolder(), ".defaults/songs/" + d);
+        // 沒有 .defaults 的不是我們放的，是使用者自己開的資料夾
+        if (!was.isDirectory()) return;
+        File sample = new File(mine, "example.yml"), kept = new File(was, "example.yml");
+        if (sample.exists() && kept.exists() && java.nio.file.Files.mismatch(sample.toPath(), kept.toPath()) < 0) java.nio.file.Files.delete(sample.toPath());
+        else if (sample.exists()) java.nio.file.Files.move(sample.toPath(), new File(mine, d + "_example.yml").toPath());
+        java.nio.file.Files.deleteIfExists(kept.toPath());
+        for (File from : new File[]{was, mine}) {
+            File[] l = from.listFiles();
+            if (l == null) continue;
+            for (File f : l) {
+                File to = new File(from.getParentFile(), f.getName());
+                if (!to.exists()) java.nio.file.Files.move(f.toPath(), to.toPath());
+            }
+            String[] left = from.list();
+            if (left != null && left.length == 0) java.nio.file.Files.delete(from.toPath());
+        }
+    }
+
     /** 內建的曲子一首一個檔。刪掉的不會再長回來。 */
     private void songs() {
         File old = new File(getDataFolder(), "songs.yml"), kept = new File(getDataFolder(), ".defaults/songs.yml"), note = new File(getDataFolder(), "songs/README.txt");
@@ -91,6 +111,8 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             if (old.exists() && kept.exists() && java.nio.file.Files.mismatch(old.toPath(), kept.toPath()) < 0) java.nio.file.Files.delete(old.toPath());
             if (!old.exists()) java.nio.file.Files.deleteIfExists(kept.toPath());
             java.nio.file.Files.deleteIfExists(note.toPath());
+            // 1.9.1 分成四種人的資料夾，現在都放在一起。使用者改過的、自己放的也搬過來
+            for (String d : List.of("piano", "flute", "music_box", "band")) gather(d);
             for (String f : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim().split("\\s+")) {
                 String name = "songs/" + f;
                 if (new File(getDataFolder(), name).exists() || !new File(getDataFolder(), ".defaults/" + name).exists()) updates.sync(name);

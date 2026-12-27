@@ -97,9 +97,11 @@ final class Kind {
         if (variants.isEmpty()) return new Pick("");
         if (only != null && variants.containsKey(only)) return new Pick(only);
         Map<String, Double> odds = new LinkedHashMap<>(this.odds);
-        // 不是這個月的，和最近才演過的曲子先不抽
-        odds.keySet().removeIf(v -> songs.containsKey(v) && !songs.get(v).now());
-        if (!sung.isEmpty() && odds.size() > 1) odds.keySet().removeIf(sung::contains);
+        // 不是這個時段、這個月的，和最近才演過的曲子先不抽
+        String time = songs.isEmpty() ? "" : time(org.bukkit.Bukkit.getWorlds().get(0));
+        odds.keySet().removeIf(v -> songs.containsKey(v) && !songs.get(v).now(time));
+        if (odds.keySet().stream().anyMatch(v -> songs.containsKey(v) && !sung.contains(v))) odds.keySet().removeIf(sung::contains);
+        if (odds.isEmpty()) odds.putAll(this.odds);
         double sum = odds.values().stream().mapToDouble(d -> d).sum(), at = rng.nextDouble() * Math.max(sum, 1e-9);
         for (Map.Entry<String, Double> e : odds.entrySet()) if ((at -= e.getValue()) < 0) return new Pick(e.getKey());
         return new Pick(variants.keySet().iterator().next());
@@ -112,12 +114,15 @@ final class Kind {
     /** songs 寫的是資料夾就整個都會，不然是單獨一首。 */
     void sing(Map<String, Map<String, Song>> all) {
         for (String s : base.isList("songs") ? base.getStringList("songs") : base.contains("songs") ? List.of(base.getString("songs")) : List.<String>of()) {
-            // 1.9.0 的寫法，自己的檔案現在跟資料夾走
-            if (s.equals("nbs")) continue;
+            // 以前的寫法，現在都在 main
+            if (!all.containsKey(s) && List.of("nbs", "piano", "flute", "music_box", "band").contains(s)) s = "main";
             if (all.containsKey(s)) songs.putAll(all.get(s));
-            else songs.put(s, all.values().stream().filter(m -> m.containsKey(s)).findFirst().orElseThrow(() -> new IllegalArgumentException("songs: " + s)).get(s));
+            else {
+                String one = s;
+                songs.put(s, all.values().stream().filter(m -> m.containsKey(one)).findFirst().orElseThrow(() -> new IllegalArgumentException("songs: " + one)).get(s));
+            }
         }
-        for (String s : songs.keySet()) if (odds.putIfAbsent(s, 10.0) == null) variants.put(s, new org.bukkit.configuration.file.YamlConfiguration());
+        for (String s : songs.keySet()) if (odds.putIfAbsent(s, songs.get(s).weight) == null) variants.put(s, new org.bukkit.configuration.file.YamlConfiguration());
     }
 
     /** 這個變化要演奏的曲子，沒有就是 null。 */

@@ -188,49 +188,61 @@ def notes(s):
             t += (float(l) if l else 1)*unit
     return sorted(out, key=lambda n: n[0])
 
-# 哪個資料夾放哪些，資料夾就是誰會演奏
-FOLDERS = dict(
-    piano=(('彈琴的人', 'the lute player'), 'canon gymnopedie prelude elise minuet ode farewell after_the_snow silent_night', 'piano'),
-    flute=(('吹笛子的人', 'the flute player'), 'greensleeves scarborough jasmine sakura auld_lang_syne amazing_grace', 'flute'),
-    music_box=(('抱著音樂盒的人', 'the person with the music box'), 'lullaby swan_lake twinkle jingle_bells', 'chime'),
-    band=(('走音的樂隊', 'the band that is out of tune'), 'turkish_march the_saints can_can', 'trumpet'),
-    wedding=(('迎親隊伍', 'the wedding procession'), 'bridal_chorus', 'trumpet'),
-    nether=(('地獄的鼓隊', 'the drummers in the Nether'), 'mountain_king ember_march', 'trumpet'),
-    end=(('終界看星星的人', 'the stargazer in the End'), 'moonlight', 'piano'))
+# 哪個資料夾放哪些。空的是直接放在 songs 底下，路上的樂手都會
+FOLDERS = {
+    '': (('路上的樂手', 'the musicians on the road'), 'canon gymnopedie prelude elise minuet ode farewell after_the_snow silent_night greensleeves scarborough jasmine sakura auld_lang_syne amazing_grace lullaby swan_lake twinkle jingle_bells turkish_march the_saints can_can', 'harp'),
+    'wedding': (('迎親隊伍', 'the wedding procession'), 'bridal_chorus', 'trumpet'),
+    'nether': (('地獄的鼓隊', 'the drummers in the Nether'), 'mountain_king ember_march', 'trumpet'),
+    'end': (('終界看星星的人', 'the stargazer in the End'), 'moonlight', 'harp')}
+# 安靜的晚上，熱鬧的白天，沒寫的都可以
+WHEN = {**dict.fromkeys('canon gymnopedie prelude elise farewell after_the_snow silent_night lullaby swan_lake twinkle auld_lang_syne'.split(), 'dusk, night'), **dict.fromkeys('minuet ode jasmine sakura jingle_bells turkish_march the_saints can_can amazing_grace'.split(), 'dawn, day, dusk')}
 EXAMPLE = """# 範本。這個資料夾裡的曲子由「{zh}」演奏
-# 做自己的：複製這個檔、改檔名（檔名就是曲子的代號）、把 enabled 那行刪掉，再打 /event reload
-# 音符盒檔（.nbs）不用改，直接丟進這個資料夾就好
+# 有音符盒檔（.nbs）的不用看這份：丟進來打 /event reload 就會演奏，旁邊會多一個同名的 .yml 可以調設定
+# 想自己寫一首：複製這個檔、改檔名（檔名就是曲子的代號）、把 enabled 改成 true，再打 /event reload
 # An example. Songs in this folder are played by {en}
-# Your own: copy this file, rename it (the name is the song's id), delete the enabled line and run /event reload
-# Note Block Studio files (.nbs) work as they are. Just put them in this folder
+# With a Note Block Studio file (.nbs) you can skip this: put it here and run /event reload. A .yml of the same name appears next to it for its settings
+# To write one yourself: copy this file, rename it (the name is the song's id), set enabled to true and run /event reload
 enabled: false
 name: "範本 | Example"
 # 一拍幾刻，20 刻是一秒  Ticks per beat, 20 ticks are a second
 beat: 10
-# 整首升降幾個半音  Semitones up or down for the whole song
-transpose: 0
-# 只在這幾個月演奏，要用就把 # 拿掉  Only in these months, remove the # to use it
-#months: [12]
-# 一行一個樂器：「樂器 音量 : 音名八度:幾拍」。. 休息，+ 一起彈，完整寫法在 docs/CUSTOMIZE.md 的「曲子」
-# One instrument per line: "instrument volume : note octave:beats". . rests, + plays together. See "Songs" in docs/CUSTOMIZE.en.md
+# 一行一個樂器：「樂器 音量 : 音名八度:幾拍」。. 休息，+ 一起彈，第一行是主旋律，完整寫法在 docs/CUSTOMIZE.md 的「曲子」
+# One instrument per line: "instrument volume : note octave:beats". . rests, + plays together, the first line is the melody. See "Songs" in docs/CUSTOMIZE.en.md
 parts:
-  - "{ins} 3 : c{up} d{up} e{up} f{up} g{up}:2 . g{up} e{up} c{up}:2"
+  - "{ins} 3 : c4 d4 e4 f4 g4:2 . g4 e4 c4:2"
+  - "bass 2 : c2:4 g2:2 . c2:4"
+
+# 下面都可以不寫  All of these are optional
+# 什麼時段演奏，空的就都可以：day night dusk dawn  Time of day, empty for any
+when: []
+# 只在幾月，例如 [12]  Only in these months, such as [12]
+months: []
+# 多常抽到  How often it is picked
+weight: 10
+# 快慢、升降幾個半音、音量  Speed, semitones up or down, volume
+speed: 1
+transpose: 0
+volume: 1
+# 走音幾個半音。0 是永遠不走音，-1 是偶爾走音  Out of tune by this many semitones. 0 for never, -1 for now and then
+off-key: -1
+# all 全部湊齊、mixed 有時只來幾個、alone 只來拿主旋律的  all: everyone, mixed: sometimes only a few, alone: just the melody
+players: mixed
 """
 
 if __name__ == '__main__':
     import shutil
     R = 'src/main/resources/songs/'; shutil.rmtree(R, ignore_errors=True); files = []
     for d, (who, ids, ins) in FOLDERS.items():
-        os.makedirs(R+d)
-        files += [f'{d}/example.yml']+[f'{d}/{x}.yml' for x in ids.split()]
-        open(f'{R}{d}/example.yml', 'w', encoding='utf-8').write(EXAMPLE.format(zh=who[0], en=who[1], ins=ins, up='56'[ins in ('flute', 'chime')] if ins != 'trumpet' else '4'))
-    assert sorted(x.split('/')[1][:-4] for x in files if 'example' not in x) == sorted(SONGS), '有曲子沒分到資料夾'
+        os.makedirs(R+d, exist_ok=True); d += '/' if d else ''
+        files += [f'{d}example.yml']+[f'{d}{x}.yml' for x in ids.split()]
+        open(f'{R}{d}example.yml', 'w', encoding='utf-8').write(EXAMPLE.format(zh=who[0], en=who[1], ins=ins))
+    assert sorted(x.split('/')[-1][:-4] for x in files if 'example' not in x) == sorted(SONGS), '有曲子沒分到資料夾'
     open(R+'files.txt', 'w').write('\n'.join(files)+'\n')
-    where = {x.split('/')[1][:-4]: x for x in files}
+    where = {x.split('/')[-1][:-4]: x for x in files}
     for id, s in SONGS.items():
         n = notes(s); s['secs'] = n[-1][0]/20+1.5
         o = open(R+where[id], 'w', encoding='utf-8')
-        o.write(f'name: "{s["name"]}"\nbeat: {s["beat"]}\n'+(f'transpose: {s["up"]}\n' if s['up'] else '')+(f'months: {s["months"]}\n' if s['months'] else '')+'parts:\n')
+        o.write(f'name: "{s["name"]}"\nbeat: {s["beat"]}\n'+(f'transpose: {s["up"]}\n' if s['up'] else '')+(f'when: [{WHEN[id]}]\n' if id in WHEN else '')+(f'months: {s["months"]}\n' if s['months'] else '')+'parts:\n')
         for ins, vol, text in s['parts']: o.write(f'  - "{ins} {vol} : {" ".join(text.replace("|", " ").split())}"\n')
         o.close()
         busy = {}

@@ -27,7 +27,7 @@ final class Menu {
             jellyfish=pink_stained_glass geese=arrow lost_kite=red_banner flying_things=red_bed
             sparrows=wheat_seeds bluebirds=blue_wool crows=black_wool gulls=white_wool heron=bone duck_pond=lily_of_the_valley owl=clock squirrel=spruce_sapling hedgehog=sweet_berries mice=beetroot_seeds crabs=red_sand
             tiny_frogs=slime_ball butterflies=azure_bluet dragonflies=blue_orchid moths=soul_lantern fireflies=glow_berries
-            piano=note_block flute=bamboo music_box=music_disc_cat dogs=bone rooster=egg woodpecker=birch_log crickets=grass_block wolves=rabbit_hide
+            dogs=bone rooster=egg woodpecker=birch_log crickets=grass_block wolves=rabbit_hide
            
             meteorite=magma_block fallen_crane=map chair_landed=spruce_stairs 
             

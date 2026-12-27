@@ -81,6 +81,7 @@ surveyor:
   noise: ["minecraft:block.stone.step 0.6 0.9 9~14", "minecraft:item.spyglass.use 1 1 120~240"]
   speaker: "量東西的人 | Surveyor"
   say: ["四萬零一、四萬零二……你剛剛說什麼？……一、二。 | Forty thousand and one, forty thousand and two... pardon? ...One, two.", "地圖上這裡寫「就這樣」。 | The map says \"that is all\" here."]
+  hit: ["……好，從一開始。一。 | ...Right, from one again. One.", "你這一下是零點三格。我記下來了。 | That was a third of a block. Noted.", "這裡不能站了，我去量另一邊。 | No standing here, then. I shall measure the other side."]
   tell: ["{when}有人在終界量地，量到邊了又走回來重量。他覺得它變大了。 | Somebody was measuring the End {when}. He reached the edge and started again. He thinks it has grown."]
 
 chorus_walkers:
@@ -164,6 +165,7 @@ stargazer:
   view: 1.3
   speaker: "看星星的人 | Stargazer"
   say: ["這裡看出去沒有星星。所以我自己畫。 | There are no stars out there. So I draw my own.", "你往那邊看……對，什麼都沒有。很漂亮吧？ | Look that way... yes, nothing at all. Beautiful, is it not?"]
+  hit: ["害我看到星星了。……謝謝。 | You made me see stars. ...Thank you.", "我換個地方看。那邊也什麼都沒有。 | I will watch from elsewhere. There is nothing there either.", "噓，你把它們嚇跑了。 | Shh. You have scared them off."]
   stop-at: 18~28
   songs: [end, gymnopedie]
   tell: ["終界有個人帶著望遠鏡到處坐，{when}又換了一個地方。他說等久了就會有星星。 | Somebody wanders the End with a spyglass and sits down now and then. A new spot {when}. Wait long enough, he says, and stars will come."]
@@ -179,6 +181,7 @@ wind_chime:
   noise: ["minecraft:block.amethyst_block.chime 1.6 0.7~1.5 40~80"]
   speaker: "扛著風鈴的人 | Somebody with chimes"
   say: ["這裡沒有風，所以要自己走。 | There is no wind here, so I do the walking."]
+  hit: ["你剛剛那下，是升 F。 | That one was an F sharp.", "好，我去沒有人的地方響。……這裡本來就沒有人。 | Fine, I will ring where there is nobody. ...There was nobody here.", "小心！這些很貴。也很吵，我知道。 | Careful! These are expensive. And loud, I know."]
   tell: ["{when}有人扛著一整排風鈴走過終界。那邊沒有風，他說走路就有了。 | Somebody carried a row of chimes across the End {when}. No wind there, but walking makes some, they said."]
 
 star_dust:

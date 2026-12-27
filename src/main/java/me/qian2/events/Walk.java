@@ -13,13 +13,16 @@ final class Walk extends Show {
     private static final class One {
         Model.Puppet it;
         final String walks;
+        /** 會什麼樂器，不是演奏的人是 null。 */
+        final Library.Player who;
         final double scale;
         final double back, side;
-        One(Model.Puppet it, double back, double side, String walks, double scale) {
+        One(Model.Puppet it, double back, double side, String walks, double scale, Library.Player who) {
             this.it = it;
             this.back = back;
             this.side = side;
             this.walks = walks;
+            this.who = who;
             this.scale = scale;
         }
     }
@@ -35,43 +38,52 @@ final class Walk extends Show {
     private final Melody melody = new Melody();
     private double gone;
     private int more;
-    private final boolean cast;
+    private final List<Library.Player> cast;
 
     static Walk find(EventsPlugin plugin, Kind.Pick p, Stand who) {
+        List<Library.Player> cast = cast(plugin, p);
         if (!p.list("stops").isEmpty()) {
             int[] stop = new int[1];
             List<Location> l = visit(plugin, p, who, stop);
             if (l == null) return null;
-            Walk w = new Walk(plugin, p, l, who.getLocation(), false);
+            Walk w = new Walk(plugin, p, l, who.getLocation(), false, cast);
             w.stop = stop[0];
             return w;
         }
         // 隊伍很長的要先在看不到的地方排好，不然會全部疊在起點
         double line = 0;
-        for (String s : units(plugin, p)) {
+        for (String s : units(p, cast)) {
             String[] w = s.trim().split("\\s+");
             line += w.length > 1 ? Kind.range(w[1].substring(w[1].indexOf('~') + 1), plugin.rng) : 1;
         }
         line = (line - 1) * p.num("gap", 1.8, plugin.rng);
         List<Location> l = route(plugin, p, who, false, line > 9 ? (int) Math.ceil(line) : 0);
-        return l == null ? null : new Walk(plugin, p, l, who.getLocation(), line > 9);
+        return l == null ? null : new Walk(plugin, p, l, who.getLocation(), line > 9, cast);
     }
 
-    /** 照曲子用到的樂器湊人，有幾種就幾個人。不用湊的是空的。 */
+    /** 照曲子用到的樂器湊人，有幾種就幾個人。有時全部湊齊，有時只來幾個，拿主旋律的一定會來。不用湊的是空的。 */
     private static List<Library.Player> cast(EventsPlugin plugin, Kind.Pick p) {
         Song song = p.kind().song(p.variant);
         if (song == null || !p.yes("players")) return List.of();
         List<Library.Player> l = new ArrayList<>();
+        Library.Player first = null;
         for (String i : song.needs) for (Library.Player x : plugin.library.players.values()) if (x.plays().contains(i)) {
             if (!l.contains(x)) l.add(x);
+            if (i.equals(song.lead)) first = x;
             break;
         }
+        if (l.isEmpty()) return l;
+        Library.Player lead = first == null ? l.get(0) : first;
+        l.remove(lead);
+        if (song.players.equals("alone")) l.clear();
+        else if (song.players.equals("mixed") && plugin.rng.nextDouble() >= p.num("full", 0.5, plugin.rng)) l.removeIf(x -> plugin.rng.nextBoolean());
+        l.add(0, lead);
         return l;
     }
 
-    private static List<String> units(EventsPlugin plugin, Kind.Pick p) {
-        List<Library.Player> l = cast(plugin, p);
-        return l.isEmpty() ? p.list("units") : l.stream().map(x -> x.walks() + " 1").toList();
+    private static List<String> units(Kind.Pick p, List<Library.Player> cast) {
+        boolean stops = !p.list("stops").isEmpty();
+        return cast.isEmpty() ? p.list("units") : cast.stream().map(x -> (stops ? x.walks() : x.marches()) + " 1").toList();
     }
 
     /** 在場的人沒辦法演奏這首的大半時，主奏的人改用自己的樂器來奏，不然會整首沒聲音。空的是不用換。 */
@@ -83,9 +95,11 @@ final class Walk extends Show {
         if (song == null) return sound;
         if (lead == null) {
             lead = "";
-            List<Library.Player> here = all.stream().map(o -> plugin.library.players.get(o.walks)).filter(java.util.Objects::nonNull).toList();
-            long can = song.beats.stream().filter(b -> here.stream().anyMatch(x -> x.plays().contains(Song.instrument(b.sound())))).count();
-            if (!here.isEmpty() && can < song.beats.size() * 0.4) lead = here.stream().map(x -> x.plays().get(0)).filter(i -> !Song.DRUMS.contains(i)).findFirst().orElse("");
+            List<Library.Player> here = all.stream().map(o -> o.who).filter(java.util.Objects::nonNull).toList();
+            // 鼓不算，不然鼓多的歌會只剩鼓聲
+            List<String> tune = song.beats.stream().map(b -> Song.instrument(b.sound())).filter(i -> !Song.DRUMS.contains(i)).toList();
+            long can = tune.stream().filter(i -> here.stream().anyMatch(x -> x.plays().contains(i))).count();
+            if (cast.isEmpty() && !here.isEmpty() && can < tune.size() * 0.4) lead = here.stream().map(x -> x.plays().get(0)).filter(i -> !Song.DRUMS.contains(i)).findFirst().orElse("");
         }
         String i = lead.isEmpty() ? "" : Song.instrument(sound);
         return lead.isEmpty() || Song.DRUMS.contains(i) ? sound : sound.replace("note_block." + i + " ", "note_block." + lead + " ");
@@ -96,7 +110,7 @@ final class Walk extends Show {
         String i = sound.contains("note_block.") ? Song.instrument(sound) : "";
         boolean known = false;
         for (One o : all) {
-            Library.Player x = plugin.library.players.get(o.walks);
+            Library.Player x = o.who;
             if (x == null) continue;
             known = true;
             if (x.plays().contains(i)) return o.it.at.clone().add(0, 1, 0);
@@ -226,26 +240,25 @@ final class Walk extends Show {
         return (Ground.wild(w, x, y, z) || m == Material.DIRT_PATH || Ground.street(w, x, y, z)) && !m.name().endsWith("_LOG") && m != Material.WATER && m != Material.LAVA && Ground.quiet(w, x, y + 1, z);
     }
 
-    private Walk(EventsPlugin plugin, Kind.Pick p, List<Location> path, Location me, boolean formed) {
+    private Walk(EventsPlugin plugin, Kind.Pick p, List<Location> path, Location me, boolean formed, List<Library.Player> cast) {
         super(plugin, p, me.clone());
         this.path = path;
         speed = Math.max(0.02, num("speed", 2) / 20);
         double gap = num("gap", 1.8), scale = num("scale", 1), back = 0;
         // 先排好隊的，領頭的一開始就在隊伍那麼長的地方
         gone = 0;
-        if (formed) for (String s : units(plugin, p)) {
+        if (formed) for (String s : units(p, cast)) {
             String[] w = s.trim().split("\\s+");
             gone += (w.length > 1 ? Kind.range(w[1].substring(w[1].indexOf('~') + 1), rng) : 1) * gap;
         }
         if (formed) gone = Math.max(0, gone - gap);
-        // 合奏的有時候只來一個人
-        cast = !cast(plugin, p).isEmpty() && rng.nextDouble() >= num("alone", 0);
-        for (String s : cast ? units(plugin, p) : p.list("units")) {
+        this.cast = cast;
+        for (String s : units(p, cast)) {
             String[] w = s.trim().split("\\s+");
             int n = w.length > 1 ? (int) Math.round(Kind.range(w[1], rng)) : 1;
             for (int i = 0; i < n; i++, back += gap) {
                 double k = scale * (w.length > 2 ? Kind.range(w[2], rng) : 1);
-                all.add(new One(put(w[0], at(gone - back), k, true), back, all.isEmpty() ? 0 : rng.nextDouble(-0.25, 0.25), w[0], k));
+                all.add(new One(put(w[0], at(gone - back), k, true), back, all.isEmpty() ? 0 : rng.nextDouble(-0.25, 0.25), w[0], k, all.size() < cast.size() ? cast.get(all.size()) : plugin.library.players.get(w[0])));
             }
         }
         this.me = me.clone();
@@ -333,7 +346,7 @@ final class Walk extends Show {
         score.addAll(beats());
         pick.kind().sang(pick.variant);
         rounds = song() != null ? 1 : (int) Math.max(1, Math.round(num("repeat", 1)));
-        List<String> as = cast ? all.stream().map(o -> plugin.library.players.get(o.walks).sits()).toList() : pick.list("stops");
+        List<String> as = cast.isEmpty() ? pick.list("stops") : cast.stream().map(Library.Player::sits).toList();
         double x = 0, z = 0;
         for (One o : all) {
             x += o.it.at.getX() / all.size();

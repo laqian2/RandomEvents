@@ -1,5 +1,6 @@
 name: "驪歌（友誼萬歲） 蘇格蘭民謠 | Auld Lang Syne, Scottish traditional"
 beat: 11
+when: [dusk, night]
 parts:
   - "flute 3 : .:3 g4 c5:1.5 c5:.5 c5 e5 d5:1.5 c5:.5 d5 e5 c5:1.5 c5:.5 e5 g5 a5:3 a5 g5:1.5 e5:.5 e5 c5 d5:1.5 c5:.5 d5 e5 c5:1.5 a4:.5 a4 g4 c5:3 a5 g5:1.5 e5:.5 e5 c5 d5:1.5 c5:.5 d5 a5 g5:1.5 e5:.5 e5 g5 a5:3 c6 g5:1.5 e5:.5 e5 c5 d5:1.5 c5:.5 d5 e5 c5:1.5 a4:.5 a4 g4 c5:3 g4 c5:1.5 c5:.5 c5 e5 d5:1.5 c5:.5 d5 e5 c5:1.5 c5:.5 e5 g5 a5:3 a5 g5:1.5 e5:.5 e5 c5 d5:1.5 c5:.5 d5 e5 c5:1.5 a4:.5 a4 g4 c5:3 a5 g5:1.5 e5:.5 e5 c5 d5:1.5 c5:.5 d5 a5 g5:1.5 e5:.5 e5 g5 a5:3 c6 g5:1.5 e5:.5 e5 c5 d5:1.5 c5:.5 d5 e5 c5:1.5 a4:.5 a4 g4 c5:4"
   - "guitar 2 : c3 g3 c4 g3 c3 g3 c4 g3 g2 d3 g3 d3 c3 g3 c4 g3 f3 c3 f3 c3 c3 g3 c4 g3 g2 d3 g3 d3 f3 c3 g2 d3 c3 g3 c4 g3 c3 g3 c4 g3 g2 d3 g3 d3 c3 g3 c4 g3 f3 c3 f3 c3 c3 g3 c4 g3 g2 d3 g3 d3 f3 c3 g2 d3 c3 g3 c4 g3 c3 g3 c4 g3 g2 d3 g3 d3 c3 g3 c4 g3 f3 c3 f3 c3 c3 g3 c4 g3 g2 d3 g3 d3 f3 c3 g2 d3 c3 g3 c4 g3 c3 g3 c4 g3 g2 d3 g3 d3 c3 g3 c4 g3 f3 c3 f3 c3 c3 g3 c4 g3 g2 d3 g3 d3 f3 c3 g2 d3 c3 g3 c4 g3 c3+g3+c4:4"

@@ -104,11 +104,11 @@ my_dogs:
 | `pass`、`keep` | 會走到離人多近；不會比 `keep` 更近（7） |
 | `say`、`speaker` | 走近時說的話；說話的人叫什麼 |
 | `trail`、`noise` | 沿路的粒子、聲音 |
-| `songs` | 會演奏的曲子，寫 `songs` 裡的資料夾名字或單獨一首，每次抽一首，只奏一遍，見「曲子」。每首都是一種變化，可以 `/event come piano canon` |
+| `songs` | 會演奏的曲子：`main` 是直接放在 `songs` 底下的全部，也可以寫裡面的資料夾名字或單獨一首。每次抽一首，只奏一遍，見「曲子」。每首都是一種變化，可以 `/event come music canon` |
 | `tune`、`pause`、`repeat` | 或是一小段旋律，寫法跟 `sound` 一樣；奏完停幾刻（40）；奏幾遍（3） |
-| `players` | `true` 會照曲子用到的樂器湊人，有幾種就有幾個人。誰會什麼寫在 `advanced.yml` 的 `players`（否，用 `units`） |
-| `alone` | `players` 的，有多少機率只來 `units` 的人，只有他手上那種樂器的聲音（0） |
-| `off-key` | 走音，每個音大約偏幾個半音（0） |
+| `players` | `true` 會照曲子用到的樂器湊人。誰會什麼寫在 `advanced.yml` 的 `players`（否，用 `units`） |
+| `full` | `players` 的，全部湊齊的機率（0.5）。其他時候只來幾個，拿主旋律的一定在，沒來的樂器不會出聲 |
+| `off-key`、`off-key-chance` | 走音，每個音大約偏幾個半音（0）；多少機率走音（1） |
 | `hit` | 被打時說的話，不寫就用 `talk.yml` 的 `hit`。被打就不演了，快步走掉 |
 | `climb` | `true` 只走往高處的路，附近沒有坡就不會發生 |
 
@@ -238,35 +238,56 @@ my_dogs:
 
 ## 曲子
 
-一首一個檔，放在 `songs` 底下。**放進哪個資料夾，就由誰演奏**：
+全部放在 `songs`，路上的樂手都會。只有三個場合分開放：
 
-| 資料夾 | 誰 |
+| 位置 | 誰演奏 |
 | --- | --- |
-| `piano` | 彈琴的人 |
-| `flute` | 吹笛子的人 |
-| `music_box` | 抱著音樂盒的人 |
-| `band` | 走音的樂隊 |
-| `wedding` | 迎親隊伍 |
-| `nether` | 地獄的鼓隊 |
-| `end` | 終界看星星的人 |
+| `songs/` | 路上的樂手，坐下來奏的和邊走邊奏的 |
+| `songs/wedding/` | 迎親隊伍 |
+| `songs/nether/` | 地獄的鼓隊 |
+| `songs/end/` | 終界看星星的人 |
 
-每個資料夾都有一份 `example.yml` 可以複製來改，檔名就是曲子的代號。例如 `songs/piano/my_song.yml`：
+想自己開別的資料夾整理也可以，裡面的一樣算進路上的樂手。
+
+### 音符盒檔（.nbs）
+
+1. 丟進 `songs`，打 `/event reload`，就會演奏
+2. 旁邊會多一個同名的 `.yml`，想調再改，改完再打一次 `/event reload`
+
+最長 6 分鐘，同一刻最多 8 個音。太高太低的音會移八度，自訂音色會變成豎琴。
+
+### 設定
+
+音符盒檔的 `.yml` 和自己寫的曲子都能用，全部可以不寫：
+
+| 參數 | 意思 | 不寫是 |
+| --- | --- | --- |
+| `enabled` | `false` 不演奏 | `true` |
+| `when` | 什麼時段：`day`、`night`、`dusk`、`dawn` | 都可以 |
+| `months` | 只在幾月，例如 `[12]` | 都可以 |
+| `weight` | 多常抽到 | 10 |
+| `speed` | 快慢，`2` 是兩倍快 | 1 |
+| `transpose` | 升降幾個半音 | 0 |
+| `volume` | 音量，也是傳多遠 | 1 |
+| `off-key` | 走音幾個半音。`0` 永遠不走音，`-1` 照事件，偶爾才走音 | -1 |
+| `players` | `all` 全部湊齊、`mixed` 有時只來幾個、`alone` 只來拿主旋律的 | `mixed` |
+| `lead` | 主旋律是哪個樂器，例如 `flute`。拿它的人一定會來 | 自己判斷 |
+
+### 自己寫一首
+
+照抄 `songs/example.yml`，檔名就是曲子的代號：
 
 ```yaml
+enabled: true
 name: "我的曲子 | My song"
 beat: 10          # 一拍幾刻，20 刻是一秒
-transpose: 0      # 整首升降幾個半音
-months: [12]      # 只在這幾個月彈，不寫就都可以
-parts:            # 每一行是一個樂器，同時開始
+parts:            # 每一行是一個樂器，同時開始，第一行是主旋律
   - "harp 3 : c4 e4 g4:2 . c4+e4+g4:2"
   - "bass 2 : c2:4 g2:3"
 ```
 
 - 一行是 `樂器 音量 : 音符`。音符寫 `音名八度:幾拍`，一拍可以不寫，例如 `c4`、`f#4:0.5`、`bb3:2`。`.` 休息，`+` 一起彈，`|` 只是隔開好讀，`@8` 是從這裡開始一拍 8 刻
 - 樂器：`piano`（自己照音高換）、`harp`、`bass`、`guitar`、`flute`、`bell`、`chime`、`xylophone`、`iron_xylophone`、`cow_bell`、`didgeridoo`、`bit`、`banjo`、`pling`、`trumpet`。每種只有兩個八度，超出的會翻八度。鼓是 `basedrum`、`snare`、`hat`，音符寫 `x`
-- 改好打 `/event reload`。事件的 `songs` 寫資料夾名字，或單獨一首的代號
-
-已經有音符盒檔（`.nbs`）的，直接丟進想要的資料夾，打 `/event reload` 就會演奏。會照用到的樂器湊人（`piano`、`flute`），其他資料夾的只會發出隊伍裡有的樂器，大半都沒有的話，會改用他們自己的樂器來奏。最長 6 分鐘。
 
 ## 做自己的模型
 

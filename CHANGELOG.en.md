@@ -2,6 +2,17 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.10.0
+
+- Musicians on the road are now one group that knows every song, and the song decides who comes: sometimes everyone, sometimes only a few, always with whoever has the melody. Some sit down to play, others play on the move
+- No more sorting songs. Put them all in `songs`, with only `wedding`, `nether` and `end` kept apart. The folders from 1.9.1 are moved for you, along with your own files and changes
+- Note block files get a settings file of the same name, for time of day, months, speed, pitch, volume, being out of tune and how many people come
+- Being out of tune now happens now and then, to any song
+- Quiet songs are for dusk and night, lively ones for the day
+- Everyone has their own lines when chased off
+- Fixed note block songs with a lot of drums losing everything but the drums
+- `/event come music <song>` sits down to play and `/event come band <song>` plays on the move. `piano`, `flute` and `music_box` are now `music`
+
 ## 1.9.1
 
 - One person for every kind of instrument, and each sound comes from whoever plays it. A guitarist joins the flute, a lute player joins the stargazer in the End, and the Nether has one drum and two horns

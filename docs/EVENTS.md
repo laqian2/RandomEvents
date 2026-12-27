@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 131 種、179 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 129 種、201 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -49,7 +49,7 @@
 放學的小孩 | 白天、傍晚 | 1 | `/event come children`
 過路的鴨子一家 ◈ | 白天、清晨 | 2 | `/event come ducks`
 叼著東西的狐狸 ◈ | 晚上、傍晚、清晨 | 1 | `/event come fox_road`
-走音的樂隊 | 白天 | 3 | `/event come band`
+邊走邊奏的樂隊 | 白天、傍晚 | 22 | `/event come band`
 國王出巡 ★ | 白天 | 1 | `/event come king`
 下班的稻草人 ★ | 傍晚、晚上 | 1 | `/event come scarecrow_home`
 自己走路的雪人 ★ | 雪地 | 1 | `/event come snowman_walk`
@@ -116,9 +116,7 @@
 
 事件 | 什麼時候 | 變化 | 指令
 --- | --- | --- | ---
-遠方的琴聲 | 晚上、傍晚 | 10 | `/event come piano`
-山谷裡的笛聲 | 白天、清晨、傍晚 | 6 | `/event come flute`
-坐下來聽音樂盒的人 | 晚上 | 4 | `/event come music_box`
+路上的樂手 | 都可以 | 23 | `/event come music`
 晨昏的鐘聲 | 清晨、傍晚 | 1 | `/event come temple_bell`
 遠處的狗叫 | 晚上、傍晚 | 1 | `/event come dogs`
 公雞叫 | 清晨 | 1 | `/event come rooster`

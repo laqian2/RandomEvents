@@ -104,11 +104,11 @@ Defaults are in brackets.
 | `pass`, `keep` | How close they come to you; never closer than `keep` (7) |
 | `say`, `speaker` | What they say up close; who says it |
 | `trail`, `noise` | Particles and sounds along the way |
-| `songs` | Songs they may play: folders inside `songs`, or single songs. One is picked and played once, see "Songs". Each is a variant, so `/event come piano canon` works |
+| `songs` | Songs they may play: `main` for everything directly inside `songs`, a folder in it, or a single song. One is picked and played once, see "Songs". Each is a variant, so `/event come music canon` works |
 | `tune`, `pause`, `repeat` | Or a short melody, written as for `sound`; ticks between rounds (40); times it is played (3) |
-| `players` | `true` to bring one person for each kind of instrument the song needs, as listed under `players` in `advanced.yml` (no, uses `units`) |
-| `alone` | With `players`, the chance that only `units` turn up, and only their instrument is heard (0) |
-| `off-key` | Out of tune by roughly this many semitones per note (0) |
+| `players` | `true` to bring people for the instruments the song needs, as listed under `players` in `advanced.yml` (no, uses `units`) |
+| `full` | With `players`, the chance that everyone turns up (0.5). Otherwise only a few do, always with whoever has the melody, and missing instruments stay silent |
+| `off-key`, `off-key-chance` | Out of tune by roughly this many semitones per note (0); how likely that is (1) |
 | `hit` | What they say when hit, or `hit` in `talk.yml` if left out. They stop and hurry off |
 | `climb` | `true` only takes ways that go uphill, so nothing happens without a slope |
 
@@ -239,35 +239,56 @@ Spots work for `fly`, `sound` and `air`. Model names are in `models.yml`.
 
 ## Songs
 
-One file per song, inside `songs`. **The folder decides who plays it**:
+Everything goes in `songs`, and any musicians on the road can play it. Only three occasions have their own folder:
 
-| Folder | Played by |
+| Where | Played by |
 | --- | --- |
-| `piano` | The lute player |
-| `flute` | The flute player |
-| `music_box` | The person with the music box |
-| `band` | The band that is out of tune |
-| `wedding` | The wedding procession |
-| `nether` | The drummers in the Nether |
-| `end` | The stargazer in the End |
+| `songs/` | Musicians on the road, sitting down or on the move |
+| `songs/wedding/` | The wedding procession |
+| `songs/nether/` | The drummers in the Nether |
+| `songs/end/` | The stargazer in the End |
 
-Each folder has an `example.yml` to copy. The file name is the song's id. For example `songs/piano/my_song.yml`:
+You can add folders of your own to keep things tidy. Songs in them count as musicians on the road.
+
+### Note Block Studio files (.nbs)
+
+1. Put it in `songs` and run `/event reload`. That is all it needs
+2. A `.yml` of the same name appears next to it. Change it if you like and run `/event reload` again
+
+Songs stop after 6 minutes and play up to 8 notes at once. Notes too high or low move by an octave, and custom instruments become a harp.
+
+### Settings
+
+For the `.yml` of a note block file and for songs you write. All are optional:
+
+| Option | Meaning | Default |
+| --- | --- | --- |
+| `enabled` | `false` to leave it out | `true` |
+| `when` | Time of day: `day`, `night`, `dusk`, `dawn` | Any |
+| `months` | Only in these months, such as `[12]` | Any |
+| `weight` | How often it is picked | 10 |
+| `speed` | `2` is twice as fast | 1 |
+| `transpose` | Semitones up or down | 0 |
+| `volume` | Volume, which is also how far it carries | 1 |
+| `off-key` | Out of tune by this many semitones. `0` for never, `-1` for whatever the event does, now and then | -1 |
+| `players` | `all` for everyone, `mixed` for sometimes only a few, `alone` for just the melody | `mixed` |
+| `lead` | Which instrument has the melody, such as `flute`. Whoever plays it always turns up | Worked out |
+
+### Writing one
+
+Copy `songs/example.yml`. The file name is the song's id:
 
 ```yaml
+enabled: true
 name: "我的曲子 | My song"
 beat: 10          # ticks per beat, 20 ticks are a second
-transpose: 0      # semitones up or down for the whole song
-months: [12]      # only in these months, any time if left out
-parts:            # one instrument per line, all starting together
+parts:            # one instrument per line, all starting together, melody first
   - "harp 3 : c4 e4 g4:2 . c4+e4+g4:2"
   - "bass 2 : c2:4 g2:3"
 ```
 
 - A line is `instrument volume : notes`. A note is `name octave:beats`, with one beat if left out, such as `c4`, `f#4:0.5` or `bb3:2`. `.` rests, `+` plays together, `|` is only there for reading, and `@8` makes a beat 8 ticks from there on
 - Instruments: `piano` (switches by pitch), `harp`, `bass`, `guitar`, `flute`, `bell`, `chime`, `xylophone`, `iron_xylophone`, `cow_bell`, `didgeridoo`, `bit`, `banjo`, `pling`, `trumpet`. Each covers two octaves, and notes beyond that move by an octave. Drums are `basedrum`, `snare` and `hat`, with `x` as the note
-- Run `/event reload` when done. `songs` in an event takes a folder name or the id of a single song
-
-Have a Note Block Studio file (`.nbs`)? Put it in the folder you like and run `/event reload`. `piano` and `flute` bring one person for each instrument it uses. In the other folders you only hear instruments the group carries, or their own instruments if they lack most of what it needs. Songs stop after 6 minutes.
 
 ## Your own models
 

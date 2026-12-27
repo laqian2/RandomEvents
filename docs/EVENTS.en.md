@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-131 events, 179 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+129 events, 201 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -49,7 +49,7 @@ Men with ladders | day | 1 | `/event come ladder_men`
 Children on the way home | day, dusk | 1 | `/event come children`
 Ducks crossing ◈ | day, dawn | 2 | `/event come ducks`
 A fox on an errand ◈ | night, dusk, dawn | 1 | `/event come fox_road`
-A marching band, out of tune | day | 3 | `/event come band`
+A band on the move | day, dusk | 22 | `/event come band`
 The king on tour ★ | day | 1 | `/event come king`
 A scarecrow going home ★ | dusk, night | 1 | `/event come scarecrow_home`
 A snowman on the move ★ | cold places | 1 | `/event come snowman_walk`
@@ -116,9 +116,7 @@ Pebbles that float | the End | 1 | `/event come float_stones`
 
 Event | When | Variants | Command
 --- | --- | --- | ---
-A distant piano | night, dusk | 10 | `/event come piano`
-A flute across the valley | day, dawn, dusk | 6 | `/event come flute`
-Somebody with a music box | night | 4 | `/event come music_box`
+Musicians on the road | any time | 23 | `/event come music`
 The bell at dawn and dusk | dawn, dusk | 1 | `/event come temple_bell`
 Dogs in the distance | night, dusk | 1 | `/event come dogs`
 A rooster | dawn | 1 | `/event come rooster`

@@ -1,0 +1,31 @@
+# 範本。這個資料夾裡的曲子由「路上的樂手」演奏
+# 有音符盒檔（.nbs）的不用看這份：丟進來打 /event reload 就會演奏，旁邊會多一個同名的 .yml 可以調設定
+# 想自己寫一首：複製這個檔、改檔名（檔名就是曲子的代號）、把 enabled 改成 true，再打 /event reload
+# An example. Songs in this folder are played by the musicians on the road
+# With a Note Block Studio file (.nbs) you can skip this: put it here and run /event reload. A .yml of the same name appears next to it for its settings
+# To write one yourself: copy this file, rename it (the name is the song's id), set enabled to true and run /event reload
+enabled: false
+name: "範本 | Example"
+# 一拍幾刻，20 刻是一秒  Ticks per beat, 20 ticks are a second
+beat: 10
+# 一行一個樂器：「樂器 音量 : 音名八度:幾拍」。. 休息，+ 一起彈，第一行是主旋律，完整寫法在 docs/CUSTOMIZE.md 的「曲子」
+# One instrument per line: "instrument volume : note octave:beats". . rests, + plays together, the first line is the melody. See "Songs" in docs/CUSTOMIZE.en.md
+parts:
+  - "harp 3 : c4 d4 e4 f4 g4:2 . g4 e4 c4:2"
+  - "bass 2 : c2:4 g2:2 . c2:4"
+
+# 下面都可以不寫  All of these are optional
+# 什麼時段演奏，空的就都可以：day night dusk dawn  Time of day, empty for any
+when: []
+# 只在幾月，例如 [12]  Only in these months, such as [12]
+months: []
+# 多常抽到  How often it is picked
+weight: 10
+# 快慢、升降幾個半音、音量  Speed, semitones up or down, volume
+speed: 1
+transpose: 0
+volume: 1
+# 走音幾個半音。0 是永遠不走音，-1 是偶爾走音  Out of tune by this many semitones. 0 for never, -1 for now and then
+off-key: -1
+# all 全部湊齊、mixed 有時只來幾個、alone 只來拿主旋律的  all: everyone, mixed: sometimes only a few, alone: just the melody
+players: mixed

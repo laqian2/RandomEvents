@@ -50,19 +50,19 @@ streets: [dirt_path, coarse_dirt, packed_mud, gravel, "*cobblestone", "*cobblest
 # 旁邊有這些的街道不走  Streets next to any of these are left alone
 machines: [redstone_wire, redstone_torch, redstone_wall_torch, redstone_block, repeater, comparator, observer, piston, sticky_piston, piston_head, moving_piston, hopper, dropper, dispenser, crafter, slime_block, honey_block, "*rail", tripwire, tripwire_hook, target, "*sculk_sensor", daylight_detector, note_block, tnt, spawner]
 
-# 誰會什麼樂器：走路的模型、坐下的模型（沒寫就站著）、音符盒的哪些樂器
-# 事件寫 players: true 就會照曲子用到的樂器湊人，有幾種就有幾個人；聲音從拿那個樂器的人身上發出來
-# Who plays what: the walking model, the seated one (standing if left out) and which note block instruments
-# An event with players: true brings one person for each kind the song needs. Each sound comes from whoever plays it
+# 誰會什麼樂器：趕路的模型、停下來演奏的（sits，沒寫就站著）、邊走邊奏的（marches，沒寫就用趕路的）、音符盒的哪些樂器
+# 事件寫 players: true 就會照曲子用到的樂器湊人；聲音從拿那個樂器的人身上發出來
+# Who plays what: the walking model, the one while stopped (sits), the one playing on the move (marches) and which note block instruments
+# An event with players: true brings people for the instruments the song needs. Each sound comes from whoever plays it
 players:
-  piper: {sits: sit_flute, plays: [flute]}
-  lutist: {sits: sit_lute, plays: [harp, bass, bell, pling, bit]}
-  guitarist: {sits: sit_guitar, plays: [guitar, banjo]}
+  piper: {sits: sit_flute, marches: walk_flute, plays: [flute]}
+  lutist: {sits: sit_lute, marches: walk_lute, plays: [harp, bass, bell, pling, bit]}
+  guitarist: {sits: sit_guitar, marches: walk_guitar, plays: [guitar, banjo]}
   box_walker: {sits: sit_box, plays: [chime, xylophone, iron_xylophone, cow_bell]}
-  trumpeter: {plays: [trumpet]}
-  musician: {plays: [didgeridoo]}
-  drummer: {plays: [basedrum]}
-  snare_player: {plays: [snare, hat]}
+  trumpeter: {sits: stand_trumpet, plays: [trumpet]}
+  musician: {sits: stand_tuba, plays: [didgeridoo]}
+  drummer: {sits: stand_drum, plays: [basedrum]}
+  snare_player: {sits: stand_snare, plays: [snare, hat]}
   wedding_piper: {plays: [trumpet]}
   wedding_drummer: {plays: [basedrum, snare, hat]}
   drum_walker: {sits: sit_drum, plays: [basedrum, snare, hat]}

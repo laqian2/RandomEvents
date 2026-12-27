@@ -20,6 +20,8 @@ final class Kind {
     /** 挑好變化的一次。 */
     final class Pick {
         final String variant;
+        /** 管理員點的歌：人要全到，也不走音。 */
+        boolean full;
         private final ConfigurationSection v;
 
         Pick(String variant) {

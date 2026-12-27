@@ -2,6 +2,13 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.14.0
+
+- New command `/event song`: click a song and the whole band comes to play it
+- `/event song add <link>` adds a song from a link to a `.mid` or `.nbs` file. `/event song remove <name>` moves it to `backup/songs`
+- `.mid` files can also go straight into `songs`. They become note block files, with instruments, drums and tempo carried over
+- Custom instruments with a known name such as `Trumpet` are kept instead of turning into a harp
+
 ## 1.13.0
 
 - Sunshowers use the game's own rain, light enough to keep the sun and reaching as far as you can see. It is only on screen. The real weather, crops, mobs and redstone builds are untouched

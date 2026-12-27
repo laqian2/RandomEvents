@@ -23,7 +23,7 @@ music:
   stop-at: 18~30
   speaker: "演奏的人 | Musician"
   click: ["噓，等我們奏完。 | Shh. Let us finish."]
-  say: ["……你都聽到了？ | ...You heard all that?", "這首很老了。比我老，比這棵樹也老。 | This one is old. Older than me, older than that tree.", "今天人比較少，將就聽。 | We are a few short today. Bear with us.", "羊都很捧場。 | The sheep are a good audience."]
+  say: ["……你都聽到了？ | ...You heard all that?", "這首很老了。比我老，比這棵樹也老。 | This one is old. Older than me, older than that tree.", "走壞兩雙鞋了，曲子還是記不熟。 | Two pairs of shoes worn through, and we still forget the tune.", "羊都很捧場。 | The sheep are a good audience."]
   hit: ["藝術家總是被誤解。 | Nobody understands an artist.", "不喜歡可以點歌嘛！ | You could have made a request!", "這是今天第二個不拍手的。 | Second one today who did not clap."]
   variants:
     scales:

@@ -51,6 +51,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     final List<Show> shows = new ArrayList<>();
     final Noise noise = new Noise(this);
     final Chat chat = new Chat(this);
+    private final Jukebox jukebox = new Jukebox(this);
     Library library;
     Memory memory;
     Director director;
@@ -354,7 +355,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     // ==================== 指令 ====================
 
     static final List<String> SIZES = List.of("big", "road", "small", "sound", "weather", "later");
-    private static final List<String> EVERYONE = List.of("help", "sound"), ADMIN = List.of("menu", "list", "come", "tour", "today", "recent", "clear", "status", "reload", "update");
+    private static final List<String> EVERYONE = List.of("help", "sound"), ADMIN = List.of("menu", "list", "come", "song", "tour", "today", "recent", "clear", "status", "reload", "update");
 
     @Override
     public boolean onCommand(CommandSender s, Command c, String label, String[] a) {
@@ -385,6 +386,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
                 else new Menu(this).open(p);
             }
             case "come" -> come(p, a);
+            case "song" -> jukebox.run(s, p, a);
             case "tour" -> tour(p, a);
             case "today" -> {
                 List<Director.Due> l = director.today(p.getWorld());
@@ -407,11 +409,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
                 for (Show x : shows) s.sendMessage("§7- " + Text.pick(x.pick.kind().name) + " §8" + x.pick.variant + " " + x.center.getBlockX() + " " + x.center.getBlockY() + " " + x.center.getBlockZ() + " (" + x.parts() + ")");
             }
             case "reload" -> {
-                Chest.closeAll();
-                stop();
-                clear();
-                read();
-                director.replan();
+                reload();
                 Text.send(s, "reloaded", library.kinds.size(), total());
             }
             case "update" -> auto.all(s, a);
@@ -422,6 +420,14 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             }
         }
         return true;
+    }
+
+    void reload() {
+        Chest.closeAll();
+        stop();
+        clear();
+        read();
+        director.replan();
     }
 
     private static String clock(long t) { return String.format(Locale.ROOT, "%02d:%02d", (t / 1000 + 6) % 24, t % 1000 * 60 / 1000); }
@@ -489,7 +495,8 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         } else if (admin && a[0].equalsIgnoreCase("come")) {
             if (a.length == 2) out.addAll(library.kinds.keySet());
             else if (a.length == 3 && library.kinds.containsKey(a[1].toLowerCase(Locale.ROOT))) out.addAll(library.kinds.get(a[1].toLowerCase(Locale.ROOT)).variants());
-        } else if (admin && a[0].equalsIgnoreCase("tour") && a.length == 2) out.addAll(List.of("big", "road", "small", "sound", "weather", "later"));
+        } else if (admin && a[0].equalsIgnoreCase("song")) out.addAll(jukebox.complete(a));
+        else if (admin && a[0].equalsIgnoreCase("tour") && a.length == 2) out.addAll(List.of("big", "road", "small", "sound", "weather", "later"));
         String typed = a[a.length - 1].toLowerCase(Locale.ROOT);
         return out.stream().filter(x -> x.startsWith(typed)).sorted().toList();
     }

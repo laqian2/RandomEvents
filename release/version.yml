@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.13.0'
+version: '1.14.0'
 needs: '26.3'
-sha256: 507290943381acaa631d25c66d643df32e428911d2dd0496436ee4ca6388e495
+sha256: be20a17c0d14e66d2db130a084bdd8ab72d22311a743482dab5f6e7f4820b73b
 notes:
-  zh: ["太陽雨改用遊戲原本的小雨，一路下到遠方，只有畫面", "大風一波一波從遠處吹過來，葉子從真的樹上飛下來", "沙塵暴、風雪、霧的範圍拉大"]
-  en: ["Sunshowers use the game's own light rain, on screen only", "Wind rolls in from afar and takes leaves off real trees", "Sandstorms, blowing snow and fog reach further"]
+  zh: ["/event song 點歌，有人過來演奏", "/event song add <網址> 加歌，收 .mid 和 .nbs", ".mid 丟進 songs 會自動換成音符盒檔"]
+  en: ["/event song has a song played for you", "/event song add <link> adds a .mid or .nbs", ".mid files in songs become note block files"]

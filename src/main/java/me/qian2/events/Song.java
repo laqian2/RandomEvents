@@ -16,7 +16,7 @@ import java.util.Map;
 /** 一首曲子：第幾刻放什麼聲音。來自 songs 資料夾裡的 .yml 或音符盒檔。 */
 final class Song {
     /** 每種樂器最低的音，往上兩個八度。 */
-    private static final Map<String, Integer> LOW = Map.ofEntries(Map.entry("harp", 54), Map.entry("bass", 30), Map.entry("guitar", 42), Map.entry("flute", 66), Map.entry("bell", 78), Map.entry("chime", 78),
+    static final Map<String, Integer> LOW = Map.ofEntries(Map.entry("harp", 54), Map.entry("bass", 30), Map.entry("guitar", 42), Map.entry("flute", 66), Map.entry("bell", 78), Map.entry("chime", 78),
             Map.entry("xylophone", 78), Map.entry("iron_xylophone", 54), Map.entry("cow_bell", 66), Map.entry("didgeridoo", 30), Map.entry("bit", 54), Map.entry("banjo", 54), Map.entry("pling", 54), Map.entry("trumpet", 54));
     static final List<String> DRUMS = List.of("basedrum", "snare", "hat");
     private static final String[] NBS = {"harp", "bass", "basedrum", "snare", "hat", "guitar", "flute", "bell", "chime", "xylophone", "iron_xylophone", "cow_bell", "didgeridoo", "bit", "banjo", "pling"};
@@ -28,13 +28,14 @@ final class Song {
     private final List<Integer> months;
     private final List<String> when;
     final double weight, off;
-    final String players;
+    final String players, name;
     /** 主旋律是哪個樂器，拿它的人一定會來。只有鼓的是空的。 */
     String lead;
     private final double speed, loud;
     private final int up;
 
     private Song(ConfigurationSection c) {
+        name = c.getString("name", "");
         months = c.getIntegerList("months");
         when = c.getStringList("when");
         for (String w : when) if (!List.of("day", "night", "dusk", "dawn").contains(w)) throw new IllegalArgumentException("when: " + w);
@@ -48,6 +49,9 @@ final class Song {
         loud = Math.max(0, c.getDouble("volume", 1));
         up = c.getInt("transpose");
     }
+
+    /** 整首幾刻。 */
+    int ticks() { return beats.get(beats.size() - 1).at(); }
 
     /** 用到哪些樂器。 */
     final java.util.Set<String> needs = new java.util.LinkedHashSet<>();
@@ -107,12 +111,12 @@ final class Song {
         beats.removeIf(b -> b.at() > LONGEST);
         beats.sort(Comparator.comparingInt(Show.Beat::at));
         // 同一刻太多音只會糊成一團
-        int at = -1, n = 0;
-        for (int i = 0; i < beats.size(); i++) {
-            n = beats.get(i).at() == at ? n + 1 : 1;
-            at = beats.get(i).at();
-            if (n > CHORD) beats.remove(i--);
-        }
+        int[] now = {-1, 0};
+        beats.removeIf(b -> {
+            now[1] = b.at() == now[0] ? now[1] + 1 : 1;
+            now[0] = b.at();
+            return now[1] > CHORD;
+        });
         if (beats.isEmpty()) throw new IllegalArgumentException("沒有音符 no notes");
         for (Show.Beat b : beats) needs.add(instrument(b.sound()));
         if (!needs.contains(lead)) lead = first != null && needs.contains(first) ? first : highest();
@@ -151,7 +155,11 @@ final class Song {
 
     static Song nbs(File f, ConfigurationSection c) throws IOException {
         if (f.length() > 4_000_000) throw new IllegalArgumentException("太大 too large");
-        ByteBuffer b = ByteBuffer.wrap(Files.readAllBytes(f.toPath())).order(ByteOrder.LITTLE_ENDIAN);
+        return nbs(Files.readAllBytes(f.toPath()), c);
+    }
+
+    static Song nbs(byte[] file, ConfigurationSection c) {
+        ByteBuffer b = ByteBuffer.wrap(file).order(ByteOrder.LITTLE_ENDIAN);
         int version = 0, own = 10;
         if (b.getShort() == 0) {
             version = b.get();
@@ -176,7 +184,9 @@ final class Song {
                     b.get();
                     fine = b.getShort();
                 }
-                if (tick * step <= LONGEST) raw.add(new Raw((int) Math.round(tick * step), layer, i < own && i < NBS.length ? i : 0, k + fine / 100.0, loud));
+                if (tick * step > LONGEST) continue;
+                if (raw.size() >= 300_000) throw new IllegalArgumentException("音太多 too many notes");
+                raw.add(new Raw((int) Math.round(tick * step), layer, i & 255, k + fine / 100.0, loud));
             }
         }
         // 每一軌自己的音量，檔案可以沒有這一段
@@ -188,20 +198,35 @@ final class Song {
             volume[i] = b.get();
             if (version >= 2) b.get();
         }
+        // 自訂樂器認得名字的就用，例如 Trumpet，其他變成豎琴
+        List<String> extra = new ArrayList<>();
+        try {
+            for (int n = b.hasRemaining() ? b.get() & 255 : 0; n > 0 && b.hasRemaining(); n--) {
+                String name = text(b).trim().toLowerCase(java.util.Locale.ROOT).replace(' ', '_');
+                extra.add(LOW.containsKey(name) ? name : "harp");
+                text(b);
+                b.getShort();
+            }
+        } catch (RuntimeException e) {
+            // 有些工具最後這段寫得不完整，音符都讀到了就好
+        }
         Song s = new Song(c);
         for (Raw r : raw) {
             double loud = r.loud / 100.0 * (r.layer < layers ? volume[r.layer] : 100) / 100, k = r.key - 45 + s.up;
             if (loud < 0.05) continue;
             while (k < -12) k += 12;
             while (k > 12) k -= 12;
-            s.beats.add(s.beat(r.at, NBS[r.instrument], 1.2 + 1.8 * Math.min(1, loud), Math.pow(2, k / 12)));
+            String i = r.instrument < own ? r.instrument < NBS.length ? NBS[r.instrument] : "harp" : r.instrument - own < extra.size() ? extra.get(r.instrument - own) : "harp";
+            s.beats.add(s.beat(r.at, i, 1.2 + 1.8 * Math.min(1, loud), Math.pow(2, k / 12)));
         }
         return s.done(null);
     }
 
-    private static void text(ByteBuffer b) {
+    private static String text(ByteBuffer b) {
         int n = b.getInt();
         if (n < 0 || n > b.remaining()) throw new IllegalArgumentException("不是音符盒檔 not a Note Block Studio file");
-        b.position(b.position() + n);
+        byte[] s = new byte[n];
+        b.get(s);
+        return new String(s, java.nio.charset.StandardCharsets.UTF_8);
     }
 }

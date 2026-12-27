@@ -52,6 +52,8 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | `/event list` | 看有哪些 |
 | `/event menu [關鍵字]` | 打開測試箱子，點一件事馬上發生 |
 | `/event come [事件] [變化]` | 馬上發生一個，按 Tab 有清單 |
+| `/event song <網址>` | 加一首歌，貼 `.mid` 或 `.nbs` 的網址 |
+| `/event song [歌名]` | 叫人來演奏這首，不寫就看有哪些歌 |
 | `/event tour [類別]` | 一個一個演一遍 |
 | `/event today` | 今天還會發生什麼 |
 | `/event recent` | 最近發生過什麼、誰看到了 |
@@ -64,7 +66,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | `config.yml` | 多常發生、離譜的機率、關掉不要的。看這個就夠了 |
 | `events/` | 每一種事件，可以自己加 |
 | `models.yml` | 每個東西的樣子 |
-| `songs/` | 路上的人會演奏的曲子。自己的音符盒檔（`.nbs`）丟進去就好 |
+| `songs/` | 路上的人會演奏的曲子。自己的 MIDI（`.mid`）和音符盒檔（`.nbs`）丟進去就好 |
 | `talk.yml` | 其他插件的人怎麼聊起來 |
 | `advanced.yml` | 上限、音量、訊息文字 |
 

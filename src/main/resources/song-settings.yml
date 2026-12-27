@@ -3,6 +3,8 @@
 # Settings for {name}. Fine as it is. Run /event reload after a change
 # Instruments: {plays}; melody: {lead}
 
+# /event song 顯示的名字，空的就用檔名  The name in /event song, empty for the file name
+name: ""
 # 要不要演奏  Play it or not
 enabled: true
 # 什麼時段演奏，空的就都可以：day night dusk dawn  Time of day, empty for any

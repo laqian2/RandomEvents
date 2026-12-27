@@ -21,6 +21,8 @@ final class Library {
     final Map<String, Player> players = new LinkedHashMap<>();
     /** songs 裡的每個資料夾和裡面的曲子。直接放在 songs 底下的是 main，路上的樂手都會。 */
     private final Map<String, Map<String, Song>> songs = new LinkedHashMap<>();
+    /** 音符盒檔的曲子在哪個檔案。 */
+    final Map<String, File> boxes = new java.util.TreeMap<>();
     YamlConfiguration talk = new YamlConfiguration();
     private final EventsPlugin plugin;
 
@@ -100,8 +102,50 @@ final class Library {
         }
     }
 
-    private void song(File f, Map<String, Song> to) {
+    /** 每一首，照代號排。 */
+    Map<String, Song> known() {
+        Map<String, Song> all = new java.util.TreeMap<>();
+        for (Map<String, Song> m : songs.values()) m.forEach(all::putIfAbsent);
+        return all;
+    }
+
+    /** 不能再用的代號：每一首曲子，和 songs 裡已經有的檔案，關掉的也算。 */
+    java.util.Set<String> taken() {
+        java.util.Set<String> out = new java.util.HashSet<>(known().keySet());
+        String[] l = new File(plugin.getDataFolder(), "songs").list();
+        if (l != null) for (String n : l) out.add(n.replaceFirst("\\.[^.]*$", "").toLowerCase(java.util.Locale.ROOT));
+        return out;
+    }
+
+    /** 剛加進來的一首，不用整個重讀，正在發生的事不會中斷。 */
+    void learn(String id, Song s, File box) {
+        songs.computeIfAbsent("main", x -> new LinkedHashMap<>()).put(id, s);
+        boxes.put(id, box);
+        for (Kind k : kinds.values()) k.sing(songs);
+    }
+
+    private void song(File f, Map<String, Song> to) { song(f, to, ""); }
+
+    /** MIDI 換成同名的音符盒檔。已經有的就不再換，想重換把 .nbs 刪掉。 */
+    private void midi(File f, String bare, Map<String, Song> to) {
+        File box = new File(f.getParentFile(), bare + ".nbs");
+        if (box.exists()) return;
+        try {
+            if (f.length() > 4_000_000) throw new IllegalArgumentException("太大 too large");
+            Midi.Made m = Midi.convert(java.nio.file.Files.readAllBytes(f.toPath()));
+            java.nio.file.Files.write(box.toPath(), m.nbs());
+            song(box, to, m.lead());
+        } catch (java.io.IOException | RuntimeException e) {
+            plugin.getLogger().warning("songs/" + f.getName() + " 看不懂，先略過｜skipped: " + e.getMessage());
+        }
+    }
+
+    private void song(File f, Map<String, Song> to, String lead) {
         String n = f.getName(), low = n.toLowerCase(java.util.Locale.ROOT);
+        if (low.matches(".*\\.(midi?|kar)")) {
+            midi(f, n.substring(0, n.lastIndexOf('.')), to);
+            return;
+        }
         boolean box = low.endsWith(".nbs");
         if (!box && !low.endsWith(".yml")) return;
         String id = low.substring(0, low.length() - 4).trim().replaceAll("[\\s.]+", "_"), bare = n.substring(0, n.length() - 4);
@@ -109,11 +153,13 @@ final class Library {
         File set = box ? new File(f.getParentFile(), bare + ".yml") : f;
         try {
             YamlConfiguration y = set.exists() ? open(set) : new YamlConfiguration();
+            if (box) boxes.put(id, f);
+            if (box && !set.exists()) y.set("lead", lead);
             if (!y.getBoolean("enabled", true)) return;
             if (box) {
                 Song s = Song.nbs(f, y);
                 to.put(id, s);
-                if (!set.exists()) settings(set, n, s);
+                if (!set.exists()) settings(set, n, s, lead);
             } else if (y.contains("parts")) {
                 if (!new File(f.getParentFile(), bare + ".nbs").exists()) to.put(id, Song.of(y));
             } else if (!y.getKeys(false).isEmpty() && !new File(f.getParentFile(), bare + ".nbs").exists() && !new File(f.getParentFile(), bare + ".NBS").exists()) throw new IllegalArgumentException("沒有 parts，也沒有同名的 .nbs｜no parts and no .nbs of that name");
@@ -122,9 +168,10 @@ final class Library {
         }
     }
 
-    private void settings(File to, String name, Song s) {
+    /** lead 是換檔時認出來的主旋律，沒有就空著讓他自己判斷。 */
+    void settings(File to, String name, Song s, String lead) {
         try (java.io.InputStream in = plugin.getResource("song-settings.yml")) {
-            java.nio.file.Files.writeString(to.toPath(), new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).replace("{name}", name).replace("{plays}", String.join(", ", s.needs)).replace("{lead}", s.lead.isEmpty() ? "-" : s.lead));
+            java.nio.file.Files.writeString(to.toPath(), new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).replace("{name}", name).replace("{plays}", String.join(", ", s.needs)).replace("{lead}", s.lead.isEmpty() ? "-" : s.lead).replace("lead: \"\"", lead.isEmpty() ? "lead: \"\"" : "lead: " + lead));
         } catch (java.io.IOException e) {
             plugin.getLogger().warning(to.getName() + "：" + e.getMessage());
         }

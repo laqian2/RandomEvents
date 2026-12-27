@@ -54,6 +54,7 @@ The quickest way to learn is to copy: every built-in event is written this way.
 | `poof` | Particle when it fades, `none` for nothing | White smoke |
 | `notice` | Ticks before people nearby say a `see` line | 160 |
 | `icon` | Item shown in the test chest | Picked for you |
+| `name` | The name in `/event song`. Can be "中文 \| English" | file name |
 | `enabled` | `false` turns it off | `true` |
 
 Any number can be a range like `3~7`, rolled each time. 20 ticks are one second.
@@ -266,12 +267,40 @@ Everything goes in `songs`, and any musicians on the road can play it. Only thre
 
 You can add folders of your own to keep things tidy. Songs in them count as musicians on the road.
 
-### Note Block Studio files (.nbs)
+### Add a song from a link
 
-1. Put it in `songs` and run `/event reload`. That is all it needs
-2. A `.yml` of the same name appears next to it. Change it if you like and run `/event reload` again
+`/event song add <link> [name]`. Once it is here, somebody comes to play it for you.
 
-Songs stop after 6 minutes and play up to 8 notes at once. Notes too high or low move by an octave, and custom instruments become a harp.
+- Takes `.mid` (MIDI) and `.nbs` (Note Block Studio), up to 2 MB. The link has to lead to the file itself. Share links from GitHub, Dropbox and Google Drive work too
+- Sites that want a login do not work. Download the file yourself, put it on Discord and copy the link of the file
+- YouTube, Spotify and mp3 do not work, as they hold sound, not notes. Search for the song name and "midi"
+- Do not like it? `/event song remove <name>` moves the files to `backup/songs`
+
+The songs stay on your server. Mind the copyright of other people's music if you play it in public.
+
+### Your own files (.mid, .nbs)
+
+1. Put them in `songs` and run `/event reload`
+2. A `.mid` becomes an `.nbs` of the same name, once. Delete the `.nbs` to have it made again
+3. A `.yml` of the same name shows up next to it. Change it if you like, then run `/event reload` again
+
+Up to 6 minutes, and 8 notes at the same tick. Notes out of range move by octaves. Custom instruments with a known name such as `Trumpet` are kept, others become a harp.
+
+### What MIDI instruments turn into
+
+| MIDI | Becomes |
+| --- | --- |
+| Piano, harp | `bass`, `harp`, `bell`, by pitch |
+| Guitar; shamisen, koto, banjo | `guitar`, `banjo` |
+| Bass | `bass` |
+| Strings, choir, organ | `flute` up high, `harp` and `bass` down low |
+| Woodwinds, saxophones | `flute`, low notes `didgeridoo` |
+| Brass | `trumpet`, low notes `didgeridoo` |
+| Synths | `pling` |
+| Glockenspiel, xylophone, vibraphone | `bell`, `xylophone`, `iron_xylophone` |
+| The drum channel | `basedrum`, `snare`, `hat` |
+
+Where it gets crowded, the melody, the bass and the loud notes stay. The game has 20 ticks a second, so some songs run up to 6% faster or slower to keep an even beat. If the wrong melody was picked, change `lead` in the `.yml`.
 
 ### Settings
 

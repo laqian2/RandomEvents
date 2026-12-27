@@ -78,7 +78,7 @@ final class Walk extends Show {
         Library.Player lead = first == null ? l.get(0) : first;
         l.remove(lead);
         if (song.players.equals("alone")) l.clear();
-        else if (song.players.equals("mixed") && plugin.rng.nextDouble() >= p.num("full", 0.5, plugin.rng)) l.removeIf(x -> plugin.rng.nextBoolean());
+        else if (song.players.equals("mixed") && !p.full && plugin.rng.nextDouble() >= p.num("full", 0.5, plugin.rng)) l.removeIf(x -> plugin.rng.nextBoolean());
         l.add(0, lead);
         return l;
     }

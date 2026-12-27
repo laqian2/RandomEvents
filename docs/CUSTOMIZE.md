@@ -265,12 +265,40 @@ my_dogs:
 
 想自己開別的資料夾整理也可以，裡面的一樣算進路上的樂手。
 
-### 音符盒檔（.nbs）
+### 用網址加歌
+
+`/event song add <網址> [歌名]`，抓好就會有人過來演奏給你聽。
+
+- 收 `.mid`（MIDI）和 `.nbs`（Note Block Studio），網址要直接連到檔案，最大 2 MB。GitHub、Dropbox、Google 雲端硬碟的分享網址也可以
+- 要登入才能下載的網站抓不到。先自己下載，傳到 Discord，再複製檔案的連結
+- YouTube、Spotify、mp3 不行，那些只有聲音，沒有音符。搜「歌名 midi」找檔案
+- 不喜歡就 `/event song remove <歌名>`，檔案會搬到 `backup/songs`
+
+抓下來的歌只放在你的伺服器。別人的歌要不要公開播放，請自己注意版權。
+
+### 自己放檔案（.mid、.nbs）
 
 1. 丟進 `songs`，打 `/event reload`，就會演奏
-2. 旁邊會多一個同名的 `.yml`，想調再改，改完再打一次 `/event reload`
+2. `.mid` 會換成同名的 `.nbs`，只換一次。想重新換，把那個 `.nbs` 刪掉
+3. 旁邊會多一個同名的 `.yml`，想調再改，改完再打一次 `/event reload`
 
-最長 6 分鐘，同一刻最多 8 個音。太高太低的音會移八度，自訂音色會變成豎琴。
+最長 6 分鐘，同一刻最多 8 個音。太高太低的音會移八度。自訂音色叫得出名字的照用，例如 `Trumpet`，其他變成豎琴。
+
+### MIDI 怎麼換
+
+| MIDI 的樂器 | 換成 |
+| --- | --- |
+| 鋼琴、豎琴 | `bass`、`harp`、`bell`，照音高 |
+| 吉他；三味線、箏、班卓琴 | `guitar`、`banjo` |
+| 貝斯 | `bass` |
+| 弦樂、合唱、風琴 | 高音 `flute`，低音 `harp`、`bass` |
+| 木管、薩克斯風 | `flute`，低音 `didgeridoo` |
+| 銅管 | `trumpet`，低音 `didgeridoo` |
+| 電子音 | `pling` |
+| 鐘琴、木琴、鐵琴 | `bell`、`xylophone`、`iron_xylophone` |
+| 鼓的聲道 | `basedrum`、`snare`、`hat` |
+
+太擠的地方先留主旋律、低音和大聲的。遊戲一秒只有 20 刻，有些歌會調快或調慢最多 6%，節奏才會平均。猜錯主旋律就改 `.yml` 的 `lead`。
 
 ### 設定
 
@@ -278,6 +306,7 @@ my_dogs:
 
 | 參數 | 意思 | 不寫是 |
 | --- | --- | --- |
+| `name` | `/event song` 顯示的名字，可以寫「中文 \| English」 | 檔名 |
 | `enabled` | `false` 不演奏 | `true` |
 | `when` | 什麼時段：`day`、`night`、`dusk`、`dawn` | 都可以 |
 | `months` | 只在幾月，例如 `[12]` | 都可以 |

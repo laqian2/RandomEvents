@@ -52,6 +52,8 @@ Admins (permission `event.admin`, given to operators):
 | `/event list` | List every event |
 | `/event menu [word]` | Open the test chest and click an event to make it happen |
 | `/event come [event] [variant]` | Make one happen now, with Tab completion |
+| `/event song <link>` | Add a song from a link to a `.mid` or `.nbs` file |
+| `/event song [name]` | Have it played, or see every song |
 | `/event tour [sort]` | Show them one by one |
 | `/event today` | What is still planned today |
 | `/event recent` | What happened lately and who saw it |
@@ -64,7 +66,7 @@ Admins (permission `event.admin`, given to operators):
 | `config.yml` | How often, how absurd, what to turn off. Usually all you need |
 | `events/` | Every event. Add your own |
 | `models.yml` | What things look like |
-| `songs/` | Songs people play on the road. Put your own note block files (`.nbs`) in here |
+| `songs/` | Songs people play on the road. Put your own MIDI (`.mid`) and note block files (`.nbs`) in here |
 | `talk.yml` | How people from other plugins bring things up |
 | `advanced.yml` | Limits, volume, messages |
 

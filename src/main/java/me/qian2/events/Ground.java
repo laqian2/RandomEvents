@@ -1,5 +1,6 @@
 package me.qian2.events;
 
+import me.qian2.shared.Sky;
 import org.bukkit.HeightMap;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -46,6 +47,11 @@ final class Ground {
         down = below;
     }
 
+    /** 人站在空島上：島外的地面在很下面，走過去也看不到，不能算。開場前設好，開完就收回。 */
+    private static boolean isle;
+
+    static void isle(Location me) { isle = me != null && Sky.afloat(me.getWorld(), me.getBlockX(), me.getBlockY() - 1, me.getBlockZ()) >= 24; }
+
     static boolean nether(World w) { return w.getEnvironment() == World.Environment.NETHER; }
 
     /** 上面有三格空間的地面，岩漿也算。 */
@@ -62,10 +68,20 @@ final class Ground {
 
     static boolean loaded(World w, double x, double z) { return w.isChunkLoaded((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4); }
 
-    /** 最高的方塊，不算樹葉。沒載入就是 NONE。 */
-    static int top(World w, double x, double z, boolean leaves) {
+    /** 這件事所在那一層的地面。頭上有空島時是島底下的地，人在島上就是島面。leaves 是樹葉也算。沒載入就是 NONE。 */
+    static int top(World w, double x, double z, boolean leaves) { return top(w, x, z, level, leaves); }
+
+    private static int top(World w, double x, double z, double near, boolean leaves) {
         if (nether(w)) return loaded(w, x, z) ? floor(w, (int) Math.floor(x), (int) Math.floor(z)) : NONE;
-        return loaded(w, x, z) ? w.getHighestBlockYAt((int) Math.floor(x), (int) Math.floor(z), leaves ? HeightMap.MOTION_BLOCKING : HeightMap.MOTION_BLOCKING_NO_LEAVES) : NONE;
+        if (!loaded(w, x, z)) return NONE;
+        int y = Sky.top(w, (int) Math.floor(x), (int) Math.floor(z), near, leaves);
+        return isle && y < near - 24 ? NONE : y;
+    }
+
+    /** 真的最高的方塊，空島也算。在天上飛的要避開。 */
+    static int peak(World w, double x, double z) {
+        if (nether(w)) return top(w, x, z, true);
+        return loaded(w, x, z) ? w.getHighestBlockYAt((int) Math.floor(x), (int) Math.floor(z), HeightMap.MOTION_BLOCKING) : NONE;
     }
 
     static boolean wild(World w, double x, int y, double z) { return WILD.contains(w.getBlockAt((int) Math.floor(x), y, (int) Math.floor(z)).getType()); }
@@ -121,7 +137,7 @@ final class Ground {
                 if (!loaded(w, px, pz) || w.getType((int) Math.floor(px), (int) Math.floor(py), (int) Math.floor(pz)).isOccluding()) return false;
                 continue;
             }
-            int t = top(w, px, pz, true);
+            int t = top(w, px, pz, py, true);
             if (t == NONE) return false;
             // 樹冠底下是空的，看得穿；地面和牆看不穿
             if (t + 1 > py && !w.getBlockAt((int) Math.floor(px), (int) Math.floor(py), (int) Math.floor(pz)).isPassable()) return false;
@@ -151,7 +167,7 @@ final class Ground {
     static boolean outside(Location l) {
         return switch (l.getWorld().getEnvironment()) {
             case NETHER -> roomy(l);
-            case THE_END -> top(l.getWorld(), l.getX(), l.getZ(), true) <= l.getY() + 2;
+            case THE_END -> peak(l.getWorld(), l.getX(), l.getZ()) <= l.getY() + 2;
             default -> bright(l);
         };
     }
@@ -178,7 +194,7 @@ final class Ground {
     /** 在屋裡：照不太到天光，但離地面不遠。 */
     static boolean indoors(Location l) {
         if (!normal(l) || outside(l) || l.getY() <= l.getWorld().getSeaLevel() - 12) return false;
-        int y = top(l.getWorld(), l.getX(), l.getZ(), true);
+        int y = peak(l.getWorld(), l.getX(), l.getZ());
         return y != NONE && y - l.getY() <= 24;
     }
 

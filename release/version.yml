@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.17.0'
+version: '1.17.1'
 needs: '26.3'
-sha256: fd3174b6a2752bb31acdb7ca1123af03d5424d6038cc72d14753f6e8fb72bbfe
+sha256: 479c08b87ae478a678d88232dac201242f3f2ddd9edf2dc90977de7b2e4f2bf9
 notes:
-  zh: ["駐唱樂團：站在舞台上打 /event stage", "對樂手按右鍵就能點歌"]
-  en: ["A house band: type /event stage on a stage", "Right-click a musician to ask for a song"]
+  zh: ["有空島的地方分得出島和地面，事件在你站的那一層發生"]
+  en: ["Tells floating islands from the ground, so events happen on the level you are standing on"]

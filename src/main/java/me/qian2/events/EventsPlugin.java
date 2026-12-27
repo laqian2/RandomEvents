@@ -252,12 +252,15 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         try {
             Stand from = director.stand(who, k.type, forced);
             Ground.level(from.at().getY());
+            Ground.isle(from.moving() ? null : from.at());
             s = Show.open(this, p, from);
         } catch (RuntimeException | LinkageError x) {
             getLogger().log(Level.WARNING, k.id + " " + p.variant + " 開不了場｜could not start", x);
             // 生到一半才壞的，馬上清掉
             for (Entity q : who.getWorld().getNearbyEntities(who.getLocation(), 140, 200, 140)) if (stray(q)) q.remove();
             return null;
+        } finally {
+            Ground.isle(null);
         }
         if (s == null) return null;
         shows.add(s);

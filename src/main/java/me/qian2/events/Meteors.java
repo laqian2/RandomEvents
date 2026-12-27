@@ -47,7 +47,7 @@ final class Meteors extends Show {
         boolean huge = rng.nextInt(100) < num("huge", 6), up = pick.yes("up");
         double a = rng.nextDouble(Math.PI * 2), r = rng.nextDouble(30, 62), h = a + Math.PI / 2 * (rng.nextBoolean() ? 1 : -1) + rng.nextDouble(-0.5, 0.5), len = huge ? 95 : rng.nextDouble(45, 80), drop = rng.nextDouble(12, 26) * (up ? -1 : 1);
         Location s = me.clone().add(Math.cos(a) * r - Math.cos(h) * len / 2, rng.nextDouble(52, 72) + (up ? -20 : 0), Math.sin(a) * r - Math.sin(h) * len / 2), e = s.clone().add(Math.cos(h) * len, -drop, Math.sin(h) * len);
-        int top = Ground.top(world, e.getX(), e.getZ(), true);
+        int top = Ground.peak(world, e.getX(), e.getZ());
         if (top == Ground.NONE || top + 8 > e.getY() || !Ground.loaded(world, s.getX(), s.getZ())) return;
         s.setYaw(Ground.yaw(Math.cos(h), Math.sin(h)));
         s.setPitch((float) Math.toDegrees(Math.atan2(drop, len)));

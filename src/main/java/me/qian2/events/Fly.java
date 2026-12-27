@@ -45,13 +45,13 @@ final class Fly extends Show {
         double half = Math.min(p.num("reach", 104, rng), (w.getViewDistance() - 1) * 16);
         boolean nether = Ground.nether(w);
         if (nether) half = Math.min(half, 64);
-        for (int i = 0; i < (nether ? 60 : 6); i++) {
+        for (int i = 0; i < (nether ? 60 : 16); i++) {
             double a = rng.nextDouble(Math.PI * 2), aside = p.num("aside", 16, rng) * (rng.nextBoolean() ? 1 : -1), dx = Math.cos(a), dz = Math.sin(a), wide = p.num("width", 6, rng);
             int top = me.getBlockY();
             boolean water = p.yes("over-water");
             // 地獄裡在岩漿上走的，高度就是岩漿面，不用量地形
             if (!nether || !water) for (double d = -half; d <= half; d += 8) for (int s = -1; s <= 1; s++) {
-                int y = Ground.top(w, me.getX() + dx * d - dz * (aside + s * wide), me.getZ() + dz * d + dx * (aside + s * wide), true);
+                int y = Ground.peak(w, me.getX() + dx * d - dz * (aside + s * wide), me.getZ() + dz * d + dx * (aside + s * wide));
                 if (y != Ground.NONE) top = Math.max(top, y);
             }
             // 山太高、有空島或高塔擋著，就換個方向

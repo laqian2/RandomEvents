@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.17.1
+
+- Tells floating islands from the ground. Under an island, passers-by and animals walk on the ground below it. On an island, things happen on the island and not far below where you cannot see them
+- Balloons, meteors and fireworks still pass above the islands and never through them
+
 ## 1.17.0
 
 - A house band: stand on a stage facing the audience and type `/event stage`. At night, with somebody around, five musicians walk in from outside, sit down, play and walk out again

@@ -17,6 +17,7 @@ record Stand(Player player, Location at, Location eye, double speed, float face,
         double v = Math.hypot(vx, vz);
         if (v < 1.5) return new Stand(p, me, p.getEyeLocation(), 0, me.getYaw(), asked);
         World w = me.getWorld();
+        Ground.level(me.getY());
         // 不超過看得清楚的距離，也不跑到沒載入的地方
         for (double d = Math.min(80, v * ahead); d >= 0; d -= 16) {
             double x = me.getX() + vx / v * d, z = me.getZ() + vz / v * d;

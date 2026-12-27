@@ -1,0 +1,29 @@
+# 舞台上的駐唱樂團。管理員站在舞台上面向觀眾，打 /event stage 就好，沒設舞台就不會來
+# The house band. An admin stands on the stage facing the audience and types /event stage. Without a stage they never come
+
+house_band:
+  name: "駐唱樂團 | The house band"
+  type: stage
+  size: sound
+  # 0 是不會自己在別的地方出現  0 keeps them from turning up elsewhere
+  weight: 0
+  icon: jukebox
+  # 誰會來，照 advanced.yml 的 players。第一個坐中間，坐不下的就不來  Who comes, from players in advanced.yml. The first sits in the middle, and only those with room come
+  band: [guitarist, piano_pusher, bass_walker, piper, drum_walker]
+  # 每晚來的機會（%）  Chance (%) for each night
+  chance: 100
+  # 沒人點歌時自己演幾首就收工  Songs they play by themselves before going home
+  set: 6
+  # 兩首之間停幾刻  Ticks between songs
+  pause: 80
+  # 傳多遠，1 是 16 格  How far it carries, 1 is 16 blocks
+  carry: 2
+  # 一個人最多排幾首、總共最多排幾首  Requests waiting for one player, and altogether
+  each: 2
+  line: 12
+  speaker: "駐唱樂團 | House band"
+  next: ["下一首，{song}。 | Next up, {song}.", "接著是 {song}。會跟著哼的就哼。 | Here is {song}. Hum along if you know it.", "{song}。上次奏這首，有人哭了，也有人點了宵夜。 | {song}. Last time somebody cried, and somebody else ordered a late supper."]
+  wish: ["{player} 點的，{song}。 | {song}, for {player}.", "這首給 {player}：{song}。 | This one goes to {player}: {song}.", "{song}。{player}，仔細聽。 | {song}. Listen closely, {player}."]
+  hit: ["好好好，換一首。 | All right, all right. Another one.", "不喜歡這首？早說嘛。 | Not this one? You could have said so.", "觀眾的意見收到了，在臉上。 | The audience has spoken. On my face."]
+  bye: ["今天就到這裡，明天見。 | That is all for tonight. See you tomorrow.", "收工。鋼琴誰推？……好，我推。 | Time to go. Who pushes the piano? ...Fine, I will.", "謝謝大家，回家路上小心。 | Thank you all. Mind the road home."]
+  tell: ["{when}有人在{dir}開演唱會，還可以點歌。我點了三首，他們說一個人只能兩首。 | There was a band playing {dir} {when}, and they took requests. I asked for three. They said two each."]

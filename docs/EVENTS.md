@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 129 種、201 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 130 種、202 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -126,6 +126,7 @@
 遠處的鼓聲 | 地獄 | 2 | `/event come bone_drum`
 骨號角 | 地獄 | 1 | `/event come bone_horn`
 看星星的人 | 終界 | 2 | `/event come stargazer`
+駐唱樂團 | 都可以 | 1 | `/event come house_band`
 
 ## 天氣和氣氛
 

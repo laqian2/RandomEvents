@@ -1,5 +1,5 @@
 name: RandomEvents
-version: '1.16.0'
+version: '1.17.0'
 author: qian2
 main: me.qian2.events.EventsPlugin
 api-version: '1.21'
@@ -14,3 +14,6 @@ permissions:
   event.admin:
     description: "管理指令｜Admin commands"
     default: op
+  event.request:
+    description: "跟舞台上的樂團點歌｜Ask the band on a stage for a song"
+    default: true

@@ -2,6 +2,14 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.17.0
+
+- A house band: stand on a stage facing the audience and type `/event stage`. At night, with somebody around, five musicians walk in from outside, sit down, play and walk out again
+- Anybody can right-click a musician to open the song list. Requests are played in turn, two waiting for each player
+- Instruments the band does not have are played on the closest one, so they can play any song
+- Hit a musician to skip a song, unless somebody else asked for it
+- No other bands turn up near a stage. `/event stage come` calls them now, `remove` takes the stage away
+
 ## 1.16.0
 
 - Long notes of strings, choirs and wind instruments in a MIDI are gently repeated instead of stopping at once

@@ -218,6 +218,12 @@ abstract class Show {
 
     Song song() { return pick.kind().song(pick.variant); }
 
+    /** 曲子傳多遠，1 是 16 格。 */
+    double carry() { return 3; }
+
+    /** 正在收掉。 */
+    boolean bowing() { return bowing >= 0; }
+
     /** 有人奏了一個音。 */
     void played(String sound) {}
 
@@ -232,7 +238,7 @@ abstract class Show {
             Location from = at.apply(s);
             if (from == null) continue;
             played(s);
-            Runnable go = song() != null ? () -> plugin.noise.note(from, s) : () -> plugin.noise.play(from, s);
+            Runnable go = song() != null ? () -> plugin.noise.note(from, s, carry()) : () -> plugin.noise.play(from, s);
             if (l.get(next).at() <= now) go.run();
             else org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, go, 1);
         }
@@ -397,9 +403,10 @@ abstract class Show {
             case "rain" -> Rain.find(plugin, p, who.player());
             case "arc" -> Arc.find(plugin, p, who);
             case "still" -> Still.find(plugin, p, who);
+            case "stage" -> Stage.find(plugin, p, who);
             default -> throw new IllegalArgumentException("type: " + p.kind().type);
         };
     }
 
-    static final List<String> TYPES = List.of("rain", "fly", "meteor", "walk", "drift", "sound", "perch", "flutter", "air", "arc", "still", "wind");
+    static final List<String> TYPES = List.of("stage", "rain", "fly", "meteor", "walk", "drift", "sound", "perch", "flutter", "air", "arc", "still", "wind");
 }

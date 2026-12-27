@@ -106,6 +106,9 @@ final class Library {
         return all;
     }
 
+    /** 路上的樂手會的，不含迎親、地獄、終界的。 */
+    Map<String, Song> main() { return songs.getOrDefault("main", Map.of()); }
+
     /** 不能再用的代號：每一首曲子，和 songs 裡已經有的檔案，關掉的也算。 */
     java.util.Set<String> taken() {
         java.util.Set<String> out = new java.util.HashSet<>(known().keySet());

@@ -2,7 +2,7 @@
 """產生 docs/EVENTS.md 和 .en.md。事件有變就重跑"""
 import yaml, glob, os
 R = os.path.dirname(os.path.abspath(__file__))+'/../'; E = {}
-for f in ('sky', 'road', 'small', 'sounds', 'weather', 'moods', 'traces', 'days', 'nether', 'end'): E.update(yaml.safe_load(open(f'{R}src/main/resources/events/{f}.yml')))
+for f in ('sky', 'road', 'small', 'sounds', 'weather', 'moods', 'traces', 'days', 'nether', 'end', 'stage'): E.update(yaml.safe_load(open(f'{R}src/main/resources/events/{f}.yml')))
 kinds = lambda e: max(1, len(e.get('variants', {}))+sum(len(glob.glob(f"{R}src/main/resources/songs/example/{'' if s == 'main' else s+'/'}*.yml"))-1 if s == 'main' or os.path.isdir(f'{R}src/main/resources/songs/example/{s}') else 1 for s in e.get('songs', [])))
 p = lambda s, i: (s.split('|')+[s])[i].strip()
 Z = {'big': ('大場面', 'Big sights'), 'road': ('路過和痕跡', 'Travellers and traces'), 'small': ('小動靜', 'Small things'), 'sound': ('聲音', 'Sounds'), 'weather': ('天氣和氣氛', 'Weather and moods'), 'later': ('接著發生的', 'What comes after')}

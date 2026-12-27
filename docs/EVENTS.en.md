@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-129 events, 201 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+130 events, 202 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -126,6 +126,7 @@ Howling ◈ | night | 1 | `/event come wolves`
 Drums in the distance | the Nether | 2 | `/event come bone_drum`
 A bone horn | the Nether | 1 | `/event come bone_horn`
 The stargazer | the End | 2 | `/event come stargazer`
+The house band | any time | 1 | `/event come house_band`
 
 ## Weather and moods
 

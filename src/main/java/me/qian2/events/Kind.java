@@ -127,6 +127,9 @@ final class Kind {
         for (String s : songs.keySet()) if (odds.putIfAbsent(s, songs.get(s).weight) == null) variants.put(s, new org.bukkit.configuration.file.YamlConfiguration());
     }
 
+    /** 會不會演奏曲子。 */
+    boolean musical() { return !songs.isEmpty(); }
+
     /** 這個變化要演奏的曲子，沒有就是 null。 */
     Song song(String variant) { return songs.get(variant); }
 

@@ -241,6 +241,22 @@ People nearby see the game's own light rain while the real weather stays the sam
 | `bands`, `span` | Blocks of the rainbow from the outside in; radius (42) |
 | `minutes` | Minutes (5 for stars, 2.5 for rainbows) |
 
+### stage
+
+An admin stands on the stage facing the audience and types `/event stage`. At night, with somebody within 40 blocks, the band walks in from outside, even through closed doors. Up to 16 places are kept in `stages.yml`. The band itself is in `events/stage.yml`.
+
+| Option | Meaning |
+| --- | --- |
+| `band` | Who comes, by their names under `players` in `advanced.yml`. The first sits in the middle, and those without room stay away |
+| `chance` | Chance for each night (100) |
+| `set` | Songs they play when nobody asks for any (6) |
+| `pause` | Ticks between songs (80) |
+| `carry` | How far it carries, 1 is 16 blocks (3) |
+| `each`, `line` | Requests waiting for one player (2), and altogether (12) |
+| `next`, `wish`, `bye` | What they say before a song, before a request and on leaving. `{song}` is the song, `{player}` whoever asked |
+
+Everybody can right-click a musician to ask for a song. Take away the permission `event.request` to stop that. Instruments the band does not have are played on the closest one they do.
+
 ## Writing units, sounds and particles
 
 | Where | Format | Example |

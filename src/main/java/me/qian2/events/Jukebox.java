@@ -99,6 +99,12 @@ final class Jukebox {
             Text.send(p, other == null ? "song-nobody" : other.needs("nether") ? "only-nether" : other.needs("end") ? "only-end" : "only-overworld", name);
             return;
         }
+        // 舞台上正在演，就請他們下一首奏這個
+        Stage stage = plugin.stages.near(p.getLocation(), 40);
+        if (stage != null && stage.talks()) {
+            Text.send(p, stage.wish(p, id, true), name, 1);
+            return;
+        }
         // 兩首一起奏會打架，附近正在奏的先請他們走
         for (Show s : plugin.shows) if (s.song() != null && s.world == p.getWorld() && Show.flat(s.center, p.getLocation()) < 110) s.leave();
         Kind.Pick pick = best.pick(id, plugin.rng);

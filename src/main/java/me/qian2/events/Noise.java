@@ -32,9 +32,9 @@ final class Noise {
     }
 
     /** 曲子裡的一個音。每個音都傳一樣遠，只有大小聲不同；直接照音量放的話，輕的音遠一點就全部不見，歌會缺一塊一塊的。 */
-    void note(Location at, String s) {
+    void note(Location at, String s, double carry) {
         String[] p = s.trim().split("\\s+");
-        double volume = Double.parseDouble(p[1]), all = plugin.advanced().getDouble("sound.volume", 1), far = Math.max(3, volume), share = Math.min(1, volume / 3);
+        double volume = Double.parseDouble(p[1]), all = plugin.advanced().getDouble("sound.volume", 1), far = Math.max(carry, volume * carry / 3), share = Math.min(1, volume / 3);
         float pitch = (float) Math.max(0.5, Math.min(2, Double.parseDouble(p[2])));
         if (all <= 0 || share <= 0) return;
         for (Player o : at.getWorld().getPlayers()) {

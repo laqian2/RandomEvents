@@ -50,6 +50,9 @@ streets: [dirt_path, coarse_dirt, packed_mud, gravel, "*cobblestone", "*cobblest
 # 旁邊有這些的街道不走  Streets next to any of these are left alone
 machines: [redstone_wire, redstone_torch, redstone_wall_torch, redstone_block, repeater, comparator, observer, piston, sticky_piston, piston_head, moving_piston, hopper, dropper, dispenser, crafter, slime_block, honey_block, "*rail", tripwire, tripwire_hook, target, "*sculk_sensor", daylight_detector, note_block, tnt, spawner]
 
+# 演奏的人頭上會冒音符嗎  Notes above the people playing
+music-notes: true
+
 # 誰會什麼樂器：趕路的模型、停下來演奏的（sits，沒寫就站著）、邊走邊奏的（marches，沒寫就用趕路的）、音符盒的哪些樂器
 # 事件寫 players: true 就會照曲子用到的樂器湊人；聲音從拿那個樂器的人身上發出來
 # Who plays what: the walking model, the one while stopped (sits), the one playing on the move (marches) and which note block instruments

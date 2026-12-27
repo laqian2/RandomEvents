@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.10.1
+
+- Notes rise above the people playing, coloured by pitch. Set `music-notes` in `advanced.yml` to `false` to turn them off
+
 ## 1.10.0
 
 - Musicians on the road are now one group that knows every song, and the song decides who comes: sometimes everyone, sometimes only a few, always with whoever has the melody. Some sit down to play, others play on the move

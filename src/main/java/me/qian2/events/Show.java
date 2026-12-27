@@ -218,6 +218,9 @@ abstract class Show {
 
     Song song() { return pick.kind().song(pick.variant); }
 
+    /** 有人奏了一個音。 */
+    void played(String sound) {}
+
     /** 換成在場的人會的樂器。 */
     String voice(String sound) { return sound; }
 
@@ -228,6 +231,7 @@ abstract class Show {
             // 沒有人拿這種樂器，就沒有這個聲音
             Location from = at.apply(s);
             if (from == null) continue;
+            played(s);
             if (l.get(next).at() <= now) plugin.noise.play(from, s);
             else org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.noise.play(from, s), 1);
         }

@@ -15,6 +15,8 @@ final class Walk extends Show {
         final String walks;
         /** 會什麼樂器，不是演奏的人是 null。 */
         final Library.Player who;
+        /** 上次冒音符是什麼時候。 */
+        int noted = -100;
         final double scale;
         final double back, side;
         One(Model.Puppet it, double back, double side, String walks, double scale, Library.Player who) {
@@ -103,6 +105,21 @@ final class Walk extends Show {
         }
         String i = lead.isEmpty() ? "" : Song.instrument(sound);
         return lead.isEmpty() || Song.DRUMS.contains(i) ? sound : sound.replace("note_block." + i + " ", "note_block." + lead + " ");
+    }
+
+    /** 奏的人頭上冒一個音符，顏色照音高，跟音符盒一樣。快的曲子不用每個音都冒。 */
+    @Override
+    void played(String sound) {
+        if (!sound.contains("note_block.") || !plugin.advanced().getBoolean("music-notes", true)) return;
+        String i = Song.instrument(sound);
+        for (One o : all) if (o.who != null && o.who.plays().contains(i)) {
+            if (age - o.noted < 6) return;
+            o.noted = age;
+            double note = Song.DRUMS.contains(i) ? rng.nextInt(25) : 12 + 12 * Math.log(Double.parseDouble(sound.substring(sound.lastIndexOf(' ') + 1))) / Math.log(2);
+            Location at = o.it.at.clone().add(rng.nextDouble(-0.25, 0.25), o.it.tall() + 0.35, rng.nextDouble(-0.25, 0.25));
+            for (Player p : near(48)) p.spawnParticle(org.bukkit.Particle.NOTE, at, 0, Math.max(0, Math.min(24, note)) / 24, 0, 0, 1, null, true);
+            return;
+        }
     }
 
     /** 這個聲音從誰身上發出來。 */

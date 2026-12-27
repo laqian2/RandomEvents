@@ -159,8 +159,8 @@ stargazer:
   size: sound
   weight: 14
   when: [end]
-  units: ["scope_walker 1", "lutist 1"]
-  stops: ["sit_scope", "sit_lute"]
+  units: ["scope_walker 1", "piano_pusher 1"]
+  stops: ["sit_scope", "sit_piano"]
   gap: 1.7
   view: 1.3
   speaker: "看星星的人 | Stargazer"

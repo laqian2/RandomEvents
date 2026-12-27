@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.15.1
+
+- Piano music played sitting down is always played on a piano, no longer on a lute. The lute only takes over on the move, where nobody can play a piano
+
 ## 1.15.0
 
 - Four new musicians: a pianist pushing the piano along, a double bass player, a xylophone player and a keyboard player. Songs with many instruments bring up to 11 people

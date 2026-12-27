@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.15.0'
+version: '1.15.1'
 needs: '26.3'
-sha256: 5b8f97a2ea0c620f3f54ab38373a57da6b3498efe53c0d40e8538115daadfb9e
+sha256: 970bdbcb13637164159feb42755fcc1a146e85c6651d1e0cefd52c9902a43463
 notes:
-  zh: ["新樂手：鋼琴、低音大提琴、木琴、鍵盤", "修正 MIDI 和 nbs 常常缺聲音", "內建的曲子收進 songs/example"]
-  en: ["New musicians: piano, double bass, xylophone and keyboard", "Fixed notes missing from MIDI and nbs songs", "Built-in songs moved to songs/example"]
+  zh: ["鋼琴曲一定由鋼琴手來彈"]
+  en: ["Piano music is always played on a piano"]

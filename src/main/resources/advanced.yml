@@ -65,7 +65,7 @@ players:
   bass_walker: {sits: stand_bass, marches: none, plays: [bass]}
   xylo_walker: {sits: sit_xylo, marches: walk_xylo, plays: [xylophone, iron_xylophone]}
   keys_walker: {sits: stand_keys, marches: walk_keys, plays: [pling, bit]}
-  lutist: {sits: sit_lute, marches: walk_lute, plays: [harp, bass, bell, pling, bit]}
+  lutist: {sits: none, marches: walk_lute, plays: [harp, bass, bell, pling, bit]}
   guitarist: {sits: sit_guitar, marches: walk_guitar, plays: [guitar, banjo]}
   box_walker: {sits: sit_box, plays: [chime, cow_bell, xylophone, iron_xylophone]}
   trumpeter: {sits: stand_trumpet, plays: [trumpet]}

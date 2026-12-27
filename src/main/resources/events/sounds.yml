@@ -28,6 +28,8 @@ music:
   variants:
     scales:
       weight: 4
+      units: ["piano_pusher 1"]
+      stops: ["sit_piano"]
       mistakes: true
       tune: "minecraft:block.note_block.harp 3 5 : 0 2 4 5 7 9 11 12 11 9 7 5 4 2 0 . . . 0 2 4 5 7 9 11 12 . 13 ."
       tell: ["{when}有人在練音階，最後一個音每次都錯。整晚。 | Somebody practised scales {when}. The last note was wrong every time. All night."]

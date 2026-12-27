@@ -17,27 +17,44 @@ import java.util.Set;
  * 同時太多音的地方先留主旋律、低音和大聲的。自己讀檔，不靠 Java 的音效模組，精簡版的 Java 沒有那個。
  */
 final class Midi {
-    /** 做好的檔案，和主旋律用的樂器。cut 是超過 6 分鐘，後面沒收。 */
-    record Made(byte[] nbs, String lead, int notes, boolean cut) {}
+    /** 做好的檔案，和主旋律用的樂器。cut 是超過 6 分鐘，後面沒收。title 是檔案裡寫的歌名，沒有是空的。 */
+    record Made(byte[] nbs, String lead, int notes, boolean cut, String title) {}
 
     /** 音符盒檔裡的樂器號碼。trumpet 不在內建的 16 種裡，寫成自訂樂器。 */
     private static final List<String> NBS = List.of("harp", "bass", "basedrum", "snare", "hat", "guitar", "flute", "bell", "chime", "xylophone", "iron_xylophone", "cow_bell", "didgeridoo", "bit", "banjo", "pling", "trumpet");
     /** 同一刻最多幾個音、每秒最多幾個音。再多只會糊成一團，也多傳封包。 */
     private static final int CHORD = 7, SECOND = 60, LONGEST = 20 * 60 * 6, MOST = 400_000;
 
-    /** 照時間排好的事件。kind：0 音符、1 換樂器、2 音量、3 表情、4 快慢。 */
+    /** 照時間排好的事件。kind：0 音符、1 換樂器、2 音量、3 表情、4 快慢、5 放開。 */
     private record Event(long tick, int order, int kind, int channel, int a, int b) {}
 
-    private record Note(double at, int channel, int program, int key, double loud) {}
+    private static final class Note {
+        final double at, loud;
+        final int channel, program, key;
+        /** 按到什麼時候。0 是不知道。 */
+        double end;
+
+        Note(double at, int channel, int program, int key, double loud) {
+            this.at = at;
+            this.channel = channel;
+            this.program = program;
+            this.key = key;
+            this.loud = loud;
+        }
+
+        /** 會一直響的樂器：風琴、弦樂、合唱、吹的、電子音。鋼琴和吉他彈一下本來就會停。 */
+        boolean holds() { return channel != 9 && (program >= 16 && program <= 23 || program >= 40 && program <= 44 || program >= 48 && program <= 54 || program >= 56 && program <= 103); }
+    }
 
     private static final class Out {
-        int at, key;
+        int at, key, real;
         String instrument;
         double loud, worth;
     }
 
     private final List<Event> events = new ArrayList<>();
     private final Map<Integer, String> names = new HashMap<>();
+    private String title = "";
 
     private Midi() {}
 
@@ -63,6 +80,7 @@ final class Midi {
         if (head < 6 || head > b.limit() - start) throw new IllegalArgumentException("MIDI 壞了 broken MIDI file");
         b.position(start + head);
         Midi m = new Midi();
+        int tracks = 0;
         while (b.remaining() >= 8) {
             int id = b.getInt(), n = b.getInt();
             // 有些檔案的長度寫錯，讀到底為止
@@ -70,7 +88,7 @@ final class Midi {
             ByteBuffer t = b.slice(b.position(), n);
             b.position(b.position() + n);
             if (id == 0x4D54726B) try {
-                m.track(t);
+                m.track(t, tracks++ == 0);
             } catch (BufferUnderflowException | IllegalArgumentException e) {
                 // 這一軌後半壞了，前面讀到的照用
                 if (m.events.size() >= MOST) throw new IllegalArgumentException("音太多 too many notes");
@@ -96,7 +114,7 @@ final class Midi {
         events.add(new Event(tick, events.size(), kind, channel, a, b));
     }
 
-    private void track(ByteBuffer b) {
+    private void track(ByteBuffer b, boolean first) {
         long tick = 0;
         int status = 0;
         String name = "";
@@ -114,6 +132,7 @@ final class Midi {
                 b.get(d);
                 if (what == 0x2F) return;
                 if (what == 0x51 && d.length >= 3) add(tick, 4, 0, (d[0] & 255) << 16 | (d[1] & 255) << 8 | d[2] & 255, 0);
+                if (what == 3 && first && title.isEmpty()) title = title(d);
                 if (what == 3 || what == 4) name += " " + new String(d, StandardCharsets.ISO_8859_1).toLowerCase(java.util.Locale.ROOT);
                 continue;
             }
@@ -126,8 +145,12 @@ final class Midi {
             status = x;
             int c = x & 15, a = b.get() & 127, v = (x >> 4) == 12 || (x >> 4) == 13 ? 0 : b.get() & 127;
             switch (x >> 4) {
+                case 8 -> add(tick, 5, c, a, 0);
                 case 9 -> {
-                    if (v == 0) break;
+                    if (v == 0) {
+                        add(tick, 5, c, a, 0);
+                        break;
+                    }
                     add(tick, 0, c, a, v);
                     names.putIfAbsent(c, name);
                 }
@@ -150,6 +173,7 @@ final class Midi {
         double per = film ? 1.0 / Math.max(1, -(division >> 8) * (division & 255)) : 0.5 / Math.max(1, division), time = 0;
         long was = 0;
         List<Note> notes = new ArrayList<>();
+        Note[] held = new Note[16 * 128];
         Map<Double, Double> pace = new HashMap<>();
         for (Event e : events) {
             double gone = (e.tick - was) * per;
@@ -160,10 +184,19 @@ final class Midi {
                 case 1 -> program[e.channel] = e.a;
                 case 2 -> volume[e.channel] = e.a;
                 case 3 -> feeling[e.channel] = e.a;
+                case 5 -> {
+                    Note n = held[e.channel * 128 + e.a];
+                    if (n != null) n.end = time;
+                    held[e.channel * 128 + e.a] = null;
+                }
                 case 4 -> { if (!film && e.a > 0) per = e.a / 1e6 / Math.max(1, division); }
                 default -> {
                     double loud = e.b / 127.0 * volume[e.channel] / 100 * feeling[e.channel] / 127;
-                    if (loud > 0.02) notes.add(new Note(time, e.channel, program[e.channel], e.a, loud));
+                    if (loud <= 0.02) break;
+                    Note n = new Note(time, e.channel, program[e.channel], e.a, loud);
+                    if (held[e.channel * 128 + e.a] != null) held[e.channel * 128 + e.a].end = time;
+                    held[e.channel * 128 + e.a] = n;
+                    notes.add(n);
                 }
             }
         }
@@ -184,14 +217,64 @@ final class Midi {
             o.at = (int) Math.round(at);
             o.loud = n.loud * (n.channel == melody ? 1 : n.channel == 9 ? 0.6 : 0.75);
             o.worth = n.channel == melody ? 3 + n.key / 200.0 : n.loud + (n.channel == 9 ? 0 : 0.3);
+            o.real = n.key;
             out.add(o);
+            // 音符盒響一下就沒了，拉長的音中間輕輕補幾下，聽起來才連著
+            double step = Math.max(0.35, Math.min(0.8, beat));
+            if (n.holds() && n.end - n.at > step * 1.6) for (int i = 1; i <= 16 && n.at + step * i < n.end - step * 0.4; i++) {
+                double t = (n.at - first + step * i) * scale;
+                if (t <= LONGEST) out.add(like(o, (int) Math.round(t), o.instrument, o.key, 0.42, 0.05 + n.loud * 0.2));
+            }
+            // 鋼琴的低音和高音要借別的音色，疊一點鋼琴自己的聲音上去，才像同一台
+            if (piano(n) && !o.instrument.equals("harp")) {
+                Out p = out("harp", n.key);
+                out.add(like(o, o.at, "harp", p.key, 0.5, 0.1 + n.loud * 0.2));
+                if (o.instrument.equals("bell")) o.loud *= 0.7;
+            }
         }
-        out = thin(out);
+        out = thin(alone(out));
         if (out.isEmpty()) throw new IllegalArgumentException("沒有音符 no notes");
         Map<String, Integer> count = new HashMap<>();
         for (Out o : out) if (o.worth >= 3) count.merge(o.instrument, 1, Integer::sum);
         String lead = count.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse("");
-        return new Made(write(out), lead, out.size(), cut);
+        return new Made(write(out), lead, out.size(), cut, title);
+    }
+
+    private static Out like(Out o, int at, String instrument, int key, double loud, double worth) {
+        Out x = new Out();
+        x.at = at;
+        x.instrument = instrument;
+        x.key = key;
+        x.real = o.real;
+        x.loud = o.loud * loud;
+        x.worth = worth;
+        return x;
+    }
+
+    private static boolean piano(Note n) { return n.channel != 9 && (n.program < 8 || n.program == 46); }
+
+    /** 吹的樂器一次只吹得出一個音，同時好幾個的只留主旋律或最高的，其他的交給鋼琴。 */
+    private static List<Out> alone(List<Out> in) {
+        Map<String, Out> best = new HashMap<>();
+        for (Out o : in) if (List.of("flute", "trumpet", "didgeridoo").contains(o.instrument)) best.merge(o.at + o.instrument, o, (a, b) -> a.worth + a.real / 1000.0 >= b.worth + b.real / 1000.0 ? a : b);
+        for (Out o : in) {
+            Out b = best.get(o.at + o.instrument);
+            if (b == null || b == o) continue;
+            Out p = out(o.real < 54 ? "bass" : "harp", o.real);
+            o.instrument = p.instrument;
+            o.key = p.key;
+        }
+        return in;
+    }
+
+    /** 檔案裡寫的歌名。編碼看不懂的不要用。 */
+    private static String title(byte[] d) {
+        try {
+            String s = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(d)).toString().trim();
+            return s.length() < 3 || s.length() > 60 || s.matches("(?i)(track|untitled|staff|piano|channel|conductor|tempo|control|midi|new song|sequence).*") || !s.matches(".*\\p{L}{2,}.*") ? "" : s;
+        } catch (java.nio.charset.CharacterCodingException e) {
+            return "";
+        }
     }
 
     /** 遊戲一秒只有 20 刻。十六分音符差一點點就剛好整數刻的，整首稍微調快或調慢，節奏才會平均。 */

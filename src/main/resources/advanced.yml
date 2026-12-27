@@ -55,17 +55,17 @@ music-notes: true
 
 # 誰會什麼樂器：趕路的模型、停下來演奏的（sits，沒寫就站著）、邊走邊奏的（marches，沒寫就用趕路的）、音符盒的哪些樂器
 # 寫 none 是那種時候不來；turn 是演奏時側身幾度；會得越少的越優先
-# 事件寫 players: true 就會照曲子用到的樂器湊人；聲音從拿那個樂器的人身上發出來
+# 事件寫 players: true 就會照曲子用到的樂器湊人；sounds 是把哪種聲音換成他手上那種；聲音從拿那個樂器的人身上發出來
 # Who plays what: the walking model, the one while stopped (sits), the one playing on the move (marches) and which note block instruments
 # An event with players: true brings people for the instruments the song needs. Each sound comes from whoever plays it
-# none means they stay away at such times, turn is how many degrees they sit sideways, and whoever knows fewest instruments goes first
+# none means they stay away at such times, turn is how many degrees they sit sideways, whoever knows fewest instruments goes first, and sounds swaps a sound for the one in their hands
 players:
   piper: {sits: sit_flute, marches: walk_flute, plays: [flute]}
   piano_pusher: {sits: sit_piano, marches: none, plays: [harp, bass, bell], turn: 65}
   bass_walker: {sits: stand_bass, marches: none, plays: [bass]}
   xylo_walker: {sits: sit_xylo, marches: walk_xylo, plays: [xylophone, iron_xylophone]}
   keys_walker: {sits: stand_keys, marches: walk_keys, plays: [pling, bit]}
-  lutist: {sits: none, marches: walk_lute, plays: [harp, bass, bell, pling, bit]}
+  lutist: {sits: none, marches: walk_lute, plays: [harp, bass, bell, pling, bit, guitar, banjo], sounds: {harp: guitar, pling: guitar, bell: banjo, bit: banjo}}
   guitarist: {sits: sit_guitar, marches: walk_guitar, plays: [guitar, banjo]}
   box_walker: {sits: sit_box, plays: [chime, cow_bell, xylophone, iron_xylophone]}
   trumpeter: {sits: stand_trumpet, plays: [trumpet]}
@@ -114,8 +114,10 @@ messages:
   only-end: "「%s」只在終界才有。 | \"%s\" only happens in the End."
   only-overworld: "「%s」只在主世界才有。 | \"%s\" only happens in the Overworld."
   song-list: "會演奏的 %s 首，點名字就有人來演奏。藍色的是自己加的 | %s songs. Click one to have it played. Blue ones were added here"
-  song-how: "加歌：§b/event song add <網址>§7　拿掉：§b/event song remove <歌名> | Add one: §b/event song add <link>§7  Take one away: §b/event song remove <name>"
+  song-how: "加歌：§b/event song add <網址>§7　改名：§b/event song rename <歌名> <新名字>§7　拿掉：§b/event song remove <歌名> | Add one: §b/event song add <link>§7  Rename: §b/event song rename <name> <new name>§7  Take one away: §b/event song remove <name>"
   song-add-how: "後面接 .mid 或 .nbs 檔案的網址，例如 §b/event song add https://…/song.mid§7，再後面可以自己取名字 | Add a link to a .mid or .nbs file, like §b/event song add https://…/song.mid§7. A name of your own can follow"
+  song-renamed: "§f%s§7 以後叫 §f%s§7。 | §f%s§7 is now called §f%s§7."
+  song-rename-how: "先寫歌名再寫新名字，例如 §b/event song rename 8237 自由之翼 | The song first, then the new name, like §b/event song rename 8237 Wings"
   song-none: "找不到這首，打 §b/event song§7 看有哪些。 | No such song. See §b/event song§7."
   song-nobody: "「%s」現在沒有人會演奏。 | Nobody knows how to play \"%s\"."
   song-coming: "演奏「%s」的人正走過來，坐下就開始。 | They are on their way to play \"%s\" and start once seated."

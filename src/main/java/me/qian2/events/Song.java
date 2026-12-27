@@ -28,7 +28,8 @@ final class Song {
     private final List<Integer> months;
     private final List<String> when;
     final double weight, off;
-    final String players, name;
+    final String players;
+    String name;
     /** 主旋律是哪個樂器，拿它的人一定會來。只有鼓的是空的。 */
     String lead;
     private final double speed, loud;
@@ -217,6 +218,8 @@ final class Song {
         } catch (RuntimeException e) {
             // 有些工具最後這段寫得不完整，音符都讀到了就好
         }
+        // 太長被切掉的，最後八秒慢慢小聲，不要突然停住
+        int last = raw.stream().mapToInt(Raw::at).max().orElse(0), quiet = last > LONGEST - 60 ? last - 160 : Integer.MAX_VALUE;
         Song s = new Song(c);
         s.box = true;
         for (Raw r : raw) {
@@ -225,7 +228,7 @@ final class Song {
             while (k < -12) k += 12;
             while (k > 12) k -= 12;
             String i = r.instrument < own ? r.instrument < NBS.length ? NBS[r.instrument] : "harp" : r.instrument - own < extra.size() ? extra.get(r.instrument - own) : "harp";
-            s.beats.add(s.beat(r.at, i, 1.2 + 1.8 * Math.min(1, loud), Math.pow(2, k / 12)));
+            s.beats.add(s.beat(r.at, i, (1.2 + 1.8 * Math.min(1, loud)) * (r.at <= quiet ? 1 : Math.max(0.05, 1 - (r.at - quiet) / 165.0)), Math.pow(2, k / 12)));
         }
         return s.done(null);
     }

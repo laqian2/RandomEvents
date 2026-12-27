@@ -139,7 +139,8 @@ final class Walk extends Show {
         }
         String i = Song.instrument(sound);
         if (Song.DRUMS.contains(i)) return sound;
-        String as = lead.isEmpty() && !cast.isEmpty() && plays(i) == null ? cover() : lead;
+        One by = cast.isEmpty() ? null : plays(i);
+        String as = by != null ? by.who.sounds().getOrDefault(i, "") : lead.isEmpty() && !cast.isEmpty() ? cover() : lead;
         return as.isEmpty() ? sound : sound.replace("note_block." + i + " ", "note_block." + as + " ");
     }
 

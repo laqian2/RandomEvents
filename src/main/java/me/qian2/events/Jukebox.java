@@ -35,6 +35,7 @@ final class Jukebox {
         if (what.isEmpty()) list(s);
         else if (what.equalsIgnoreCase("add")) add(s, a.length > 2 ? a[2] : "", String.join(" ", Arrays.copyOfRange(a, Math.min(3, a.length), a.length)));
         else if (what.matches("(?i)<?https?://.*")) add(s, what, String.join(" ", Arrays.copyOfRange(a, 2, a.length)));
+        else if (what.equalsIgnoreCase("rename")) rename(s, a);
         else if (what.equalsIgnoreCase("remove")) remove(s, String.join(" ", Arrays.copyOfRange(a, 2, a.length)));
         else if (p == null) Text.send(s, "players-only");
         else {
@@ -49,8 +50,9 @@ final class Jukebox {
         if (a.length == 2) {
             l.add("add");
             l.add("remove");
+            l.add("rename");
             l.addAll(plugin.library.known().keySet());
-        } else if (a.length == 3 && a[1].equalsIgnoreCase("remove")) l.addAll(plugin.library.boxes.keySet());
+        } else if (a.length == 3 && (a[1].equalsIgnoreCase("remove") || a[1].equalsIgnoreCase("rename"))) l.addAll(plugin.library.boxes.keySet());
         return l;
     }
 
@@ -120,11 +122,13 @@ final class Jukebox {
         Text.send(s, "song-getting");
         String from = url.replaceAll("^<|>$", "");
         Set<String> taken = new HashSet<>(plugin.library.taken());
+        // 自己取的名字跟以前加過的一樣，就是要換掉那首
+        File same = name.isBlank() ? null : plugin.library.boxes.get(clean(name).toLowerCase(Locale.ROOT));
         Path dir = plugin.getDataFolder().toPath().resolve("songs");
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
             Runnable then;
             try {
-                then = save(s, Fetch.get(from), name, dir, taken);
+                then = save(s, Fetch.get(from), name, dir, taken, same);
             } catch (Fetch.Refused e) {
                 then = () -> Text.send(s, e.key, e.args);
             } catch (IllegalArgumentException | java.nio.BufferUnderflowException | IndexOutOfBoundsException e) {
@@ -144,15 +148,16 @@ final class Jukebox {
     }
 
     /** 在背景：認檔案、換成音符盒檔、讀一次確定沒壞，才存起來。回傳的在主執行緒做。 */
-    private Runnable save(CommandSender s, Fetch.File f, String wanted, Path dir, Set<String> taken) throws IOException {
+    private Runnable save(CommandSender s, Fetch.File f, String wanted, Path dir, Set<String> taken, File same) throws IOException {
         byte[] d = f.data();
-        String lead = "";
+        String lead = "", title = "";
         boolean cut = false;
         if (Midi.is(d)) {
             Midi.Made m = Midi.convert(d);
             d = m.nbs();
             lead = m.lead();
             cut = m.cut();
+            title = m.title();
         } else refuse(d);
         YamlConfiguration c = new YamlConfiguration();
         c.set("lead", lead);
@@ -163,12 +168,25 @@ final class Jukebox {
             if (Midi.is(f.data())) throw e;
             throw new Fetch.Refused("song-not-music");
         }
-        String base = clean(wanted.isBlank() ? f.name().replaceFirst("(?i)\\.(midi?|kar|nbs)$", "") : wanted), name = base;
-        for (int i = 2; taken.contains(name.toLowerCase(Locale.ROOT)); i++) name = base + "_" + i;
+        String own = f.name().replaceFirst("(?i)\\.(midi?|kar|nbs)$", "");
+        // 網站的檔名常常只是編號，那就用檔案裡寫的歌名
+        if (own.matches("[\\d_ -]*") && !title.isEmpty()) own = title;
+        String base = clean(wanted.isBlank() ? own : wanted), name = same != null ? same.getName().substring(0, same.getName().length() - 4) : base;
+        if (same == null) for (int i = 2; taken.contains(name.toLowerCase(Locale.ROOT)); i++) name = base + "_" + i;
         Files.createDirectories(dir);
-        Path box = dir.resolve(name + ".nbs");
+        Path box = same != null ? same.toPath() : dir.resolve(name + ".nbs"), set = box.resolveSibling(name + ".yml"), first = dir.resolve(".original");
+        if (same != null) {
+            Path old = plugin.getDataFolder().toPath().resolve("backup/songs");
+            Files.createDirectories(old);
+            for (Path p : List.of(box, set)) if (Files.exists(p)) Files.move(p, old.resolve(p.getFileName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        }
         Files.write(box, d, StandardOpenOption.CREATE_NEW);
-        plugin.library.settings(dir.resolve(name + ".yml").toFile(), name + ".nbs", song, lead);
+        plugin.library.settings(set.toFile(), name + ".nbs", song, lead);
+        // 原檔留著，以後換得更好時不用再抓一次
+        if (Midi.is(f.data())) {
+            Files.createDirectories(first);
+            Files.write(first.resolve(name + ".mid"), f.data());
+        }
         String id = name.toLowerCase(Locale.ROOT), secs = String.format(Locale.ROOT, "%d:%02d", song.ticks() / 1200, song.ticks() / 20 % 60);
         boolean shorter = cut;
         return () -> {
@@ -193,10 +211,39 @@ final class Jukebox {
         String n = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFC).replaceAll("[^\\p{L}\\p{M}\\p{N}-]+", "_").replaceAll("^[_-]+|[_-]+$", "");
         if (n.codePointCount(0, n.length()) > 40) n = n.substring(0, n.offsetByCodePoints(0, 40));
         // Windows 不能用的名字，和指令、範例會撞到的
-        return n.isEmpty() ? "song" : n.matches("(?i)con|prn|aux|nul|com\\d|lpt\\d|add|remove|example") ? n + "_song" : n;
+        return n.isEmpty() ? "song" : n.matches("(?i)con|prn|aux|nul|com\\d|lpt\\d|add|remove|rename|example") ? n + "_song" : n;
     }
 
-    // ==================== 拿掉 ====================
+    // ==================== 改名、拿掉 ====================
+
+    /** 只改顯示的名字，寫在同名的 .yml，檔名不動。 */
+    private void rename(CommandSender s, String[] a) {
+        String id = a.length < 4 ? null : find(a[2]), name = String.join(" ", Arrays.copyOfRange(a, Math.min(3, a.length), a.length)).replaceAll("[\"\\\\§]", "").trim();
+        File box = id == null ? null : plugin.library.boxes.get(id);
+        if (a.length < 4 || name.isEmpty()) {
+            Text.send(s, "song-rename-how");
+            return;
+        }
+        if (box == null) {
+            Text.send(s, id == null ? "song-none" : "song-built-in", id == null ? a[2] : id);
+            return;
+        }
+        Path set = box.toPath().resolveSibling(box.getName().substring(0, box.getName().length() - 4) + ".yml");
+        try {
+            List<String> l = Files.exists(set) ? new ArrayList<>(Files.readAllLines(set)) : new ArrayList<>();
+            l.removeIf(x -> x.startsWith("name:"));
+            int at = 0;
+            while (at < l.size() && l.get(at).startsWith("#")) at++;
+            l.add(at, "name: \"" + name + "\"");
+            Files.write(set, l);
+        } catch (IOException e) {
+            plugin.getLogger().warning("songs/" + set.getFileName() + "：" + e.getMessage());
+            Text.send(s, "song-failed");
+            return;
+        }
+        plugin.library.known().get(id).name = name;
+        Text.send(s, "song-renamed", id, name);
+    }
 
     private void remove(CommandSender s, String said) {
         String id = said.trim().toLowerCase(Locale.ROOT).replaceAll("[\\s.]+", "_");
@@ -211,6 +258,8 @@ final class Jukebox {
         File[] l = box.getParentFile().listFiles((d, n) -> n.toLowerCase(Locale.ROOT).matches(java.util.regex.Pattern.quote(bare.toLowerCase(Locale.ROOT)) + "\\.(nbs|yml|midi?|kar)"));
         try {
             Files.createDirectories(to);
+            Path first = box.toPath().resolveSibling(".original").resolve(bare + ".mid");
+            if (Files.exists(first)) Files.move(first, to.resolve(bare + ".mid"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             if (l != null) for (File f : l) Files.move(f.toPath(), to.resolve(f.getName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             plugin.getLogger().warning("songs/" + box.getName() + "：" + e.getMessage());

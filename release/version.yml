@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.15.1'
+version: '1.16.0'
 needs: '26.3'
-sha256: 970bdbcb13637164159feb42755fcc1a146e85c6651d1e0cefd52c9902a43463
+sha256: 0735e684b58bfc3876ef0c6567d4572dbf45a41b934c66332a81b5851b97ca97
 notes:
-  zh: ["鋼琴曲一定由鋼琴手來彈"]
-  en: ["Piano music is always played on a piano"]
+  zh: ["MIDI 的長音不會再斷掉，鋼琴更像同一台琴", "笛子一次只吹一個音", "/event song rename 改名，同名再加一次就換掉"]
+  en: ["Long MIDI notes no longer stop at once, and the piano sounds like one piano", "Flutes play one note at a time", "/event song rename, and adding the same name replaces a song"]

@@ -274,6 +274,7 @@ Make the last three yourself if they are not there. Other folders are only for k
 - Takes `.mid` (MIDI) and `.nbs` (Note Block Studio), up to 2 MB. The link has to lead to the file itself. Share links from GitHub, Dropbox and Google Drive work too
 - Sites that want a login do not work. Download the file yourself, put it on Discord and copy the link of the file
 - YouTube, Spotify and mp3 do not work, as they hold sound, not notes. Search for the song name and "midi"
+- Adding a song with the same name replaces it. `/event song rename <name> <new name>` renames one
 - Do not like it? `/event song remove <name>` moves the files to `backup/songs`
 
 The songs stay on your server. Mind the copyright of other people's music if you play it in public.
@@ -300,7 +301,7 @@ Up to 6 minutes, and 8 notes at the same tick. Notes out of range move by octave
 | Glockenspiel, xylophone, vibraphone | `bell`, `xylophone`, `iron_xylophone` |
 | The drum channel | `basedrum`, `snare`, `hat` |
 
-Where it gets crowded, the melody, the bass and the loud notes stay. The game has 20 ticks a second, so some songs run up to 6% faster or slower to keep an even beat. If the wrong melody was picked, change `lead` in the `.yml`.
+Long notes of strings and the like are gently repeated. Flutes and trumpets play one note at a time and leave the rest to the piano. Where it gets crowded, the melody, the bass and the loud notes stay. The game has 20 ticks a second, so some songs run up to 6% faster or slower to keep an even beat. If the wrong melody was picked, change `lead` in the `.yml`.
 
 ### Settings
 
@@ -344,6 +345,7 @@ Under `players` in `advanced.yml`, named after the walking model:
 | `plays` | Instruments. Whoever knows fewest goes first | Required |
 | `sits` | The model that plays while stopped, `none` to stay away then | Standing |
 | `marches` | The model that plays on the move, `none` to stay away then | The walking model |
+| `sounds` | Swaps a sound for the one in their hands, such as `{harp: guitar}` | None |
 | `turn` | Degrees they sit sideways, so a big piano does not hide its player | 0 |
 
 A song one person can manage mostly brings one person. When somebody is missing, whoever can play chords covers for them. Instruments with a tenth or more of the notes in a `.mid` or `.nbs` always come.

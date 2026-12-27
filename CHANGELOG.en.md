@@ -2,6 +2,16 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.16.0
+
+- Long notes of strings, choirs and wind instruments in a MIDI are gently repeated instead of stopping at once
+- Low and high piano notes are blended with the piano's own sound, so they sound like one piano
+- Flutes and trumpets play one note at a time and leave the rest to the piano
+- On the move, the lute sounds like a guitar
+- Songs over 6 minutes fade out
+- `/event song rename <name> <new name>`. When a site only gives files a number, the title inside the file is used
+- `/event song add` with the name of a song you added replaces it. The old files are in `backup/songs`. The MIDI itself is kept in `songs/.original`
+
 ## 1.15.1
 
 - Piano music played sitting down is always played on a piano, no longer on a lute. The lute only takes over on the move, where nobody can play a piano

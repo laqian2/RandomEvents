@@ -16,7 +16,7 @@ final class Library {
     final Map<String, Model> models = new LinkedHashMap<>();
     final Map<String, Kind> kinds = new LinkedHashMap<>();
     /** 誰會什麼樂器，照設定檔的順序。walks 是趕路，sits 是停下來演奏，marches 是邊走邊奏，none 是那時候不來。turn 是側身幾度。 */
-    record Player(String walks, String sits, String marches, List<String> plays, double turn) {}
+    record Player(String walks, String sits, String marches, List<String> plays, double turn, Map<String, String> sounds) {}
 
     final Map<String, Player> players = new LinkedHashMap<>();
     /** songs 裡的每個資料夾和裡面的曲子。直接放在 songs 底下的是 main，路上的樂手都會。 */
@@ -38,6 +38,13 @@ final class Library {
         return y;
     }
 
+    /** 這個人拿的樂器彈不出的聲音，換成什麼。 */
+    private static Map<String, String> sounds(ConfigurationSection c) {
+        Map<String, String> m = new LinkedHashMap<>();
+        if (c != null) for (String k : c.getKeys(false)) if (Song.LOW.containsKey(k) && Song.LOW.containsKey(c.getString(k, ""))) m.put(k, c.getString(k));
+        return m;
+    }
+
     void load() {
         File dir = plugin.getDataFolder();
         List<String> wild = new ArrayList<>(plugin.advanced().getStringList("ground"));
@@ -54,7 +61,7 @@ final class Library {
         ConfigurationSection who = plugin.advanced().getConfigurationSection("players");
         if (who != null) for (String id : who.getKeys(false)) {
             String sits = who.getString(id + ".sits", "same"), marches = who.getString(id + ".marches", id);
-            if (!who.getStringList(id + ".plays").isEmpty() && models.containsKey(id) && (List.of("same", "none").contains(sits) || models.containsKey(sits)) && (marches.equals("none") || models.containsKey(marches))) players.put(id, new Player(id, sits, marches, who.getStringList(id + ".plays"), who.getDouble(id + ".turn")));
+            if (!who.getStringList(id + ".plays").isEmpty() && models.containsKey(id) && (List.of("same", "none").contains(sits) || models.containsKey(sits)) && (marches.equals("none") || models.containsKey(marches))) players.put(id, new Player(id, sits, marches, who.getStringList(id + ".plays"), who.getDouble(id + ".turn"), sounds(who.getConfigurationSection(id + ".sounds"))));
             else plugin.getLogger().warning("advanced.yml 的 players：沒有這個模型｜players: no such model " + id + " " + sits);
         }
         talk = open(new File(dir, "talk.yml"));
@@ -103,7 +110,7 @@ final class Library {
     java.util.Set<String> taken() {
         java.util.Set<String> out = new java.util.HashSet<>(known().keySet());
         try (java.util.stream.Stream<java.nio.file.Path> l = java.nio.file.Files.walk(new File(plugin.getDataFolder(), "songs").toPath(), 6)) {
-            l.forEach(f -> out.add(f.getFileName().toString().replaceFirst("\\.[^.]*$", "").toLowerCase(java.util.Locale.ROOT)));
+            l.filter(f -> !f.getParent().endsWith(".original")).forEach(f -> out.add(f.getFileName().toString().replaceFirst("\\.[^.]*$", "").toLowerCase(java.util.Locale.ROOT)));
         } catch (java.io.IOException | java.io.UncheckedIOException e) {
             // 讀不到就只看已經認得的
         }

@@ -1,5 +1,6 @@
 package me.qian2.events;
 
+import me.qian2.shared.Packs;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -56,22 +57,13 @@ final class Library {
         }
         talk = open(new File(dir, "talk.yml"));
         songs(new File(dir, "songs"), new File(dir, "songs.yml"));
-        File[] files = new File(dir, "events").listFiles((d, n) -> n.endsWith(".yml"));
-        if (files == null) return;
-        Arrays.sort(files);
-        for (File f : files) {
-            YamlConfiguration y = open(f);
-            for (String id : y.getKeys(false)) try {
-                ConfigurationSection c = y.getConfigurationSection(id);
-                if (c == null) throw new IllegalArgumentException("not a section");
-                if (!c.getBoolean("enabled", true)) continue;
-                Kind k = new Kind(id.toLowerCase(java.util.Locale.ROOT), c);
-                k.sing(songs);
-                check(k);
-                if (kinds.putIfAbsent(k.id, k) != null) throw new IllegalArgumentException("重複的名字 duplicate");
-            } catch (RuntimeException e) {
-                plugin.getLogger().warning("events/" + f.getName() + " 的 " + id + " 看不懂，先略過｜skipped: " + e.getMessage());
-            }
+        for (Packs.Entry e : plugin.packs.read("events", EventsPlugin.EVENTS, null).values()) try {
+            Kind k = new Kind(e.id().toLowerCase(java.util.Locale.ROOT), e.s());
+            k.sing(songs);
+            check(k);
+            if (kinds.putIfAbsent(k.id, k) != null) throw new IllegalArgumentException("重複的名字 duplicate");
+        } catch (RuntimeException x) {
+            plugin.getLogger().warning(e.file() + " > " + e.id() + " 看不懂，先略過｜skipped: " + x.getMessage());
         }
         for (Kind k : kinds.values()) for (String v : k.variants().isEmpty() ? List.of("") : k.variants()) for (String t : k.then(v))
             if (!kinds.containsKey(t.split("\\s+")[0].split("\\.")[0])) plugin.getLogger().warning(k.id + " then：沒有｜no such event " + t);

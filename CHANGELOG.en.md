@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.12.0
+
+- The `events` folder takes subfolders and has an `example.yml` to copy
+- An event of yours with the id of a built-in one now wins. It used to be skipped
+
 ## 1.11.0
 
 - Right-click somebody on the road and they answer, so it is clear they are only passing by and have nothing to sell. Musicians ask you to let them finish

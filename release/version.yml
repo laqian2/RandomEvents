@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.11.0'
+version: '1.12.0'
 needs: '26.3'
-sha256: 9fe34764a9d715a609dee176581138af5876789a47422cb38cd7b9c5c34aa86c
+sha256: b0308f63de5635c221968a628d86f95b3b9cdffc3b70fae69a196651273bb943
 notes:
-  zh: ["右鍵路上的人，他會回你一句"]
-  en: ["Right-click somebody on the road and they answer"]
+  zh: ["events 資料夾可以開子資料夾，附範例檔", "自己的事件跟內建同代號時，用你的"]
+  en: ["The events folder takes subfolders and has an example file", "Your event wins over a built-in one with the same id"]

@@ -14,7 +14,7 @@ Save, then type `/event reload`. A broken entry is skipped and the console says 
 
 ## An event in three minutes
 
-Add a file to the `events` folder, such as `mine.yml`:
+Add a file to the `events` folder, such as `mine.yml`. A file can hold many events, and subfolders work too. Use the id of a built-in one and yours wins:
 
 ```yaml
 my_dogs:

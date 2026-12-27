@@ -1,0 +1,20 @@
+# 自訂的事件範例：照抄一段就多一種  Custom event example: copy a block to add one
+# ==========================================
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾整理。最外層的名字就是代號，不能重複
+# A file can hold one event or many. Name files as you like, and use subfolders if it helps. The outermost name is the id
+#
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /event reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /event reload
+# 馬上看：/event come 代號  See it right away: /event come <id>
+# 每一種參數都在 docs/CUSTOMIZE.md  Every option is in docs/CUSTOMIZE.md
+
+my_dogs:
+  enabled: false
+  name: "一群狗 | A pack of dogs"
+  type: walk
+  size: road
+  weight: 10
+  when: [day]
+  units: ["dog 3~5"]
+  speed: 3
+  tell: ["{when}一群狗往{dir}跑了，沒有人在追。 | A pack of dogs ran {dir} {when}. Nobody was chasing them."]

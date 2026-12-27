@@ -1,5 +1,6 @@
 package me.qian2.events;
 
+import me.qian2.shared.Packs;
 import me.qian2.shared.AutoUpdate;
 import me.qian2.shared.Chest;
 import me.qian2.shared.Text;
@@ -43,7 +44,8 @@ import java.util.logging.Level;
 /** 世界日常。只用展示實體、粒子和聲音，不碰方塊、生物、天氣和時間。 */
 public final class EventsPlugin extends JavaPlugin implements Listener {
     /** 裝好後自己會生出來的事件檔。使用者刪掉的不會再長回來。 */
-    private static final String[] BUILT_IN = {"sky", "road", "small", "sounds", "weather", "moods", "traces", "days", "nether", "end"};
+    /** 內建的事件檔，照字母排。新的檔案要加在這裡。 */
+    static final List<String> EVENTS = java.util.stream.Stream.of("days", "end", "moods", "nether", "road", "sky", "small", "sounds", "traces", "weather", "example").map(f -> "events/" + f + ".yml").toList();
 
     final Random rng = new Random();
     final List<Show> shows = new ArrayList<>();
@@ -56,6 +58,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     private Self self;
     private YamlConfiguration advanced = new YamlConfiguration();
     private Updates updates;
+    Packs packs;
     private AutoUpdate auto;
     private BukkitTask ticking, touring;
     private int beat;
@@ -63,6 +66,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         updates = new Updates(this);
+        packs = new Packs(this, updates);
         auto = new AutoUpdate(this, getFile(), this::getConfig, "event.admin", (to, k, a) -> Text.say(k, a));
         read();
         memory = new Memory(this);
@@ -126,11 +130,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
 
     private void read() {
         for (String f : List.of("config.yml", "advanced.yml", "models.yml", "talk.yml")) updates.sync(f);
-        for (String f : BUILT_IN) {
-            String name = "events/" + f + ".yml";
-            boolean deleted = !new File(getDataFolder(), name).exists() && new File(getDataFolder(), ".defaults/" + name).exists();
-            if (!deleted) updates.sync(name);
-        }
+        packs.ship(EVENTS);
         songs();
         updates.report();
         reloadConfig();

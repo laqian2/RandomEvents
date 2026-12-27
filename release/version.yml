@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
 version: '1.19.1'
 needs: '26.3'
-sha256: 50c9ef821aa41c64cfb9ecf4fa1d79734ca2d4aadeeafd566cdd539b788b1288
+sha256: 4cec20b48fcefe85bd62b08122fea889d1f0426fd2f40058eb292f155b44d630
 notes:
-  zh: ["拿掉舞台的光影特效", "路上的樂手偶爾走音，會自己講一句"]
-  en: ["The lights on the stage are gone", "Musicians on the road are out of tune now and then, and say so"]
+  zh: ["拿掉舞台的光影特效，只留奏完的花瓣", "路上的樂手偶爾走音，會自己講一句"]
+  en: ["The lights on the stage are gone, only the petals stay", "Musicians on the road are out of tune now and then, and say so"]

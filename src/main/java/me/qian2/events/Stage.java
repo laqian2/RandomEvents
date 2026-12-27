@@ -70,7 +70,7 @@ final class Stage extends Show {
     private Song song;
     /** 改給整團演奏的音。 */
     private List<Beat> tune = List.of();
-    private int next, start, played, quiet, invite;
+    private int next, start, played, quiet, invite, petals = -1;
     private boolean going, home;
 
     static Stage find(EventsPlugin plugin, Kind.Pick p, Stand who) {
@@ -265,6 +265,7 @@ final class Stage extends Show {
             going = true;
             hint();
             play(l);
+            if (petals >= 0) petals();
         }
         return true;
     }
@@ -368,11 +369,25 @@ final class Stage extends Show {
         next = sound(tune, next, age - start, this::from);
         if (next >= tune.size()) {
             song = null;
+            petals = age;
             for (One o : crowd) if (o.there && !o.leaving) {
                 o.clap = age + rng.nextInt(50, 90);
                 change(o, o.claps, o.yaw);
             }
             quiet = age + (int) num("pause", 80);
+        }
+    }
+
+    /** 奏完一首，從樂手頭上灑一陣花瓣，兩三秒就停。 */
+    private void petals() {
+        if (age - petals > 50) petals = -1;
+        if (petals < 0 || age % 4 != 0) return;
+        List<Player> l = near(40);
+        for (String s : pick.list("petals")) {
+            One o = all.get(rng.nextInt(all.size()));
+            Location a = o.spot.clone().add(rng.nextDouble(-1.2, 1.2), 2.7, rng.nextDouble(-1.2, 1.2));
+            // 天花板裡不要冒出來
+            if (a.getBlock().isPassable()) Noise.Puff.of(s).show(a, l, false);
         }
     }
 

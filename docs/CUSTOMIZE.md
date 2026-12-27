@@ -256,9 +256,6 @@ my_dogs:
 | `carry` | 傳多遠，1 是 16 格（2） |
 | `arrange` | `true` 把鋼琴版的歌分給整團演奏（`false`） |
 | `more` | 用 `/event stage pick` 點超過 `band` 的人數時，後面依序是誰 |
-| `glow` | `true` 有光帶、光圈、螢火蟲（`false`） |
-| `glow-colors` | 光的顏色，每首歌挑一種 |
-| `glow-calm`、`glow-lively`、`glow-end` | 慢歌、快歌四周飄的粒子；奏完灑的粒子 |
 | `crowd`、`guests` | 最多幾個人過來聽（0）；長什麼樣，寫 `走路 停著聽 拍手` 三個模型 |
 | `each`、`line` | 一個人最多排幾首（2）；總共最多排幾首（12） |
 | `next`、`wish`、`bye` | 換歌、有人點歌、收工時說的話。`{song}` 是歌名，`{player}` 是點歌的人 |

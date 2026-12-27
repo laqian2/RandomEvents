@@ -18,15 +18,6 @@ house_band:
   crowd: 2~5
   # 來聽的長什麼樣：走路 停著聽 拍手  How they look: walking, listening, clapping
   guests: ["guest_hair guest_hair_stand guest_hair_clap", "guest_straw guest_straw_stand guest_straw_clap", "guest_hood guest_hood_stand guest_hood_clap", "cat cat_sit cat_sit"]
-  # 演奏時的光：旋律在頭上畫兩條光帶、低音和鼓在地上推開光圈、四周有螢火蟲和光點、奏完灑花瓣。false 是不要
-  # Light while they play: two ribbons for the melody, rings on the floor for bass and drums, fireflies and motes around them, petals at the end. false for none
-  glow: true
-  # 每首歌挑一種，慢慢變成下一種  One for each song, fading into the next
-  glow-colors: ["#ffd27a", "#ff9fb2", "#b79cff", "#7fd8e8", "#a8e6a1"]
-  # 慢歌、快歌四周飄什麼，奏完灑什麼  Motes for slow and lively songs, and what falls at the end
-  glow-calm: ["firefly 1 0.4 0.3 0.4", "dust:#ffe2a8:0.8 2 0.9 0.4 0.6"]
-  glow-lively: ["firefly 1 0.4 0.3 0.4", "dust:#ffc766:0.9 3 0.9 0.4 0.6", "wax_on 1 0.2 0.2 0.2 1"]
-  glow-end: ["cherry_leaves 2 0.6 0.1 0.4", "end_rod 1 0.5 0.2 0.3 0.01"]
   # 每晚來的機會（%）  Chance (%) for each night
   chance: 100
   # 沒人點歌時自己演幾首就收工  Songs they play by themselves before going home

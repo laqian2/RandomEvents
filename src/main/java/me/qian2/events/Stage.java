@@ -71,7 +71,6 @@ final class Stage extends Show {
     /** 改給整團演奏的音。 */
     private List<Beat> tune = List.of();
     private int next, start, played, quiet, invite;
-    private final Shine shine;
     private boolean going, home;
 
     static Stage find(EventsPlugin plugin, Kind.Pick p, Stand who) {
@@ -156,16 +155,6 @@ final class Stage extends Show {
             all.add(in.get(i));
         }
         seats(way, from);
-        // 光圍著真的有坐人的範圍
-        double r = Math.toRadians(place.yaw()), sx = Math.cos(r), sz = Math.sin(r), a = 0, b = 0;
-        for (One o : all) {
-            double d = (o.spot.getX() - center.getX()) * sx + (o.spot.getZ() - center.getZ()) * sz;
-            a = Math.min(a, d);
-            b = Math.max(b, d);
-        }
-        Location mid = center.clone().add(sx * (a + b) / 2, 0, sz * (a + b) / 2);
-        mid.setYaw(place.yaw());
-        shine = pick.yes("glow") ? new Shine(mid, (b - a) / 2, pick, rng) : null;
     }
 
     /** 坐在這裡要朝哪邊。鋼琴這種大的側著放，往比較空的那一邊轉，兩邊都放不下就是 null。 */
@@ -276,7 +265,6 @@ final class Stage extends Show {
             going = true;
             hint();
             play(l);
-            if (shine != null) shine.tick(age, l.stream().filter(p -> flat(p.getLocation(), center) < 40).toList(), song != null && age >= start);
         }
         return true;
     }
@@ -374,14 +362,12 @@ final class Stage extends Show {
                 for (One o : all) have.addAll(o.who.plays());
                 tune = Arrange.fill(tune, have, song.meter);
             }
-            if (shine != null) shine.song(now.id, tune.stream().mapToInt(Beat::at).distinct().count() * 20.0 / Math.max(20, song.ticks()));
             speak(now.name == null ? "next" : "wish", title(now.id), now.name);
             return;
         }
         next = sound(tune, next, age - start, this::from);
         if (next >= tune.size()) {
             song = null;
-            if (shine != null) shine.end(age);
             for (One o : crowd) if (o.there && !o.leaving) {
                 o.clap = age + rng.nextInt(50, 90);
                 change(o, o.claps, o.yaw);
@@ -435,7 +421,6 @@ final class Stage extends Show {
     @Override
     void played(String sound) {
         One o = plays(Song.instrument(sound));
-        if (o != null && shine != null) shine.note(o.it.at, Song.instrument(sound), Song.DRUMS.contains(Song.instrument(sound)) ? 0 : Song.heard(sound), age);
         if (o == null || age - o.noted < 6 || !plugin.advanced().getBoolean("music-notes", true)) return;
         o.noted = age;
         double note = Song.DRUMS.contains(Song.instrument(sound)) ? rng.nextInt(25) : 12 + 12 * Math.log(Double.parseDouble(sound.substring(sound.lastIndexOf(' ') + 1))) / Math.log(2);
@@ -477,9 +462,10 @@ final class Stage extends Show {
         // 自己加的排前面
         ids.sort(java.util.Comparator.comparing((String s) -> !plugin.library.boxes.containsKey(s)));
         List<Chest.Slot> l = new ArrayList<>();
-        if (song != null) l.add(Chest.act(o, () -> Chest.icon(Material.ARROW, Text.say("stage-skip"), Text.say("stage-now", now == null ? "-" : title(now.id)), now == null || now.name == null ? "" : Text.say("stage-by", now.name)), () -> {
+        // 放最下面，不會跟歌混在一起，也不會看成換頁的箭頭
+        Chest.Slot next = song == null ? null : Chest.act(o, () -> Chest.icon(Material.NOTE_BLOCK, Text.say("stage-skip"), Text.say("stage-now", now == null ? "-" : title(now.id)), now == null || now.name == null ? "" : Text.say("stage-by", now.name)), () -> {
             if (skip(p)) Text.send(p, "stage-skipped");
-        }, null));
+        }, null);
         for (String id : ids) {
             Song s = known.get(id);
             Material m = Chest.material(Material.MUSIC_DISC_13, DISCS[Math.floorMod(id.hashCode(), DISCS.length)]);
@@ -489,7 +475,7 @@ final class Stage extends Show {
         if (now != null) how.add(Text.say("stage-now", title(now.id)));
         int n = 0;
         for (Wish w : line) if (++n <= 8) how.add("§8" + n + " §7" + title(w.id));
-        Chest.open(o, p, Text.say("stage-title"), l, how, null);
+        Chest.open(o, p, Text.say("stage-title"), l, how, null, next);
     }
 
     private static final String[] DISCS = {"music_disc_cat", "music_disc_blocks", "music_disc_chirp", "music_disc_far", "music_disc_mall", "music_disc_mellohi", "music_disc_stal", "music_disc_strad", "music_disc_ward", "music_disc_wait", "music_disc_otherside", "music_disc_relic"};

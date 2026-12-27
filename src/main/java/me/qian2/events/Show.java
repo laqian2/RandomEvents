@@ -287,7 +287,7 @@ abstract class Show {
     private void excuse() {
         List<String> l = pick.list("off-key-say");
         String who = Text.pick(pick.text("speaker", ""));
-        List<Player> to = near(24).stream().filter(p -> !plugin.muted(p)).toList();
+        List<Player> to = near(40).stream().filter(p -> !plugin.muted(p)).toList();
         if (to.isEmpty()) return;
         sour = false;
         if (l.isEmpty() || who.isEmpty()) return;

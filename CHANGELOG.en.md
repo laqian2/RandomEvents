@@ -5,6 +5,8 @@
 ## 1.19.1
 
 - Musicians on the road are out of tune again now and then, one time in ten, and say so themselves. Songs you ask for and the band on a stage never are
+- The ribbons, rings, fireflies and petals on the stage are gone. It was too much to look at
+- "Next song" now sits in the bottom row of the song list
 - `off-key-say`: what they say about it
 
 ## 1.19.0

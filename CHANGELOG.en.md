@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.20.2
+
+- Woodpeckers that fly in before landing on the trunk no longer turn black either
+
 ## 1.20.1
 
 - The woodpecker on a tree trunk could turn completely black. Fixed

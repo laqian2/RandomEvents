@@ -139,6 +139,8 @@ final class Model {
         /** 這一刻才生出來的，下一拍再開始長，不然會一出現就是全尺寸。 */
         private boolean fresh;
         private final boolean grown;
+        /** 現在借用的光；沒有在方塊裡就是 null。 */
+        private Display.Brightness beside;
         Location at;
         /** 正在縮小或已經縮到看不見。 */
         boolean faded;
@@ -157,7 +159,7 @@ final class Model {
             grown = !grow;
             up = at.clone().add(0, 1, 0).getBlock().getType().isOccluding() ? 0 : 1;
             Location base = lifted(at);
-            Display.Brightness beside = beside(base.getBlock());
+            beside = beside(base.getBlock());
             offset = rng.nextFloat();
             colors.forEach((k, l) -> picked.put(k, like.getOrDefault(k, l.get(rng.nextInt(l.size())))));
             for (Piece p : pieces) {
@@ -295,8 +297,17 @@ final class Model {
             }, ticks);
         }
 
+        /** 飛過來停在樹幹上的，到了才會進到木頭裡。 */
+        private void shade() {
+            Display.Brightness now = light > 0 ? null : beside(lifted(at).getBlock());
+            if (java.util.Objects.equals(now, beside)) return;
+            beside = now;
+            for (int i = 0; i < parts.size(); i++) if (!pieces.get(i).glow) parts.get(i).setBrightness(now);
+        }
+
         void move(Location to, int ticks) {
             at = to.clone();
+            shade();
             int t = Math.max(0, Math.min(59, ticks));
             if (t == glide) {
                 for (Display d : parts) d.teleport(lifted(to));

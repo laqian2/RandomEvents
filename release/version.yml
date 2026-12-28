@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.20.1'
+version: '1.20.2'
 needs: '26.3'
-sha256: 98dafa5b2ff1d7bf2be78e9c6d175a6249840655f0ddc375d98571ec171926cf
+sha256: 45a3383ae8d8821520aecea8da7b9a6ef40e0359e1107444e53efc718fff7d94
 notes:
-  zh: ["停在樹幹上的啄木鳥不會再整隻變黑"]
-  en: ["The woodpecker on a trunk no longer turns black"]
+  zh: ["飛過來才停上樹幹的啄木鳥也不會變黑"]
+  en: ["Woodpeckers that fly in before landing no longer turn black either"]

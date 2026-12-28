@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.20.1
+
+- The woodpecker on a tree trunk could turn completely black. Fixed
+
 ## 1.20.0
 
 - Looking at something you can pick up (the meteorite, the paper crane, the chair, the luggage in the End) says so above the hotbar. Turn it off with `hints` in `config.yml`

@@ -157,6 +157,7 @@ final class Model {
             grown = !grow;
             up = at.clone().add(0, 1, 0).getBlock().getType().isOccluding() ? 0 : 1;
             Location base = lifted(at);
+            Display.Brightness beside = beside(base.getBlock());
             offset = rng.nextFloat();
             colors.forEach((k, l) -> picked.put(k, like.getOrDefault(k, l.get(rng.nextInt(l.size())))));
             for (Piece p : pieces) {
@@ -168,6 +169,7 @@ final class Model {
                     d.setTeleportDuration(0);
                     if (p.glow) d.setBrightness(new Display.Brightness(15, 15));
                     else if (light > 0) d.setBrightness(new Display.Brightness(light, 15));
+                    else if (beside != null) d.setBrightness(beside);
                     d.setTransformation(form(p, 0, grown ? 1 : 0.02f));
                 };
                 parts.add(b.startsWith("item:")
@@ -243,6 +245,18 @@ final class Model {
             d.setInterpolationDuration(ticks);
             d.setInterpolationDelay(0);
             d.setTransformation(t);
+        }
+
+        /** 貼在樹幹上的，實體在木頭裡，那格沒有光：改用旁邊最亮那格的。平常不用管，就是 null。 */
+        private static Display.Brightness beside(org.bukkit.block.Block b) {
+            if (!b.getType().isOccluding()) return null;
+            int block = 0, sky = 0;
+            for (org.bukkit.block.BlockFace f : List.of(org.bukkit.block.BlockFace.NORTH, org.bukkit.block.BlockFace.EAST, org.bukkit.block.BlockFace.SOUTH, org.bukkit.block.BlockFace.WEST)) {
+                org.bukkit.block.Block n = b.getRelative(f);
+                block = Math.max(block, n.getLightFromBlocks());
+                sky = Math.max(sky, n.getLightFromSky());
+            }
+            return new Display.Brightness(block, sky);
         }
 
         private Location lifted(Location l) { return up == 0 ? l : l.clone().add(0, up, 0); }

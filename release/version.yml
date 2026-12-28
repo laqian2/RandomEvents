@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.20.0'
+version: '1.20.1'
 needs: '26.3'
-sha256: 9c5dda6a24fda1b5047493cf4911835d64de5447d857a171833d0c316e1f75ec
+sha256: 98dafa5b2ff1d7bf2be78e9c6d175a6249840655f0ddc375d98571ec171926cf
 notes:
-  zh: ["看著可以撿的東西會提示右鍵撿起來", "models.yml 分成 models 資料夾，改過的會自動搬"]
-  en: ["Says when something can be picked up", "models.yml is now a folder, your changes move over"]
+  zh: ["停在樹幹上的啄木鳥不會再整隻變黑"]
+  en: ["The woodpecker on a trunk no longer turns black"]

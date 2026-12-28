@@ -1,22 +1,6 @@
 # 聲音的來源  Where sounds come from
 # 寫法和範例看 example.yml  How to write one: see example.yml
 
-rooster:  # 公雞 Rooster
-  beat: 10
-  joints:
-    neck: {pivot: "0 0.41 0.12", axis: "x", swing: 14, rest: -10, every: 60}
-  parts:
-    - "brown_terracotta; at 0 0.35 0; size 0.34 0.34 0.5"
-    - "orange_terracotta; at 0 0.61 0.22; size 0.2 0.4 0.2; on neck"
-    - "red_terracotta; at 0 0.87 0.22; size 0.05 0.14 0.22; on neck"
-    - "red_terracotta; at 0 0.59 0.34; size 0.08 0.12 0.05; on neck"
-    - "yellow_terracotta; at 0 0.71 0.36; size 0.08 0.07 0.12; on neck"
-    - "green_terracotta; at 0 0.56 -0.3; size 0.06 0.42 0.14; turn -28 0 0"
-    - "green_terracotta; at 0 0.61 -0.37; size 0.06 0.42 0.14; turn -46 0 0"
-    - "green_terracotta; at 0 0.66 -0.44; size 0.06 0.42 0.14; turn -64 0 0"
-    - "yellow_terracotta; at -0.08 0.09 0; size 0.04 0.18 0.04"
-    - "yellow_terracotta; at 0.08 0.09 0; size 0.04 0.18 0.04"
-
 woodpecker:  # 啄木鳥 Woodpecker
   beat: 4
   joints:
@@ -27,24 +11,6 @@ woodpecker:  # 啄木鳥 Woodpecker
     - "black_concrete; at 0 1.94 0.46; size 0.14 0.13 0.16; on peck"
     - "red_terracotta; at 0 2.03 0.47; size 0.1 0.08 0.16; on peck"
     - "gray_concrete; at 0 1.94 0.34; size 0.03 0.03 0.14; on peck"
-
-wolf_howl:  # 嚎叫的狼 Howling wolf
-  beat: 20
-  colors:
-    fur: [light_gray_terracotta, light_gray_wool, gray_wool]
-  joints:
-    howl: {pivot: "0 0.71 0.26", axis: "x", swing: 9, rest: -46, every: 100}
-  parts:
-    - "$fur; at -0.14 0.31 0.28; size 0.13 0.62 0.13"
-    - "$fur; at 0.14 0.31 0.28; size 0.13 0.62 0.13"
-    - "$fur; at 0 0.38 -0.12; size 0.4 0.42 0.8; turn -34 0 0"
-    - "$fur; at 0 0.14 -0.4; size 0.42 0.3 0.42"
-    - "$fur; at 0 0.82 0.32; size 0.34 0.34 0.32; on howl"
-    - "$fur; at 0 0.78 0.58; size 0.16 0.16 0.26; on howl"
-    - "black_concrete; at 0 0.83 0.72; size 0.07 0.07 0.04; on howl"
-    - "$fur; at -0.11 1.04 0.24; size 0.09 0.14 0.06; on howl"
-    - "$fur; at 0.11 1.04 0.24; size 0.09 0.14 0.06; on howl"
-    - "$fur; at 0 0.12 -0.76; size 0.14 0.14 0.46; turn 18 0 0"
 
 cricket:  # 蟋蟀 Cricket
   beat: 6

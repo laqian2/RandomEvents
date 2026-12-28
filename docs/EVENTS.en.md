@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-140 events, 234 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+128 events, 219 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -40,15 +40,13 @@ Event | When | Variants | Command
 --- | --- | --- | ---
 Traveller with a lantern | night, dusk | 3 | `/event come lamp_walker`
 A family moving house | day, dawn | 1 | `/event come moving_house`
-A shepherd | day, dawn, dusk | 1 | `/event come shepherd`
-Walking the llamas | day, dusk, dawn | 1 | `/event come llama_man`
+Driving the geese | day, dawn, dusk | 1 | `/event come goose_herder`
 The late postman | day, dawn | 1 | `/event come postman`
 Carrying firewood ◈ | dusk, day | 1 | `/event come woodcutter`
 Going home from fishing | dusk, dawn | 1 | `/event come fisher_home`
 Men with ladders | day | 1 | `/event come ladder_men`
 Children on the way home | day, dusk | 1 | `/event come children`
 Ducks crossing ◈ | day, dawn | 2 | `/event come ducks`
-A fox on an errand ◈ | night, dusk, dawn | 1 | `/event come fox_road`
 A band on the move | day, dusk | 22 | `/event come band`
 The band that is out of tune | day, dusk | 22 | `/event come sour_band`
 The king on tour ★ | day | 1 | `/event come king`
@@ -59,7 +57,6 @@ The man with a door ★ | day, dusk | 1 | `/event come door_man`
 The chime seller | day, dusk | 1 | `/event come chime_seller`
 Two friends having a sit | day, dusk | 1 | `/event come two_friends`
 The night watch | night | 1 | `/event come night_watch`
-A cat on its rounds | dusk, night, dawn | 2 | `/event come town_cat`
 A mirage ◈ | hot places, day | 1 | `/event come mirage`
 A ferry on the lava | the Nether | 1 | `/event come lava_ferry`
 The grey walkers | the Nether | 1 | `/event come ash_walkers`
@@ -70,8 +67,6 @@ Chorus trees out walking | the End | 1 | `/event come chorus_walkers`
 Chimes with no wind | the End | 1 | `/event come wind_chime`
 A herd of deer ◈ | dawn, day, dusk | 1 | `/event come deer_herd`
 A bear and her cubs ◈ | dawn, day, dusk | 1 | `/event come bear_family`
-Wild horses ◈ | dawn, day, dusk | 1 | `/event come wild_horses`
-A fox after a rabbit ◈ | dawn, dusk, night | 2 | `/event come fox_chase`
 
 ## Small things
 
@@ -79,7 +74,7 @@ Event | When | Variants | Command
 --- | --- | --- | ---
 Fish swimming in the rain | rain | 2 | `/event come rain_fish`
 Drifting jellyfish ◈ | night | 1 | `/event come jellyfish`
-Geese | day, dawn, dusk | 2 | `/event come geese`
+Geese | day, dawn, dusk | 1 | `/event come geese`
 A runaway kite | day | 1 | `/event come lost_kite`
 Things that should not be up there ★ | day, dusk, dawn | 4 | `/event come flying_things`
 Sparrows | day, dawn, dusk | 1 | `/event come sparrows`
@@ -93,7 +88,6 @@ A squirrel ◈ | day, dawn, dusk | 1 | `/event come squirrel`
 A hedgehog ◈ | night, dusk | 1 | `/event come hedgehog`
 Field mice | day, dusk, night | 1 | `/event come mice`
 Crabs ◈ | day, dusk, dawn, night | 1 | `/event come crabs`
-Little frogs ◈ | rain | 1 | `/event come tiny_frogs`
 Butterflies | day | 1 | `/event come butterflies`
 Dragonflies | day, dusk | 1 | `/event come dragonflies`
 Moths around a light | night | 1 | `/event come moths`
@@ -103,7 +97,6 @@ Swallows over the town | dusk, dawn | 1 | `/event come swallows`
 Washing on the wind | before rain | 1 | `/event come washing_away`
 A rainbow | after rain, day | 1 | `/event come rainbow`
 Trees still dripping | after rain | 1 | `/event come drip_after`
-Frogs after rain | after rain | 1 | `/event come frog_chorus`
 Mist on the water | dawn | 1 | `/event come mist`
 Swirling snow | cold places | 1 | `/event come snow_swirl`
 A dust devil ◈ | hot places, day | 1 | `/event come dust_devil`
@@ -117,8 +110,6 @@ Stone mites | the End | 1 | `/event come stone_mites`
 Chorus moths | the End | 1 | `/event come chorus_moths`
 Pebbles that float | the End | 1 | `/event come float_stones`
 Starlings at dusk | dusk | 1 | `/event come starlings`
-Bats going out | dusk, night | 1 | `/event come bats_out`
-Salmon heading upstream ◈ | dawn, day, dusk | 1 | `/event come salmon_run`
 Otters afloat ◈ | dawn, day, dusk | 1 | `/event come otters`
 
 ## Sounds
@@ -127,11 +118,8 @@ Event | When | Variants | Command
 --- | --- | --- | ---
 Musicians on the road | any time | 23 | `/event come music`
 The bell at dawn and dusk | dawn, dusk | 1 | `/event come temple_bell`
-Dogs in the distance | night, dusk | 1 | `/event come dogs`
-A rooster | dawn | 1 | `/event come rooster`
 A woodpecker ◈ | day, dawn | 1 | `/event come woodpecker`
 Crickets ◈ | night, dusk | 1 | `/event come crickets`
-Howling ◈ | night | 1 | `/event come wolves`
 Drums in the distance | the Nether | 2 | `/event come bone_drum`
 A bone horn | the Nether | 1 | `/event come bone_horn`
 The stargazer | the End | 2 | `/event come stargazer`

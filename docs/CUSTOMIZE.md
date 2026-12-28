@@ -17,18 +17,18 @@
 在 `events` 資料夾新增一個檔案，例如 `mine.yml`。一個檔案可以寫很多種，也可以開子資料夾整理。代號跟內建的一樣，就用你的：
 
 ```yaml
-my_dogs:
-  name: "一群狗 | A pack of dogs"
+my_geese:
+  name: "一群鵝 | A gaggle of geese"
   type: walk
   size: road
   weight: 10
   when: [day]
-  units: ["dog 3~5"]
+  units: ["goose_walk 3~5"]
   speed: 3
-  tell: ["{when}一群狗往{dir}跑了，沒有人在追。 | A pack of dogs ran {dir} {when}. Nobody was chasing them."]
+  tell: ["{when}一群鵝往{dir}跑了，沒有人在追。 | A gaggle of geese ran {dir} {when}. Nobody was chasing them."]
 ```
 
-存檔、`/event reload`、`/event come my_dogs`，馬上看得到。測試箱子也會自己多出這一項。
+存檔、`/event reload`、`/event come my_geese`，馬上看得到。測試箱子也會自己多出這一項。
 
 最快的學法是抄：`events` 資料夾裡內建的全部是用同樣的寫法做的。
 
@@ -269,7 +269,7 @@ my_dogs:
 
 | 哪裡 | 寫法 | 例子 |
 | --- | --- | --- |
-| `units` | `模型 數量 大小` | `dog 3~5`、`leaf 20 1.3~1.8` |
+| `units` | `模型 數量 大小` | `goose_walk 3~5`、`leaf 20 1.3~1.8` |
 | `units` 指定位置 | `模型 數量 大小 at 左右 上下 前後 face 角度` | `sit_warm at 1.9 0 0 face 90` |
 | `noise` | `聲音 音量 音高 每隔幾刻` | `minecraft:entity.wolf.ambient 0.8 1 80~160` |
 | 其他聲音 | `聲音 音量 音高` | `minecraft:block.bell.use 2 0.8` |

@@ -17,7 +17,7 @@ lamp_walker:
   variants:
     alone: {weight: 12}
     two: {weight: 5, units: ["walker_lamp 1", "walker 1"]}
-    dog: {weight: 5, units: ["walker_lamp 1", "dog 1"], gap: 1.3}
+    goose: {weight: 5, units: ["walker_lamp 1", "goose_walk 1"], gap: 1.3}
   tell: ["{when}有人提著燈往{dir}走。這麼晚了，還有人比我們忙。 | Somebody with a lantern went {dir} {when}. Busier than us, at that hour.", "提燈那個人每天晚上走一樣的路。沒人知道他去哪。 | The one with the lantern walks the same road every night. Nobody knows where to."]
 
 moving_house:
@@ -26,10 +26,10 @@ moving_house:
   size: road
   weight: 12
   when: [day, dawn]
-  units: ["mover_wardrobe 1", "mover_table 1", "mover_plant 1", "child 1~2 0.68", "dog 1"]
+  units: ["mover_wardrobe 1", "mover_table 1", "mover_plant 1", "child 1~2 0.68", "goose_walk 1"]
   gap: 2.2
   speed: 1.6
-  noise: ["minecraft:block.wood.step 0.6 0.8~1 9~14", "minecraft:entity.wolf.ambient 1 1.2 160~300"]
+  noise: ["minecraft:block.wood.step 0.6 0.8~1 9~14", "minecraft:entity.parrot.ambient 1 0.55 160~300"]
   speaker: "搬家的人 | The one moving"
   click: ["借過借過，衣櫃很重。 | Mind your back. The wardrobe is heavy."]
   say: ["借過借過，衣櫃看不到路。 | Coming through! The wardrobe cannot see.", "這附近哪裡採光好？ | Where do you get good light around here?", "我們是要搬去哪？……誰有帶地圖？ | Where are we moving to again? ...Who has the map?"]
@@ -37,37 +37,25 @@ moving_house:
   tell: ["{when}有一家人搬家經過，衣櫃頂在頭上，裡面好像還有人。 | A family moved past {when} with a wardrobe on somebody's head. I think there was a person in it.", "頂著衣櫃的那家人往{dir}搬了，說這邊羊駝太多。 | The family with the wardrobe moved {dir}. Too many llamas here, they said."]
   see: ["又搬？他們上個月才搬。 | Moving again? They moved last month."]
 
-shepherd:
-  name: "趕羊的人 | A shepherd"
+goose_herder:
+  name: "趕鵝的人 | Driving the geese"
   type: walk
   size: road
   weight: 13
   when: [day, dawn, dusk]
   not-in: ["desert", "*badlands*"]
-  units: ["walker_pack 1", "sheep 4~6", "dog 1"]
-  gap: 1.7
+  icon: wheat
+  units: ["walker_pack 1", "goose_walk 6~9 0.9~1.1"]
+  gap: 1.1
   speed: 1.5
-  noise: ["minecraft:entity.sheep.ambient 1.2 0.9~1.2 50~110", "minecraft:entity.wolf.ambient 1 1 200~360", "minecraft:block.grass.step 0.4 1 10~16"]
-  speaker: "趕羊的人 | Shepherd"
-  click: ["等一下，我數到哪了？ | Hold on, where was I in the count?"]
-  say: ["十一、十二……你一講話我又忘了。 | Eleven, twelve... now you have made me lose count.", "牠們認得路，我只是跟著。 | They know the way. I just follow."]
-  hit: ["……二十三？還是三十二？你看你。 | ...Twenty-three? Or thirty-two? Now look.", "羊都沒說話了，你在急什麼。 | Even the sheep are calm. What is your hurry?", "走了走了，這邊的草不友善。 | Come on, girls. Unfriendly grass."]
-  tell: ["趕羊的說他少一隻。{when}經過的時候我數，是多一隻。 | The shepherd says he is one short. I counted {when}. He is one over."]
-
-llama_man:
-  name: "遛羊駝的人 | Walking the llamas"
-  type: walk
-  size: road
-  weight: 11
-  when: [day, dusk, dawn]
-  units: ["walker 1", "llama_pack 2~4 0.95~1.05"]
-  gap: 2.4
-  speed: 1.7
-  noise: ["minecraft:entity.llama.ambient 1.2 0.9~1.1 90~180", "minecraft:entity.llama.step 0.6 1 9~13"]
-  speaker: "遛羊駝的人 | Llama walker"
-  say: ["小心，中間那隻會吐口水。 | Careful, the middle one spits.", "不是我在遛牠，是牠在遛我。 | I am not walking them. They are walking me."]
-  hit: ["我不會還手。牠會。 | I will not hit back. She will.", "快走，牠在瞄準了。 | Go. She is taking aim.", "牠在記你的臉。牠記性很好。 | She is memorising your face. She has a good memory."]
-  tell: ["{when}有人帶羊駝往{dir}走，每一隻都比我們的乖。 | Somebody took llamas {dir} {when}. Every one better behaved than ours."]
+  spread: 0.9
+  noise: ["minecraft:entity.parrot.ambient 1.4 0.5~0.6 30~80", "minecraft:block.grass.step 0.4 1 10~16"]
+  speaker: "趕鵝的人 | Goose herder"
+  click: ["不要跟牠們對看，拜託。 | Please do not look them in the eye.", "等一下，我數到哪了？ | Hold on, where was I in the count?"]
+  say: ["說是我在趕鵝，其實是鵝在帶我。 | They say I drive the geese. The geese know better.", "十一、十二……你一講話我又忘了。 | Eleven, twelve... now you have made me lose count."]
+  hit: ["你完了，牠們記得住臉。 | You have done it now. They remember faces.", "別惹事，牠們七隻，我們兩個。 | Do not start this. There are seven of them and two of us.", "走了走了，趁牠們還沒生氣。 | Come along, before they take offence."]
+  tell: ["{when}趕鵝的從這裡過去。每個人都讓路，連商隊也是。 | The geese came through {when}. Everyone made way, caravans too.", "趕鵝的說他少一隻。{when}我數，是多一隻。 | The herder says he is one short. I counted {when}. He is one over."]
+  see: ["讓開讓開，鵝來了！ | Make way! Geese!"]
 
 postman:
   name: "遲到的郵差 | The late postman"
@@ -160,23 +148,9 @@ ducks:
   noise: ["minecraft:entity.parrot.ambient 0.8 0.8 40~80", "minecraft:entity.chicken.ambient 0.5 2 20~50"]
   variants:
     family: {weight: 10}
-    odd: {weight: 2, units: ["duck 1", "duckling 3", "chicken_fly 1 0.5", "duckling 2"], tell: ["{when}鴨子一家裡面混了一隻雞。大家都假裝沒看到。 | There was a chicken among the ducklings {when}. Everyone pretended not to notice."]}
+    odd: {weight: 2, units: ["duck 1", "duckling 3", "goose_walk 1 0.55", "duckling 2"], tell: ["{when}鴨子一家裡面混了一隻鵝。大家都假裝沒看到。 | There was a goose among the ducklings {when}. Everyone pretended not to notice."]}
   tell: ["{when}鴨子一家過馬路，整個商隊停下來等牠們。 | A family of ducks crossed the road {when}. The whole caravan stopped for them."]
   see: ["停！鴨子先過。 | Stop! Ducks first."]
-
-fox_road:
-  name: "叼著東西的狐狸 | A fox on an errand"
-  type: walk
-  size: road
-  weight: 8
-  when: [night, dusk, dawn]
-  biomes: ["*taiga*", "*forest*", "*grove*", "*snowy*", "*meadow*"]
-  units: ["fox 1"]
-  speed: 4.6
-  from: 24
-  view: 1
-  noise: ["minecraft:entity.fox.ambient 1 1 120~200"]
-  tell: ["{when}有隻狐狸跑過去，叼的是我的襪子。 | A fox ran by {when} with my sock in its mouth."]
 
 kite_child:
   name: "追風箏的小孩 | Child chasing a kite"
@@ -216,10 +190,10 @@ sour_band:
   weight: 0.8
   when: [day, dusk]
   icon: goat_horn
-  # 帶隊的走前面，奏樂的人照曲子來，狗走最後  The leader goes first, then whoever the song needs, then the dog
+  # 帶隊的走前面，奏樂的人照曲子來，鵝走最後  The leader goes first, then whoever the song needs, then the goose
   front: ["sour_leader 1"]
   units: ["trumpeter 1"]
-  back: ["muffled_dog 1"]
+  back: ["muffled_goose 1"]
   players: true
   full: 1
   songs: [main]
@@ -233,9 +207,9 @@ sour_band:
   speed: 1.7
   speaker: "走音樂隊 | The sour band"
   click: ["我們每一個音都對。只是不在同一時間。 | Every note is right. Just not all at once.", "指揮耳朵塞了棉花，問他沒有用。 | The conductor has wool in his ears. No use asking him."]
-  off-key-say: ["指揮說這樣比較有感情。 | The conductor says it has more feeling this way.", "調音要錢，我們沒有。 | Tuning costs money. We have none.", "原曲比較普通，我們改良過。 | The original was rather plain. We improved it.", "狗戴耳罩是天氣冷，跟我們沒關係。 | The dog wears earmuffs for the cold. Nothing to do with us."]
+  off-key-say: ["指揮說這樣比較有感情。 | The conductor says it has more feeling this way.", "調音要錢，我們沒有。 | Tuning costs money. We have none.", "原曲比較普通，我們改良過。 | The original was rather plain. We improved it.", "鵝戴耳罩是天氣冷，跟我們沒關係。 | The goose wears earmuffs for the cold. Nothing to do with us."]
   hit: ["又一個不懂的。收樂器，下一鎮！ | Another one who does not get it. Pack up, next town!", "上一鎮至少是丟番茄。 | The last town at least threw tomatoes.", "指揮！有人給意見！……他聽不到。 | Conductor! Feedback! ...He cannot hear."]
-  tell: ["{when}走音樂隊往{dir}去了。乳牛到現在還不肯擠奶。 | The sour band went {dir} {when}. The cows still refuse to be milked.", "走音樂隊{when}來過。他們的狗戴著耳罩，我覺得牠最懂音樂。 | The sour band came by {when}. Their dog wears earmuffs. I think it is the musical one."]
+  tell: ["{when}走音樂隊往{dir}去了。乳牛到現在還不肯擠奶。 | The sour band went {dir} {when}. The cows still refuse to be milked.", "走音樂隊{when}來過。他們的鵝戴著耳罩，我覺得牠最懂音樂。 | The sour band came by {when}. Their goose wears earmuffs. I think it is the musical one."]
   see: ["是走音樂隊。快，關窗戶。 | It is the sour band. Quick, close the windows.", "別拍手，拍手他們會再來一首。 | Do not clap. If you clap, they play another."]
 
 wedding:
@@ -272,12 +246,12 @@ king:
   units: ["musician 2", "bearer 1", "litter 1", "bearer 1", "drummer 1"]
   gap: 2
   speed: 1.3
-  noise: ["minecraft:block.note_block.trumpet 2 1 40~60", "minecraft:entity.chicken.ambient 2 0.8 70~130", "minecraft:block.note_block.basedrum 1.6 0.8 20"]
+  noise: ["minecraft:block.note_block.trumpet 2 1 40~60", "minecraft:entity.parrot.ambient 2 0.8 70~130", "minecraft:block.note_block.basedrum 1.6 0.8 20"]
   speaker: "抬轎的 | Bearer"
   click: ["小聲一點，陛下在睡覺。 | Quiet. His Majesty is asleep."]
-  say: ["陛下說：咕。 | His Majesty says: cluck.", "低頭低頭！陛下經過！ | Heads down! His Majesty is passing!"]
-  hit: ["陛下說：咕！！（意思是你完了） | His Majesty says: CLUCK!! (That means you are done for.)", "不要打抬轎的，打了轎子會掉。 | Do not hit the bearers. That is how kings fall.", "護駕！……對喔，我們就是護衛。快跑！ | Guards! ...Oh. That is us. Run!"]
-  tell: ["{when}國王出巡，我低頭了。抬起來才發現是一隻雞。 | The king passed {when} and I bowed. Then I looked up and it was a chicken.", "我們國王雖然是雞，但是稅真的降了。 | Our king may be a chicken, but taxes did go down."]
+  say: ["陛下說：呱。 | His Majesty says: quack.", "低頭低頭！陛下經過！ | Heads down! His Majesty is passing!"]
+  hit: ["陛下說：呱！！（意思是你完了） | His Majesty says: QUACK!! (That means you are done for.)", "不要打抬轎的，打了轎子會掉。 | Do not hit the bearers. That is how kings fall.", "護駕！……對喔，我們就是護衛。快跑！ | Guards! ...Oh. That is us. Run!"]
+  tell: ["{when}國王出巡，我低頭了。抬起來才發現是一隻鴨子。 | The king passed {when} and I bowed. Then I looked up and it was a duck.", "我們國王雖然是鴨子，但是稅真的降了。 | Our king may be a duck, but taxes did go down."]
   see: ["快低頭！……不要笑。 | Bow, quick! ...Do not laugh."]
 
 scarecrow_home:
@@ -407,21 +381,3 @@ night_watch:
   hit: ["平安無……有事！這裡有事！ | All is w... no! All is not well here!", "三更半夜不睡覺，出來打打更的。 | Up at midnight, watching the watchman. With your fists.", "好，下次你家著火，我小聲一點敲。 | Fine. Next time your house is on fire, I will knock quietly."]
   tell: ["{when}聽到打更的走過去，敲三下。鎮上只有他知道現在幾點。 | The night watch went past {when}. Three knocks. Nobody else in town knows what time it is."]
 
-town_cat:
-  name: "巡邏的貓 | A cat on its rounds"
-  type: walk
-  size: road
-  weight: 12
-  when: [dusk, night, dawn]
-  town: true
-  units: ["cat 1"]
-  speed: 1.7
-  from: 20
-  keep: 4
-  pass: 5~10
-  view: 0.9
-  noise: ["minecraft:entity.cat.ambient 0.7 1~1.2 160~320"]
-  variants:
-    alone: {weight: 12}
-    kittens: {weight: 4, units: ["cat 1", "cat 2~3 0.55"], gap: 0.7}
-  tell: ["{when}那隻貓又在巡街，每一家門口都停一下。查什麼牠不說。 | That cat was on its rounds again {when}. It checks every door and will not say what for."]

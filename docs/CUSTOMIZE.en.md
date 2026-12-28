@@ -17,18 +17,18 @@ Save, then type `/event reload`. A broken entry is skipped and the console says 
 Add a file to the `events` folder, such as `mine.yml`. A file can hold many events, and subfolders work too. Use the id of a built-in one and yours wins:
 
 ```yaml
-my_dogs:
-  name: "一群狗 | A pack of dogs"
+my_geese:
+  name: "一群鵝 | A gaggle of geese"
   type: walk
   size: road
   weight: 10
   when: [day]
-  units: ["dog 3~5"]
+  units: ["goose_walk 3~5"]
   speed: 3
-  tell: ["{when}一群狗往{dir}跑了，沒有人在追。 | A pack of dogs ran {dir} {when}. Nobody was chasing them."]
+  tell: ["{when}一群鵝往{dir}跑了，沒有人在追。 | A gaggle of geese ran {dir} {when}. Nobody was chasing them."]
 ```
 
-Save, `/event reload`, `/event come my_dogs`, and there they are. The test chest picks it up by itself.
+Save, `/event reload`, `/event come my_geese`, and there they are. The test chest picks it up by itself.
 
 The quickest way to learn is to copy: every built-in event is written this way.
 
@@ -271,7 +271,7 @@ Everybody can right-click a musician to ask for a song. Take away the permission
 
 | Where | Format | Example |
 | --- | --- | --- |
-| `units` | `model count size` | `dog 3~5`, `leaf 20 1.3~1.8` |
+| `units` | `model count size` | `goose_walk 3~5`, `leaf 20 1.3~1.8` |
 | `units` at a spot | `model count size at x y z face degrees` | `sit_warm at 1.9 0 0 face 90` |
 | `noise` | `sound volume pitch every-ticks` | `minecraft:entity.wolf.ambient 0.8 1 80~160` |
 | Other sounds | `sound volume pitch` | `minecraft:block.bell.use 2 0.8` |

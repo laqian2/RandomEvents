@@ -17,7 +17,7 @@ house_band:
   # 會過來聽的人，最多幾個，0 是都不要  Listeners who stop by, 0 for none
   crowd: 2~5
   # 來聽的長什麼樣：走路 停著聽 拍手  How they look: walking, listening, clapping
-  guests: ["guest_hair guest_hair_stand guest_hair_clap", "guest_straw guest_straw_stand guest_straw_clap", "guest_hood guest_hood_stand guest_hood_clap", "cat cat_sit cat_sit"]
+  guests: ["guest_hair guest_hair_stand guest_hair_clap", "guest_straw guest_straw_stand guest_straw_clap", "guest_hood guest_hood_stand guest_hood_clap", "goose_walk goose_sit goose_sit"]
   # 奏完一首灑的花瓣，[] 是不要  Petals after each song, [] for none
   petals: ["cherry_leaves 3 0.7 0.1 0.7"]
   # 每晚來的機會（%）  Chance (%) for each night

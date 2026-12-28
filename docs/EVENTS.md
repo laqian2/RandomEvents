@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 140 種、234 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 128 種、219 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -40,15 +40,13 @@
 --- | --- | --- | ---
 提燈趕路的人 | 晚上、傍晚 | 3 | `/event come lamp_walker`
 搬家的一家人 | 白天、清晨 | 1 | `/event come moving_house`
-趕羊的人 | 白天、清晨、傍晚 | 1 | `/event come shepherd`
-遛羊駝的人 | 白天、傍晚、清晨 | 1 | `/event come llama_man`
+趕鵝的人 | 白天、清晨、傍晚 | 1 | `/event come goose_herder`
 遲到的郵差 | 白天、清晨 | 1 | `/event come postman`
 背柴的人 ◈ | 傍晚、白天 | 1 | `/event come woodcutter`
 釣完魚回家的人 | 傍晚、清晨 | 1 | `/event come fisher_home`
 扛梯子的人 | 白天 | 1 | `/event come ladder_men`
 放學的小孩 | 白天、傍晚 | 1 | `/event come children`
 過路的鴨子一家 ◈ | 白天、清晨 | 2 | `/event come ducks`
-叼著東西的狐狸 ◈ | 晚上、傍晚、清晨 | 1 | `/event come fox_road`
 邊走邊奏的樂隊 | 白天、傍晚 | 22 | `/event come band`
 走音樂隊 | 白天、傍晚 | 22 | `/event come sour_band`
 國王出巡 ★ | 白天 | 1 | `/event come king`
@@ -59,7 +57,6 @@
 賣風鈴的人 | 白天、傍晚 | 1 | `/event come chime_seller`
 坐下來聊天的兩個人 | 白天、傍晚 | 1 | `/event come two_friends`
 打更的人 | 晚上 | 1 | `/event come night_watch`
-巡邏的貓 | 傍晚、晚上、清晨 | 2 | `/event come town_cat`
 海市蜃樓 ◈ | 炎熱的地方、白天 | 1 | `/event come mirage`
 岩漿上的渡船 | 地獄 | 1 | `/event come lava_ferry`
 灰衣人 | 地獄 | 1 | `/event come ash_walkers`
@@ -70,8 +67,6 @@
 沒有風的風鈴 | 終界 | 1 | `/event come wind_chime`
 鹿群過境 ◈ | 清晨、白天、傍晚 | 1 | `/event come deer_herd`
 熊帶著小熊 ◈ | 清晨、白天、傍晚 | 1 | `/event come bear_family`
-野馬群 ◈ | 清晨、白天、傍晚 | 1 | `/event come wild_horses`
-狐狸追兔子 ◈ | 清晨、傍晚、晚上 | 2 | `/event come fox_chase`
 
 ## 小動靜
 
@@ -79,7 +74,7 @@
 --- | --- | --- | ---
 在雨裡游泳的魚 | 下雨 | 2 | `/event come rain_fish`
 上岸的水母 ◈ | 晚上 | 1 | `/event come jellyfish`
-雁群 | 白天、清晨、傍晚 | 2 | `/event come geese`
+雁群 | 白天、清晨、傍晚 | 1 | `/event come geese`
 斷了線的風箏 | 白天 | 1 | `/event come lost_kite`
 不該在天上的東西 ★ | 白天、傍晚、清晨 | 4 | `/event come flying_things`
 麻雀 | 白天、清晨、傍晚 | 1 | `/event come sparrows`
@@ -93,7 +88,6 @@
 刺蝟 ◈ | 晚上、傍晚 | 1 | `/event come hedgehog`
 田鼠 | 白天、傍晚、晚上 | 1 | `/event come mice`
 螃蟹 ◈ | 白天、傍晚、清晨、晚上 | 1 | `/event come crabs`
-小青蛙 ◈ | 下雨 | 1 | `/event come tiny_frogs`
 蝴蝶 | 白天 | 1 | `/event come butterflies`
 蜻蜓 | 白天、傍晚 | 1 | `/event come dragonflies`
 繞著燈飛的蛾 | 晚上 | 1 | `/event come moths`
@@ -103,7 +97,6 @@
 被風吹走的衣服 | 快下雨 | 1 | `/event come washing_away`
 彩虹 | 雨剛停、白天 | 1 | `/event come rainbow`
 樹還在滴水 | 雨剛停 | 1 | `/event come drip_after`
-雨後的青蛙 | 雨剛停 | 1 | `/event come frog_chorus`
 水上的薄霧 | 清晨 | 1 | `/event come mist`
 雪地上的小旋風 | 雪地 | 1 | `/event come snow_swirl`
 沙塵小旋風 ◈ | 炎熱的地方、白天 | 1 | `/event come dust_devil`
@@ -117,8 +110,6 @@
 紫頌蛾 | 終界 | 1 | `/event come chorus_moths`
 浮起來的小石頭 | 終界 | 1 | `/event come float_stones`
 黃昏的鳥群 | 傍晚 | 1 | `/event come starlings`
-蝙蝠出門 | 傍晚、晚上 | 1 | `/event come bats_out`
-逆流的鮭魚 ◈ | 清晨、白天、傍晚 | 1 | `/event come salmon_run`
 漂著的水獺 ◈ | 清晨、白天、傍晚 | 1 | `/event come otters`
 
 ## 聲音
@@ -127,11 +118,8 @@
 --- | --- | --- | ---
 路上的樂手 | 都可以 | 23 | `/event come music`
 晨昏的鐘聲 | 清晨、傍晚 | 1 | `/event come temple_bell`
-遠處的狗叫 | 晚上、傍晚 | 1 | `/event come dogs`
-公雞叫 | 清晨 | 1 | `/event come rooster`
 啄木鳥 ◈ | 白天、清晨 | 1 | `/event come woodpecker`
 蟋蟀 ◈ | 晚上、傍晚 | 1 | `/event come crickets`
-狼嚎 ◈ | 晚上 | 1 | `/event come wolves`
 遠處的鼓聲 | 地獄 | 2 | `/event come bone_drum`
 骨號角 | 地獄 | 1 | `/event come bone_horn`
 看星星的人 | 終界 | 2 | `/event come stargazer`

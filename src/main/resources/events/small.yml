@@ -173,21 +173,6 @@ crabs:
   view: 0.7
   noise: ["minecraft:block.bone_block.step 0.4 2 30~80"]
 
-tiny_frogs:
-  name: "小青蛙 | Little frogs"
-  type: perch
-  size: small
-  weight: 10
-  when: [clear, rain]
-  biomes: ["*swamp*", "river", "*jungle*", "*forest*"]
-  spots: ["lily_pad", "mud", "grass_block", "moss_block"]
-  units: ["frog 1~3"]
-  flee: run
-  shy: 4
-  distance: 11
-  view: 0.6
-  noise: ["minecraft:entity.frog.ambient 0.7 1.4~1.7 50~110"]
-
 butterflies:
   name: "蝴蝶 | Butterflies"
   type: flutter

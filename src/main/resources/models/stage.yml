@@ -1,6 +1,24 @@
 # 舞台  The stage
 # 寫法和範例看 example.yml  How to write one: see example.yml
 
+goose_sit:  # 坐著聽的鵝 Goose sitting and listening
+  beat: 10
+  colors:
+    body: [white_wool, white_wool, light_gray_wool]
+  joints:
+    listen: {pivot: "0 0.3 0.28", axis: "z", swing: 9, every: 44}
+  parts:
+    - "$body; at 0 0.2 -0.02; size 0.46 0.38 0.74; turn -4 0 0"
+    - "$body; at 0 0.3 -0.42; size 0.26 0.16 0.3; turn 24 0 0"
+    - "$body; at -0.25 0.23 -0.08; size 0.07 0.26 0.58; turn -6 0 0"
+    - "$body; at 0.25 0.23 -0.08; size 0.07 0.26 0.58; turn -6 0 0"
+    - "$body; at 0 0.54 0.32; size 0.15 0.56 0.16; turn 6 0 0; on listen"
+    - "$body; at 0 0.84 0.39; size 0.2 0.2 0.27; on listen"
+    - "orange_terracotta; at 0 0.81 0.59; size 0.11 0.09 0.18; on listen"
+    - "orange_terracotta; at 0 0.9 0.51; size 0.09 0.07 0.08; on listen"
+    - "black_concrete; at -0.102 0.87 0.44; size 0.012 0.045 0.045; on listen"
+    - "black_concrete; at 0.102 0.87 0.44; size 0.012 0.045 0.045; on listen"
+
 guest_hair:  # 路過的人 Passer-by
   beat: 10
   colors:
@@ -210,22 +228,3 @@ guest_hood_clap:  # 拍手的人 Clapping
     - "$skin; at -0.34 0.94 0; size 0.15 0.12 0.16; on armR"
     - "$cloth; at 0.34 1.2 0; size 0.17 0.42 0.18; on armL"
     - "$skin; at 0.34 0.94 0; size 0.15 0.12 0.16; on armL"
-
-cat_sit:  # 坐著的貓 Sitting cat
-  beat: 10
-  colors:
-    fur: [black_wool, orange_terracotta, white_wool, gray_wool, light_gray_terracotta]
-  joints:
-    neck: {pivot: "0 0.42 0.06", axis: "y", swing: 16, every: 130}
-    tail: {pivot: "0 0.06 -0.2", axis: "y", swing: 30, every: 70}
-  parts:
-    - "$fur; at 0 0.22 -0.04; size 0.24 0.42 0.28; turn -14 0 0"
-    - "$fur; at -0.07 0.1 0.13; size 0.07 0.2 0.08"
-    - "$fur; at 0.07 0.1 0.13; size 0.07 0.2 0.08"
-    - "$fur; at 0 0.53 0.08; size 0.24 0.22 0.22; on neck"
-    - "$fur; at -0.08 0.67 0.06; size 0.07 0.09 0.05; on neck"
-    - "$fur; at 0.08 0.67 0.06; size 0.07 0.09 0.05; on neck"
-    - "ochre_froglight; at -0.06 0.55 0.195; size 0.04 0.04 0.01; glow; on neck"
-    - "ochre_froglight; at 0.06 0.55 0.195; size 0.04 0.04 0.01; glow; on neck"
-    - "pink_terracotta; at 0 0.5 0.195; size 0.04 0.03 0.01; on neck"
-    - "$fur; at 0 0.05 -0.36; size 0.07 0.07 0.36; on tail"

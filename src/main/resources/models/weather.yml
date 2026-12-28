@@ -58,19 +58,6 @@ sweeper:  # 拿掃把追東西的人 Chasing with a broom
     - "hay_block; at 0 1.2 0.9; size 0.3 0.3 0.5; on bob"
     - "stripped_oak_wood; at 0 1.2 0.3; size 0.06 0.06 1.4; on bob"
 
-frog:  # 青蛙 Frog
-  beat: 20
-  colors:
-    skin: [green_terracotta, lime_terracotta, brown_terracotta]
-  joints:
-    puff: {pivot: "0 0.1 0.1", axis: "x", swing: 7, every: 30}
-  parts:
-    - "$skin; at 0 0.12 0; size 0.26 0.16 0.3; on puff"
-    - "$skin; at -0.09 0.23 0.08; size 0.08 0.08 0.08; on puff"
-    - "$skin; at 0.09 0.23 0.08; size 0.08 0.08 0.08; on puff"
-    - "$skin; at -0.16 0.05 -0.08; size 0.1 0.1 0.2"
-    - "$skin; at 0.16 0.05 -0.08; size 0.1 0.1 0.2"
-
 oasis:  # 海市蜃樓 Mirage
   beat: 20
   parts:

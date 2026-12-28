@@ -83,22 +83,6 @@ drip_after:
   minutes: 2.5
   noise: ["minecraft:block.pointed_dripstone.drip_water 0.6 1.2~1.8 16~50"]
 
-frog_chorus:
-  name: "雨後的青蛙 | Frogs after rain"
-  type: sound
-  size: small
-  indoors: true
-  units: ["frog 3~5"]
-  view: 0.7
-  weight: 16
-  when: [after-rain]
-  shy: 3
-  distance: 14~22
-  repeat: 3~5
-  pause: 14~50
-  steps: ["0 minecraft:entity.frog.ambient 1.4 0.8~1.2", "9 minecraft:entity.frog.ambient 1 1.1~1.5"]
-  tell: ["{when}雨一停，青蛙就開會。吵了一個小時，沒有結論。 | The frogs held a meeting as soon as the rain stopped {when}. An hour of noise and no decision."]
-
 mist:
   name: "水上的薄霧 | Mist on the water"
   type: air

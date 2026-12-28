@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.21.0'
+version: '1.22.0'
 needs: '26.3'
-sha256: 433fdc511ca4eaf61f01ac6d538fbff8951f1d41b4c9f53312b7c9f76aa4dfb5
+sha256: 003171e245ad52f26b1e36dab9ef4ff9aec9de454c0a427e58509a8fddc2502c
 notes:
-  zh: ["修正駐唱樂團晚上常常不來", "新的走音樂隊，其他樂手都不走音了，也少一點", "MIDI 轉得更準、節奏更平均，早期加的歌自動重轉"]
-  en: ["Fixed the house band often not showing up at night", "A band that is always out of tune. Everybody else plays in tune, and less often", "Truer, steadier MIDI. Songs added early on are converted again"]
+  zh: ["不再用原版已經有的動物", "趕羊的人改成趕鵝，國王換成鴨子"]
+  en: ["No more animals that the game already has", "Geese on the road, and a duck for a king"]

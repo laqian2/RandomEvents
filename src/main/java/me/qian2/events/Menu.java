@@ -17,21 +17,21 @@ import java.util.function.Consumer;
 final class Menu {
     /** 挑過的圖示。新加的事件不用寫在這裡，會自己從造型裡挑；想指定就在事件裡寫 icon。 */
     private static final Map<String, String> ICONS = Chest.table("""
-            chime_seller=amethyst_shard two_friends=cookie night_watch=lantern town_cat=cat_spawn_egg pigeons=feather swallows=feather
+            chime_seller=amethyst_shard two_friends=cookie night_watch=lantern pigeons=feather swallows=feather
             new_year=firework_rocket lantern_festival=lantern sleigh=red_wool
             wind_forest=oak_leaves wind_plains=short_grass wind_petals=pink_petals wind_sea=nautilus_shell sandstorm=sand snowstorm=snow_block glowing_sea=glow_ink_sac sun_motes=glowstone_dust
             diamond_dust=diamond forest_fog=cobweb sunshower=sunflower far_thunder=lightning_rod
-            lamp_walker=torch moving_house=chest shepherd=wheat llama_man=lead postman=paper woodcutter=oak_log fisher_home=fishing_rod ladder_men=ladder children=cookie ducks=lily_pad fox_road=sweet_berries kite_child=string
+            lamp_walker=torch moving_house=chest postman=paper woodcutter=oak_log fisher_home=fishing_rod ladder_men=ladder children=cookie ducks=lily_pad kite_child=string
             band=jukebox king=golden_helmet scarecrow_home=hay_block snowman_walk=carved_pumpkin snail=turtle_scute door_man=oak_door chair_owner=oak_stairs 
             meteors=fire_charge whale=light_blue_concrete cranes=feather rays=phantom_membrane turtle=turtle_egg dragon=dragon_head airship=oak_boat balloons=orange_wool fireworks=firework_rocket sky_lanterns=candle rain_fish=tropical_fish
             jellyfish=pink_stained_glass geese=arrow lost_kite=red_banner flying_things=red_bed
             sparrows=wheat_seeds bluebirds=blue_wool crows=black_wool gulls=white_wool heron=bone duck_pond=lily_of_the_valley owl=clock squirrel=spruce_sapling hedgehog=sweet_berries mice=beetroot_seeds crabs=red_sand
-            tiny_frogs=slime_ball butterflies=azure_bluet dragonflies=blue_orchid moths=soul_lantern fireflies=glow_berries
-            dogs=bone rooster=egg woodpecker=birch_log crickets=grass_block wolves=rabbit_hide
+            butterflies=azure_bluet dragonflies=blue_orchid moths=soul_lantern fireflies=glow_berries
+            woodpecker=birch_log crickets=grass_block
            
             meteorite=magma_block fallen_crane=map chair_landed=spruce_stairs 
             
-            gust=dead_bush washing_away=leather_chestplate washing_chase=leather_leggings rainbow=yellow_stained_glass drip_after=water_bucket frog_chorus=ochre_froglight mist=white_stained_glass ghost_ship=pale_oak_boat
+            gust=dead_bush washing_away=leather_chestplate washing_chase=leather_leggings rainbow=yellow_stained_glass drip_after=water_bucket mist=white_stained_glass ghost_ship=pale_oak_boat
             snow_swirl=snow dust_devil=sandstone mirage=glass petals=cherry_leaves autumn=leaf_litter
             lava_serpent=lava_bucket lava_ferry=warped_fungus_on_a_stick ash_walkers=soul_lantern gold_sneak=raw_gold_block shroom_family=crimson_fungus 
             cinder_birds=gunpowder ember_moths=shroomlight basalt_crabs=polished_basalt lava_fish=magma_cream bone_drum=crimson_stem bone_horn=goat_horn ash_fall=light_gray_concrete_powder hot_wind=blaze_powder soul_drift=soul_sand spore_night=warped_fungus

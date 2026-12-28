@@ -186,9 +186,9 @@ person('musician', '吹喇叭的人 Playing a horn', tuba, hat='cap', cloth=['re
 def drum(m, b): m.box('barrel', (0, 1.1, .5), (.7, .5, .6), on=b)
 person('drummer', '打鼓的人 Drummer', drum, hat='cap', cloth=['red_terracotta', 'blue_terracotta'])
 m = person('bearer', '抬轎的人 Litter bearer', None, hat='cap', cloth=['red_terracotta'])
-m = M('litter', 10, '坐在轎子上的雞 Chicken on a litter'); f = m.j('sway', (0, 1.5, 0), 'z', swing=3, every=40)
+m = M('litter', 10, '坐在轎子上的鴨子 Duck on a litter'); f = m.j('sway', (0, 1.5, 0), 'z', swing=3, every=40)
 m.box('red_wool', (0, 1.5, 0), (1.1, .16, 1.1), on=f); m.box('gold_block', (0, 1.42, 0), (1.2, .06, 1.2), on=f); [m.box('stripped_oak_wood', (s*.5, 1.4, 0), (.08, .08, 4.4), on=f) for s in S]
-m.box('white_wool', (0, 1.82, 0), (.44, .44, .6), on=f); m.box('white_wool', (0, 2.18, .32), (.24, .4, .2), on=f); m.box('orange_terracotta', (0, 2.2, .46), (.2, .1, .14), on=f); m.box('red_terracotta', (0, 2.07, .44), (.1, .12, .08), on=f); m.box('gold_block', (0, 2.43, .32), (.28, .1, .24), on=f)
+m.box('brown_terracotta', (0, 1.78, 0), (.46, .38, .74), on=f); m.box('white_terracotta', (0, 1.98, .24), (.3, .09, .3), on=f); m.box('green_terracotta', (0, 2.18, .27), (.28, .36, .28), on=f); m.box('yellow_terracotta', (0, 2.14, .5), (.2, .08, .22), on=f); [m.box('black_concrete', (s*.142, 2.25, .34), (.012, .05, .05), on=f) for s in S]; m.box('white_terracotta', (0, 1.84, -.42), (.22, .12, .16), on=f); m.box('gold_block', (0, 2.4, .27), (.32, .09, .32), on=f); [m.box('gold_block', (x*.12, 2.48, .27+z*.12), (.07, .1, .07), on=f) for x in S for z in S]
 m = M('scarecrow', 10, '下班的稻草人 Scarecrow going home'); f = m.j('hop', (0, 0, 0), 'z', swing=9, every=20)
 m.box('stripped_oak_wood', (0, .8, 0), (.12, 1.7, .12), on=f); m.box('stripped_oak_wood', (0, 1.25, 0), (1.5, .1, .1), on=f); m.box('brown_wool', (0, 1.15, 0), (.6, .7, .3), on=f); m.box('carved_pumpkin[facing=south]', (0, 1.8, 0), (.5, .5, .5), on=f); m.box('hay_block', (0, 2.08, 0), (.8, .07, .8), on=f); m.box('hay_block', (0, 2.18, 0), (.4, .16, .4), on=f); m.box('spruce_planks', (.72, .95, 0), (.12, .34, .44), on=f)
 m = M('snowman', 10, '自己走路的雪人 Snowman on the move'); f = m.j('hop', (0, 0, 0), 'z', swing=7, every=20); m.box('snow_block', (0, .42, 0), (.86, .8, .86), on=f); m.box('snow_block', (0, 1.08, 0), (.66, .6, .66), on=f); m.box('snow_block', (0, 1.58, 0), (.5, .46, .5), on=f); m.box('orange_terracotta', (0, 1.56, .36), (.09, .09, .3), on=f); [m.box('coal_block', (s*.12, 1.66, .25), (.07, .07, .03), on=f) for s in S]; [m.box('stripped_oak_wood', (s*.55, 1.2, 0), (.6, .05, .05), (0, 0, s*28), on=f) for s in S]; m.box('red_terracotta', (0, 1.34, 0), (.6, .12, .6), on=f)
@@ -536,7 +536,7 @@ standing('stand_tuba', '站著吹大號的人 Standing with a tuba', tuba, (-60,
 standing('stand_drum', '站著打大鼓的人 Standing with a drum', drum, (-62, -62), (18, 18), 20)
 standing('stand_snare', '站著打小鼓的人 Standing with a snare drum', lambda m, b: (m.box('white_wool', (0, 1.06, .46), (.5, .06, .44), on=b), m.box('red_terracotta', (0, .94, .46), (.52, .18, .46), on=b)), (-58, -58), (16, 16), 10)
 
-# 走音樂隊：高帽子歪掉、耳朵塞棉花、背後插一面破音符旗的指揮，和戴耳罩的狗
+# 走音樂隊：高帽子歪掉、耳朵塞棉花、背後插一面破音符旗的指揮，和戴耳罩的鵝
 def sour(m, b):
     [m.box('white_wool', (s*.25, 1.68, .04), (.12, .14, .14), on=b) for s in S]
     m.box('black_wool', (.03, 1.91, .02), (.62, .06, .62), (0, 0, -9), on=b); m.box('black_wool', (.08, 2.16, .02), (.38, .46, .38), (0, 0, -9), on=b); m.box('red_terracotta', (.05, 1.99, .02), (.4, .09, .4), (0, 0, -9), on=b); m.box('yellow_terracotta', (.2, 2.12, .2), (.12, .12, .05), (0, 0, 20), on=b)
@@ -545,8 +545,16 @@ def sour(m, b):
     a = m.j('beatR', (-.34, 1.38, 0), 'x', swing=34, rest=-112, every=15, on=b); m.box('$cloth', (-.34, 1.18, 0), (.17, .44, .18), on=a); m.box('$skin', (-.34, .93, 0), (.15, .12, .16), on=a); m.box('white_concrete', (-.34, .74, .06), (.035, .46, .035), (-18, 0, 0), on=a)
     a = m.j('beatL', (.34, 1.38, 0), 'x', swing=46, rest=-84, every=23, phase=.3, on=b); m.box('$cloth', (.34, 1.18, 0), (.17, .44, .18), on=a); m.box('$skin', (.34, .93, 0), (.15, .12, .16), on=a)
 person('sour_leader', '走音樂隊的指揮 Conductor of the sour band', sour, arms=False)
-def mh(m, n): dh(m, n); m.box('red_terracotta', (0, .91, .5), (.36, .05, .1), on=n); [m.box('red_wool', (s*.18, .78, .5), (.1, .2, .2), on=n) for s in S]
-beast('muffled_dog', '戴耳罩的狗 Dog in earmuffs', '$fur', '$fur', (.32, .32, .8), .34, None, mh, beat=6, every=12, extra=dt, fur=['smooth_sandstone', 'light_gray_terracotta', 'brown_terracotta'])
+def gander(id, note, muffs=False):
+    m = M(id, 6, note, body=['white_wool', 'white_wool', 'light_gray_wool']); w = m.j('waddle', (0, 0, 0), 'z', swing=6, every=16)
+    for s in S: q = m.j('leg'+'LR'[s < 0], (s*.11, .3, 0), 'x', swing=s*30, every=16, on=w); m.box('orange_terracotta', (s*.11, .16, 0), (.06, .3, .06), on=q); m.box('orange_terracotta', (s*.11, .02, .07), (.16, .04, .22), on=q)
+    m.box('$body', (0, .5, -.02), (.42, .38, .74), (-6, 0, 0), on=w); m.box('$body', (0, .62, -.42), (.26, .16, .3), (24, 0, 0), on=w); [m.box('$body', (s*.23, .54, -.08), (.07, .27, .58), (-8, 0, 0), on=w) for s in S]
+    n = m.j('neck', (0, .62, .28), 'x', swing=9, rest=2, every=16, on=w); m.box('$body', (0, .84, .34), (.15, .56, .16), (8, 0, 0), on=n); m.box('$body', (0, 1.14, .42), (.2, .2, .27), on=n); m.box('orange_terracotta', (0, 1.11, .62), (.11, .09, .18), on=n); m.box('orange_terracotta', (0, 1.2, .54), (.09, .07, .08), on=n)
+    [m.box('black_concrete', (s*.102, 1.17, .47), (.012, .045, .045), on=n) for s in S]
+    if muffs: m.box('red_terracotta', (0, 1.27, .4), (.28, .045, .08), on=n); [m.box('red_wool', (s*.14, 1.16, .39), (.08, .17, .17), on=n) for s in S]
+m = M('goose_sit', 10, '坐著聽的鵝 Goose sitting and listening', body=['white_wool', 'white_wool', 'light_gray_wool']); m.box('$body', (0, .2, -.02), (.46, .38, .74), (-4, 0, 0)); m.box('$body', (0, .3, -.42), (.26, .16, .3), (24, 0, 0)); [m.box('$body', (s*.25, .23, -.08), (.07, .26, .58), (-6, 0, 0)) for s in S]
+n = m.j('listen', (0, .3, .28), 'z', swing=9, every=44); m.box('$body', (0, .54, .32), (.15, .56, .16), (6, 0, 0), on=n); m.box('$body', (0, .84, .39), (.2, .2, .27), on=n); m.box('orange_terracotta', (0, .81, .59), (.11, .09, .18), on=n); m.box('orange_terracotta', (0, .9, .51), (.09, .07, .08), on=n); [m.box('black_concrete', (s*.102, .87, .44), (.012, .045, .045), on=n) for s in S]
+gander('goose_walk', '走路的鵝 Goose on foot'); gander('muffled_goose', '戴耳罩的鵝 Goose in earmuffs', True)
 
 # 鋼琴手、貝斯手、木琴手、鍵盤手。走路時帶著、停下來才擺好，一個人只有一樣樂器
 def reach(m, b, y, z, y2=None): [m.box('$cloth', (s*.31, y, z/2+.06), (.17, .17, z), (0 if y2 is None else y2, 0, 0), on=b) for s in S]; [m.box('$skin', (s*.31, y, z+.1), (.15, .15, .12), on=b) for s in S]
@@ -628,7 +636,8 @@ import re as _re
 def lower(id, d):
     m = O[id]; f = lambda t: f'at {t[1]} {r(float(t[2])-d)} {t[3]}'; m.parts = [_re.sub(r'at (\S+) (\S+) ([^\s;]+)', f, p) for p in m.parts]
     m.joints = [(j[0], (j[1][0], j[1][1]-d, j[1][2]), *j[2:]) for j in m.joints]
-lower('rooster', .99); lower('wolf_howl', .54)
+# 原版遊戲裡已經有的動物不用
+for id in 'dog sheep llama_pack fox rabbit_run horse_run foal_run bat salmon_leap cat cat_sit wolf_howl rooster frog chicken_fly muffled_dog'.split(): O.pop(id, None)
 
 HEAD = '''# 每個東西長什麼樣子，用方塊拼的  What things look like, built from blocks
 # 每一片寫成：方塊; at 左右 上下 前後; size 寬 高 長; turn 轉幾度（x y z）; kite 壓成菱形; glow 自己發亮; on 哪個關節

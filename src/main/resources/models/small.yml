@@ -262,31 +262,6 @@ dragonfly:  # 蜻蜓 Dragonfly
     - "light_blue_stained_glass; at 0.22 0.02 0.11; size 0.44 0.008 0.121; turn 0 6 0; kite; on wingL"
     - "light_blue_stained_glass; at 0.209 0.02 -0.033; size 0.396 0.008 0.132; turn 0 -8 0; kite; on wingL"
 
-cat:  # 貓 Cat
-  beat: 6
-  colors:
-    fur: [black_wool, orange_terracotta, white_wool, gray_wool, light_gray_terracotta]
-  joints:
-    legRB: {pivot: "-0.064 0.24 -0.211", axis: "x", swing: 20, every: 16}
-    legRF: {pivot: "-0.064 0.24 0.211", axis: "x", swing: -20, every: 16}
-    legLB: {pivot: "0.064 0.24 -0.211", axis: "x", swing: -20, every: 16}
-    legLF: {pivot: "0.064 0.24 0.211", axis: "x", swing: 20, every: 16}
-    neck: {pivot: "0 0.4 0.279", axis: "x", swing: 4, every: 16}
-    tail: {pivot: "0 0.44 -0.3", axis: "z", swing: 16, every: 50}
-  parts:
-    - "$fur; at -0.064 0.12 -0.211; size 0.048 0.24 0.048; on legRB"
-    - "$fur; at -0.064 0.12 0.211; size 0.048 0.24 0.048; on legRF"
-    - "$fur; at 0.064 0.12 -0.211; size 0.048 0.24 0.048; on legLB"
-    - "$fur; at 0.064 0.12 0.211; size 0.048 0.24 0.048; on legLF"
-    - "$fur; at 0 0.34 0; size 0.2 0.2 0.62"
-    - "$fur; at 0 0.5 0.32; size 0.24 0.22 0.22; on neck"
-    - "$fur; at -0.08 0.64 0.3; size 0.07 0.09 0.05; on neck"
-    - "$fur; at 0.08 0.64 0.3; size 0.07 0.09 0.05; on neck"
-    - "ochre_froglight; at -0.06 0.52 0.435; size 0.04 0.04 0.01; glow; on neck"
-    - "ochre_froglight; at 0.06 0.52 0.435; size 0.04 0.04 0.01; glow; on neck"
-    - "pink_terracotta; at 0 0.47 0.435; size 0.04 0.03 0.01; on neck"
-    - "$fur; at 0 0.62 -0.36; size 0.06 0.44 0.06; turn -14 0 0; on tail"
-
 pigeon:  # 鴿子 Pigeon
   beat: 10
   colors:

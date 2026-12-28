@@ -53,32 +53,6 @@ temple_bell:
   steps: ["0 minecraft:block.bell.use 3 0.5", "0 minecraft:block.bell.resonate 2.4 0.5", "3 minecraft:block.note_block.bell 2.2 0.5", "79 minecraft:block.wood.step 0.1 0.5"]
   tell: ["{when}{dir}有鐘聲。我的羊駝每次聽到都會停下來，等它敲完。 | There was a bell {dir} {when}. My llama always stops until it has finished.", "敲鐘的人說，鐘聲傳得到的地方都算同一個村子。那我們是鄰居了。 | The ringer says everyone within hearing is one village. That makes us neighbours."]
 
-dogs:
-  name: "遠處的狗叫 | Dogs in the distance"
-  type: sound
-  size: sound
-  units: ["dog 1 1 at -0.8 0 0 face 20", "dog 1 0.8 at 0.9 0 0.6 face -40"]
-  weight: 12
-  when: [night, dusk]
-  shy: 5
-  distance: 36~48
-  repeat: 1~2
-  pause: 60~120
-  steps: ["0 minecraft:entity.wolf.ambient 3.4 0.9", "9 minecraft:entity.wolf.ambient 3.4 0.95", "44 minecraft:entity.wolf.ambient 2.6 1.3", "52 minecraft:entity.wolf.ambient 2.6 1.3"]
-
-rooster:
-  name: "公雞叫 | A rooster"
-  type: sound
-  size: sound
-  units: ["rooster"]
-  weight: 16
-  when: [dawn]
-  shy: 4
-  distance: 34~46
-  repeat: 1~2
-  pause: 90~150
-  steps: ["0 minecraft:entity.chicken.ambient 3.4 1.5", "5 minecraft:entity.chicken.ambient 3.4 1.8", "9 minecraft:entity.chicken.hurt 3.6 1.3", "18 minecraft:entity.chicken.hurt 3.6 0.9"]
-
 woodpecker:
   name: "啄木鳥 | A woodpecker"
   type: sound
@@ -112,17 +86,3 @@ crickets:
   pause: 26~50
   steps: ["0 minecraft:block.note_block.hat 0.5 2", "3 minecraft:block.note_block.hat 0.5 2", "6 minecraft:block.note_block.hat 0.5 2"]
 
-wolves:
-  name: "狼嚎 | Howling"
-  type: sound
-  size: sound
-  units: ["wolf_howl"]
-  view: 1.5
-  weight: 8
-  when: [night]
-  biomes: ["*taiga*", "*snowy*", "*grove*", "*forest*", "*peaks*", "*slopes*"]
-  shy: 7
-  distance: 44~56
-  repeat: 1~2
-  pause: 120~200
-  steps: ["0 minecraft:entity.wolf.whine 4 0.5", "26 minecraft:entity.wolf.whine 3.6 0.6"]

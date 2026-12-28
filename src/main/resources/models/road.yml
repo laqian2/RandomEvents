@@ -277,7 +277,7 @@ bearer:  # 抬轎的人 Litter bearer
     - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
     - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
 
-litter:  # 坐在轎子上的雞 Chicken on a litter
+litter:  # 坐在轎子上的鴨子 Duck on a litter
   beat: 10
   joints:
     sway: {pivot: "0 1.5 0", axis: "z", swing: 3, every: 40}
@@ -286,11 +286,18 @@ litter:  # 坐在轎子上的雞 Chicken on a litter
     - "gold_block; at 0 1.42 0; size 1.2 0.06 1.2; on sway"
     - "stripped_oak_wood; at -0.5 1.4 0; size 0.08 0.08 4.4; on sway"
     - "stripped_oak_wood; at 0.5 1.4 0; size 0.08 0.08 4.4; on sway"
-    - "white_wool; at 0 1.82 0; size 0.44 0.44 0.6; on sway"
-    - "white_wool; at 0 2.18 0.32; size 0.24 0.4 0.2; on sway"
-    - "orange_terracotta; at 0 2.2 0.46; size 0.2 0.1 0.14; on sway"
-    - "red_terracotta; at 0 2.07 0.44; size 0.1 0.12 0.08; on sway"
-    - "gold_block; at 0 2.43 0.32; size 0.28 0.1 0.24; on sway"
+    - "brown_terracotta; at 0 1.78 0; size 0.46 0.38 0.74; on sway"
+    - "white_terracotta; at 0 1.98 0.24; size 0.3 0.09 0.3; on sway"
+    - "green_terracotta; at 0 2.18 0.27; size 0.28 0.36 0.28; on sway"
+    - "yellow_terracotta; at 0 2.14 0.5; size 0.2 0.08 0.22; on sway"
+    - "black_concrete; at -0.142 2.25 0.34; size 0.012 0.05 0.05; on sway"
+    - "black_concrete; at 0.142 2.25 0.34; size 0.012 0.05 0.05; on sway"
+    - "white_terracotta; at 0 1.84 -0.42; size 0.22 0.12 0.16; on sway"
+    - "gold_block; at 0 2.4 0.27; size 0.32 0.09 0.32; on sway"
+    - "gold_block; at -0.12 2.48 0.15; size 0.07 0.1 0.07; on sway"
+    - "gold_block; at -0.12 2.48 0.39; size 0.07 0.1 0.07; on sway"
+    - "gold_block; at 0.12 2.48 0.15; size 0.07 0.1 0.07; on sway"
+    - "gold_block; at 0.12 2.48 0.39; size 0.07 0.1 0.07; on sway"
 
 scarecrow:  # 下班的稻草人 Scarecrow going home
   beat: 10
@@ -319,73 +326,6 @@ snowman:  # 自己走路的雪人 Snowman on the move
     - "stripped_oak_wood; at -0.55 1.2 0; size 0.6 0.05 0.05; turn 0 0 -28; on hop"
     - "stripped_oak_wood; at 0.55 1.2 0; size 0.6 0.05 0.05; turn 0 0 28; on hop"
     - "red_terracotta; at 0 1.34 0; size 0.6 0.12 0.6; on hop"
-
-llama_pack:  # 馱貨的羊駝 Pack llama
-  beat: 10
-  colors:
-    fur: [white_terracotta, brown_terracotta, light_gray_terracotta, smooth_sandstone]
-    rug: [red_terracotta, cyan_terracotta, green_terracotta]
-  joints:
-    legRB: {pivot: "-0.23 0.8 -0.408", axis: "x", swing: 24, every: 24}
-    legRF: {pivot: "-0.23 0.8 0.408", axis: "x", swing: -24, every: 24}
-    legLB: {pivot: "0.23 0.8 -0.408", axis: "x", swing: -24, every: 24}
-    legLF: {pivot: "0.23 0.8 0.408", axis: "x", swing: 24, every: 24}
-    neck: {pivot: "0 1.328 0.54", axis: "x", swing: 4, every: 24}
-  parts:
-    - "$fur; at -0.23 0.4 -0.408; size 0.173 0.8 0.173; on legRB"
-    - "$fur; at -0.23 0.4 0.408; size 0.173 0.8 0.173; on legRF"
-    - "$fur; at 0.23 0.4 -0.408; size 0.173 0.8 0.173; on legLB"
-    - "$fur; at 0.23 0.4 0.408; size 0.173 0.8 0.173; on legLF"
-    - "$fur; at 0 1.13 0; size 0.72 0.66 1.2"
-    - "$fur; at 0 1.6 0.72; size 0.4 1 0.32; on neck"
-    - "$fur; at 0 2 0.9; size 0.34 0.34 0.56; on neck"
-    - "$fur; at -0.12 2.3 0.74; size 0.1 0.24 0.1; on neck"
-    - "$fur; at 0.12 2.3 0.74; size 0.1 0.24 0.1; on neck"
-    - "$rug; at 0 1.52 -0.05; size 0.84 0.1 0.8"
-    - "brown_wool; at -0.52 1.2 -0.15; size 0.26 0.5 0.6"
-    - "brown_wool; at 0.52 1.2 -0.15; size 0.26 0.5 0.6"
-
-sheep:  # 羊 Sheep
-  beat: 10
-  colors:
-    wool: [white_wool, white_wool, light_gray_wool, brown_wool]
-    face: [packed_mud, white_terracotta]
-  joints:
-    legRB: {pivot: "-0.243 0.5 -0.357", axis: "x", swing: 24, every: 24}
-    legRF: {pivot: "-0.243 0.5 0.357", axis: "x", swing: -24, every: 24}
-    legLB: {pivot: "0.243 0.5 -0.357", axis: "x", swing: -24, every: 24}
-    legLF: {pivot: "0.243 0.5 0.357", axis: "x", swing: 24, every: 24}
-    neck: {pivot: "0 1.028 0.473", axis: "x", swing: 4, every: 24}
-  parts:
-    - "$face; at -0.243 0.25 -0.357; size 0.182 0.5 0.182; on legRB"
-    - "$face; at -0.243 0.25 0.357; size 0.182 0.5 0.182; on legRF"
-    - "$face; at 0.243 0.25 -0.357; size 0.182 0.5 0.182; on legLB"
-    - "$face; at 0.243 0.25 0.357; size 0.182 0.5 0.182; on legLF"
-    - "$wool; at 0 0.83 0; size 0.76 0.66 1.05"
-    - "$face; at 0 0.98 0.72; size 0.36 0.36 0.42; on neck"
-
-dog:  # 狗 Dog
-  beat: 6
-  colors:
-    fur: [brown_terracotta, light_gray_terracotta, smooth_sandstone, black_terracotta]
-  joints:
-    legRB: {pivot: "-0.102 0.34 -0.272", axis: "x", swing: 24, every: 12}
-    legRF: {pivot: "-0.102 0.34 0.272", axis: "x", swing: -24, every: 12}
-    legLB: {pivot: "0.102 0.34 -0.272", axis: "x", swing: -24, every: 12}
-    legLF: {pivot: "0.102 0.34 0.272", axis: "x", swing: 24, every: 12}
-    neck: {pivot: "0 0.596 0.36", axis: "x", swing: 4, every: 12}
-    wag: {pivot: "0 0.62 -0.4", axis: "y", swing: 36, every: 12}
-  parts:
-    - "$fur; at -0.102 0.17 -0.272; size 0.077 0.34 0.077; on legRB"
-    - "$fur; at -0.102 0.17 0.272; size 0.077 0.34 0.077; on legRF"
-    - "$fur; at 0.102 0.17 -0.272; size 0.077 0.34 0.077; on legLB"
-    - "$fur; at 0.102 0.17 0.272; size 0.077 0.34 0.077; on legLF"
-    - "$fur; at 0 0.5 0; size 0.32 0.32 0.8"
-    - "$fur; at 0 0.74 0.5; size 0.28 0.28 0.3; on neck"
-    - "$fur; at 0 0.68 0.7; size 0.14 0.14 0.2; on neck"
-    - "$fur; at -0.1 0.92 0.46; size 0.08 0.12 0.05; on neck"
-    - "$fur; at 0.1 0.92 0.46; size 0.08 0.12 0.05; on neck"
-    - "$fur; at 0 0.74 -0.54; size 0.09 0.09 0.36; turn 34 0 0; on wag"
 
 snail:  # 很大的蝸牛 Very large snail
   beat: 20
@@ -673,28 +613,55 @@ sour_leader:  # 走音樂隊的指揮 Conductor of the sour band
     - "$cloth; at 0.34 1.18 0; size 0.17 0.44 0.18; on beatL"
     - "$skin; at 0.34 0.93 0; size 0.15 0.12 0.16; on beatL"
 
-muffled_dog:  # 戴耳罩的狗 Dog in earmuffs
+goose_walk:  # 走路的鵝 Goose on foot
   beat: 6
   colors:
-    fur: [smooth_sandstone, light_gray_terracotta, brown_terracotta]
+    body: [white_wool, white_wool, light_gray_wool]
   joints:
-    legRB: {pivot: "-0.102 0.34 -0.272", axis: "x", swing: 24, every: 12}
-    legRF: {pivot: "-0.102 0.34 0.272", axis: "x", swing: -24, every: 12}
-    legLB: {pivot: "0.102 0.34 -0.272", axis: "x", swing: -24, every: 12}
-    legLF: {pivot: "0.102 0.34 0.272", axis: "x", swing: 24, every: 12}
-    neck: {pivot: "0 0.596 0.36", axis: "x", swing: 4, every: 12}
-    wag: {pivot: "0 0.62 -0.4", axis: "y", swing: 36, every: 12}
+    waddle: {pivot: "0 0 0", axis: "z", swing: 6, every: 16}
+    legR: {in: waddle, pivot: "-0.11 0.3 0", axis: "x", swing: -30, every: 16}
+    legL: {in: waddle, pivot: "0.11 0.3 0", axis: "x", swing: 30, every: 16}
+    neck: {in: waddle, pivot: "0 0.62 0.28", axis: "x", swing: 9, rest: 2, every: 16}
   parts:
-    - "$fur; at -0.102 0.17 -0.272; size 0.077 0.34 0.077; on legRB"
-    - "$fur; at -0.102 0.17 0.272; size 0.077 0.34 0.077; on legRF"
-    - "$fur; at 0.102 0.17 -0.272; size 0.077 0.34 0.077; on legLB"
-    - "$fur; at 0.102 0.17 0.272; size 0.077 0.34 0.077; on legLF"
-    - "$fur; at 0 0.5 0; size 0.32 0.32 0.8"
-    - "$fur; at 0 0.74 0.5; size 0.28 0.28 0.3; on neck"
-    - "$fur; at 0 0.68 0.7; size 0.14 0.14 0.2; on neck"
-    - "$fur; at -0.1 0.92 0.46; size 0.08 0.12 0.05; on neck"
-    - "$fur; at 0.1 0.92 0.46; size 0.08 0.12 0.05; on neck"
-    - "red_terracotta; at 0 0.91 0.5; size 0.36 0.05 0.1; on neck"
-    - "red_wool; at -0.18 0.78 0.5; size 0.1 0.2 0.2; on neck"
-    - "red_wool; at 0.18 0.78 0.5; size 0.1 0.2 0.2; on neck"
-    - "$fur; at 0 0.74 -0.54; size 0.09 0.09 0.36; turn 34 0 0; on wag"
+    - "orange_terracotta; at -0.11 0.16 0; size 0.06 0.3 0.06; on legR"
+    - "orange_terracotta; at -0.11 0.02 0.07; size 0.16 0.04 0.22; on legR"
+    - "orange_terracotta; at 0.11 0.16 0; size 0.06 0.3 0.06; on legL"
+    - "orange_terracotta; at 0.11 0.02 0.07; size 0.16 0.04 0.22; on legL"
+    - "$body; at 0 0.5 -0.02; size 0.42 0.38 0.74; turn -6 0 0; on waddle"
+    - "$body; at 0 0.62 -0.42; size 0.26 0.16 0.3; turn 24 0 0; on waddle"
+    - "$body; at -0.23 0.54 -0.08; size 0.07 0.27 0.58; turn -8 0 0; on waddle"
+    - "$body; at 0.23 0.54 -0.08; size 0.07 0.27 0.58; turn -8 0 0; on waddle"
+    - "$body; at 0 0.84 0.34; size 0.15 0.56 0.16; turn 8 0 0; on neck"
+    - "$body; at 0 1.14 0.42; size 0.2 0.2 0.27; on neck"
+    - "orange_terracotta; at 0 1.11 0.62; size 0.11 0.09 0.18; on neck"
+    - "orange_terracotta; at 0 1.2 0.54; size 0.09 0.07 0.08; on neck"
+    - "black_concrete; at -0.102 1.17 0.47; size 0.012 0.045 0.045; on neck"
+    - "black_concrete; at 0.102 1.17 0.47; size 0.012 0.045 0.045; on neck"
+
+muffled_goose:  # 戴耳罩的鵝 Goose in earmuffs
+  beat: 6
+  colors:
+    body: [white_wool, white_wool, light_gray_wool]
+  joints:
+    waddle: {pivot: "0 0 0", axis: "z", swing: 6, every: 16}
+    legR: {in: waddle, pivot: "-0.11 0.3 0", axis: "x", swing: -30, every: 16}
+    legL: {in: waddle, pivot: "0.11 0.3 0", axis: "x", swing: 30, every: 16}
+    neck: {in: waddle, pivot: "0 0.62 0.28", axis: "x", swing: 9, rest: 2, every: 16}
+  parts:
+    - "orange_terracotta; at -0.11 0.16 0; size 0.06 0.3 0.06; on legR"
+    - "orange_terracotta; at -0.11 0.02 0.07; size 0.16 0.04 0.22; on legR"
+    - "orange_terracotta; at 0.11 0.16 0; size 0.06 0.3 0.06; on legL"
+    - "orange_terracotta; at 0.11 0.02 0.07; size 0.16 0.04 0.22; on legL"
+    - "$body; at 0 0.5 -0.02; size 0.42 0.38 0.74; turn -6 0 0; on waddle"
+    - "$body; at 0 0.62 -0.42; size 0.26 0.16 0.3; turn 24 0 0; on waddle"
+    - "$body; at -0.23 0.54 -0.08; size 0.07 0.27 0.58; turn -8 0 0; on waddle"
+    - "$body; at 0.23 0.54 -0.08; size 0.07 0.27 0.58; turn -8 0 0; on waddle"
+    - "$body; at 0 0.84 0.34; size 0.15 0.56 0.16; turn 8 0 0; on neck"
+    - "$body; at 0 1.14 0.42; size 0.2 0.2 0.27; on neck"
+    - "orange_terracotta; at 0 1.11 0.62; size 0.11 0.09 0.18; on neck"
+    - "orange_terracotta; at 0 1.2 0.54; size 0.09 0.07 0.08; on neck"
+    - "black_concrete; at -0.102 1.17 0.47; size 0.012 0.045 0.045; on neck"
+    - "black_concrete; at 0.102 1.17 0.47; size 0.012 0.045 0.045; on neck"
+    - "red_terracotta; at 0 1.27 0.4; size 0.28 0.045 0.08; on neck"
+    - "red_wool; at -0.14 1.16 0.39; size 0.08 0.17 0.17; on neck"
+    - "red_wool; at 0.14 1.16 0.39; size 0.08 0.17 0.17; on neck"

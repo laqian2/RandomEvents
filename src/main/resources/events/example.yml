@@ -8,13 +8,13 @@
 # 馬上看：/event come 代號  See it right away: /event come <id>
 # 每一種參數都在 docs/CUSTOMIZE.md  Every option is in docs/CUSTOMIZE.md
 
-my_dogs:
+my_geese:
   enabled: false
-  name: "一群狗 | A pack of dogs"
+  name: "一群鵝 | A gaggle of geese"
   type: walk
   size: road
   weight: 10
   when: [day]
-  units: ["dog 3~5"]
+  units: ["goose_walk 3~5"]
   speed: 3
-  tell: ["{when}一群狗往{dir}跑了，沒有人在追。 | A pack of dogs ran {dir} {when}. Nobody was chasing them."]
+  tell: ["{when}一群鵝往{dir}跑了，沒有人在追。 | A gaggle of geese ran {dir} {when}. Nobody was chasing them."]

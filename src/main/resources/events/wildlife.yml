@@ -38,44 +38,6 @@ bear_family:
   tell: ["{when}有隻熊帶著小熊往{dir}走。小熊看了我一眼，我也看了牠一眼，然後我們都決定當作沒這回事。 | A bear led her cubs {dir} {when}. A cub looked at me, I looked back, and we agreed it never happened."]
   see: ["慢慢往後退。帶小熊的不能惹。 | Back away slowly. Never bother one with cubs."]
 
-wild_horses:
-  name: "野馬群 | Wild horses"
-  type: walk
-  size: road
-  weight: 11
-  when: [dawn, day, dusk]
-  biomes: ["*plains*", "*savanna*", "*meadow*", "*badlands*"]
-  units: ["horse_run 4~7 0.94~1.06", "foal_run 0~2"]
-  gap: 2.1
-  spread: 2.2
-  speed: 7
-  from: 38
-  keep: 9
-  view: 1.7
-  icon: hay_block
-  noise: ["minecraft:entity.horse.gallop 1.8 0.9~1.1 5~8", "minecraft:entity.horse.ambient 1.6 0.9~1.1 80~160"]
-  tell: ["{when}一群野馬跑過去，地都在抖。我的羊駝看了很久，好像在考慮什麼。 | Wild horses thundered past {when}. My llama watched for a long time, as if thinking something over."]
-
-fox_chase:
-  name: "狐狸追兔子 | A fox after a rabbit"
-  type: walk
-  size: road
-  weight: 9
-  when: [dawn, dusk, night]
-  biomes: ["*taiga*", "*forest*", "*grove*", "*snowy*", "*meadow*", "*plains*"]
-  units: ["rabbit_run 1", "fox 1"]
-  gap: 3.4
-  speed: 6
-  from: 26
-  keep: 6
-  view: 1
-  icon: rabbit_foot
-  noise: ["minecraft:entity.rabbit.jump 0.8 1 8~12", "minecraft:entity.fox.ambient 0.9 1.2 60~120"]
-  variants:
-    chase: {weight: 12}
-    turned: {weight: 1, units: ["fox 1", "rabbit_run 1 1.3"], tell: ["{when}有隻兔子在追狐狸。狐狸跑得很認真。 | A rabbit was chasing a fox {when}. The fox was taking it seriously."]}
-  tell: ["{when}狐狸追兔子，兔子轉彎，狐狸沒轉。 | A fox chased a rabbit {when}. The rabbit turned. The fox did not."]
-
 starlings:
   name: "黃昏的鳥群 | Starlings at dusk"
   type: fly
@@ -95,42 +57,6 @@ starlings:
   noise: ["minecraft:entity.parrot.ambient 2 1.6~1.9 22~50", "minecraft:entity.parrot.fly 2 1.4 30~60"]
   tell: ["{when}天上那群鳥一下像魚、一下像帽子。看到第三種的時候，天就黑了。 | The birds {when} looked like a fish, then a hat. By the third shape it was dark."]
   see: ["抬頭。牠們在畫畫。 | Look up. They are drawing."]
-
-bats_out:
-  name: "蝙蝠出門 | Bats going out"
-  type: fly
-  size: small
-  weight: 14
-  when: [dusk, night]
-  units: ["bat 9~14 0.9~1.2"]
-  gap: 1.3
-  speed: 5.2
-  height: 5~10
-  aside: 3~14
-  bend: 9
-  wave: 1.3
-  wave-length: 10
-  view: 1
-  icon: bat_spawn_egg
-  noise: ["minecraft:entity.bat.ambient 0.7 1 24~60", "minecraft:entity.bat.loop 0.35 1.2 40~70"]
-  tell: ["{when}一群蝙蝠出門了，準時得很。牠們是不是有打卡？ | The bats went out {when}, right on time. Do they clock in?"]
-
-salmon_run:
-  name: "逆流的鮭魚 | Salmon heading upstream"
-  type: drift
-  size: small
-  weight: 20
-  when: [dawn, day, dusk]
-  biomes: ["*river*", "*taiga*", "*grove*"]
-  units: ["salmon_leap 7~11 0.9~1.2"]
-  faces: true
-  gap: 1.5
-  spread: 1.3
-  speed: 1.8
-  view: 0.9
-  icon: salmon
-  noise: ["minecraft:entity.salmon.flop 0.9 1~1.3 10~24", "minecraft:entity.fish.swim 0.8 1.1 16~30"]
-  tell: ["{when}河裡的鮭魚全部往上游跳。我站在旁邊幫牠們加油，喉嚨都啞了。 | The salmon were all leaping upstream {when}. I cheered until I lost my voice."]
 
 otters:
   name: "漂著的水獺 | Otters afloat"

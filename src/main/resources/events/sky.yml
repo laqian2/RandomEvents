@@ -384,16 +384,6 @@ geese:
   late: true
   view: 2
   noise: ["minecraft:entity.parrot.ambient 3 0.5 26~60"]
-  variants:
-    south: {weight: 14}
-    chickens:
-      weight: 1
-      units: ["chicken_fly 7~9"]
-      height: 7~11
-      speed: 4
-      noise: ["minecraft:entity.chicken.ambient 3 0.9~1.2 18~40"]
-      tell: ["{when}飛過去的不是雁，是雞。牠們排得比雁還整齊。 | Those were not geese {when}. They were chickens, and in better formation."]
-      see: ["……那是雞吧？ | ...Are those chickens?"]
   tell: ["雁往{dir}去了，要變天了。大概。 | The geese went {dir}. The weather will turn. Probably."]
 
 lost_kite:

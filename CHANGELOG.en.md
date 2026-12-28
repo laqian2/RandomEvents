@@ -2,6 +2,13 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.22.0
+
+- No more animals that the game already has, so nothing is mistaken for the real thing. Gone: wild horses, both fox events, bats, salmon, howling, distant dogs, the rooster, both frog events, the cat on its rounds and the llamas
+- The shepherd now drives geese (`goose_herder`). Geese also take over from the dogs that walked along, the one in earmuffs and the cat in front of the stage
+- There is a new king. He is a duck
+- If your own events use models such as `dog`, `sheep` or `cat`, switch to `goose_walk` or add your own to the `models` folder
+
 ## 1.21.0
 
 - New: the band that is out of tune (`/event come sour_band`). The conductor has wool in his ears, a dog in earmuffs follows behind, and every song is off. All other musicians now play in tune

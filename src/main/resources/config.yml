@@ -34,8 +34,8 @@ small-minutes: 1.5
 # 遠處的聲音，平均幾分鐘一次  Minutes between distant sounds
 sound-minutes: 4
 
-# 在屋裡也隱約聽得到外面的聲音，像晚上的琴聲、狗叫、雨後的蛙鳴。越靠近窗邊越清楚
-# Hear the outside faintly while indoors, such as a piano or dogs at night, or frogs after rain. Clearer near a window
+# 在屋裡也隱約聽得到外面的聲音，像晚上的琴聲、鐘聲、蟋蟀。越靠近窗邊越清楚
+# Hear the outside faintly while indoors, such as a piano, a bell or crickets at night. Clearer near a window
 indoors-sounds: true
 
 # 氣氛像大風、風雪、光塵，平均幾分鐘一次。不會真的改天氣
@@ -46,7 +46,7 @@ weather-minutes: 7
 absurd: 5
 
 # 不想要的事件，寫 /event list 看到的英文名字  Events you do not want, by the names in /event list
-# 例 Example:  never: [snail, dogs]
+# 例 Example:  never: [snail, ducks]
 never: []
 
 # 冷的地方會吐白氣  Breath shows in cold places

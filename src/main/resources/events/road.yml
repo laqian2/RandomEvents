@@ -195,7 +195,7 @@ band:
   name: "邊走邊奏的樂隊 | A band on the move"
   type: walk
   size: road
-  weight: 5
+  weight: 3
   when: [day, dusk]
   units: ["trumpeter 1"]
   players: true
@@ -213,7 +213,7 @@ sour_band:
   name: "走音樂隊 | The band that is out of tune"
   type: walk
   size: road
-  weight: 1.2
+  weight: 0.8
   when: [day, dusk]
   icon: goat_horn
   # 帶隊的走前面，奏樂的人照曲子來，狗走最後  The leader goes first, then whoever the song needs, then the dog
@@ -242,7 +242,7 @@ wedding:
   name: "迎親隊伍 | A wedding procession"
   type: walk
   size: big
-  weight: 11
+  weight: 8
   when: [day, dusk]
   icon: red_banner
   notice: 300

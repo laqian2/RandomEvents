@@ -269,11 +269,12 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         Kind k = p.kind();
         if (!k.belongs(who.getWorld())) return null;
         if (!forced) {
+            if (k.musical() && stages.tonight(who.getLocation(), 110)) return null;
             if (shows.stream().filter(s -> !(s instanceof Stage)).count() >= advanced.getInt("most-at-once", 6) || shows.stream().filter(s -> !(s instanceof Stage)).mapToInt(Show::parts).sum() > advanced.getInt("most-pieces", 160)) return null;
             for (Show s : shows) {
                 if (k.size.equals("weather") && s.pick.kind().size.equals("weather") && s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 200) return null;
-                // 舞台附近不要再來別的樂團
-                if ((k.musical() || k.type.equals("stage")) && (s.song() != null || s instanceof Stage) && s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 110) return null;
+                // 附近已經有人在奏了
+                if (k.musical() && (s.song() != null || s instanceof Stage) && s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 110) return null;
                 if (k.size.equals("big") && s.pick.kind().size.equals("big")) return null;
                 if (s.world == who.getWorld() && Show.flat(s.center, who.getLocation()) < 110 && (s.pick.kind().id.equals(k.id) || s.pick.kind().size.equals("sound") && k.size.equals("sound"))) return null;
             }
@@ -298,6 +299,8 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         } finally {
             Ground.isle(null);
         }
+        // 駐唱的來了，附近路過的樂手就收工
+        if (s instanceof Stage) for (Show o : shows) if (o != s && o.song() != null && !(o instanceof Stage) && o.world == s.world && Show.flat(o.center, s.center) < 110) o.leave();
         if (s == null) return null;
         shows.add(s);
         director.did(k);

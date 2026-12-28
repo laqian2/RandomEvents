@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
 version: '1.21.0'
 needs: '26.3'
-sha256: a7415565fa717d823d5bb6514c68a0abc8c1504c1994c7269c440d7fe357c6e2
+sha256: cddf88d8b0958e5861a3d1f1246df81f5032f19a84934ad18738c92579e37d73
 notes:
   zh: ["新的走音樂隊，指揮耳朵塞棉花，其他樂手都不走音了", "MIDI 轉得更準，節奏也更平均", "早期加的歌會自動重轉"]
   en: ["A band that is always out of tune. Everybody else now plays in tune", "MIDI files convert with truer pitch and an even beat", "Songs added early on are converted again"]

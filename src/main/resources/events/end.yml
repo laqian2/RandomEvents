@@ -157,7 +157,7 @@ stargazer:
   name: "看星星的人 | The stargazer"
   type: walk
   size: sound
-  weight: 14
+  weight: 10
   when: [end]
   units: ["scope_walker 1", "piano_pusher 1"]
   stops: ["sit_scope", "sit_piano"]

@@ -177,7 +177,7 @@ bone_drum:
   name: "遠處的鼓聲 | Drums in the distance"
   type: walk
   size: sound
-  weight: 15
+  weight: 10
   when: [nether]
   units: ["horn_walker 1", "drum_walker 1", "horn_walker 1"]
   stops: ["stand_horn", "sit_drum", "stand_horn"]

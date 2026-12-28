@@ -110,6 +110,17 @@ final class Stages {
         return l == null ? -1 : (Kind.clock(l.getWorld()) + 6000) / 24000;
     }
 
+    /** 附近的舞台今晚有樂團，或正在奏。路上的樂手就不要來搶。 */
+    boolean tonight(Location l, double r) {
+        for (Place p : all) {
+            Location a = p.at();
+            if (a == null || a.getWorld() != l.getWorld() || Show.flat(a, l) > r) continue;
+            long t = Kind.clock(a.getWorld()) % 24000;
+            if (on(p) != null || t > 12000 && t <= 20500 && done.getOrDefault(p, -1L) != day(p)) return true;
+        }
+        return false;
+    }
+
     /** 每 10 秒看一次。沒有舞台就什麼都不做。 */
     void check() {
         if (all.isEmpty()) return;

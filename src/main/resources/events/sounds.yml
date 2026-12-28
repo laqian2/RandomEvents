@@ -11,7 +11,7 @@ music:
   name: "路上的樂手 | Musicians on the road"
   type: walk
   size: sound
-  weight: 5
+  weight: 3
   icon: note_block
   units: ["lutist 1"]
   stops: ["sit_lute"]

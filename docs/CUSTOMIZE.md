@@ -274,7 +274,7 @@ my_dogs:
 | `particles` | `粒子 數量 x y z 速度`，後面可以省略 | `smoke 2 0.3 0.2 0.3 0.01` |
 | 有顏色的粒子 | `dust:#色碼:大小`、`block:方塊` | `dust:#d9c690:2.2` |
 
-指定位置只有 `fly`、`sound`、`air` 能用。模型的名字在 `models.yml`。
+指定位置只有 `fly`、`sound`、`air` 能用。模型的名字在 `models/`。
 
 ## 曲子
 
@@ -376,7 +376,7 @@ parts:            # 每一行是一個樂器，同時開始，第一行是主旋
 
 ## 做自己的模型
 
-在 `models.yml` 加一段，一行是一片：
+在 `models/` 新增一個檔案，一行是一片：
 
 ```yaml
 my_bird:
@@ -407,7 +407,7 @@ my_bird:
 
 | 檔案 | 裡面有什麼 |
 | --- | --- |
-| `config.yml` | 語言、多久一次、離譜的機率、不要哪些事件（`never`）、哪些世界（`worlds`）、地獄和終界（`nether-and-end`）、屋裡的聲音（`indoors-sounds`）、白氣和滴水（`cold-breath`、`dripping`）、人物聊天（`npc-talk`）、更新（`updates`） |
+| `config.yml` | 語言、多久一次、離譜的機率、不要哪些事件（`never`）、哪些世界（`worlds`）、地獄和終界（`nether-and-end`）、屋裡的聲音（`indoors-sounds`）、白氣和滴水（`cold-breath`、`dripping`）、人物聊天（`npc-talk`）、可以撿的提示（`hints`）、更新（`updates`） |
 | `advanced.yml` | 同時最多幾件、幾片（`most-at-once`、`most-pieces`）、掛機判定（`idle-minutes`）、音量（`sound`）、聊天頻率（`talk`）、天然地面（`ground`、`ground-nether-end`）、怎樣算有人住（`built`、`built-count`）、全部文字（`messages`） |
 | `talk.yml` | 其他插件的人物通用的台詞：`seen` 有人看到、`missed` 沒人看到、`replies` 接話、`hit` 路上的人被打、`passing` 路上的人被右鍵 |
 

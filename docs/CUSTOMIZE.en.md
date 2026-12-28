@@ -276,7 +276,7 @@ Everybody can right-click a musician to ask for a song. Take away the permission
 | `particles` | `particle count x y z speed`, the rest optional | `smoke 2 0.3 0.2 0.3 0.01` |
 | Coloured particles | `dust:#colour:size`, `block:block` | `dust:#d9c690:2.2` |
 
-Spots work for `fly`, `sound` and `air`. Model names are in `models.yml`.
+Spots work for `fly`, `sound` and `air`. Model names are in `models/`.
 
 ## Songs
 
@@ -377,7 +377,7 @@ A song one person can manage mostly brings one person. When somebody is missing,
 
 ## Your own models
 
-Add a block to `models.yml`, one line per piece:
+Add a file to `models/`, one line per piece:
 
 ```yaml
 my_bird:
@@ -408,7 +408,7 @@ Models face +z and y 0 is the ground. `item:apple` uses an item instead of a blo
 
 | File | What is in it |
 | --- | --- |
-| `config.yml` | Language, how often things happen, absurd chance, events you do not want (`never`), worlds (`worlds`), Nether and End (`nether-and-end`), sounds indoors (`indoors-sounds`), breath and dripping (`cold-breath`, `dripping`), people talking (`npc-talk`), updates (`updates`) |
+| `config.yml` | Language, how often things happen, absurd chance, events you do not want (`never`), worlds (`worlds`), Nether and End (`nether-and-end`), sounds indoors (`indoors-sounds`), breath and dripping (`cold-breath`, `dripping`), people talking (`npc-talk`), the pick-up hint (`hints`), updates (`updates`) |
 | `advanced.yml` | Most events and pieces at once (`most-at-once`, `most-pieces`), idle players (`idle-minutes`), loudness (`sound`), how often people talk (`talk`), natural ground (`ground`, `ground-nether-end`), what counts as lived in (`built`, `built-count`), every text (`messages`) |
 | `talk.yml` | General lines for people from other plugins: `seen`, `missed` and `replies`, and `hit` for people on the road, and `passing` for when they are right-clicked |
 

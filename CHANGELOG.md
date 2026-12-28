@@ -2,6 +2,11 @@
 
 **繁體中文** | [English](CHANGELOG.en.md)
 
+## 1.20.0
+
+- 看著可以撿的東西（隕石、紙鶴、椅子、終界的行李），快捷欄上面會說「右鍵：撿起來」。`config.yml` 的 `hints` 可以關
+- `models.yml` 分成 `models` 資料夾，跟 `events` 同名：`events/sky.yml` 用到的東西在 `models/sky.yml`。你改過、加過、刪掉的都會自動搬過去，舊檔在 `backup/before-split`
+
 ## 1.19.1
 
 - 路上的樂手又會偶爾走音，十次一次，走音的時候會自己講一句。點的歌和舞台上的樂團不會

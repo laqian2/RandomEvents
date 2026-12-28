@@ -24,7 +24,7 @@ mvn package
 | `src/main/java/me/qian2/events/api/` | 給其他插件用的 |
 | `src/main/java/me/qian2/shared/` | 四個 Random 插件共用的，**這裡是正本**，改了要到另外三個跑 `bash .github/shared.sh` |
 | `src/main/resources/` | 預設的設定檔 |
-| `dev/models.py` | 產生 `models.yml`，改造型請改這裡 |
+| `dev/models.py` | 產生 `models/`，改造型請改這裡 |
 | `dev/list.py` | 產生事件總表 |
 | `dev/real/` | 只在測試伺服器用的假玩家，**不要放進正式伺服器** |
 | `release/` | 自動更新讀這裡，請不要手動改 |

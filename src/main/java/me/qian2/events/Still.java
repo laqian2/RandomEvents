@@ -96,6 +96,17 @@ final class Still extends Show {
         leave();
     }
 
+    /** 還沒被撿走。 */
+    boolean takeable() { return touch != null; }
+
+    /** 準心對著它，而且手搆得到、中間沒隔著方塊。 */
+    boolean aimed(Player p) {
+        Location eye = p.getEyeLocation();
+        var hit = touch.getBoundingBox().rayTrace(eye.toVector(), eye.getDirection(), 3.5);
+        double d = hit == null ? -1 : hit.getHitPosition().distance(eye.toVector());
+        return d >= 0 && (d < 0.01 || world.rayTraceBlocks(eye, eye.getDirection(), d, org.bukkit.FluidCollisionMode.NEVER, true) == null);
+    }
+
     private void loose() {
         if (touch != null) touch.remove();
         touch = null;

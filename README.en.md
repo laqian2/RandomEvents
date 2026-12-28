@@ -66,7 +66,7 @@ Admins (permission `event.admin`, given to operators):
 | --- | --- |
 | `config.yml` | How often, how absurd, what to turn off. Usually all you need |
 | `events/` | Every event. Add your own |
-| `models.yml` | What things look like |
+| `models/` | What things look like |
 | `songs/` | Songs people play on the road. Put your own MIDI (`.mid`) and note block files (`.nbs`) in here. The built-in ones are in `example` |
 | `talk.yml` | How people from other plugins bring things up |
 | `advanced.yml` | Limits, volume, messages |

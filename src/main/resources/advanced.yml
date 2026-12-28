@@ -155,6 +155,7 @@ messages:
   stage-already: "樂團已經在了，走過去右鍵點歌。 | The band is already here. Right-click one of them for a request."
   stage-coming: "樂團正走過來。 | The band is on its way."
   stage-no-way: "樂團走不進來，舞台到外面要有路，門可以關著。 | The band cannot get in. There has to be a path from outside. Doors may be closed."
+  hint-take: "右鍵：撿起來 | Right-click: pick it up"
   stage-hint: "空手對樂手按右鍵：點歌、換歌 | Right-click a musician with an empty hand: ask for a song or skip one"
   stage-skip: "換下一首 | Next song"
   stage-skipped: "換下一首。 | On to the next one."

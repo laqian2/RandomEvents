@@ -1,4 +1,4 @@
-"""產生 src/main/resources/models.yml。改造型改這裡。Writes models.yml; edit shapes here."""
+"""產生 src/main/resources/models/。改造型改這裡。Writes the models folder; edit shapes here."""
 import math
 O = {}
 def r(v): return ('%.3f' % v).rstrip('0').rstrip('.') or '0'
@@ -618,18 +618,46 @@ def lower(id, d):
     m.joints = [(j[0], (j[1][0], j[1][1]-d, j[1][2]), *j[2:]) for j in m.joints]
 lower('rooster', .99); lower('wolf_howl', .54)
 
-o = open('src/main/resources/models.yml', 'w')
-o.write('''# 每個東西長什麼樣子，用方塊拼的  What things look like, built from blocks
+HEAD = '''# 每個東西長什麼樣子，用方塊拼的  What things look like, built from blocks
 # 每一片寫成：方塊; at 左右 上下 前後; size 寬 高 長; turn 轉幾度（x y z）; kite 壓成菱形; glow 自己發亮; on 哪個關節
 # Each piece: block; at x y z; size x y z; turn degrees x y z; kite makes a diamond; glow is always bright; on names a joint
 # 面向 z 的正方向。$名字 是從 colors 裡隨機挑一個，item: 開頭是用物品
 # Everything faces +z. $name picks at random from colors, and item: uses an item instead of a block
 # joints 會來回擺：pivot 轉的中心、axis 軸、swing 幅度、rest 平常的角度、every 幾 tick 擺一次、phase 先後
 # joints swing to and fro: pivot, axis, swing in degrees, rest angle, every so many ticks, phase
-''')
+'''
+# 一個檔案一類，跟 events 資料夾同名：先看是哪個檔案的事件在用。樂手在 players
+import os, io, yaml as _y
+RES = 'src/main/resources/'; NAMES = ('sky', 'weather', 'wildlife', 'small', 'road', 'traces', 'days', 'stage', 'sounds', 'moods', 'nether', 'end')
+WORDS = {f: set(_re.findall(r'[\w]+', open(f'{RES}events/{f}.yml').read())) for f in NAMES}; PLAYERS = set(_y.safe_load(open(RES+'advanced.yml'))['players'])
+TITLES = dict(sky='天上的  In the sky', weather='天氣  Weather', wildlife='大一點的動物  Larger animals', small='小動物  Small animals', road='路上的人和動物  On the road', traces='留下來的東西  Things left behind', days='節日  Special days',
+ stage='舞台  The stage', sounds='聲音的來源  Where sounds come from', moods='氣氛  Moods', nether='地獄  The Nether', end='終界  The End', players='樂手  Musicians', other='其他  Others')
+def group(id): return 'players' if id in PLAYERS or any(id == 'sit_'+p for p in PLAYERS) else next((f for f in NAMES if id in WORDS[f]), 'other')
+FILES = {}
 for id, m in O.items():
+    o = FILES.setdefault(group(id), io.StringIO())
     o.write(f"\n{id}:  # {m.note}\n  beat: {m.beat}\n")
     if m.colors: o.write('  colors:\n' + ''.join(f"    {k}: [{', '.join(v)}]\n" for k, v in m.colors.items() if any('$'+k in p for p in m.parts)))
     if m.joints: o.write('  joints:\n' + ''.join('    %s: {%s}\n' % (a, ', '.join(x for x in (f'in: {n}' if n else '', f'pivot: "{v3(p)}"', f'axis: "{ax}"', f'swing: {r(float(sw))}', f'rest: {r(float(re))}' if re else '', f'every: {ev}', f'phase: {r(float(ph))}' if ph else '') if x)) for a, p, ax, sw, re, ev, ph, n in m.joints))
     o.write('  parts:\n' + ''.join(f'    - "{p}"\n' for p in m.parts))
-o.close(); print(len(O), 'models', sum(len(m.parts) for m in O.values()), 'pieces', max((len(m.parts), k) for k, m in O.items()))
+os.makedirs(RES+'models', exist_ok=True)
+for f, o in FILES.items(): open(f'{RES}models/{f}.yml', 'w').write(f'# {TITLES[f]}\n# 寫法和範例看 example.yml  How to write one: see example.yml\n' + o.getvalue())
+open(RES+'models/example.yml', 'w').write(HEAD + '''#
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾。最外層的名字就是代號
+# A file can hold one or many. Name files as you like, use subfolders if it helps. The outermost name is the id
+# 改壞了：把整個 models 資料夾刪掉再打 /event reload，內建的會全部回來
+# Broke something? Delete the whole models folder and type /event reload to get the built-in ones back
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /event reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /event reload
+
+my_balloon:
+  enabled: false
+  beat: 10
+  colors:
+    ball: [red_wool, yellow_wool, light_blue_wool]
+  parts:
+    - "$ball; at 0 1.2 0; size 0.5 0.6 0.5"
+    - "white_wool; at 0 0.5 0; size 0.03 0.8 0.03"
+''')
+print({f: o.getvalue().count('  beat:') for f, o in FILES.items()})
+print(len(O), 'models', sum(len(m.parts) for m in O.values()), 'pieces', max((len(m.parts), k) for k, m in O.items()))

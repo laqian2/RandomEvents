@@ -45,6 +45,8 @@ import java.util.logging.Level;
 public final class EventsPlugin extends JavaPlugin implements Listener {
     /** 裝好後自己會生出來的事件檔。使用者刪掉的不會再長回來。 */
     /** 內建的事件檔，照字母排。新的檔案要加在這裡。 */
+    /** 跟 events 資料夾同名：那個檔案的事件用到的東西。 */
+    static final List<String> MODELS = java.util.stream.Stream.of("sky", "weather", "wildlife", "small", "road", "traces", "days", "stage", "sounds", "moods", "nether", "end", "players", "other", "example").map(f -> "models/" + f + ".yml").toList();
     static final List<String> EVENTS = java.util.stream.Stream.of("days", "end", "moods", "nether", "road", "sky", "small", "sounds", "traces", "weather", "wildlife", "stage", "example").map(f -> "events/" + f + ".yml").toList();
 
     final Random rng = new Random();
@@ -155,7 +157,10 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     }
 
     private void read() {
-        for (String f : List.of("config.yml", "advanced.yml", "models.yml", "talk.yml")) updates.sync(f);
+        for (String f : List.of("config.yml", "advanced.yml", "talk.yml")) updates.sync(f);
+        // 1.19 以前全部寫在 models.yml
+        packs.move("models.yml", y -> y, t -> "", MODELS, "models/custom.yml", (k, a, b) -> false);
+        packs.ship(MODELS);
         packs.ship(EVENTS);
         songs();
         updates.report();

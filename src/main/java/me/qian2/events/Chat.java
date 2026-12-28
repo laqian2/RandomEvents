@@ -1,5 +1,6 @@
 package me.qian2.events;
 
+import me.qian2.shared.Text;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -37,7 +38,8 @@ final class Chat implements Listener {
 
     /** 有事情在發生時才會叫到，兩刻一次。 */
     void tick() {
-        if (++age % 2 != 0) return;
+        if (++age % 5 == 0) point();
+        if (age % 2 != 0) return;
         for (Iterator<Map.Entry<UUID, Interaction>> i = pads.entrySet().iterator(); i.hasNext(); ) {
             Map.Entry<UUID, Interaction> e = i.next();
             Player p = plugin.getServer().getPlayer(e.getKey());
@@ -63,6 +65,16 @@ final class Chat implements Listener {
                 }));
                 p.showEntity(plugin, pads.get(p.getUniqueId()));
             }
+        }
+    }
+
+    /** 準心對到可以撿的東西，快捷欄上面說右鍵會怎樣。沒有那種東西在場就不用看。 */
+    private void point() {
+        for (Show s : plugin.shows) {
+            if (!(s instanceof Still t) || !t.takeable() || !plugin.getConfig().getBoolean("hints", true)) continue;
+            for (Player p : s.world.getPlayers())
+                if (p.getGameMode() != GameMode.SPECTATOR && p.getLocation().distanceSquared(s.center) < 64 && t.aimed(p))
+                    p.spigot().sendMessage(net.md_5.bungee.api.ChatMessageType.ACTION_BAR, new net.md_5.bungee.api.chat.TextComponent(net.md_5.bungee.api.chat.TextComponent.fromLegacyText("§7" + Text.say("hint-take"))));
         }
     }
 

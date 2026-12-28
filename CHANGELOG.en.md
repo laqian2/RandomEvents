@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.20.0
+
+- Looking at something you can pick up (the meteorite, the paper crane, the chair, the luggage in the End) says so above the hotbar. Turn it off with `hints` in `config.yml`
+- `models.yml` is now a `models` folder with the same names as `events`: what `events/sky.yml` uses is in `models/sky.yml`. Your changes, additions and deletions move over by themselves, and the old file is in `backup/before-split`
+
 ## 1.19.1
 
 - Musicians on the road are out of tune again now and then, one time in ten, and say so themselves. Songs you ask for and the band on a stage never are

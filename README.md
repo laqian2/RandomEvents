@@ -67,7 +67,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | --- | --- |
 | `config.yml` | 多常發生、離譜的機率、關掉不要的。看這個就夠了 |
 | `events/` | 每一種事件，可以自己加 |
-| `models.yml` | 每個東西的樣子 |
+| `models/` | 每個東西的樣子 |
 | `songs/` | 路上的人會演奏的曲子。自己的 MIDI（`.mid`）和音符盒檔（`.nbs`）丟進去就好，內建的在 `example` 裡 |
 | `talk.yml` | 其他插件的人怎麼聊起來 |
 | `advanced.yml` | 上限、音量、訊息文字 |

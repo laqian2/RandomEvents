@@ -1,0 +1,32 @@
+# 氣氛  Moods
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+petal:  # 花瓣 Petal
+  beat: 6
+  colors:
+    petal: [pink_concrete_powder, white_wool, pink_wool]
+  joints:
+    roll: {pivot: "0 0 0", axis: "x", swing: 150, every: 34}
+    tip: {in: roll, pivot: "0 0 0", axis: "z", swing: 70, every: 46, phase: 0.3}
+  parts:
+    - "$petal; at 0 0 0; size 0.13 0.02 0.18; kite; on tip"
+
+fluff:  # 蒲公英的絮 Dandelion fluff
+  beat: 10
+  joints:
+    nod: {pivot: "0 0.1 0", axis: "x", swing: 24, every: 60}
+  parts:
+    - "brown_terracotta; at 0 0 0; size 0.02 0.05 0.02; on nod"
+    - "white_wool; at 0 0.08 0; size 0.012 0.12 0.012; on nod"
+    - "white_wool; at 0 0.15 0; size 0.16 0.008 0.035; kite; on nod"
+    - "white_wool; at 0 0.15 0; size 0.16 0.008 0.035; turn 0 60 0; kite; on nod"
+    - "white_wool; at 0 0.15 0; size 0.16 0.008 0.035; turn 0 120 0; kite; on nod"
+
+tumbleweed:  # 風滾草 Tumbleweed
+  beat: 6
+  joints:
+    roll: {pivot: "0 0.36 0", axis: "x", swing: 170, every: 50}
+  parts:
+    - "dead_bush; at 0 0.36 0; size 0.9 0.9 0.9; on roll"
+    - "dead_bush; at 0 0.36 0; size 0.9 0.9 0.9; turn 90 30 0; on roll"
+    - "dead_bush; at 0 0.36 0; size 0.9 0.9 0.9; turn 0 40 90; on roll"

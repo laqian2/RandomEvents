@@ -1,0 +1,12 @@
+# 留下來的東西  Things left behind
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+crane_still:  # 停在地上的紙鶴 Paper crane at rest
+  beat: 10
+  parts:
+    - "white_concrete; at -0.3 0.42 -0.02; size 1 0.02 0.5; turn 0 -8 -38; kite"
+    - "white_concrete; at 0.3 0.42 -0.02; size 1 0.02 0.5; turn 0 8 38; kite"
+    - "white_wool; at 0 0.22 0; size 0.4 0.02 0.7; turn 0 0 90; kite"
+    - "white_concrete; at 0 0.5 0.36; size 0.8 0.03 0.17; turn 39 0 90; kite"
+    - "white_concrete; at 0 0.5 -0.38; size 0.8 0.03 0.15; turn -51 0 90; kite"
+    - "white_wool; at 0 0.76 0.68; size 0.08 0.03 0.32; turn 24 0 90; kite"

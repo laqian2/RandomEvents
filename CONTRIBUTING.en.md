@@ -24,7 +24,7 @@ The result is `target/RandomEvents.jar`.
 | `src/main/java/me/qian2/events/api/` | For other plugins |
 | `src/main/java/me/qian2/shared/` | Shared by all four Random plugins. **This is the master copy.** After a change, run `bash .github/shared.sh` in the other three |
 | `src/main/resources/` | Default settings |
-| `dev/models.py` | Makes `models.yml`. Change prop shapes here |
+| `dev/models.py` | Makes `models/`. Change prop shapes here |
 | `dev/list.py` | Makes the event list |
 | `dev/real/` | Fake players for a test server only. **Never use it on a real server** |
 | `release/` | Read by the updater. Please do not edit by hand |

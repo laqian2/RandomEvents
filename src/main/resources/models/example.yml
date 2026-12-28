@@ -1,0 +1,23 @@
+# 每個東西長什麼樣子，用方塊拼的  What things look like, built from blocks
+# 每一片寫成：方塊; at 左右 上下 前後; size 寬 高 長; turn 轉幾度（x y z）; kite 壓成菱形; glow 自己發亮; on 哪個關節
+# Each piece: block; at x y z; size x y z; turn degrees x y z; kite makes a diamond; glow is always bright; on names a joint
+# 面向 z 的正方向。$名字 是從 colors 裡隨機挑一個，item: 開頭是用物品
+# Everything faces +z. $name picks at random from colors, and item: uses an item instead of a block
+# joints 會來回擺：pivot 轉的中心、axis 軸、swing 幅度、rest 平常的角度、every 幾 tick 擺一次、phase 先後
+# joints swing to and fro: pivot, axis, swing in degrees, rest angle, every so many ticks, phase
+#
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾。最外層的名字就是代號
+# A file can hold one or many. Name files as you like, use subfolders if it helps. The outermost name is the id
+# 改壞了：把整個 models 資料夾刪掉再打 /event reload，內建的會全部回來
+# Broke something? Delete the whole models folder and type /event reload to get the built-in ones back
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /event reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /event reload
+
+my_balloon:
+  enabled: false
+  beat: 10
+  colors:
+    ball: [red_wool, yellow_wool, light_blue_wool]
+  parts:
+    - "$ball; at 0 1.2 0; size 0.5 0.6 0.5"
+    - "white_wool; at 0 0.5 0; size 0.03 0.8 0.03"

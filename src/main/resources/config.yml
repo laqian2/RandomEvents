@@ -60,6 +60,9 @@ dripping: true
 # 不用更新那些插件，沒裝也沒關係  Those plugins need no update, and may be missing
 npc-talk: true
 
+# 看著可以撿的東西時，快捷欄上面說右鍵會怎樣  Looking at something you can pick up shows what right-click does
+hints: true
+
 # 地獄和終界也有自己的事  The Nether and the End have events of their own
 nether-and-end: true
 
@@ -75,5 +78,5 @@ updates: notify
 
 # 每個玩家可以打 /event sound 關掉自己聽到的聲音  Any player can type /event sound to turn the sounds off for themselves
 # 想加自己的事件？看 docs/CUSTOMIZE.md，或照著 events 資料夾裡的改   Your own events? See docs/CUSTOMIZE.en.md or copy one from the events folder
-# 想改東西的樣子？看 models.yml    想改 NPC 怎麼聊？看 talk.yml    想調更細？看 advanced.yml
-# Looks: models.yml    NPC talk: talk.yml    Finer control: advanced.yml
+# 想改東西的樣子？看 models 資料夾    想改 NPC 怎麼聊？看 talk.yml    想調更細？看 advanced.yml
+# Looks: the models folder    NPC talk: talk.yml    Finer control: advanced.yml

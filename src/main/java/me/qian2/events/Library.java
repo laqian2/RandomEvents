@@ -11,7 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** 讀 models.yml 和 events 資料夾。寫錯的那一項略過，其他照常。 */
+/** 讀 models 和 events 資料夾。寫錯的那一項略過，其他照常。 */
 final class Library {
     final Map<String, Model> models = new LinkedHashMap<>();
     final Map<String, Kind> kinds = new LinkedHashMap<>();
@@ -54,11 +54,10 @@ final class Library {
         Ground.load(wild, plugin.advanced().getStringList("built"));
         boolean town = plugin.getConfig().getBoolean("walk-in-town", true);
         Ground.town(town ? plugin.advanced().getStringList("streets") : List.of(), plugin.advanced().getStringList("machines"));
-        YamlConfiguration m = open(new File(dir, "models.yml"));
-        for (String id : m.getKeys(false)) try {
-            models.put(id, new Model(id, m.getConfigurationSection(id)));
+        for (Packs.Entry m : plugin.packs.read("models", EventsPlugin.MODELS, null).values()) try {
+            models.put(m.id(), new Model(m.id(), m.s()));
         } catch (RuntimeException e) {
-            plugin.getLogger().warning("models.yml 的 " + id + " 看不懂，先略過｜skipped: " + e.getMessage());
+            plugin.getLogger().warning(m.file() + " 的 " + m.id() + " 看不懂，先略過｜skipped: " + e.getMessage());
         }
         ConfigurationSection who = plugin.advanced().getConfigurationSection("players");
         if (who != null) for (String id : who.getKeys(false)) {

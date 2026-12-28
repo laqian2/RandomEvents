@@ -1,0 +1,123 @@
+# 天氣  Weather
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+shirt:  # 衣服 Shirt
+  beat: 6
+  colors:
+    cloth: [white_wool, light_blue_terracotta, brown_wool, red_terracotta]
+  joints:
+    flap: {pivot: "0 0.6 0", axis: "x", swing: 34, every: 26}
+    armR: {in: flap, pivot: "-0.34 0.6 0", axis: "z", swing: -30, rest: -20, every: 18}
+    armL: {in: flap, pivot: "0.34 0.6 0", axis: "z", swing: 30, rest: 20, every: 18}
+  parts:
+    - "$cloth; at 0 0.3 0; size 0.7 0.8 0.08; on flap"
+    - "$cloth; at -0.62 0.56 0; size 0.56 0.24 0.07; on armR"
+    - "$cloth; at 0.62 0.56 0; size 0.56 0.24 0.07; on armL"
+
+sock:  # 襪子 Sock
+  beat: 6
+  colors:
+    cloth: [white_wool, red_terracotta, gray_wool]
+  joints:
+    flap: {pivot: "0 0.3 0", axis: "x", swing: 50, every: 20}
+  parts:
+    - "$cloth; at 0 0.2 0; size 0.2 0.5 0.2; on flap"
+    - "$cloth; at 0 0 0.14; size 0.2 0.18 0.34; on flap"
+
+hat:  # 帽子 Hat
+  beat: 6
+  colors:
+    felt: [brown_wool, black_wool, yellow_terracotta]
+  joints:
+    tumble: {pivot: "0 0.15 0", axis: "x", swing: 70, every: 30}
+  parts:
+    - "$felt; at 0 0.05 0; size 0.9 0.07 0.9; on tumble"
+    - "$felt; at 0 0.25 0; size 0.48 0.36 0.48; on tumble"
+    - "red_terracotta; at 0 0.14 0; size 0.5 0.08 0.5; on tumble"
+
+sweeper:  # 拿掃把追東西的人 Chasing with a broom
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "$cape; at 0 1.88 -0.03; size 0.46 0.12 0.48; on bob"
+    - "$cape; at 0 1.7 -0.17; size 0.46 0.4 0.12; on bob"
+    - "hay_block; at 0 1.2 0.9; size 0.3 0.3 0.5; on bob"
+    - "stripped_oak_wood; at 0 1.2 0.3; size 0.06 0.06 1.4; on bob"
+
+frog:  # 青蛙 Frog
+  beat: 20
+  colors:
+    skin: [green_terracotta, lime_terracotta, brown_terracotta]
+  joints:
+    puff: {pivot: "0 0.1 0.1", axis: "x", swing: 7, every: 30}
+  parts:
+    - "$skin; at 0 0.12 0; size 0.26 0.16 0.3; on puff"
+    - "$skin; at -0.09 0.23 0.08; size 0.08 0.08 0.08; on puff"
+    - "$skin; at 0.09 0.23 0.08; size 0.08 0.08 0.08; on puff"
+    - "$skin; at -0.16 0.05 -0.08; size 0.1 0.1 0.2"
+    - "$skin; at 0.16 0.05 -0.08; size 0.1 0.1 0.2"
+
+oasis:  # 海市蜃樓 Mirage
+  beat: 20
+  parts:
+    - "light_blue_stained_glass; at 0 0.06 0; size 6 0.1 4.6"
+    - "light_blue_stained_glass; at 0.6 0.05 0.4; size 4.4 0.1 6"
+    - "jungle_log; at -2.6 2 -1.6; size 0.4 4 0.4; turn 3 0 4"
+    - "jungle_leaves; at -2.6 4 -0.7; size 0.8 0.12 2.2; turn 18 0 0; kite"
+    - "jungle_leaves; at -1.7 4 -1.599; size 0.8 0.12 2.2; turn 18 90 0; kite"
+    - "jungle_leaves; at -2.599 4 -2.5; size 0.8 0.12 2.2; turn 18 180 0; kite"
+    - "jungle_leaves; at -3.5 4 -1.602; size 0.8 0.12 2.2; turn 18 270 0; kite"
+    - "jungle_log; at 2.4 2.5 -2.2; size 0.4 5 0.4; turn 3 0 4"
+    - "jungle_leaves; at 2.4 5 -1.3; size 0.8 0.12 2.2; turn 18 0 0; kite"
+    - "jungle_leaves; at 3.3 5 -2.199; size 0.8 0.12 2.2; turn 18 90 0; kite"
+    - "jungle_leaves; at 2.401 5 -3.1; size 0.8 0.12 2.2; turn 18 180 0; kite"
+    - "jungle_leaves; at 1.5 5 -2.202; size 0.8 0.12 2.2; turn 18 270 0; kite"
+    - "jungle_log; at 3 1.7 1.6; size 0.4 3.4 0.4; turn 3 0 4"
+    - "jungle_leaves; at 3 3.4 2.5; size 0.8 0.12 2.2; turn 18 0 0; kite"
+    - "jungle_leaves; at 3.9 3.4 1.601; size 0.8 0.12 2.2; turn 18 90 0; kite"
+    - "jungle_leaves; at 3.001 3.4 0.7; size 0.8 0.12 2.2; turn 18 180 0; kite"
+    - "jungle_leaves; at 2.1 3.4 1.598; size 0.8 0.12 2.2; turn 18 270 0; kite"
+    - "white_terracotta; at 0.4 0.7 -3; size 1.8 1.3 1.4"
+    - "red_terracotta; at 0.4 1.42 -3; size 2.1 0.14 1.7"
+
+ship_far:  # 霧裡的船 Ship in the mist
+  beat: 20
+  colors:
+    sail: [white_wool, light_gray_wool]
+  joints:
+    roll: {pivot: "0 0 0", axis: "z", swing: 2.5, every: 140}
+  parts:
+    - "dark_oak_planks; at 0 0.7 0; size 3 1.7 9.4; on roll"
+    - "dark_oak_planks; at 0 1.4 5.2; size 1.8 1.2 1.8; on roll"
+    - "spruce_planks; at 0 2.1 -3.8; size 3.1 1.4 2; on roll"
+    - "spruce_log; at 0 5 2; size 0.26 8 0.26; on roll"
+    - "$sail; at 0 5.96 2.25; size 4.6 3.36 0.12; on roll"
+    - "$sail; at 0 8.16 2.2; size 3.2 1.44 0.1; on roll"
+    - "spruce_log; at 0 5.7 -1.6; size 0.26 9.4 0.26; on roll"
+    - "$sail; at 0 6.828 -1.35; size 4.6 3.948 0.12; on roll"
+    - "$sail; at 0 9.448 -1.4; size 3.2 1.692 0.1; on roll"
+    - "lantern; at 0 3.4 -4.9; size 0.9 0.9 0.9; glow; on roll"
+
+leaf:  # 被風吹走的葉子 Leaf
+  beat: 6
+  colors:
+    leaf: [yellow_terracotta, orange_terracotta, brown_terracotta, green_terracotta, lime_terracotta]
+  joints:
+    roll: {pivot: "0 0 0", axis: "x", swing: 150, every: 34}
+    tip: {in: roll, pivot: "0 0 0", axis: "z", swing: 70, every: 46, phase: 0.3}
+  parts:
+    - "$leaf; at 0 0 0; size 0.16 0.02 0.3; kite; on tip"

@@ -1,0 +1,412 @@
+# 樂手  Musicians
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+musician:  # 吹喇叭的人 Playing a horn
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [red_terracotta, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "gold_block; at 0 1.4 0.5; size 0.5 0.5 0.5; on bob"
+    - "gold_block; at 0 1.85 0.62; size 0.7 0.3 0.5; turn 30 0 0; on bob"
+
+drummer:  # 打鼓的人 Drummer
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [red_terracotta, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "barrel; at 0 1.1 0.5; size 0.7 0.5 0.6; on bob"
+
+wedding_piper:  # 吹嗩吶的人 Playing the suona
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [red_terracotta, red_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "stripped_dark_oak_wood; at 0 1.52 0.55; size 0.07 0.07 0.5; turn -14 0 0; on bob"
+    - "gold_block; at 0 1.62 0.84; size 0.17 0.17 0.14; turn -14 0 0; on bob"
+    - "gold_block; at 0 1.65 0.94; size 0.3 0.3 0.07; turn -14 0 0; on bob"
+
+wedding_drummer:  # 打鼓的人 Playing the drum
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [red_terracotta, red_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+    sticks: {in: bob, pivot: "0 1.2 0.2", axis: "x", swing: 16, every: 16}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "red_wool; at 0 1.08 0.5; size 0.66 0.44 0.6; on bob"
+    - "white_terracotta; at 0 1.31 0.5; size 0.6 0.03 0.54; on bob"
+    - "stripped_oak_wood; at -0.18 1.42 0.44; size 0.05 0.05 0.46; turn 22 0 0; on sticks"
+    - "stripped_oak_wood; at 0.18 1.42 0.44; size 0.05 0.05 0.46; turn 22 0 0; on sticks"
+
+lutist:  # 背著琴的人 Walking with a lute
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "$cape; at 0 1.88 -0.03; size 0.46 0.12 0.48; on bob"
+    - "$cape; at 0 1.7 -0.17; size 0.46 0.4 0.12; on bob"
+    - "stripped_spruce_wood; at 0 1.05 -0.26; size 0.46 0.4 0.16; turn 0 0 58; on bob"
+    - "black_terracotta; at 0.02 1.06 -0.175; size 0.13 0.13 0.01; turn 0 0 58; on bob"
+    - "stripped_dark_oak_wood; at 0.254 1.457 -0.26; size 0.62 0.07 0.06; turn 0 0 58; on bob"
+    - "stripped_dark_oak_wood; at 0.435 1.745 -0.26; size 0.14 0.13 0.06; turn 0 0 58; on bob"
+
+piper:  # 拿著笛子的人 Walking with a flute
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "hay_block; at 0 1.9 0.02; size 0.92 0.07 0.92; on bob"
+    - "hay_block; at 0 2 0.02; size 0.46 0.18 0.46; on bob"
+    - "stripped_oak_wood; at 0.2 1.1 0.36; size 0.8 0.06 0.06; turn 0 0 32; on bob"
+
+box_walker:  # 抱著音樂盒的人 Carrying a music box
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "$cape; at 0 1.72 -0.04; size 0.5 0.46 0.46; on bob"
+    - "$cape; at 0 1.06 -0.12; size 0.62 0.84 0.26; on bob"
+    - "dark_oak_planks; at 0 1.12 0.42; size 0.42 0.22 0.32; on bob"
+    - "gold_block; at 0 1.13 0.585; size 0.1 0.08 0.01; on bob"
+
+drum_walker:  # 背著鼓的人 Carrying a drum
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [gray_wool, gray_terracotta, cyan_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "$cape; at 0 1.72 -0.04; size 0.5 0.46 0.46; on bob"
+    - "$cape; at 0 1.06 -0.12; size 0.62 0.84 0.26; on bob"
+    - "crimson_stem; at 0 1.12 -0.42; size 0.6 0.6 0.5; on bob"
+    - "smooth_sandstone; at 0 1.12 -0.69; size 0.62 0.62 0.05; on bob"
+    - "bone_block; at 0 1.12 -0.62; size 0.66 0.66 0.05; on bob"
+
+horn_walker:  # 扛著骨號角的人 Carrying a bone horn
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [gray_wool, gray_terracotta, cyan_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "$cape; at 0 1.72 -0.04; size 0.5 0.46 0.46; on bob"
+    - "$cape; at 0 1.06 -0.12; size 0.62 0.84 0.26; on bob"
+    - "bone_block[axis=z]; at 0 1.05 0.1; size 0.112 0.112 0.406; turn -8 0 0; on bob"
+    - "bone_block[axis=z]; at 0 1.078 0.415; size 0.168 0.168 0.406; turn -16 0 0; on bob"
+    - "bone_block[axis=z]; at 0 1.204 0.744; size 0.238 0.238 0.406; turn -34 0 0; on bob"
+    - "bone_block[axis=z]; at 0 1.428 0.996; size 0.322 0.322 0.406; turn -52 0 0; on bob"
+
+guitarist:  # 背著吉他的人 Walking with a guitar
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "acacia_planks; at 0 1.05 -0.26; size 0.4 0.44 0.14; turn 0 0 122; on bob"
+    - "black_terracotta; at 0 1.05 -0.185; size 0.12 0.12 0.01; turn 0 0 122; on bob"
+    - "stripped_dark_oak_wood; at -0.244 1.44 -0.26; size 0.56 0.08 0.06; turn 0 0 122; on bob"
+    - "dark_oak_planks; at -0.413 1.711 -0.26; size 0.13 0.16 0.06; turn 0 0 122; on bob"
+
+trumpeter:  # 吹小喇叭的人 Playing a trumpet
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [red_terracotta, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "gold_block; at 0 1.52 0.62; size 0.08 0.08 0.7; on bob"
+    - "gold_block; at 0 1.52 1; size 0.24 0.24 0.1; on bob"
+    - "gold_block; at 0 1.44 0.62; size 0.06 0.14 0.3; on bob"
+
+snare_player:  # 打小鼓的人 Playing a snare drum
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [red_terracotta, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "white_wool; at 0 1.06 0.46; size 0.5 0.06 0.44; on bob"
+    - "red_terracotta; at 0 0.94 0.46; size 0.52 0.18 0.46; on bob"
+    - "stripped_oak_wood; at -0.12 1.2 0.5; size 0.04 0.04 0.34; turn 24 -18 0; on bob"
+    - "stripped_oak_wood; at 0.12 1.2 0.5; size 0.04 0.04 0.34; turn 24 18 0; on bob"
+
+piano_pusher:  # 推著鋼琴走的人 Pushing a piano along
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cape; at 0 1.88 -0.03; size 0.46 0.12 0.48; on bob"
+    - "$cape; at 0 1.7 -0.17; size 0.46 0.4 0.12; on bob"
+    - "$cloth; at -0.31 1.12 0.29; size 0.17 0.17 0.46; on bob"
+    - "$cloth; at 0.31 1.12 0.29; size 0.17 0.17 0.46; on bob"
+    - "$skin; at -0.31 1.12 0.56; size 0.15 0.15 0.12; on bob"
+    - "$skin; at 0.31 1.12 0.56; size 0.15 0.15 0.12; on bob"
+    - "dark_oak_planks; at 0 0.64 0.92; size 1.46 1.04 0.34"
+    - "stripped_dark_oak_wood; at 0 1.19 0.91; size 1.56 0.06 0.42"
+    - "dark_oak_planks; at 0 0.77 0.62; size 1.46 0.11 0.32"
+    - "white_concrete; at 0 0.84 0.59; size 1.26 0.04 0.2"
+    - "black_concrete; at -0.52 0.865 0.64; size 0.06 0.04 0.12"
+    - "black_concrete; at -0.39 0.865 0.64; size 0.06 0.04 0.12"
+    - "black_concrete; at -0.13 0.865 0.64; size 0.06 0.04 0.12"
+    - "black_concrete; at 0 0.865 0.64; size 0.06 0.04 0.12"
+    - "black_concrete; at 0.13 0.865 0.64; size 0.06 0.04 0.12"
+    - "black_concrete; at 0.39 0.865 0.64; size 0.06 0.04 0.12"
+    - "black_concrete; at 0.52 0.865 0.64; size 0.06 0.04 0.12"
+    - "stripped_dark_oak_wood; at -0.68 0.84 0.61; size 0.1 0.12 0.3"
+    - "stripped_dark_oak_wood; at 0.68 0.84 0.61; size 0.1 0.12 0.3"
+    - "stripped_dark_oak_wood; at -0.67 0.4 0.52; size 0.08 0.64 0.08"
+    - "stripped_dark_oak_wood; at 0.67 0.4 0.52; size 0.08 0.64 0.08"
+    - "white_terracotta; at 0 1.02 0.73; size 0.44 0.26 0.02; turn -8 0 0"
+    - "black_terracotta; at -0.64 0.06 0.52; size 0.07 0.13 0.13"
+    - "black_terracotta; at -0.64 0.06 1; size 0.07 0.13 0.13"
+    - "black_terracotta; at 0.64 0.06 0.52; size 0.07 0.13 0.13"
+    - "black_terracotta; at 0.64 0.06 1; size 0.07 0.13 0.13"
+    - "spruce_planks; at 0 1.26 0.92; size 0.48 0.08 0.34"
+    - "stripped_spruce_wood; at -0.19 1.45 0.92; size 0.06 0.32 0.26"
+    - "stripped_spruce_wood; at 0.19 1.45 0.92; size 0.06 0.32 0.26"
+
+bass_walker:  # 背著低音大提琴的人 Carrying a double bass
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "packed_mud; at 0 0.78 -0.36; size 0.68 0.5 0.24; on bob"
+    - "packed_mud; at 0 0.78 -0.36; size 0.54 0.62 0.22; on bob"
+    - "packed_mud; at 0 1.18 -0.36; size 0.42 0.3 0.2; on bob"
+    - "packed_mud; at 0 1.42 -0.36; size 0.52 0.3 0.22; on bob"
+    - "packed_mud; at 0 1.42 -0.36; size 0.4 0.4 0.2; on bob"
+    - "stripped_dark_oak_wood; at 0 1.92 -0.42; size 0.1 0.84 0.09; on bob"
+    - "stripped_dark_oak_wood; at 0 2.4 -0.36; size 0.16 0.2 0.12; on bob"
+    - "white_concrete; at 0 1.6 -0.488; size 0.07 1.4 0.012; on bob"
+    - "stripped_dark_oak_wood; at 0 0.92 -0.49; size 0.2 0.05 0.03; on bob"
+    - "stripped_dark_oak_wood; at 0 0.45 -0.36; size 0.05 0.1 0.05; on bob"
+
+xylo_walker:  # 背著木琴的人 Carrying a xylophone
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "hay_block; at 0 1.9 0.02; size 0.92 0.07 0.92; on bob"
+    - "hay_block; at 0 2 0.02; size 0.46 0.18 0.46; on bob"
+    - "stripped_spruce_wood; at 0 0.74 -0.34; size 0.84 0.11 0.05; on bob"
+    - "stripped_oak_wood; at 0 0.88 -0.34; size 0.77 0.11 0.05; on bob"
+    - "stripped_spruce_wood; at 0 1.02 -0.34; size 0.7 0.11 0.05; on bob"
+    - "stripped_oak_wood; at 0 1.16 -0.34; size 0.63 0.11 0.05; on bob"
+    - "stripped_spruce_wood; at 0 1.3 -0.34; size 0.56 0.11 0.05; on bob"
+    - "stripped_oak_wood; at 0 1.44 -0.34; size 0.49 0.11 0.05; on bob"
+    - "stripped_spruce_wood; at 0 1.58 -0.34; size 0.42 0.11 0.05; on bob"
+    - "dark_oak_planks; at -0.17 1.16 -0.28; size 0.06 1 0.06; on bob"
+    - "dark_oak_planks; at 0.17 1.16 -0.28; size 0.06 1 0.06; on bob"
+
+keys_walker:  # 背著鍵盤的人 Carrying a keyboard
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "$cape; at 0 1.72 -0.04; size 0.5 0.46 0.46; on bob"
+    - "$cape; at 0 1.06 -0.12; size 0.62 0.84 0.26; on bob"
+    - "polished_blackstone; at 0 1.12 -0.32; size 0.3 1.1 0.1; turn 0 0 24; on bob"
+    - "white_concrete; at 0.05 1.09 -0.375; size 0.15 0.86 0.02; turn 0 0 24; on bob"
+    - "redstone_block; at -0.1 1.22 -0.375; size 0.05 0.3 0.02; turn 0 0 24; on bob"

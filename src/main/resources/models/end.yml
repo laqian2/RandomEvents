@@ -1,0 +1,355 @@
+# 終界  The End
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+void_ship:  # 虛空上的帆船 Ship sailing the void
+  beat: 20
+  colors:
+    sail: [white_wool, light_gray_wool, magenta_terracotta]
+  joints:
+    roll: {pivot: "0 0 0", axis: "z", swing: 3, every: 180}
+    sail0: {in: roll, pivot: "0 5.56 2.1", axis: "x", swing: 3, rest: -3, every: 130}
+    sail1: {in: roll, pivot: "0 6.4 -1.5", axis: "x", swing: 3, rest: -3, every: 130, phase: 0.2}
+  parts:
+    - "purpur_block; at 0 0.4 -0.2; size 3.2 1 8.6; on roll"
+    - "purpur_block; at 0 -0.45 -0.2; size 2.6 0.9 7.6; on roll"
+    - "purpur_block; at 0 -1.15 -0.2; size 1.5 0.7 6; on roll"
+    - "purpur_block; at 0 0.75 4.7; size 2.1 1.2 1.8; on roll"
+    - "purpur_pillar[axis=z]; at 0 1.5 6.3; size 0.22 0.22 3; turn -18 0 0; on roll"
+    - "end_stone_bricks; at 0 0.98 0.2; size 2.9 0.14 7.6; on roll"
+    - "purpur_block; at 0 1.75 -3.5; size 3.1 1.6 2; on roll"
+    - "end_stone_bricks; at 0 2.62 -3.5; size 3.3 0.16 2.2; on roll"
+    - "end_stone_bricks; at -1.6 1.15 0.6; size 0.14 0.4 6.6; on roll"
+    - "pearlescent_froglight; at -0.75 1.85 -4.53; size 0.55 0.6 0.06; glow; on roll"
+    - "end_stone_bricks; at 1.6 1.15 0.6; size 0.14 0.4 6.6; on roll"
+    - "pearlescent_froglight; at 0.75 1.85 -4.53; size 0.55 0.6 0.06; glow; on roll"
+    - "purpur_pillar; at 0 4.8 2.1; size 0.28 7.6 0.28; on roll"
+    - "$sail; at 0 4.952 2.52; size 5 3.192 0.1; on sail0"
+    - "$sail; at 0 4.8 2.66; size 3.6 2.432 0.1; on sail0"
+    - "$sail; at 0 7.536 2.46; size 3.3 1.52 0.1; on sail0"
+    - "purpur_pillar[axis=x]; at 0 6.624 2.3; size 5.4 0.16 0.16; on roll"
+    - "end_rod; at 0 9 2.1; size 1 1 1; glow; on roll"
+    - "purpur_pillar; at 0 5.5 -1.5; size 0.28 9 0.28; on roll"
+    - "$sail; at 0 5.68 -1.08; size 5 3.78 0.1; on sail1"
+    - "$sail; at 0 5.5 -0.94; size 3.6 2.88 0.1; on sail1"
+    - "$sail; at 0 8.74 -1.14; size 3.3 1.8 0.1; on sail1"
+    - "purpur_pillar[axis=x]; at 0 7.66 -1.3; size 5.4 0.16 0.16; on roll"
+    - "end_rod; at 0 10.4 -1.5; size 1 1 1; glow; on roll"
+    - "soul_lantern; at 0 3.3 -4.4; size 0.9 0.9 0.9; glow; on roll"
+
+void_angler:  # 坐在浮石上釣魚的人 Angler on a drifting rock
+  beat: 20
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.5 0", axis: "x", swing: 2, rest: 6, every: 160}
+    neck: {in: body, pivot: "0 1.24 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.14 0", axis: "x", swing: 5, rest: -60, every: 80}
+    armL: {in: body, pivot: "0.34 1.14 0", axis: "x", swing: 3, rest: -46, every: 80, phase: 0.5}
+  parts:
+    - "$pants; at -0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at -0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$pants; at 0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at 0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$cloth; at 0 0.86 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.45 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.39 0.27; size 0.1 0.18 0.1; on neck"
+    - "hay_block; at 0 1.69 0.02; size 0.92 0.07 0.92; on neck"
+    - "hay_block; at 0 1.79 0.02; size 0.46 0.18 0.46; on neck"
+    - "$cloth; at -0.34 0.96 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.7 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 0.96 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.7 0; size 0.15 0.12 0.16; on armL"
+    - "end_stone; at 0 -0.5 -0.75; size 4.2 1 3"
+    - "end_stone; at -0.3 -0.5 -0.9; size 3 1 4"
+    - "end_stone; at -0.2 -1.4 -0.9; size 2.9 1 2.4"
+    - "end_stone; at -0.35 -2.2 -1; size 1.7 0.9 1.4"
+    - "end_stone; at -0.45 -2.9 -1.05; size 0.8 0.8 0.7; turn 0 24 0"
+    - "end_stone; at 1.3 0.16 -1.6; size 0.9 0.5 0.8; turn 0 30 0"
+    - "stripped_oak_wood; at 0.36 1.3 1.15; size 0.05 0.05 2.4; turn -26 0 0; on body"
+    - "white_wool; at 0.36 -1.1 2.24; size 0.016 5.8 0.016"
+    - "red_terracotta; at 0.36 -4 2.24; size 0.12 0.16 0.12"
+    - "purpur_pillar; at -1.35 0.8 -1.7; size 0.24 1.7 0.24; turn 0 0 5"
+    - "purpur_pillar[axis=x]; at -1.75 1.5 -1.7; size 0.8 0.2 0.2"
+    - "chorus_flower; at -1.42 1.95 -1.7; size 0.75 0.75 0.75"
+    - "chorus_flower; at -2.15 1.75 -1.7; size 0.55 0.55 0.55"
+    - "barrel; at 0.95 0.26 0.1; size 0.5 0.5 0.5"
+    - "lantern; at 1.3 0.72 -1.6; size 0.7 0.7 0.7; glow"
+
+light_fish:  # 發光的小魚 Fish of light
+  beat: 6
+  colors:
+    fin: [magenta_stained_glass, purple_stained_glass, pearlescent_froglight]
+  joints:
+    tail: {pivot: "0 0 -0.25", axis: "y", swing: 30, every: 14}
+  parts:
+    - "pearlescent_froglight; at 0 0 0.1; size 0.22 0.34 1; kite; glow"
+    - "$fin; at 0 0 -0.5; size 0.44 0.05 0.5; turn 0 0 90; kite; glow; on tail"
+
+chorus_walker:  # 會走路的紫頌樹 Walking chorus tree
+  beat: 14
+  joints:
+    sway: {pivot: "0 0.4 0", axis: "z", swing: 5, every: 56}
+    leg0: {pivot: "0.18 0.7 0.18", axis: "x", swing: 20, every: 28}
+    leg1: {pivot: "-0.18 0.7 0.18", axis: "x", swing: -20, every: 28}
+    leg2: {pivot: "0.18 0.7 -0.18", axis: "x", swing: -20, every: 28}
+    leg3: {pivot: "-0.18 0.7 -0.18", axis: "x", swing: 20, every: 28}
+  parts:
+    - "purpur_pillar; at 0.285 0.36 0.285; size 0.17 0.86 0.17; turn -22.5 0 22.5; on leg0"
+    - "purpur_pillar; at -0.285 0.36 0.285; size 0.17 0.86 0.17; turn -22.5 0 -22.5; on leg1"
+    - "purpur_pillar; at 0.285 0.36 -0.285; size 0.17 0.86 0.17; turn 22.5 0 22.5; on leg2"
+    - "purpur_pillar; at -0.285 0.36 -0.285; size 0.17 0.86 0.17; turn 22.5 0 -22.5; on leg3"
+    - "purpur_pillar; at 0 1.5 0; size 0.42 1.8 0.42; on sway"
+    - "purpur_pillar[axis=x]; at 0.5 2 0; size 1 0.32 0.32; on sway"
+    - "purpur_pillar; at 1 2.4 0; size 0.32 0.8 0.32; on sway"
+    - "chorus_flower; at 1 3.05 0; size 0.72 0.72 0.72; on sway"
+    - "purpur_pillar[axis=x]; at -0.45 1.45 0; size 0.9 0.32 0.32; on sway"
+    - "purpur_pillar; at -0.9 1.95 0; size 0.32 1 0.32; on sway"
+    - "chorus_flower; at -0.9 2.7 0; size 0.72 0.72 0.72; on sway"
+    - "chorus_flower; at 0 2.7 0; size 0.8 0.8 0.8; on sway"
+    - "black_concrete; at -0.11 1.3 0.22; size 0.07 0.14 0.02; on sway"
+    - "black_concrete; at 0.11 1.3 0.22; size 0.07 0.14 0.02; on sway"
+
+chorus_small:  # 小紫頌樹 Little chorus tree
+  beat: 14
+  joints:
+    sway: {pivot: "0 0.2 0", axis: "z", swing: 5, every: 56}
+    leg0: {pivot: "0.09 0.35 0.09", axis: "x", swing: 20, every: 28}
+    leg1: {pivot: "-0.09 0.35 0.09", axis: "x", swing: -20, every: 28}
+    leg2: {pivot: "0.09 0.35 -0.09", axis: "x", swing: -20, every: 28}
+    leg3: {pivot: "-0.09 0.35 -0.09", axis: "x", swing: 20, every: 28}
+  parts:
+    - "purpur_pillar; at 0.142 0.18 0.142; size 0.085 0.43 0.085; turn -22.5 0 22.5; on leg0"
+    - "purpur_pillar; at -0.142 0.18 0.142; size 0.085 0.43 0.085; turn -22.5 0 -22.5; on leg1"
+    - "purpur_pillar; at 0.142 0.18 -0.142; size 0.085 0.43 0.085; turn 22.5 0 22.5; on leg2"
+    - "purpur_pillar; at -0.142 0.18 -0.142; size 0.085 0.43 0.085; turn 22.5 0 -22.5; on leg3"
+    - "purpur_pillar; at 0 0.75 0; size 0.21 0.9 0.21; on sway"
+    - "purpur_pillar[axis=x]; at 0.25 1 0; size 0.5 0.16 0.16; on sway"
+    - "purpur_pillar; at 0.5 1.2 0; size 0.16 0.4 0.16; on sway"
+    - "chorus_flower; at 0.5 1.525 0; size 0.36 0.36 0.36; on sway"
+    - "purpur_pillar[axis=x]; at -0.225 0.725 0; size 0.45 0.16 0.16; on sway"
+    - "purpur_pillar; at -0.45 0.975 0; size 0.16 0.5 0.16; on sway"
+    - "chorus_flower; at -0.45 1.35 0; size 0.36 0.36 0.36; on sway"
+    - "chorus_flower; at 0 1.35 0; size 0.4 0.4 0.4; on sway"
+    - "black_concrete; at -0.055 0.65 0.11; size 0.035 0.07 0.01; on sway"
+    - "black_concrete; at 0.055 0.65 0.11; size 0.035 0.07 0.01; on sway"
+
+surveyor:  # 量終界的人 Measuring the End
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    cape: [gray_wool, brown_wool, green_terracotta, black_wool, light_gray_wool]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "hay_block; at 0 1.9 0.02; size 0.92 0.07 0.92; on bob"
+    - "hay_block; at 0 2 0.02; size 0.46 0.18 0.46; on bob"
+    - "brown_terracotta; at 0 1.16 -0.34; size 0.5 0.66 0.36; on bob"
+    - "$cape; at 0 1.58 -0.34; size 0.66 0.22 0.24; on bob"
+    - "stripped_birch_wood; at 0.36 1.5 0.1; size 0.07 2.9 0.07; turn 6 0 0; on bob"
+    - "red_terracotta; at 0.36 0.5 0; size 0.09 0.24 0.09; turn 6 0 0; on bob"
+    - "red_terracotta; at 0.36 1.05 0.06; size 0.09 0.24 0.09; turn 6 0 0; on bob"
+    - "red_terracotta; at 0.36 1.6 0.12; size 0.09 0.24 0.09; turn 6 0 0; on bob"
+    - "red_terracotta; at 0.36 2.15 0.18; size 0.09 0.24 0.09; turn 6 0 0; on bob"
+    - "red_terracotta; at 0.36 2.7 0.24; size 0.09 0.24 0.09; turn 6 0 0; on bob"
+    - "white_concrete; at -0.1 1.22 0.46; size 0.62 0.03 0.46; turn 28 0 0; on bob"
+
+stargazer:  # 看星星的人 Stargazer
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.5 0", axis: "x", swing: 2, rest: -6, every: 140}
+    neck: {in: body, pivot: "0 1.24 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 1.14 0", axis: "x", swing: 3, rest: -96, every: 70}
+    armL: {in: body, pivot: "0.34 1.14 0", axis: "x", swing: 5, rest: -30, every: 70, phase: 0.5}
+    scope: {pivot: "0.1 1.5 0.85", axis: "y", swing: 12, every: 300}
+  parts:
+    - "$pants; at -0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at -0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$pants; at 0.13 0.5 0.24; size 0.22 0.22 0.56"
+    - "$pants; at 0.13 0.25 0.44; size 0.2 0.5 0.2"
+    - "$cloth; at 0 0.86 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.45 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.39 0.27; size 0.1 0.18 0.1; on neck"
+    - "red_terracotta; at 0 1.71 0.02; size 0.46 0.14 0.46; on neck"
+    - "red_terracotta; at 0 1.67 0.3; size 0.34 0.05 0.2; on neck"
+    - "$cloth; at -0.34 0.96 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.7 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 0.96 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.7 0; size 0.15 0.12 0.16; on armL"
+    - "end_stone_bricks; at 0 0.2 -0.08; size 1 0.42 0.74"
+    - "waxed_cut_copper; at 0.1 1.62 1.05; size 0.2 0.2 1.1; turn -32 0 0; on scope"
+    - "waxed_copper_block; at 0.1 2 1.65; size 0.28 0.28 0.4; turn -32 0 0; on scope"
+    - "gold_block; at 0.1 1.3 0.55; size 0.13 0.13 0.24; turn -32 0 0; on scope"
+    - "light_blue_stained_glass; at 0.1 2.11 1.83; size 0.22 0.22 0.03; turn -32 0 0; on scope"
+    - "stripped_dark_oak_wood; at 0.225 0.74 1.245; size 0.06 1.56 0.06; turn -22.105 0 9.346"
+    - "stripped_dark_oak_wood; at 0.292 0.74 0.694; size 0.06 1.56 0.06; turn 19.227 0 14.363"
+    - "stripped_dark_oak_wood; at -0.218 0.74 0.914; size 0.06 1.56 0.06; turn 2.692 0 -23.849"
+    - "white_concrete; at -0.9 0.03 0.5; size 0.8 0.03 0.6; turn 0 20 0"
+    - "item:book; at -0.95 0.08 0; size 0.5 0.5 0.5; turn 90 30 0"
+    - "dark_oak_planks; at -0.85 0.16 1.1; size 0.4 0.3 0.32; turn 0 -16 0"
+    - "candle[lit=true,candles=3]; at 0.9 0.5 0.2; size 1 1 1; glow"
+
+wind_chime:  # 沒有風的風鈴 Chimes with no wind
+  beat: 10
+  joints:
+    c0: {pivot: "-0.62 2.72 0", axis: "x", swing: 13, every: 64}
+    c1: {pivot: "-0.31 2.72 0", axis: "x", swing: 13, every: 71, phase: 0.17}
+    c2: {pivot: "0 2.72 0", axis: "x", swing: 13, every: 78, phase: 0.34}
+    c3: {pivot: "0.31 2.72 0", axis: "x", swing: 13, every: 85, phase: 0.51}
+    c4: {pivot: "0.62 2.72 0", axis: "x", swing: 13, every: 92, phase: 0.68}
+  parts:
+    - "purpur_pillar; at -1 1.4 0; size 0.18 2.8 0.18"
+    - "purpur_pillar; at 1 1.4 0; size 0.18 2.8 0.18"
+    - "purpur_pillar[axis=x]; at 0 2.8 0; size 2.6 0.2 0.2"
+    - "end_stone_bricks; at -1 0.12 0; size 0.5 0.26 0.5"
+    - "end_stone_bricks; at 1 0.12 0; size 0.5 0.26 0.5"
+    - "white_wool; at -0.62 2.55 0; size 0.02 0.34 0.02; on c0"
+    - "amethyst_block; at -0.62 1.93 0; size 0.13 0.9 0.13; on c0"
+    - "white_wool; at -0.31 2.55 0; size 0.02 0.34 0.02; on c1"
+    - "amethyst_block; at -0.31 1.78 0; size 0.13 1.2 0.13; on c1"
+    - "white_wool; at 0 2.55 0; size 0.02 0.34 0.02; on c2"
+    - "amethyst_block; at 0 1.63 0; size 0.13 1.5 0.13; on c2"
+    - "white_wool; at 0.31 2.55 0; size 0.02 0.34 0.02; on c3"
+    - "amethyst_block; at 0.31 1.805 0; size 0.13 1.15 0.13; on c3"
+    - "white_wool; at 0.62 2.55 0; size 0.02 0.34 0.02; on c4"
+    - "amethyst_block; at 0.62 1.98 0; size 0.13 0.8 0.13; on c4"
+
+stone_mite:  # 石頭小蟲 Stone mite
+  beat: 6
+  joints:
+    l0R: {pivot: "-0.12 0.1 -0.12", axis: "y", swing: 20, every: 12}
+    l0L: {pivot: "0.12 0.1 -0.12", axis: "y", swing: 20, every: 12}
+    l1R: {pivot: "-0.12 0.1 0", axis: "y", swing: 20, every: 12, phase: 0.33}
+    l1L: {pivot: "0.12 0.1 0", axis: "y", swing: 20, every: 12, phase: 0.33}
+    l2R: {pivot: "-0.12 0.1 0.12", axis: "y", swing: 20, every: 12, phase: 0.66}
+    l2L: {pivot: "0.12 0.1 0.12", axis: "y", swing: 20, every: 12, phase: 0.66}
+  parts:
+    - "end_stone; at 0 0.13 -0.03; size 0.28 0.2 0.34"
+    - "end_stone; at 0 0.22 -0.05; size 0.2 0.12 0.24"
+    - "purpur_block; at 0 0.11 0.19; size 0.18 0.13 0.1"
+    - "pearlescent_froglight; at -0.05 0.14 0.245; size 0.04 0.04 0.01; glow"
+    - "pearlescent_froglight; at 0.05 0.14 0.245; size 0.04 0.04 0.01; glow"
+    - "purpur_pillar; at -0.2 0.05 -0.12; size 0.16 0.04 0.04; turn 0 0 24; on l0R"
+    - "purpur_pillar; at 0.2 0.05 -0.12; size 0.16 0.04 0.04; turn 0 0 -24; on l0L"
+    - "purpur_pillar; at -0.2 0.05 0; size 0.16 0.04 0.04; turn 0 0 24; on l1R"
+    - "purpur_pillar; at 0.2 0.05 0; size 0.16 0.04 0.04; turn 0 0 -24; on l1L"
+    - "purpur_pillar; at -0.2 0.05 0.12; size 0.16 0.04 0.04; turn 0 0 24; on l2R"
+    - "purpur_pillar; at 0.2 0.05 0.12; size 0.16 0.04 0.04; turn 0 0 -24; on l2L"
+
+chorus_moth:  # 紫頌蛾 Chorus moth
+  beat: 4
+  colors:
+    wing: [magenta_terracotta, purple_wool, pearlescent_froglight, purpur_block]
+  joints:
+    wingR: {pivot: "0 0.01 0", axis: "z", swing: -52, rest: -24, every: 12}
+    wingL: {pivot: "0 0.01 0", axis: "z", swing: 52, rest: 24, every: 12}
+  parts:
+    - "black_terracotta; at 0 0 0; size 0.052 0.052 0.26"
+    - "$wing; at -0.156 0.01 0.026; size 0.338 0.012 0.338; turn 0 -30 0; kite; on wingR"
+    - "$wing; at 0.156 0.01 0.026; size 0.338 0.012 0.338; turn 0 30 0; kite; on wingL"
+
+float_stone:  # 浮著的石頭 Floating stone
+  beat: 20
+  joints:
+    spin: {pivot: "0 0 0", axis: "y", swing: 60, every: 400}
+  parts:
+    - "end_stone; at 0 0 0; size 0.44 0.3 0.38; turn 12 20 8; on spin"
+    - "end_stone; at 0.1 0.1 0.04; size 0.26 0.26 0.28; turn 30 50 10; on spin"
+
+luggage:  # 等船的行李 Luggage, waiting for a ship
+  beat: 10
+  parts:
+    - "brown_terracotta; at 0 0.34 0; size 1.1 0.66 0.42"
+    - "packed_mud; at 0 0.34 0; size 0.1 0.68 0.44"
+    - "gold_block; at -0.3 0.5 0.22; size 0.09 0.12 0.03"
+    - "gold_block; at 0.3 0.5 0.22; size 0.09 0.12 0.03"
+    - "stripped_dark_oak_wood; at 0 0.73 0; size 0.34 0.05 0.06"
+    - "red_terracotta; at 0.75 0.24 0.3; size 0.6 0.46 0.34; turn 0 34 0"
+    - "brown_wool; at -0.1 0.74 0.02; size 0.5 0.06 0.46; turn 0 10 0"
+    - "stripped_spruce_log; at -1.1 0.95 -0.2; size 0.12 1.9 0.12"
+    - "oak_planks; at -1.1 1.72 -0.12; size 0.9 0.5 0.07"
+    - "light_blue_terracotta; at -1.1 1.72 -0.08; size 0.4 0.16 0.03"
+    - "white_terracotta; at -0.98 1.86 -0.08; size 0.05 0.2 0.03"
+    - "lantern; at -0.75 1.2 0.1; size 0.6 0.6 0.6; glow"
+    - "red_terracotta; at 0.3 0.98 0; size 0.07 0.9 0.07; turn 0 0 62"
+    - "white_concrete; at 0.9 0.5 0.36; size 0.14 0.01 0.2; turn 0 34 0"
+
+ring_stone:  # 光環上的石頭 Stone of the ring
+  beat: 20
+  joints:
+    turn: {pivot: "0 0 0", axis: "y", swing: 30, every: 300}
+  parts:
+    - "end_stone_bricks; at 0 0 0; size 0.62 1.5 0.5; turn 0 0 10; on turn"
+    - "end_stone; at 0.05 -0.7 0.03; size 0.46 0.5 0.42; turn 14 20 10; on turn"
+    - "pearlescent_froglight; at 0 0.12 0; size 0.2 0.8 0.56; turn 0 0 10; glow; on turn"
+
+ring_light:  # 光環裡的光 Light of the ring
+  beat: 20
+  joints:
+    turn: {pivot: "0 0 0", axis: "y", swing: 60, every: 200}
+  parts:
+    - "pearlescent_froglight; at 0 0 0; size 0.26 0.26 0.26; turn 45 0 45; glow; on turn"
+    - "purple_stained_glass; at 0 0 0; size 0.46 0.46 0.46; turn 45 0 45; glow; on turn"
+
+scope_walker:  # 帶著望遠鏡的人 Walking with a spyglass
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    legR: {pivot: "-0.12 0.74 0", axis: "x", swing: -26, every: 20}
+    legL: {pivot: "0.12 0.74 0", axis: "x", swing: 26, every: 20}
+    bob: {pivot: "0 0.74 0", axis: "x", swing: 1.5, rest: 3, every: 20}
+  parts:
+    - "$pants; at -0.12 0.37 0; size 0.22 0.74 0.22; on legR"
+    - "$pants; at 0.12 0.37 0; size 0.22 0.74 0.22; on legL"
+    - "$cloth; at 0 1.08 0; size 0.52 0.74 0.3; on bob"
+    - "$skin; at 0 1.66 0.02; size 0.42 0.44 0.42; on bob"
+    - "$skin; at 0 1.6 0.27; size 0.1 0.18 0.1; on bob"
+    - "$cloth; at 0 1.14 0.2; size 0.62 0.2 0.24; turn -20 0 0; on bob"
+    - "red_terracotta; at 0 1.92 0.02; size 0.46 0.14 0.46; on bob"
+    - "red_terracotta; at 0 1.88 0.3; size 0.34 0.05 0.2; on bob"
+    - "waxed_cut_copper; at 0.06 1.14 0.42; size 0.7 0.15 0.15; turn 0 0 16; on bob"
+    - "gold_block; at -0.31 1.03 0.42; size 0.1 0.18 0.18; turn 0 0 16; on bob"
+
+sit_scope:  # 坐在地上看星星的人 Watching the stars
+  beat: 10
+  colors:
+    skin: [smooth_sandstone, stripped_birch_wood, packed_mud, white_terracotta, brown_terracotta]
+    cloth: [brown_terracotta, green_terracotta, cyan_terracotta, gray_wool, red_terracotta, yellow_terracotta, light_gray_wool, brown_wool, blue_terracotta]
+    pants: [brown_terracotta, gray_terracotta, black_terracotta]
+  joints:
+    body: {pivot: "0 0.13 0", axis: "x", swing: 2, rest: -12, every: 140}
+    neck: {in: body, pivot: "0 0.87 0", axis: "y", swing: 10, every: 170}
+    armR: {in: body, pivot: "-0.34 0.77 0", axis: "x", swing: 3, rest: -124, every: 70}
+    armL: {in: body, pivot: "0.34 0.77 0", axis: "x", swing: 4, rest: -20, every: 70, phase: 0.5}
+  parts:
+    - "$pants; at -0.17 0.12 0.36; size 0.22 0.22 0.72; turn 0 -14 0"
+    - "$pants; at 0.17 0.12 0.36; size 0.22 0.22 0.72; turn 0 14 0"
+    - "$cloth; at 0 0.49 0; size 0.52 0.74 0.3; on body"
+    - "$skin; at 0 1.08 0.02; size 0.42 0.44 0.42; on neck"
+    - "$skin; at 0 1.02 0.27; size 0.1 0.18 0.1; on neck"
+    - "red_terracotta; at 0 1.34 0.02; size 0.46 0.14 0.46; on neck"
+    - "red_terracotta; at 0 1.3 0.3; size 0.34 0.05 0.2; on neck"
+    - "$cloth; at -0.34 0.59 0; size 0.17 0.42 0.18; on armR"
+    - "$skin; at -0.34 0.33 0; size 0.15 0.12 0.16; on armR"
+    - "$cloth; at 0.34 0.59 0; size 0.17 0.42 0.18; on armL"
+    - "$skin; at 0.34 0.33 0; size 0.15 0.12 0.16; on armL"
+    - "waxed_cut_copper; at -0.08 1.22 0.55; size 0.15 0.15 0.7; turn -26 0 0; on body"
+    - "gold_block; at -0.08 1.38 0.87; size 0.19 0.19 0.1; turn -26 0 0; on body"

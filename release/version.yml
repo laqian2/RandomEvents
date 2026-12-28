@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.20.2'
+version: '1.21.0'
 needs: '26.3'
-sha256: 45a3383ae8d8821520aecea8da7b9a6ef40e0359e1107444e53efc718fff7d94
+sha256: a7415565fa717d823d5bb6514c68a0abc8c1504c1994c7269c440d7fe357c6e2
 notes:
-  zh: ["飛過來才停上樹幹的啄木鳥也不會變黑"]
-  en: ["Woodpeckers that fly in before landing no longer turn black either"]
+  zh: ["新的走音樂隊，指揮耳朵塞棉花，其他樂手都不走音了", "MIDI 轉得更準，節奏也更平均", "早期加的歌會自動重轉"]
+  en: ["A band that is always out of tune. Everybody else now plays in tune", "MIDI files convert with truer pitch and an even beat", "Songs added early on are converted again"]

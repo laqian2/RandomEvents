@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-139 events, 212 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+140 events, 234 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -50,6 +50,7 @@ Children on the way home | day, dusk | 1 | `/event come children`
 Ducks crossing ◈ | day, dawn | 2 | `/event come ducks`
 A fox on an errand ◈ | night, dusk, dawn | 1 | `/event come fox_road`
 A band on the move | day, dusk | 22 | `/event come band`
+The band that is out of tune | day, dusk | 22 | `/event come sour_band`
 The king on tour ★ | day | 1 | `/event come king`
 A scarecrow going home ★ | dusk, night | 1 | `/event come scarecrow_home`
 A snowman on the move ★ | cold places | 1 | `/event come snowman_walk`

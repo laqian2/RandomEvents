@@ -536,6 +536,18 @@ standing('stand_tuba', '站著吹大號的人 Standing with a tuba', tuba, (-60,
 standing('stand_drum', '站著打大鼓的人 Standing with a drum', drum, (-62, -62), (18, 18), 20)
 standing('stand_snare', '站著打小鼓的人 Standing with a snare drum', lambda m, b: (m.box('white_wool', (0, 1.06, .46), (.5, .06, .44), on=b), m.box('red_terracotta', (0, .94, .46), (.52, .18, .46), on=b)), (-58, -58), (16, 16), 10)
 
+# 走音樂隊：高帽子歪掉、耳朵塞棉花、背後插一面破音符旗的指揮，和戴耳罩的狗
+def sour(m, b):
+    [m.box('white_wool', (s*.25, 1.68, .04), (.12, .14, .14), on=b) for s in S]
+    m.box('black_wool', (.03, 1.91, .02), (.62, .06, .62), (0, 0, -9), on=b); m.box('black_wool', (.08, 2.16, .02), (.38, .46, .38), (0, 0, -9), on=b); m.box('red_terracotta', (.05, 1.99, .02), (.4, .09, .4), (0, 0, -9), on=b); m.box('yellow_terracotta', (.2, 2.12, .2), (.12, .12, .05), (0, 0, 20), on=b)
+    f = m.j('flag', (-.1, 1.2, -.3), 'z', swing=4, rest=7, every=50, on=b); m.box('stripped_oak_wood', (-.1, 1.95, -.3), (.06, 2.3, .06), on=f); m.box('white_wool', (-.1, 2.66, -.3), (.98, .8, .05), on=f)
+    for z in (-.335, -.265): m.box('black_concrete', (.1, 2.5, z), (.2, .16, .02), (0, 0, 18), on=f); m.box('black_concrete', (.19, 2.62, z), (.05, .2, .02), on=f); m.box('black_concrete', (.12, 2.83, z), (.05, .22, .02), (0, 0, 34), on=f); m.box('black_concrete', (-.0, 2.93, z), (.24, .06, .02), (0, 0, -14), on=f); m.box('red_terracotta', (-.36, 2.66, z), (.08, .52, .02), (0, 0, 40), on=f)
+    a = m.j('beatR', (-.34, 1.38, 0), 'x', swing=34, rest=-112, every=15, on=b); m.box('$cloth', (-.34, 1.18, 0), (.17, .44, .18), on=a); m.box('$skin', (-.34, .93, 0), (.15, .12, .16), on=a); m.box('white_concrete', (-.34, .74, .06), (.035, .46, .035), (-18, 0, 0), on=a)
+    a = m.j('beatL', (.34, 1.38, 0), 'x', swing=46, rest=-84, every=23, phase=.3, on=b); m.box('$cloth', (.34, 1.18, 0), (.17, .44, .18), on=a); m.box('$skin', (.34, .93, 0), (.15, .12, .16), on=a)
+person('sour_leader', '走音樂隊的指揮 Conductor of the sour band', sour, arms=False)
+def mh(m, n): dh(m, n); m.box('red_terracotta', (0, .91, .5), (.36, .05, .1), on=n); [m.box('red_wool', (s*.18, .78, .5), (.1, .2, .2), on=n) for s in S]
+beast('muffled_dog', '戴耳罩的狗 Dog in earmuffs', '$fur', '$fur', (.32, .32, .8), .34, None, mh, beat=6, every=12, extra=dt, fur=['smooth_sandstone', 'light_gray_terracotta', 'brown_terracotta'])
+
 # 鋼琴手、貝斯手、木琴手、鍵盤手。走路時帶著、停下來才擺好，一個人只有一樣樂器
 def reach(m, b, y, z, y2=None): [m.box('$cloth', (s*.31, y, z/2+.06), (.17, .17, z), (0 if y2 is None else y2, 0, 0), on=b) for s in S]; [m.box('$skin', (s*.31, y, z+.1), (.15, .15, .12), on=b) for s in S]
 def piano(m, z):

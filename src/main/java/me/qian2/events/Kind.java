@@ -124,6 +124,8 @@ final class Kind {
                 songs.put(s, all.values().stream().filter(m -> m.containsKey(one)).findFirst().orElseThrow(() -> new IllegalArgumentException("songs: " + one)).get(s));
             }
         }
+        // 每次都走音的，不去碰說好不准走音的歌
+        if (base.getDouble("off-key") > 0 && base.getDouble("off-key-chance", 1) >= 1) songs.values().removeIf(s -> s.off == 0);
         for (String s : songs.keySet()) if (odds.putIfAbsent(s, songs.get(s).weight) == null) variants.put(s, new org.bukkit.configuration.file.YamlConfiguration());
     }
 

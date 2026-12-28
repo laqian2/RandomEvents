@@ -119,7 +119,12 @@ final class Walk extends Show {
 
     private static List<String> units(Kind.Pick p, List<Library.Player> cast) {
         boolean stops = !p.list("stops").isEmpty();
-        return cast.isEmpty() ? p.list("units") : cast.stream().map(x -> (stops ? x.walks() : x.marches()) + " 1").toList();
+        if (cast.isEmpty()) return p.list("units");
+        // 帶隊的走最前面，跟著的走最後面，他們不奏樂。會坐下來的不帶，沒有坐著的樣子
+        List<String> l = new ArrayList<>(stops ? List.of() : p.list("front"));
+        for (Library.Player x : cast) l.add((stops ? x.walks() : x.marches()) + " 1");
+        if (!stops) l.addAll(p.list("back"));
+        return l;
     }
 
     /** 在場的人沒辦法演奏這首的大半時，主奏的人改用自己的樂器來奏，不然會整首沒聲音。空的是不用換。 */
@@ -307,12 +312,15 @@ final class Walk extends Show {
         }
         if (formed) gone = Math.max(0, gone - gap);
         this.cast = cast;
+        int row = -(p.list("stops").isEmpty() ? p.list("front").size() : 0);
         for (String s : units(p, cast)) {
+            int nth = row++;
+            boolean plays = nth >= 0 && nth < cast.size();
             String[] w = s.trim().split("\\s+");
             int n = w.length > 1 ? (int) Math.round(Kind.range(w[1], rng)) : 1;
             for (int i = 0; i < n; i++, back += gap) {
                 double k = scale * (w.length > 2 ? Kind.range(w[2], rng) : 1);
-                all.add(new One(put(w[0], at(gone - back), k, true), back, all.isEmpty() ? 0 : rng.nextDouble(-wide, wide), w[0], k, all.size() < cast.size() ? cast.get(all.size()) : plugin.library.players.get(w[0])));
+                all.add(new One(put(w[0], at(gone - back), k, true), back, all.isEmpty() ? 0 : rng.nextDouble(-wide, wide), w[0], k, plays ? cast.get(nth) : cast.isEmpty() ? plugin.library.players.get(w[0]) : null));
             }
         }
         this.me = me.clone();

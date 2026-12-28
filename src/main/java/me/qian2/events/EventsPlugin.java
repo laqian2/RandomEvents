@@ -151,9 +151,37 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
                 String name = "songs/" + f;
                 if (new File(getDataFolder(), name).exists() || !new File(getDataFolder(), ".defaults/" + name).exists()) updates.sync(name);
             }
+            again();
         } catch (java.io.IOException e) {
             getLogger().warning("songs：" + e.getMessage());
         }
+    }
+
+    /** 1.17 以前加歌會留原檔。趁機用現在的轉法重轉一次，然後整個資料夾清掉，以後都不留。 */
+    private void again() throws java.io.IOException {
+        File dir = new File(getDataFolder(), "songs"), kept = new File(dir, ".original");
+        File[] l = kept.listFiles(File::isFile);
+        if (l == null) return;
+        int done = 0;
+        for (File f : l) {
+            String bare = f.getName().replaceFirst("\\.[^.]*$", "");
+            File box = new File(dir, bare + ".nbs"), set = new File(dir, bare + ".yml");
+            // 後來自己換過音符盒檔的不要蓋掉
+            if (f.getName().matches("(?i).*\\.(midi?|kar)") && f.length() < 4_000_000 && box.exists() && Math.abs(box.lastModified() - f.lastModified()) < 10_000) try {
+                Midi.Made m = Midi.convert(java.nio.file.Files.readAllBytes(f.toPath()));
+                File fresh = new File(dir, bare + ".nbs.new");
+                java.nio.file.Files.write(fresh.toPath(), m.nbs());
+                java.nio.file.Files.move(fresh.toPath(), box.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                if (set.exists()) java.nio.file.Files.writeString(set.toPath(), java.nio.file.Files.readString(set.toPath()).replaceFirst("(?m)^lead:.*$", "lead: " + (m.lead().isEmpty() ? "\"\"" : m.lead())));
+                done++;
+            } catch (RuntimeException e) {
+                getLogger().warning("songs/" + box.getName() + " 照舊｜left as it was: " + e.getMessage());
+            }
+            java.nio.file.Files.deleteIfExists(f.toPath());
+        }
+        String[] left = kept.list();
+        if (left != null && left.length == 0) java.nio.file.Files.delete(kept.toPath());
+        if (done > 0) getLogger().info("用新的轉法重轉了 " + done + " 首加過的歌｜converted " + done + " added songs again");
     }
 
     private void read() {

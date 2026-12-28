@@ -200,10 +200,6 @@ band:
   units: ["trumpeter 1"]
   players: true
   songs: [main]
-  # 十次有一次會走音，走音的時候自己會講一句。用 /event song 點的不會  One time in ten they play out of tune, and say so. Songs asked for with /event song never are
-  off-key: 0.35
-  off-key-chance: 0.1
-  off-key-say: ["剛剛那個音不是我。 | That note was not me.", "邊走邊奏很難的，你試試看。 | It is hard to play and walk. You try it.", "走音的那個，今天沒有晚餐。 | Whoever is out of tune gets no supper.", "別停，走快一點就聽不出來了。 | Keep going. If we walk faster, nobody will notice."]
   gap: 1.8
   speed: 1.8
   speaker: "樂隊的人 | Band member"
@@ -212,6 +208,35 @@ band:
   hit: ["好好好，下一首是退場曲。 | All right. Next up, the exit march.", "是鼓手！走音的是鼓手！ | It was the drummer! The drummer was out of tune!", "這條街不懂音樂，換一條。 | This street does not get music. On to the next."]
   tell: ["{when}樂隊往{dir}去了，一路奏過去，整條街的狗都跟著走。 | The band went {dir} {when}, playing all the way, with every dog in the street behind them.", "那個樂隊每次來的人都不一樣，歌倒是都聽過。 | That band never has the same people twice. I always know the tunes, though."]
   see: ["他們又來了。快，搬椅子。 | They are back. Quick, fetch a chair."]
+
+sour_band:
+  name: "走音樂隊 | The band that is out of tune"
+  type: walk
+  size: road
+  weight: 1.2
+  when: [day, dusk]
+  icon: goat_horn
+  # 帶隊的走前面，奏樂的人照曲子來，狗走最後  The leader goes first, then whoever the song needs, then the dog
+  front: ["sour_leader 1"]
+  units: ["trumpeter 1"]
+  back: ["muffled_dog 1"]
+  players: true
+  full: 1
+  songs: [main]
+  # 每次都走音  Out of tune every time
+  off-key: 0.4
+  # 舊衣服隨便湊的，沒有兩件一樣  Hand-me-downs, no two alike
+  wear:
+    cloth: [yellow_terracotta, purple_terracotta, lime_terracotta, orange_terracotta, light_blue_terracotta, pink_terracotta]
+    pants: [red_terracotta, green_terracotta, blue_terracotta, brown_terracotta]
+  gap: 1.8
+  speed: 1.7
+  speaker: "走音樂隊 | The sour band"
+  click: ["我們每一個音都對。只是不在同一時間。 | Every note is right. Just not all at once.", "指揮耳朵塞了棉花，問他沒有用。 | The conductor has wool in his ears. No use asking him."]
+  off-key-say: ["指揮說這樣比較有感情。 | The conductor says it has more feeling this way.", "調音要錢，我們沒有。 | Tuning costs money. We have none.", "原曲比較普通，我們改良過。 | The original was rather plain. We improved it.", "狗戴耳罩是天氣冷，跟我們沒關係。 | The dog wears earmuffs for the cold. Nothing to do with us."]
+  hit: ["又一個不懂的。收樂器，下一鎮！ | Another one who does not get it. Pack up, next town!", "上一鎮至少是丟番茄。 | The last town at least threw tomatoes.", "指揮！有人給意見！……他聽不到。 | Conductor! Feedback! ...He cannot hear."]
+  tell: ["{when}走音樂隊往{dir}去了。乳牛到現在還不肯擠奶。 | The sour band went {dir} {when}. The cows still refuse to be milked.", "走音樂隊{when}來過。他們的狗戴著耳罩，我覺得牠最懂音樂。 | The sour band came by {when}. Their dog wears earmuffs. I think it is the musical one."]
+  see: ["是走音樂隊。快，關窗戶。 | It is the sour band. Quick, close the windows.", "別拍手，拍手他們會再來一首。 | Do not clap. If you clap, they play another."]
 
 wedding:
   name: "迎親隊伍 | A wedding procession"

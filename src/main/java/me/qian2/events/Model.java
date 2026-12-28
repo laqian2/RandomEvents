@@ -101,7 +101,7 @@ final class Model {
         tall = high;
     }
 
-    private static void check(String b) {
+    static void check(String b) {
         if (b.startsWith("item:") ? Material.matchMaterial(b.substring(5)) == null : data(b) == null) throw new IllegalArgumentException(b);
     }
 

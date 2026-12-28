@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 139 種、212 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 140 種、234 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -50,6 +50,7 @@
 過路的鴨子一家 ◈ | 白天、清晨 | 2 | `/event come ducks`
 叼著東西的狐狸 ◈ | 晚上、傍晚、清晨 | 1 | `/event come fox_road`
 邊走邊奏的樂隊 | 白天、傍晚 | 22 | `/event come band`
+走音樂隊 | 白天、傍晚 | 22 | `/event come sour_band`
 國王出巡 ★ | 白天 | 1 | `/event come king`
 下班的稻草人 ★ | 傍晚、晚上 | 1 | `/event come scarecrow_home`
 自己走路的雪人 ★ | 雪地 | 1 | `/event come snowman_walk`

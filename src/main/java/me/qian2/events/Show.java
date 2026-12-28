@@ -168,7 +168,14 @@ abstract class Show {
     static double flat(Location a, Location b) { return Math.hypot(a.getX() - b.getX(), a.getZ() - b.getZ()); }
 
     Model.Puppet put(String model, Location at, double scale, boolean grow) {
-        Model.Puppet p = plugin.library.models.get(model).new Puppet(at, (float) scale, (float) num("view", 1.2), grow, lean, (int) num("light", 0), rng);
+        Model m = plugin.library.models.get(model);
+        // 事件自己指定的衣服顏色
+        java.util.Map<String, String> wear = new java.util.HashMap<>();
+        for (String k : m.colors.keySet()) {
+            List<String> l = pick.list("wear." + k);
+            if (!l.isEmpty()) wear.put(k, l.get(rng.nextInt(l.size())));
+        }
+        Model.Puppet p = m.new Puppet(at, (float) scale, (float) num("view", 1.2), grow, lean, (int) num("light", 0), rng, wear);
         puppets.add(p);
         return p;
     }

@@ -110,6 +110,8 @@ Defaults are in brackets.
 | `tune`, `pause`, `repeat` | Or a short melody, written as for `sound`; ticks between rounds (40); times it is played (3) |
 | `players` | `true` to bring people for the instruments the song needs, as listed under `players` in `advanced.yml` (no, uses `units`) |
 | `full` | With `players`, the chance that everyone turns up (0.5). Otherwise only a few do, always with whoever has the melody, and missing instruments stay silent |
+| `front`, `back` | With `players: true`, who walks first and last without playing, written like `units` |
+| `wear` | Colours of their clothes: a list of blocks each for `cloth`, `pants`, `cape` and `skin`. Everybody picks one |
 | `off-key`, `off-key-chance` | Out of tune by roughly this many semitones per note (0); how likely that is (1) |
 | `off-key-say` | What they say about it while playing, once. Needs a `speaker` |
 | `click` | What they say when right-clicked, or `passing` in `talk.yml` if left out. Needs a `speaker` |
@@ -340,7 +342,7 @@ For the `.yml` of a note block file and for songs you write. All are optional:
 | `speed` | `2` is twice as fast | 1 |
 | `transpose` | Semitones up or down | 0 |
 | `volume` | Volume, which is also how far it carries | 1 |
-| `off-key` | Out of tune by this many semitones. `0` for never, `-1` for whatever the event does, now and then | -1 |
+| `off-key` | Out of tune by this many semitones. `0` for never, `-1` for whatever the event does. The sour band skips songs set to `0` | -1 |
 | `players` | `all` for everyone, `mixed` for sometimes only a few, `alone` for just the melody | `mixed` |
 | `meter` | Beats in a bar, for the drums on a stage: 3, 4, 1 for loose, 0 to work it out | 0 |
 | `lead` | Which instrument has the melody, such as `flute`. Whoever plays it always turns up | Worked out |

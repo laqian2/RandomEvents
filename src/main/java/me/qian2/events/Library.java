@@ -206,6 +206,8 @@ final class Library {
         for (String v : vs) {
             Kind.Pick p = k.pick(v, plugin.rng);
             for (String u : p.list("units")) if (!models.containsKey(u.trim().split("\\s+")[0])) throw new IllegalArgumentException("units: " + u);
+            for (String end : List.of("front", "back")) for (String u : p.list(end)) if (!models.containsKey(u.trim().split("\\s+")[0])) throw new IllegalArgumentException(end + ": " + u);
+            for (String c : List.of("cloth", "pants", "cape", "skin")) p.list("wear." + c).forEach(Model::check);
             for (String u : p.list("stops")) if (!u.equals("same") && !models.containsKey(u)) throw new IllegalArgumentException("stops: " + u);
             for (String s : p.list("loot")) try {
                 Still.item(s, plugin.rng);

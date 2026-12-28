@@ -23,7 +23,7 @@ final class Midi {
     /** 音符盒檔裡的樂器號碼。trumpet 不在內建的 16 種裡，寫成自訂樂器。 */
     private static final List<String> NBS = List.of("harp", "bass", "basedrum", "snare", "hat", "guitar", "flute", "bell", "chime", "xylophone", "iron_xylophone", "cow_bell", "didgeridoo", "bit", "banjo", "pling", "trumpet");
     /** 同一刻最多幾個音、每秒最多幾個音。再多只會糊成一團，也多傳封包。 */
-    private static final int CHORD = 7, SECOND = 60, LONGEST = 20 * 60 * 6, MOST = 400_000;
+    private static final int CHORD = 10, SECOND = 80, LONGEST = 20 * 60 * 6, MOST = 400_000;
 
     /** 照時間排好的事件。kind：0 音符、1 換樂器、2 音量、3 表情、4 快慢、5 放開、6 推弦滑音、7 其他控制。 */
     private record Event(long tick, int order, int kind, int channel, int a, int b) {}
@@ -192,11 +192,14 @@ final class Midi {
         boolean[] kit = new boolean[16];
         for (int i = 0; i < 16; i++) kit[i] = i == 9 || names.getOrDefault(i, "").matches(".*\\b(drums?|drum ?(kit|set)|percussion)\\b.*") && !names.get(i).contains("steel");
         Map<Double, Double> pace = new HashMap<>();
+        // 每一段的快慢：從什麼時候開始、一拍多久
+        List<double[]> parts = new ArrayList<>();
         for (Event e : events) {
             double gone = (e.tick - was) * per;
             time += gone;
             was = e.tick;
             if (!film) pace.merge(per * division, gone, Double::sum);
+            if (!film && (parts.isEmpty() || parts.get(parts.size() - 1)[1] != per * division)) parts.add(new double[]{time - gone, per * division});
             switch (e.kind) {
                 case 6 -> {
                     bent[e.channel] = e.a;
@@ -246,10 +249,11 @@ final class Midi {
         int melody = melody(notes);
         Map<Integer, Integer> moved = octaves(notes);
         List<Out> out = new ArrayList<>();
-        double scale = 20 * even(beat);
+        grid(parts, time);
+        double zero = Math.rint(tick(parts, first));
         boolean cut = false;
         for (Note n : notes) {
-            double at = (n.at - first) * scale;
+            double at = Math.max(0, tick(parts, n.at) - zero);
             if (at > LONGEST) {
                 cut = true;
                 break;
@@ -267,7 +271,7 @@ final class Midi {
             // 音符盒響一下就沒了，拉長的音中間輕輕補幾下，聽起來才連著
             double step = Math.max(0.35, Math.min(0.8, beat));
             if (n.holds() && n.end - n.at > step * 1.6) for (int i = 1; i <= 16 && n.at + step * i < n.end - step * 0.4; i++) {
-                double t = (n.at - first + step * i) * scale;
+                double t = tick(parts, n.at + step * i) - zero;
                 if (t <= LONGEST) out.add(like(o, (int) Math.round(t), o.instrument, o.key, 0.42, 0.05 + n.loud * 0.2));
             }
             // 鋼琴的低音和高音要借別的音色，疊一點鋼琴自己的聲音上去，才像同一台
@@ -328,7 +332,34 @@ final class Midi {
         // 太快的改看八分音符
         if (u < 2) u *= 2;
         long r = Math.round(u);
-        return r > 0 && Math.abs(r / u - 1) <= 0.06 ? r / u : 1;
+        return r > 0 && Math.abs(r / u - 1) <= 0.09 ? r / u : 1;
+    }
+
+    /** 每一段各自對齊遊戲的刻：起點放在整數刻上，再照這一段的快慢微調。後面補上兩格：從第幾刻開始、一秒幾刻。 */
+    private static void grid(List<double[]> parts, double end) {
+        if (parts.isEmpty()) parts.add(new double[]{0, 0});
+        double at = 0;
+        for (int i = 0; i < parts.size(); i++) {
+            double[] p = parts.get(i);
+            double till = i + 1 < parts.size() ? parts.get(i + 1)[0] : end;
+            double k = p[1] > 0 ? even(p[1]) : 1;
+            // 忽快忽慢的地方是彈的人的感情，差得多就照原本的
+            if (till - p[0] < p[1] * 4 && Math.abs(k - 1) > 0.065) k = 1;
+            if (k != 1 || p[1] > 0 && Math.abs(p[1] * 5 - Math.rint(p[1] * 5)) < 1e-6) at = Math.rint(at);
+            parts.set(i, new double[]{p[0], p[1], at, 20 * k});
+            at += (till - p[0]) * 20 * k;
+        }
+    }
+
+    private static double tick(List<double[]> parts, double time) {
+        int a = 0, b = parts.size() - 1;
+        while (a < b) {
+            int m = (a + b + 1) / 2;
+            if (parts.get(m)[0] <= time + 1e-9) a = m;
+            else b = m - 1;
+        }
+        double[] p = parts.get(a);
+        return p[2] + (time - p[0]) * p[3];
     }
 
     /** 猜哪個聲道是主旋律：名字有寫的優先，再來是音高、大聲、不太彈和弦、音夠多的。 */
@@ -412,7 +443,8 @@ final class Midi {
         int p = n.program, k = n.key;
         String piano = k < 54 ? "bass" : k <= 78 ? "harp" : "bell", pipe = k >= (moved.containsKey(-1 - n.channel) ? 50 : 66) ? "flute" : piano;
         return switch (p / 8) {
-            case 1 -> p == 11 ? "iron_xylophone" : p == 12 || p == 13 ? "xylophone" : p == 14 ? "chime" : p == 15 ? "harp" : "bell";
+            // 鐘琴、音樂盒、木琴：照真正的音高挑音域合的，不要整段移八度
+            case 1 -> k < 54 ? "bass" : k < 78 ? (p == 10 || p == 15 ? "harp" : "iron_xylophone") : p == 12 || p == 13 ? "xylophone" : p == 10 || p == 14 ? "chime" : "bell";
             case 2, 6 -> pipe;
             case 3 -> k < 42 ? "bass" : k <= 66 ? "guitar" : k <= 78 ? "banjo" : "bell";
             case 4 -> "bass";
@@ -420,7 +452,7 @@ final class Midi {
             case 7 -> k < 54 ? "didgeridoo" : k <= 78 ? "trumpet" : "flute";
             case 8, 9 -> k >= (moved.containsKey(-1 - n.channel) ? 50 : 66) ? "flute" : k >= 54 ? "harp" : "didgeridoo";
             case 10 -> k < 54 ? "bass" : k <= 78 ? "pling" : "bell";
-            case 13 -> p == 108 ? "xylophone" : p >= 109 ? pipe : "banjo";
+            case 13 -> p == 108 ? (k < 78 ? "iron_xylophone" : "xylophone") : p >= 109 ? pipe : "banjo";
             case 14 -> switch (p) {
                 case 112 -> "bell";
                 case 113 -> "cow_bell";

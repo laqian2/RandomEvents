@@ -109,6 +109,8 @@ my_dogs:
 | `tune`、`pause`、`repeat` | 或是一小段旋律，寫法跟 `sound` 一樣；奏完停幾刻（40）；奏幾遍（3） |
 | `players` | `true` 會照曲子用到的樂器湊人。誰會什麼寫在 `advanced.yml` 的 `players`（否，用 `units`） |
 | `full` | `players` 的，全部湊齊的機率（0.5）。其他時候只來幾個，拿主旋律的一定在，沒來的樂器不會出聲 |
+| `front`、`back` | `players: true` 的隊伍，走在最前面和最後面、不奏樂的，寫法跟 `units` 一樣 |
+| `wear` | 指定衣服顏色：`cloth`、`pants`、`cape`、`skin` 各一串方塊，每個人各抽一種 |
 | `off-key`、`off-key-chance` | 走音，每個音大約偏幾個半音（0）；多少機率走音（1） |
 | `off-key-say` | 走音的時候自己講的話，一場一次。要有 `speaker` |
 | `click` | 右鍵他時說的話，不寫就用 `talk.yml` 的 `passing`。要有 `speaker` 才會回話 |
@@ -339,7 +341,7 @@ my_dogs:
 | `speed` | 快慢，`2` 是兩倍快 | 1 |
 | `transpose` | 升降幾個半音 | 0 |
 | `volume` | 音量，也是傳多遠 | 1 |
-| `off-key` | 走音幾個半音。`0` 永遠不走音，`-1` 照事件，偶爾才走音 | -1 |
+| `off-key` | 走音幾個半音。`0` 永遠不走音，`-1` 照事件，走音樂隊才會走音。寫 `0` 的歌走音樂隊不會奏 | -1 |
 | `players` | `all` 全部湊齊、`mixed` 有時少幾個、`alone` 只來拿主旋律的 | `mixed` |
 | `meter` | 幾拍子，舞台上的鼓會用：3、4，1 是不分，0 是自己判斷 | 0 |
 | `lead` | 主旋律是哪個樂器，例如 `flute`。拿它的人一定會來 | 自己判斷 |

@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
 version: '1.21.0'
 needs: '26.3'
-sha256: cddf88d8b0958e5861a3d1f1246df81f5032f19a84934ad18738c92579e37d73
+sha256: 433fdc511ca4eaf61f01ac6d538fbff8951f1d41b4c9f53312b7c9f76aa4dfb5
 notes:
-  zh: ["新的走音樂隊，指揮耳朵塞棉花，其他樂手都不走音了", "MIDI 轉得更準，節奏也更平均", "早期加的歌會自動重轉"]
-  en: ["A band that is always out of tune. Everybody else now plays in tune", "MIDI files convert with truer pitch and an even beat", "Songs added early on are converted again"]
+  zh: ["修正駐唱樂團晚上常常不來", "新的走音樂隊，其他樂手都不走音了，也少一點", "MIDI 轉得更準、節奏更平均，早期加的歌自動重轉"]
+  en: ["Fixed the house band often not showing up at night", "A band that is always out of tune. Everybody else plays in tune, and less often", "Truer, steadier MIDI. Songs added early on are converted again"]

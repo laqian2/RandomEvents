@@ -8,7 +8,7 @@
 - MIDI files convert better: each tempo section lines up with game ticks, so fast songs keep an even beat. Music boxes, xylophones and bells keep their real pitch instead of moving by an octave, and fuller chords survive
 - Songs added before 1.18 are converted again by themselves, and `songs/.original` is then removed. Add later ones again under the same name to improve them
 - Fewer musicians: about 40% less often on the road, and none near a stage on nights when its band is due
-- Fixed: musicians playing nearby kept the house band from coming. The house band now goes first and the others leave
+- Fixed: musicians, crickets or any other sound nearby kept the house band from coming. The house band now goes first and other musicians leave
 - Events take `front` and `back`, who walks before and after a band, and `wear` for the colours of their clothes
 
 ## 1.20.2

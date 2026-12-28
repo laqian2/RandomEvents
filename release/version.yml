@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.22.0'
+version: '1.23.0'
 needs: '26.3'
-sha256: 003171e245ad52f26b1e36dab9ef4ff9aec9de454c0a427e58509a8fddc2502c
+sha256: f80d27483aa686d1bed847bbf09bb063781435c92614e8b06e42252bc9a6fc5b
 notes:
-  zh: ["不再用原版已經有的動物", "趕羊的人改成趕鵝，國王換成鴨子"]
-  en: ["No more animals that the game already has", "Geese on the road, and a duck for a king"]
+  zh: ["16 種奇幻世界的事件：飛龍、獅鷲、浮空城、樹人、矮人……", "整體頻率不變，不想要就刪掉 events/fantasy.yml"]
+  en: ["16 fantasy events: dragons, griffins, a castle in the sky, treants, dwarves...", "As often as before. Delete events/fantasy.yml for none of it"]

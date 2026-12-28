@@ -115,6 +115,7 @@ my_geese:
 | `off-key-say` | 走音的時候自己講的話，一場一次。要有 `speaker` |
 | `click` | 右鍵他時說的話，不寫就用 `talk.yml` 的 `passing`。要有 `speaker` 才會回話 |
 | `hit` | 被打時說的話，不寫就用 `talk.yml` 的 `hit`。被打就不演了，快步走掉 |
+| `tall` | 有多高，寫了就挑頭上這麼多格都空著的路（2.2） |
 | `climb` | `true` 只走往高處的路，附近沒有坡就不會發生 |
 
 寫了 `stops` 的會走過來停下，演完再走掉：

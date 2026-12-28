@@ -116,6 +116,7 @@ Defaults are in brackets.
 | `off-key-say` | What they say about it while playing, once. Needs a `speaker` |
 | `click` | What they say when right-clicked, or `passing` in `talk.yml` if left out. Needs a `speaker` |
 | `hit` | What they say when hit, or `hit` in `talk.yml` if left out. They stop and hurry off |
+| `tall` | How tall it is. Keeps to paths with that much room overhead (2.2) |
 | `climb` | `true` only takes ways that go uphill, so nothing happens without a slope |
 
 With `stops`, they walk up, stop, do their thing and walk off again:

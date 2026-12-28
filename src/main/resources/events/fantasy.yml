@@ -1,0 +1,367 @@
+# 奇幻世界的東西。不想要的話整個檔案刪掉再打 /event reload，刪掉的不會再長回來
+# Things from a fantasy world. Do not want them? Delete this file and type /event reload. It stays deleted
+
+red_dragon:
+  name: "紅龍過境 | A red dragon passing"
+  type: fly
+  size: big
+  weight: 9
+  when: [day, dusk, dawn]
+  not-in: ["*snowy*", "*frozen*", "*jungle*", "*forest*", "*taiga*"]
+  icon: fire_charge
+  notice: 380
+  units: ["dragon_red 1 1.35"]
+  speed: 6.5
+  pace: 12
+  height: 16~26
+  aside: 12~26
+  width: 9
+  bend: 18
+  wave: 1.4
+  wave-length: 60
+  lean: 9
+  view: 2.6
+  trail: ["campfire_cosy_smoke 1 0.2 0.1 0.2 0.002"]
+  noise: ["minecraft:entity.ender_dragon.flap 5 0.75 46", "minecraft:entity.polar_bear.ambient 6 0.5 220~400"]
+  tell: ["{when}紅龍往{dir}飛，影子蓋過整條路。我的羊駝到現在還蹲著。 | The red dragon flew {dir} {when} and its shadow covered the whole road. My llama is still crouching.", "龍{when}又來了。鐵匠說別怕，牠只對金子有興趣。……我把錢袋藏起來了。 | The dragon came by again {when}. It only cares for gold, the smith says. I have hidden my purse."]
+  see: ["別跑，跑了牠才會看你。 | Do not run. It only notices the ones who run."]
+  missed: ["{when}有很大的翅膀聲從屋頂過去，瓦片都在跳。 | Something with very large wings went over the roof {when}. The tiles jumped."]
+
+green_dragon:
+  name: "森林的綠龍 | The green dragon of the woods"
+  type: fly
+  size: big
+  weight: 9
+  when: [day, dawn, dusk]
+  biomes: ["*forest*", "*jungle*", "*swamp*", "*taiga*", "*grove*", "*cherry*"]
+  not-in: ["*snowy*", "*frozen*"]
+  icon: vine
+  notice: 380
+  units: ["dragon_green 1 1.2"]
+  speed: 5.6
+  pace: 12
+  height: 14~22
+  aside: 10~22
+  width: 8
+  bend: 24
+  wave: 1.8
+  wave-length: 50
+  lean: 9
+  view: 2.6
+  noise: ["minecraft:entity.ender_dragon.flap 4.5 0.85 46", "minecraft:entity.polar_bear.ambient 5 0.6 260~440"]
+  tell: ["{when}有一片樹林飛起來了。後來才看清楚，是綠龍。 | A piece of the forest took off {when}. Then I saw it was the green dragon.", "綠龍{when}往{dir}去了。牠睡醒都會先繞一圈，看誰砍了牠的樹。 | The green dragon went {dir} {when}. When it wakes, it does a round to see who cut its trees."]
+  see: ["把斧頭收起來。快。 | Put the axe away. Quickly."]
+
+frost_dragon:
+  name: "雪山的冰龍 | The frost dragon"
+  type: fly
+  size: big
+  weight: 12
+  biomes: ["*snowy*", "*frozen*", "*ice*", "*peaks*", "*slopes*", "grove"]
+  icon: blue_ice
+  notice: 380
+  units: ["dragon_frost 1 1.3"]
+  speed: 6
+  pace: 12
+  height: 16~26
+  aside: 12~24
+  width: 9
+  bend: 18
+  wave: 1.4
+  wave-length: 60
+  lean: 9
+  view: 2.6
+  trail: ["snowflake 4 0.8 0.3 0.8 0.01"]
+  noise: ["minecraft:entity.ender_dragon.flap 5 0.8 46", "minecraft:entity.polar_bear.ambient 6 0.55 240~420"]
+  tell: ["{when}冰龍從雪山飛過去，後面下了一條雪。只有那一條。 | The frost dragon crossed the mountains {when} and left a line of snow behind. Just the one line."]
+  see: ["哈一口氣，看，牠也在哈氣。 | See your breath? Now look at its breath."]
+
+black_dragon:
+  name: "夜裡的黑龍 | The black dragon at night"
+  type: fly
+  size: big
+  weight: 7
+  when: [night]
+  icon: obsidian
+  notice: 380
+  units: ["dragon_black 1 1.4"]
+  speed: 6
+  pace: 12
+  height: 15~24
+  aside: 10~22
+  width: 9
+  bend: 20
+  wave: 1.2
+  wave-length: 60
+  lean: 9
+  light: 7
+  view: 2.6
+  noise: ["minecraft:entity.ender_dragon.flap 5 0.65 46", "minecraft:entity.polar_bear.ambient 6 0.5 260~440"]
+  tell: ["{when}星星少了一塊，那塊還會動。是黑龍。 | A patch of stars went missing {when}, and the patch was moving. The black dragon.", "黑龍{when}繞到{dir}去了。老人家說看到牠的隔天會撿到東西。我撿到一根骨頭。 | The black dragon went {dir} {when}. See it and you find something the next day, they say. I found a bone."]
+  see: ["把燈壓低一點。 | Lower your lamp."]
+
+griffins:
+  name: "獅鷲 | Griffins"
+  type: fly
+  size: big
+  weight: 13
+  when: [day, dawn, dusk]
+  icon: feather
+  notice: 240
+  units: ["griffin 1~2 0.95~1.1"]
+  gap: 5
+  speed: 5.5
+  pace: 12
+  height: 11~18
+  aside: 8~20
+  bend: 16
+  wave: 1.4
+  wave-length: 36
+  lean: 9
+  view: 2.2
+  noise: ["minecraft:entity.ender_dragon.flap 2.6 1.3 34", "minecraft:entity.parrot.ambient 4 0.5 90~200"]
+  variants:
+    wild: {weight: 8}
+    riders:
+      weight: 6
+      form: v
+      units: ["griffin_rider 3"]
+      wear: {cloth: [red_terracotta]}
+      noise: ["minecraft:entity.ender_dragon.flap 3 1.3 34", "minecraft:item.goat_horn.sound.1 3 1 400~700"]
+      tell: ["{when}獅鷲騎士飛過去，三個人的旗子都朝同一邊。練很久吧。 | Griffin riders went by {when}, all three banners flying the same way. That takes practice."]
+      see: ["敬禮！……他們沒看到。 | Salute! ...They did not see."]
+  tell: ["{when}獅鷲往{dir}飛，爪子上抓著一條魚，看起來很得意。 | A griffin flew {dir} {when} with a fish in its claws, looking pleased."]
+  see: ["把帽子抓好，牠喜歡帽子。 | Hold on to your hat. It likes hats."]
+
+pegasus_flight:
+  name: "天馬 | Pegasus"
+  type: fly
+  size: big
+  weight: 10
+  when: [dawn, day]
+  icon: white_wool
+  notice: 240
+  units: ["pegasus 1~3 0.95~1.1"]
+  gap: 4.5
+  speed: 5.8
+  pace: 12
+  height: 9~16
+  aside: 8~18
+  bend: 14
+  wave: 1.6
+  wave-length: 34
+  lean: 7
+  view: 2.2
+  trail: ["end_rod 1 0.3 0.2 0.3 0.003"]
+  noise: ["minecraft:entity.phantom.flap 2 1.2 26", "minecraft:block.amethyst_block.chime 1.6 1.4~1.8 50~110"]
+  tell: ["{when}有匹天馬飛過去，蹄子在空中也會踩出聲音。我發誓。 | A pegasus flew by {when}. The hooves made a sound on the air. I swear.", "我問天馬多少錢一匹。賣馬的笑了{when}一整天。 | I asked what a pegasus costs. The horse dealer laughed the whole day {when}."]
+  see: ["不要吹口哨，牠真的會下來。 | Do not whistle. It might actually come."]
+
+phoenix_flight:
+  name: "鳳凰 | The phoenix"
+  type: fly
+  size: big
+  weight: 9
+  when: [dusk]
+  icon: blaze_powder
+  notice: 260
+  units: ["phoenix 1 1.3"]
+  speed: 5
+  pace: 12
+  height: 12~20
+  aside: 8~18
+  bend: 18
+  wave: 2.2
+  wave-length: 40
+  lean: 10
+  view: 2.4
+  trail: ["flame 2 0.5 0.15 0.5 0.01", "lava 1 0.2 0.1 0.2 0"]
+  noise: ["minecraft:entity.phantom.flap 2 0.9 30", "minecraft:block.note_block.flute 3 1.2 120~220", "minecraft:block.fire.ambient 2 1 40~70"]
+  tell: ["{when}我以為太陽掉下來了，結果是鳳凰往{dir}飛。 | I thought the sun had fallen {when}. It was the phoenix, heading {dir}.", "撿到鳳凰羽毛要小心，會燙。我奶奶的抽屜就是這樣沒的。 | Careful with a phoenix feather. They are hot. That is how my grandmother lost her drawer."]
+  see: ["看那邊，太陽在飛。 | Over there. The sun is flying."]
+
+floating_castle:
+  name: "浮空城 | The castle in the sky"
+  type: fly
+  size: big
+  weight: 9
+  icon: stone_bricks
+  notice: 460
+  units: ["sky_castle 1 1.5"]
+  speed: 2
+  height: 26~36
+  aside: 26~40
+  width: 11
+  bend: 6
+  wave: 0.5
+  wave-length: 80
+  view: 3
+  light: 9
+  noise: ["minecraft:block.bell.use 5 0.6 420~700", "minecraft:item.elytra.flying 1.2 0.5 200~240"]
+  noise-after: 40
+  tell: ["{when}浮空城飄過去，有人在陽台上曬衣服。 | The castle in the sky went over {when}. Somebody on the balcony was hanging out the washing.", "浮空城往{dir}去了。聽說沒有門牌，信都寄不到。 | The castle drifted {dir} {when}. It has no address, so letters never arrive."]
+  see: ["對，那是一座城。對，它在飛。 | Yes, that is a castle. Yes, it is flying."]
+
+broom_ride:
+  name: "騎掃帚的女巫 | A witch on her broom"
+  type: fly
+  size: big
+  weight: 12
+  when: [night]
+  icon: hay_block
+  notice: 160
+  units: ["broom_witch 1 1.2"]
+  gap: 3.5
+  speed: 5.5
+  pace: 10
+  height: 7~13
+  aside: 5~14
+  bend: 26
+  wave: 1.8
+  wave-length: 26
+  light: 9
+  view: 2
+  trail: ["witch 1 0.2 0.1 0.2 0"]
+  noise: ["minecraft:item.elytra.flying 0.8 1.3 200~240"]
+  variants:
+    alone: {weight: 9}
+    late: {weight: 4, units: ["broom_witch 3 1.1"], form: line, tell: ["{when}三個女巫排隊飛過去，最後一個一直喊「等我」。 | Three witches flew by in a row {when}. The last one kept shouting for the others to wait."]}
+  tell: ["{when}女巫騎掃帚過去，還跟我揮手。掃帚前面有掛燈，很守規矩。 | A witch rode by on a broom {when} and waved. She had a lamp on the front. Very proper."]
+  see: ["那麼晚了，去買藥材吧。 | At this hour? Out for ingredients, I suppose."]
+
+treant_walk:
+  name: "散步的樹人 | A treant out for a walk"
+  type: walk
+  size: road
+  weight: 10
+  when: [day, dawn, dusk]
+  biomes: ["*forest*", "*plains*", "*meadow*", "*grove*", "*cherry*", "*taiga*", "*savanna*", "*swamp*"]
+  icon: oak_sapling
+  units: ["treant 1 0.95~1.1"]
+  tall: 6
+  speed: 1.1
+  from: 34
+  keep: 9
+  pass: 12~18
+  view: 2
+  noise: ["minecraft:block.wood.step 1.6 0.5 28~32", "minecraft:block.grass.break 1.2 0.6 60~120", "minecraft:entity.parrot.ambient 0.7 1.8 120~260"]
+  speaker: "樹人 | Treant"
+  click: ["……嗯。……年輕人。……慢一點。 | ...Hm. ...Young one. ...Slower."]
+  say: ["……這裡……以前……有一條河。 | ...There was... a river here... once.", "……不要……踩到……我孫子。……就是那棵苗。 | ...Mind... my grandson. ...That sapling, there."]
+  hit: ["……啄木鳥……都比你……大力。 | ...Woodpeckers... hit harder.", "……我記住你了。……三百年內……會想起來。 | ...I will remember you. ...In three hundred years or so."]
+  tell: ["{when}有棵樹從{dir}走過來，跟我說早安。那時候是下午。 | A tree walked up from the {dir} {when} and said good morning. It was afternoon.", "樹人{when}經過，我沒生火。做人要有禮貌。 | A treant passed {when}, so I lit no fire. Manners."]
+  see: ["那棵樹剛剛不在那裡，對吧？ | That tree was not there before, was it?"]
+
+giant_walk:
+  name: "路過的石巨人 | A stone giant passing"
+  type: walk
+  size: road
+  weight: 9
+  biomes: ["*plains*", "*meadow*", "*hills*", "*savanna*", "*badlands*", "*desert*", "*slopes*", "*grove*", "*stony*", "*peaks*"]
+  icon: mossy_cobblestone
+  units: ["stone_giant 1 0.95~1.15"]
+  tall: 6
+  speed: 1.2
+  from: 34
+  keep: 9
+  pass: 12~18
+  view: 2
+  noise: ["minecraft:block.stone.place 2 0.5 34~36", "minecraft:block.gravel.break 1.4 0.6 70~130"]
+  speaker: "石巨人 | Stone giant"
+  click: ["輕。……輕一點走。花會掉。 | Soft. ...Walk soft. Or the flowers fall."]
+  say: ["肩膀。上面。開花了。 | Shoulder. Up there. It flowered.", "你。小。小心。腳下。 | You. Small. Mind. My feet."]
+  hit: ["癢。 | Tickles.", "你手。會痛。不要。 | Your hand. Will hurt. Do not."]
+  tell: ["{when}石巨人往{dir}走，肩膀上長了花。牠每走十步就停下來看一次，確定還在。 | A stone giant went {dir} {when} with flowers on its shoulder. Every ten steps it checked they were still there."]
+  see: ["地在抖。不是地震，是牠。 | The ground is shaking. Not an earthquake. That."]
+
+knight_patrol:
+  name: "巡邏的騎士 | Knights on patrol"
+  type: walk
+  size: road
+  weight: 10
+  when: [day, dawn, dusk]
+  icon: iron_chestplate
+  units: ["knight_banner 1", "knight 2~3"]
+  gap: 1.8
+  speed: 2.2
+  noise: ["minecraft:item.armor.equip_iron 1 0.9~1.1 8~10", "minecraft:item.armor.equip_chain 0.7 1 26~40"]
+  speaker: "騎士 | Knight"
+  click: ["路上平安，百姓。 | Safe roads, good citizen.", "有看到龍嗎？……沒有？太好了。我是說，可惜。 | Seen the dragon? ...No? Good. I mean, a pity."]
+  say: ["隊形！隊形！……算了。 | Formation! Formation! ...Never mind.", "頭盔裡很熱，不要問。 | It is hot in the helmet. Do not ask."]
+  hit: ["這是盔甲，你打的是盔甲。 | That is armour. You are hitting armour.", "本騎士不跟百姓計較。走！ | A knight does not quarrel with citizens. March!", "剛剛那下……有一點悶。 | That one... rang a little."]
+  tell: ["{when}騎士往{dir}巡邏，說要去找龍。走得很慢，好像不急。 | Knights went {dir} {when} to look for the dragon. They walked slowly, as if in no hurry."]
+  see: ["站好站好，騎士來了。 | Stand up straight. Knights."]
+
+dwarves_home:
+  name: "下工的矮人 | Dwarves going home"
+  type: walk
+  size: road
+  weight: 11
+  when: [dusk, night]
+  icon: iron_pickaxe
+  units: ["dwarf_lamp 1 0.7", "dwarf_pick 2~3 0.68~0.74", "dwarf_cart 1 0.7"]
+  gap: 1.5
+  speed: 1.7
+  noise: ["minecraft:block.gravel.step 0.8 1 8~11", "minecraft:block.amethyst_block.hit 0.9 1 40~80", "minecraft:entity.minecart.inside 0.4 1.3 90~120"]
+  speaker: "矮人 | Dwarf"
+  click: ["看可以，摸不行。數過的。 | Look, do not touch. They are counted."]
+  say: ["今天挖到好東西。不要問在哪裡挖的。 | Good haul today. Do not ask where.", "地面上怎麼這麼高。 | Why is everything up here so tall?"]
+  hit: ["有膽打膝蓋以上的！……你已經在打了？ | Fight somebody your size! ...Oh, you are.", "護住車子！車子先走！ | Guard the barrow! Barrow first!", "鬍子！不要碰鬍子！ | The beard! Mind the beard!"]
+  tell: ["{when}一隊矮人推著一車寶石往{dir}走。我問賣不賣，他們走得更快了。 | Dwarves pushed a barrow of gems {dir} {when}. I asked if they were for sale. They walked faster."]
+  see: ["讓矮人先過，他們下班了。 | Let the dwarves through. They are off work."]
+
+wizard_walk:
+  name: "帶著書的法師 | A wizard and his books"
+  type: walk
+  size: road
+  weight: 9
+  icon: enchanted_book
+  units: ["wizard 1"]
+  speed: 1.7
+  trail: ["enchant 2 0.5 0.6 0.5 0.2"]
+  noise: ["minecraft:item.book.page_turn 1 0.9~1.2 50~110", "minecraft:block.amethyst_block.chime 0.8 0.8~1.2 60~120"]
+  speaker: "法師 | Wizard"
+  click: ["第三本不要碰，它今天心情不好。 | Do not touch the third one. It is in a mood."]
+  say: ["第二百一十四頁……不對，你飛太快了。 | Page two hundred and fourteen... no, you are flying too fast.", "我不是迷路，我在走一條還沒有的路。 | I am not lost. I am on a road that is not there yet."]
+  hit: ["我可以把你變成青蛙。我查一下在哪一頁。 | I could turn you into a frog. Let me find the page.", "書！保護書！不是保護我！ | The books! Save the books! Not me!", "這一下，我會寫進書裡。 | I shall write that one down."]
+  tell: ["{when}有個法師邊走邊看書，三本一起看，都沒撞到樹。 | A wizard walked by reading {when}. Three books at once, and he never hit a tree."]
+  see: ["書在飛。……對，正常。 | The books are flying. ...Yes, that is normal."]
+
+fairies:
+  name: "花叢裡的小精靈 | Fairies in the flowers"
+  type: flutter
+  size: small
+  weight: 14
+  when: [dusk, night, dawn]
+  icon: pink_petals
+  spots: ["*tulip", "dandelion", "poppy", "allium", "azure_bluet", "oxeye_daisy", "cornflower", "lily_of_the_valley", "blue_orchid", "pink_petals", "wildflowers", "lilac", "rose_bush", "peony", "*azalea*", "*mushroom"]
+  units: ["fairy 2~4 1.1~1.4"]
+  pace: 9
+  roam: 2.2
+  low: 0.4
+  high: 1.7
+  view: 0.8
+  minutes: 2~3
+  noise: ["minecraft:block.amethyst_block.chime 0.5 1.6~2 40~90"]
+  tell: ["{when}花叢裡有小精靈，我放了一塊餅乾。早上變成一顆鈕扣。 | There were fairies in the flowers {when}, so I left a biscuit. In the morning it was a button."]
+  see: ["小聲。一講話牠們就不見了。 | Quiet. They go when you talk."]
+
+will_o_wisps:
+  name: "沼澤的鬼火 | Will-o'-the-wisps"
+  type: flutter
+  size: small
+  weight: 20
+  when: [night]
+  biomes: ["*swamp*", "river", "*dark_forest*", "*pale*", "*taiga*"]
+  icon: soul_torch
+  spots: ["water", "mud", "*moss*", "lily_pad", "grass_block"]
+  units: ["wisp 2~4 0.8~1.3"]
+  pace: 18
+  roam: 3.6
+  low: 0.6
+  high: 1.8
+  view: 1
+  minutes: 2~3
+  noise: ["minecraft:block.soul_sand.step 0.4 0.6 60~120"]
+  tell: ["{when}沼澤那邊有燈在飄，我跟著走了一段。鞋子到現在還沒乾。 | There were lights over the swamp {when} and I followed them a while. My boots are still wet."]
+  see: ["不要跟。牠們帶的路沒有底。 | Do not follow. Their road has no bottom."]

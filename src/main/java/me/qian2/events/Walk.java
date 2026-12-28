@@ -223,6 +223,7 @@ final class Walk extends Show {
         double most = 0;
         Location eye = who.getEyeLocation();
         boolean climb = p.yes("climb");
+        double tall = Math.max(2.2, p.num("tall", 2.2, plugin.rng));
         for (int i = 0; i < (climb ? 90 : 48) && most < 0.85; i++) {
             // 從哪一邊來都可以，但不要在眼前冒出來
             double a = look + plugin.rng.nextDouble(-Math.PI, Math.PI), r = from + plugin.rng.nextDouble(10) + (i % 3 == 2 ? plugin.rng.nextDouble(36) : 0);
@@ -230,11 +231,16 @@ final class Walk extends Show {
             // 朝著從旁邊擦過去的方向走
             double h = a + (plugin.rng.nextBoolean() ? 1 : -1) * (Math.PI - Math.asin(Math.min(0.9, p.num("pass", keep + 3 + plugin.rng.nextDouble(9), plugin.rng) / r)));
             int y = Ground.top(w, x, z, false);
-            if (y == Ground.NONE || !who.hides(x, y + 1, z, water ? 0.6 : 2.2, p.num("view", 1.2, plugin.rng))) continue;
+            if (y == Ground.NONE || !who.hides(x, y + 1, z, water ? 0.6 : tall, p.num("view", 1.2, plugin.rng))) continue;
             Ground.level(me.getY());
             List<Location> l = go(w, x, z, h, 96 + line, me, keep, water);
             Ground.level(me.getY());
-            if (l.size() < (Ground.nether(w) ? 20 : 34) + line) continue;
+            // 很高的不要從樹葉、屋簷和招牌裡面穿過去
+            if (tall > 3) for (int j = 0; j < l.size(); j++) if (!headroom(l.get(j), (int) Math.ceil(tall))) {
+                l = l.subList(0, j);
+                break;
+            }
+            if (l.size() < (Ground.nether(w) ? 20 : tall > 3 ? 26 : 34) + line) continue;
             if (climb) {
                 // 要真的往上走。一路往下的倒過來走就好，沒有高低差的不要
                 double up = l.get(l.size() - 1).getY() - l.get(0).getY();
@@ -263,6 +269,16 @@ final class Walk extends Show {
             }
         }
         return most < 0.3 ? null : best;
+    }
+
+    /** 這裡往上這麼高、四周一格都是空的。 */
+    private static boolean headroom(Location l, int tall) {
+        World w = l.getWorld();
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+            if (!Ground.loaded(w, l.getX() + dx, l.getZ() + dz)) return false;
+            for (int y = 2; y < tall; y++) if (!w.getBlockAt(l.getBlockX() + dx, l.getBlockY() + y, l.getBlockZ() + dz).isPassable()) return false;
+        }
+        return true;
     }
 
     /** 從這裡往這個方向，能順順走多遠就走多遠。 */

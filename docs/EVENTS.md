@@ -2,7 +2,7 @@
 
 **繁體中文** | [English](EVENTS.en.md)
 
-共 128 種、219 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
+共 144 種、237 種變化。**會劇透**。★ 是離譜的，很少見。◈ 只在某些地方才有。
 
 ## 大場面
 
@@ -33,6 +33,15 @@
 浮石上釣魚的人 | 終界 | 1 | `/event come void_angler`
 光魚群 | 終界 | 1 | `/event come light_fish`
 虛空的光環 | 終界 | 1 | `/event come halo`
+紅龍過境 | 白天、傍晚、清晨 | 1 | `/event come red_dragon`
+森林的綠龍 ◈ | 白天、清晨、傍晚 | 1 | `/event come green_dragon`
+雪山的冰龍 ◈ | 都可以 | 1 | `/event come frost_dragon`
+夜裡的黑龍 | 晚上 | 1 | `/event come black_dragon`
+獅鷲 | 白天、清晨、傍晚 | 2 | `/event come griffins`
+天馬 | 清晨、白天 | 1 | `/event come pegasus_flight`
+鳳凰 | 傍晚 | 1 | `/event come phoenix_flight`
+浮空城 | 都可以 | 1 | `/event come floating_castle`
+騎掃帚的女巫 | 晚上 | 2 | `/event come broom_ride`
 
 ## 路過和痕跡
 
@@ -67,6 +76,11 @@
 沒有風的風鈴 | 終界 | 1 | `/event come wind_chime`
 鹿群過境 ◈ | 清晨、白天、傍晚 | 1 | `/event come deer_herd`
 熊帶著小熊 ◈ | 清晨、白天、傍晚 | 1 | `/event come bear_family`
+散步的樹人 ◈ | 白天、清晨、傍晚 | 1 | `/event come treant_walk`
+路過的石巨人 ◈ | 都可以 | 1 | `/event come giant_walk`
+巡邏的騎士 | 白天、清晨、傍晚 | 1 | `/event come knight_patrol`
+下工的矮人 | 傍晚、晚上 | 1 | `/event come dwarves_home`
+帶著書的法師 | 都可以 | 1 | `/event come wizard_walk`
 
 ## 小動靜
 
@@ -111,6 +125,8 @@
 浮起來的小石頭 | 終界 | 1 | `/event come float_stones`
 黃昏的鳥群 | 傍晚 | 1 | `/event come starlings`
 漂著的水獺 ◈ | 清晨、白天、傍晚 | 1 | `/event come otters`
+花叢裡的小精靈 | 傍晚、晚上、清晨 | 1 | `/event come fairies`
+沼澤的鬼火 ◈ | 晚上 | 1 | `/event come will_o_wisps`
 
 ## 聲音
 

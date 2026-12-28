@@ -2,7 +2,7 @@
 
 [繁體中文](EVENTS.md) | **English**
 
-128 events, 219 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
+144 events, 237 variants. **Spoilers.** ★ is absurd and rare, ◈ only happens in certain places.
 
 ## Big sights
 
@@ -33,6 +33,15 @@ A ship on the void | the End | 1 | `/event come void_ship`
 Fishing off a drifting rock | the End | 1 | `/event come void_angler`
 A shoal of light | the End | 1 | `/event come light_fish`
 A ring over the void | the End | 1 | `/event come halo`
+A red dragon passing | day, dusk, dawn | 1 | `/event come red_dragon`
+The green dragon of the woods ◈ | day, dawn, dusk | 1 | `/event come green_dragon`
+The frost dragon ◈ | any time | 1 | `/event come frost_dragon`
+The black dragon at night | night | 1 | `/event come black_dragon`
+Griffins | day, dawn, dusk | 2 | `/event come griffins`
+Pegasus | dawn, day | 1 | `/event come pegasus_flight`
+The phoenix | dusk | 1 | `/event come phoenix_flight`
+The castle in the sky | any time | 1 | `/event come floating_castle`
+A witch on her broom | night | 2 | `/event come broom_ride`
 
 ## Travellers and traces
 
@@ -67,6 +76,11 @@ Chorus trees out walking | the End | 1 | `/event come chorus_walkers`
 Chimes with no wind | the End | 1 | `/event come wind_chime`
 A herd of deer ◈ | dawn, day, dusk | 1 | `/event come deer_herd`
 A bear and her cubs ◈ | dawn, day, dusk | 1 | `/event come bear_family`
+A treant out for a walk ◈ | day, dawn, dusk | 1 | `/event come treant_walk`
+A stone giant passing ◈ | any time | 1 | `/event come giant_walk`
+Knights on patrol | day, dawn, dusk | 1 | `/event come knight_patrol`
+Dwarves going home | dusk, night | 1 | `/event come dwarves_home`
+A wizard and his books | any time | 1 | `/event come wizard_walk`
 
 ## Small things
 
@@ -111,6 +125,8 @@ Chorus moths | the End | 1 | `/event come chorus_moths`
 Pebbles that float | the End | 1 | `/event come float_stones`
 Starlings at dusk | dusk | 1 | `/event come starlings`
 Otters afloat ◈ | dawn, day, dusk | 1 | `/event come otters`
+Fairies in the flowers | dusk, night, dawn | 1 | `/event come fairies`
+Will-o'-the-wisps ◈ | night | 1 | `/event come will_o_wisps`
 
 ## Sounds
 

@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.23.0
+
+- 16 fantasy events, all in `events/fantasy.yml`: red, green, frost and black dragons, griffins and their riders, pegasus, the phoenix, a castle in the sky, witches on brooms, treants, stone giants, knights on patrol, dwarves going home, a wizard and his flying books, fairies in the flowers and will-o'-the-wisps
+- Things happen as often as before, with more to pick from. Prefer none of it? Delete `fantasy.yml` and type `/event reload`
+- `walk` takes `tall`, so that very tall walkers keep to open ground instead of passing through leaves and eaves
+
 ## 1.22.0
 
 - No more animals that the game already has, so nothing is mistaken for the real thing. Gone: wild horses, both fox events, bats, salmon, howling, distant dogs, the rooster, both frog events, the cat on its rounds and the llamas

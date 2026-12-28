@@ -636,6 +636,123 @@ import re as _re
 def lower(id, d):
     m = O[id]; f = lambda t: f'at {t[1]} {r(float(t[2])-d)} {t[3]}'; m.parts = [_re.sub(r'at (\S+) (\S+) ([^\s;]+)', f, p) for p in m.parts]
     m.joints = [(j[0], (j[1][0], j[1][1]-d, j[1][2]), *j[2:]) for j in m.joints]
+# ---------- 奇幻世界 ----------
+def dragon(id, note, skin, belly, web, eye, horn='bone_block'):
+    m = M(id, 6, note); P = lambda b, at, size, turn=(0, 0, 0), on=None, glow=False: m.box(b, at, size, turn, on, glow)
+    P(skin, (0, 0, -.3), (1.5, 1.4, 3.2)); P(skin, (0, .08, 1.35), (1.75, 1.65, 1.7), (-6, 0, 0)); P(skin, (0, -.02, -2.2), (1.2, 1.15, 1.3)); P(belly, (0, -.68, .1), (1.1, .3, 4.2))
+    n = m.j('neck', (0, .3, 2), 'x', swing=5, rest=-4, every=80); P(skin, (0, .72, 2.75), (.95, 1, 1.6), (-34, 0, 0), n); P(belly, (0, .34, 2.95), (.62, .3, 1.5), (-34, 0, 0), n)
+    q = m.j('neck2', (0, 1.2, 3.4), 'x', swing=6, rest=2, every=80, phase=-.12, on=n); P(skin, (0, 1.5, 3.9), (.74, .78, 1.5), (-22, 0, 0), q)
+    h = m.j('head', (0, 1.75, 4.5), 'x', swing=5, rest=8, every=80, phase=-.24, on=q); P(skin, (0, 1.9, 5), (.98, .74, 1.1), on=h); P(skin, (0, 1.8, 5.95), (.64, .44, 1.05), on=h); P(horn, (0, 2.1, 6.25), (.14, .2, .2), (-20, 0, 0), h)
+    j = m.j('jaw', (0, 1.6, 5.1), 'x', swing=7, rest=9, every=160, on=h); P(belly, (0, 1.5, 5.85), (.56, .16, 1.15), on=j)
+    for s in S:
+        P(eye, (s*.47, 2.02, 5.3), (.08, .16, .26), (0, 0, s*14), h, True); P(horn, (s*.34, 2.45, 4.3), (.18, .18, 1.2), (24, s*10, 0), h); P(horn, (s*.52, 2, 4.35), (.12, .12, .7), (8, s*30, 0), h)
+        P(skin, (s*.72, -.62, -1.7), (.46, .95, .85), (38, 0, s*8)); P(skin, (s*.76, -.98, -2.3), (.3, .28, .95), (14, 0, 0)); P(skin, (s*.8, -.75, 1.35), (.32, .8, .4), (52, 0, s*6)); P(horn, (s*.8, -.98, .85), (.3, .12, .3))
+        w = m.j('wing'+'LR'[s < 0], (s*.72, .7, 1.3), 'z', swing=s*30, rest=s*10, every=46); P(skin, (s*2.25, .72, 1.55), (3.2, .32, .36), (0, -s*8, 0), w); P(web, (s*2.25, .68, .15), (3.1, .07, 2.7), on=w); P(web, (s*1.3, .67, -1.4), (1.5, .06, .7), on=w)
+        t = m.j('tip'+'LR'[s < 0], (s*3.75, .72, 1.7), 'z', swing=s*30, rest=-s*4, every=46, phase=-.16, on=w); P(skin, (s*5.3, .74, 1.35), (3.3, .22, .24), (0, s*14, 0), t); P(web, (s*4.65, .7, .3), (1.8, .06, 2.4), on=t); P(web, (s*6.05, .7, .2), (1.3, .06, 1.5), on=t); P(skin, (s*3.8, .72, .1), (.16, .16, 3.1), (0, s*3, 0), t); P(skin, (s*5.5, .73, -.15), (.13, .13, 2.3), (0, -s*8, 0), t); P(horn, (s*3.8, .82, 1.95), (.14, .14, .5), on=t)
+    o = None
+    for i, (z, w_, l) in enumerate(((-3.55, .82, 1.8), (-5.2, .58, 1.8), (-6.8, .38, 1.8))): o = m.j(f't{i}', (0, 0, z+.85), 'y', swing=9+i*3, every=100, phase=-.13*i, on=o); P(skin, (0, -.02-i*.04, z), (w_, w_*.95, l), on=o)
+    m.kite(web, (0, -.1, -8.1), (1.5, .1, 1.7), on=o)
+    for i, (z, y, k_) in enumerate(((1.4, 1.02, .5), (.4, .86, .56), (-.7, .82, .52), (-1.9, .7, .42))): P(horn if i % 2 else web, (0, y, z), (.12, k_, .5), (-32, 0, 0))
+dragon('dragon_red', '紅龍 Red dragon', 'red_terracotta', 'smooth_sandstone', 'brown_terracotta', 'ochre_froglight'); dragon('dragon_green', '森林的綠龍 Green dragon', 'green_terracotta', 'mossy_cobblestone', 'brown_mushroom_block', 'ochre_froglight', 'dark_oak_planks')
+dragon('dragon_frost', '雪山的冰龍 Frost dragon', 'packed_ice', 'calcite', 'snow_block', 'sea_lantern', 'blue_ice'); dragon('dragon_black', '黑龍 Black dragon', 'black_terracotta', 'gray_terracotta', 'polished_blackstone', 'shroomlight', 'polished_basalt')
+
+def pinions(m, y, z, root, mem, tip, a, b, chord, sw, every):
+    """羽毛翅膀：裡外兩節，外節的羽毛散開"""
+    for s in S:
+        w = m.j('wing'+'LR'[s < 0], (s*root, y, z), 'z', swing=s*sw, rest=s*8, every=every); m.box(mem, (s*(root+a/2), y, z+chord*.32), (a, .2, chord*.36), on=w); m.box(mem, (s*(root+a/2), y-.03, z-chord*.12), (a*.96, .1, chord*.62), on=w)
+        t = m.j('tip'+'LR'[s < 0], (s*(root+a), y, z), 'z', swing=s*sw*.9, every=every, phase=-.15, on=w); m.box(mem, (s*(root+a+b*.4), y, z+chord*.26), (b*.85, .15, chord*.36), (0, s*8, 0), on=t)
+        for i in range(4): m.box(tip, (s*(root+a+b*(.12+i*.24)), y-.03, z-chord*(.2-i*.05)), (b*.2, .06, chord*(.72-i*.1)), (0, -s*(4+i*9), 0), on=t)
+def griffin(id, note, rider=None):
+    m = M(id, 6, note, coat=['brown_terracotta', 'yellow_terracotta', 'packed_mud'], cloth=['red_terracotta', 'blue_terracotta', 'green_terracotta'])
+    m.box('$coat', (0, 0, -.35), (.95, .95, 2.1)); m.box('white_terracotta', (0, .14, .85), (1.02, 1.05, .95), (-16, 0, 0)); m.box('$coat', (0, -.02, -1.35), (.85, .85, .5))
+    n = m.j('neck', (0, .4, 1.1), 'x', swing=5, every=60); m.box('white_wool', (0, .78, 1.45), (.62, .95, .62), (32, 0, 0), on=n); m.box('white_wool', (0, 1.2, 1.85), (.64, .56, .72), on=n); m.box('yellow_terracotta', (0, 1.16, 2.35), (.26, .26, .4), on=n); m.box('yellow_terracotta', (0, 1, 2.5), (.2, .2, .14), on=n)
+    for s in S:
+        m.box('black_concrete', (s*.325, 1.28, 2.02), (.02, .1, .12), on=n); m.box('white_wool', (s*.22, 1.54, 1.6), (.12, .32, .14), (-24, 0, -s*8), on=n)
+        m.box('yellow_terracotta', (s*.32, -.68, .95), (.2, .75, .2), (34, 0, 0)); m.box('black_terracotta', (s*.32, -.98, .75), (.28, .1, .36)); m.box('$coat', (s*.34, -.55, -1.25), (.32, .7, .5), (36, 0, 0)); m.box('$coat', (s*.34, -.84, -1.75), (.22, .22, .62), (12, 0, 0))
+    t = m.j('tail', (0, .1, -1.5), 'y', swing=16, every=70); m.box('$coat', (0, .02, -2.2), (.13, .13, 1.5), (8, 0, 0), on=t); m.box('dark_oak_planks', (0, -.12, -3), (.3, .3, .46), on=t)
+    pinions(m, .5, .35, .42, '$coat', 'white_terracotta', 1.7, 2.1, 1.7, 34, 34)
+    if rider:
+        m.box('$cloth', (0, .52, -.3), (1.06, .12, .95)); m.box('iron_block', (0, 1.08, -.28), (.52, .66, .32)); m.box('$cloth', (0, 1.02, -.1), (.36, .6, .05)); m.box('iron_block', (0, 1.62, -.24), (.42, .44, .42)); m.box('black_concrete', (0, 1.63, -.02), (.3, .07, .03)); m.box('$cloth', (0, 1.95, -.34), (.1, .26, .36), (-20, 0, 0))
+        for s in S: m.box('gray_terracotta', (s*.55, .3, -.2), (.2, .66, .28), (-14, 0, 0)); m.box('iron_block', (s*.34, 1.12, .02), (.17, .17, .56), (-10, 0, 0))
+        m.box('stripped_oak_wood', (.52, 1.75, -.1), (.07, 3, .07), (12, 0, 0)); f = m.j('flag', (.52, 2.9, -.25), 'y', swing=20, rest=6, every=24); m.box('$cloth', (.52, 2.8, -.8), (.04, .6, 1), on=f)
+griffin('griffin', '獅鷲 Griffin'); griffin('griffin_rider', '騎著獅鷲的騎士 Knight on a griffin', True)
+
+m = M('pegasus', 6, '天馬 Pegasus', mane=['light_gray_wool', 'smooth_sandstone', 'light_blue_terracotta']); m.box('white_concrete', (0, 0, 0), (.72, .78, 1.75)); n = m.j('neck', (0, .3, .75), 'x', swing=6, every=26); m.box('white_concrete', (0, .72, 1.08), (.36, 1.05, .46), (26, 0, 0), on=n); m.box('white_concrete', (0, 1.2, 1.5), (.36, .4, .78), (18, 0, 0), on=n); m.box('light_gray_wool', (0, 1.08, 1.9), (.3, .3, .16), (18, 0, 0), on=n); m.box('$mane', (0, .88, .82), (.14, 1.05, .28), (26, 0, 0), on=n); m.box('$mane', (0, 1.44, 1.4), (.14, .14, .4), (18, 0, 0), on=n)
+for s in S:
+    m.box('white_concrete', (s*.12, 1.5, 1.24), (.09, .2, .08), on=n); m.box('black_concrete', (s*.185, 1.25, 1.5), (.02, .09, .1), on=n)
+    for z in S: q = m.j('leg'+'LR'[s < 0]+'FB'[z < 0], (s*.24, -.3, z*.66), 'x', swing=z*34, rest=-z*14, every=26, phase=.08*s); m.box('white_concrete', (s*.24, -.68, z*.66), (.2, .8, .22), on=q); m.box('light_gray_wool', (s*.24, -1.12, z*.66), (.22, .16, .24), on=q)
+t = m.j('tail', (0, .25, -.9), 'x', swing=10, rest=-34, every=40); m.box('$mane', (0, -.2, -1), (.2, 1.05, .22), on=t); pinions(m, .38, .1, .34, 'white_wool', 'white_concrete', 1.4, 1.9, 1.4, 36, 26)
+
+m = M('phoenix', 6, '鳳凰 Phoenix'); m.box('orange_terracotta', (0, 0, 0), (.62, .6, 1.4), glow=True); m.box('red_terracotta', (0, -.16, .3), (.5, .5, .9), glow=True); n = m.j('neck', (0, .2, .6), 'x', swing=8, every=40); m.box('orange_terracotta', (0, .55, .9), (.3, .85, .32), (30, 0, 0), on=n, glow=True); m.box('shroomlight', (0, .98, 1.16), (.34, .32, .42), on=n, glow=True); m.box('gold_block', (0, .92, 1.5), (.12, .12, .34), (10, 0, 0), on=n, glow=True)
+for i in range(3): m.box('ochre_froglight', (0, 1.28+i*.05, 1.06-i*.16), (.05, .42, .07), (-24-i*20, 0, 0), on=n, glow=True)
+for s in S: m.box('black_concrete', (s*.175, 1.03, 1.24), (.02, .07, .07), on=n)
+for i, x in enumerate((-1, 0, 1)):
+    t = m.j(f'tail{i}', (x*.1, 0, -.6), 'x', swing=9, every=50, phase=i*.13); m.box('red_terracotta', (x*.3, -.05, -1.6), (.2, .06, 2.1), (0, x*9, 0), on=t, glow=True); m.box('shroomlight', (x*.62, -.05, -2.95), (.28, .07, .9), (0, x*12, 0), on=t, glow=True); m.kite('ochre_froglight', (x*.76, -.05, -3.6), (.42, .06, .7), (0, x*12, 0), on=t, glow=True)
+for s in S:
+    w = m.j('wing'+'LR'[s < 0], (s*.28, .2, .15), 'z', swing=s*36, rest=s*8, every=30); m.box('red_terracotta', (s*1.05, .2, .45), (1.6, .16, .42), on=w, glow=True); m.box('orange_terracotta', (s*1.05, .18, 0), (1.5, .09, .7), on=w, glow=True)
+    t = m.j('tip'+'LR'[s < 0], (s*1.8, .2, .2), 'z', swing=s*32, every=30, phase=-.15, on=w); [m.box(('red_terracotta', 'orange_terracotta', 'shroomlight', 'ochre_froglight')[i], (s*(2.05+i*.4), .18, .15-i*.02), (.36, .07, 1.35-i*.2), (0, -s*(4+i*9), 0), on=t, glow=True) for i in range(4)]
+
+m = M('sky_castle', 40, '浮空城 Castle in the sky', roof=['blue_terracotta', 'red_terracotta', 'cyan_terracotta']); K = 'stone_bricks'
+m.box('grass_block', (0, 0, 0), (9, 1, 8)); m.box('grass_block', (1.2, .05, .4), (7.4, .9, 10)); m.box('stone', (0, -1.4, 0), (7.6, 1.9, 7.4), (0, 8, 0)); m.box('stone', (.5, -3.1, .2), (5.2, 1.8, 5), (0, 24, 0)); m.box('andesite', (.2, -4.7, .1), (3, 1.7, 2.8), (0, 40, 0)); m.box('andesite', (.4, -6, 0), (1.3, 1.5, 1.3), (0, 12, 0)); m.box('stone', (-3, -1.7, 2), (2.4, 1.8, 2.2), (0, 30, 8)); m.box('stone', (3.4, -1.9, -2), (2.2, 2, 2.4), (0, 50, -8))
+m.box(K, (0, 2, -.6), (3.4, 3.2, 3)); m.box(K, (0, 4.2, -.6), (2.4, 1.6, 2.2))
+for i, (x, z, r_, t_) in enumerate(((-2.9, 2.4, .75, 3.6), (2.9, 2.4, .75, 3.6), (-2.9, -2.6, .75, 4.2), (2.9, -2.6, .75, 4.2), (0, -.6, .9, 8.2))):
+    if i < 4: m.box(K, (x, .4+t_/2, z), (r_*2, t_, r_*2))
+    else: m.box(K, (x, 6.2, z), (1.5, 2.6, 1.5))
+    m.box('smooth_stone', (x, .4+t_-.1 if i < 4 else 7.45, z), (r_*2+.3, .3, r_*2+.3)); y = .4+t_ if i < 4 else 7.6; m.box('$roof', (x, y+.45, z), (r_*1.9, .8, r_*1.9)); m.box('$roof', (x, y+1.15, z), (r_*1.2, .8, r_*1.2)); m.box('$roof', (x, y+1.8, z), (r_*.5, .8, r_*.5))
+for s in S: m.box(K, (s*2.9, 1.5, -.1), (.5, 2.1, 3.6)); m.box(K, (s*1.75, 1.5, 2.4), (1.2, 2.1, .5)); m.box('ochre_froglight', (s*.8, 2.6, .92), (.34, .6, .05), glow=True); m.box('ochre_froglight', (s*2.9, 2.6, 3.16), (.28, .5, .05), glow=True)
+m.box(K, (0, 2.35, 2.4), (2.4, .7, .6)); m.box('dark_oak_planks', (0, 1.25, 2.4), (1.2, 1.6, .2)); m.box('ochre_froglight', (0, 5.9, .16), (.36, .6, .05), glow=True)
+f = m.j('flag', (0, 10.6, -.6), 'y', swing=22, every=40); m.box('stripped_oak_wood', (0, 10.6, -.6), (.1, 1.6, .1)); m.box('$roof', (.65, 10.95, -.6), (1.2, .7, .06), on=f)
+m.box('oak_leaves[persistent=true]', (3.6, 1.2, .4), (1.4, 1.3, 1.4)); m.box('oak_leaves[persistent=true]', (-3.8, 1, .3), (1.1, 1, 1.2)); m.box('light_blue_terracotta', (4.55, -1.6, 1.4), (.1, 3.6, .8), (0, 0, 3)); m.box('white_wool', (4.7, -4, 1.4), (.14, 1.6, .5), (0, 0, 3))
+
+m = M('broom_witch', 10, '騎掃帚的女巫 Witch on a broom', cloth=['purple_terracotta', 'black_wool', 'green_terracotta'], skin=SKIN); f = m.j('sway', (0, 0, 0), 'z', swing=7, every=60); m.box('stripped_oak_wood', (0, 0, .1), (.09, .09, 2.6), (-5, 0, 0), on=f); m.box('hay_block', (0, -.14, -1.5), (.32, .32, .8), (-5, 0, 0), on=f); m.box('hay_block', (0, -.17, -1.95), (.44, .4, .3), (-5, 0, 0), on=f)
+m.box('$cloth', (0, .42, -.2), (.5, .74, .34), (12, 0, 0), on=f); m.box('$cloth', (0, .12, .14), (.52, .24, .7), on=f); m.box('$skin', (0, .98, -.06), (.4, .42, .4), on=f); m.box('$skin', (0, .92, .2), (.1, .14, .16), on=f); m.box('orange_terracotta', (0, .9, -.24), (.5, .5, .14), on=f); m.box('black_wool', (0, 1.2, -.06), (.96, .07, .96), (-4, 0, 0), on=f); m.box('black_wool', (0, 1.42, -.1), (.46, .4, .46), (-8, 0, 0), on=f); m.box('black_wool', (0, 1.74, -.2), (.28, .4, .28), (-24, 0, 0), on=f); m.box('black_wool', (0, 1.98, -.38), (.14, .34, .14), (-52, 0, 0), on=f); m.box('gold_block', (0, 1.28, .13), (.16, .1, .04), on=f)
+c = m.j('cape', (0, .72, -.36), 'x', swing=12, rest=38, every=20, on=f); m.box('$cloth', (0, .32, -.4), (.6, .95, .06), on=c); q = m.j('lamp', (0, .02, 1.25), 'x', swing=16, every=30, on=f); m.box('lantern', (0, -.22, 1.25), (.6, .6, .6), on=q, glow=True)
+for s in S: m.box('$cloth', (s*.3, .5, .16), (.14, .16, .62), (28, -s*10, 0), on=f); m.box('black_terracotta', (s*.17, -.16, .4), (.15, .5, .18), (-16, 0, 0), on=f)
+
+m = M('treant', 10, '樹人 Treant', leaf=['oak_leaves', 'azalea_leaves', 'flowering_azalea_leaves']); W = 'oak_wood'
+for s in S: q = m.j('leg'+'LR'[s < 0], (s*.42, 1.5, 0), 'x', swing=s*16, every=60); m.box(W, (s*.44, .8, 0), (.52, 1.7, .56), (0, 0, s*4), on=q); m.box(W, (s*.5, .16, .16), (.72, .32, 1), on=q); m.box('mossy_cobblestone', (s*.5, .34, .4), (.5, .12, .36), on=q)
+b = m.j('sway', (0, 1.4, 0), 'z', swing=2.5, every=60); m.box(W, (0, 2.5, 0), (1.35, 2.3, 1.05), on=b); m.box(W, (0, 3.75, .04), (1.1, .9, .95), on=b); m.box('dark_oak_planks', (0, 2.95, .56), (.62, .13, .06), (0, 0, 4), on=b); m.box('stripped_oak_wood', (0, 3.3, .62), (.18, .4, .3), on=b); m.box('hanging_roots', (0, 2.55, .62), (.9, .9, .3), (180, 0, 0), on=b); m.box('moss_block', (.36, 3.95, .3), (.5, .2, .5), on=b)
+for s in S:
+    m.box('ochre_froglight', (s*.3, 3.45, .53), (.2, .16, .06), (0, 0, -s*12), on=b, glow=True); m.box(W, (s*.3, 3.62, .56), (.36, .12, .14), (0, 0, -s*14), on=b)
+    a = m.j('arm'+'LR'[s < 0], (s*.7, 3.3, 0), 'x', swing=-s*18, rest=4, every=60, on=b); m.box(W, (s*1.02, 2.6, .1), (.4, 1.7, .42), (0, 0, s*14), on=a); m.box(W, (s*1.24, 1.5, .24), (.32, 1, .34), (-14, 0, 0), on=a); [m.box('stripped_oak_wood', (s*1.24+x*.14, .9, .4), (.09, .5, .09), (-14, 0, x*14), on=a) for x in (-1, 0, 1)]; m.box('$leaf', (s*.95, 3.5, 0), (.8, .5, .8), on=a)
+m.box('$leaf', (0, 4.7, 0), (2.6, 1.3, 2.4), on=b); m.box('$leaf', (.3, 5.5, -.1), (1.7, .9, 1.6), (0, 30, 0), on=b); m.box('$leaf', (-.9, 4.3, .3), (1.1, .8, 1.2), (0, 20, 0), on=b); q = m.j('bird', (.9, 5.4, .6), 'y', swing=50, every=90, on=b); m.box('light_blue_concrete_powder', (.9, 5.45, .6), (.2, .2, .34), on=q); m.box('light_blue_concrete_powder', (.9, 5.62, .74), (.17, .17, .17), on=q); m.box('orange_terracotta', (.9, 5.6, .86), (.05, .05, .1), on=q)
+
+m = M('stone_giant', 10, '石巨人 Stone giant'); R1, R2 = 'cobblestone', 'mossy_cobblestone'
+for s in S: q = m.j('leg'+'LR'[s < 0], (s*.55, 1.7, 0), 'x', swing=s*15, every=70); m.box(R1, (s*.58, 1.15, 0), (.8, 1.1, .85), (0, s*6, 0), on=q); m.box(R2, (s*.6, .35, .1), (.95, .75, 1.15), on=q)
+b = m.j('sway', (0, 1.6, 0), 'z', swing=2, every=70); m.box(R1, (0, 2.1, 0), (1.7, .9, 1.1), on=b); m.box(R2, (0, 3.15, .02), (2.3, 1.5, 1.4), (4, 0, 0), on=b); m.box('stone', (0, 3.1, .72), (1.1, .8, .12), (4, 0, 0), on=b); m.box('grass_block', (-.55, 3.98, -.1), (1.1, .28, 1.2), (0, 0, 5), on=b); m.box('azalea', (-.75, 4.45, -.2), (.7, .7, .7), on=b); m.box('oxeye_daisy', (-.25, 4.4, .2), (.6, .6, .6), on=b)
+h = m.j('head', (0, 3.9, .3), 'y', swing=14, every=200, on=b); m.box('stone', (.25, 4.25, .45), (.95, .85, .9), on=h); m.box(R1, (.25, 4.62, .55), (1.1, .24, .95), on=h); [m.box('sea_lantern', (.25+s*.24, 4.3, .92), (.18, .13, .05), on=h, glow=True) for s in S]
+for s in S: a = m.j('arm'+'LR'[s < 0], (s*1.25, 3.6, 0), 'x', swing=-s*16, every=70, on=b); m.box(R1, (s*1.55, 3.35, 0), (.85, .9, .9), (0, 0, -s*8), on=a); m.box('stone', (s*1.65, 2.4, .05), (.62, 1.2, .66), on=a); m.box(R2, (s*1.68, 1.4, .12), (.85, 1, .9), on=a)
+
+def armour(m, b, plume=True):
+    m.box('iron_block', (0, 1.68, .06), (.47, .5, .56), on=b); m.box('black_concrete', (0, 1.7, .345), (.32, .06, .02), on=b); m.box('$cloth', (0, 1.02, .165), (.34, .8, .03), on=b); m.box('gold_block', (0, 1.16, .19), (.14, .14, .02), (0, 0, 45), on=b); [m.box('iron_block', (s*.34, 1.36, 0), (.22, .2, .34), on=b) for s in S]
+    if plume: m.box('$cloth', (0, 2.02, -.08), (.09, .3, .4), (-18, 0, 0), on=b)
+def shield(m, b): m.box('$cloth', (-.42, 1.02, .22), (.08, .62, .48), (0, -18, 0), on=b); m.box('gold_block', (-.47, 1.06, .23), (.03, .2, .2), (45, -18, 0), on=b)
+KN = ['red_terracotta', 'blue_terracotta', 'green_terracotta']
+def kn1(m, b): armour(m, b); shield(m, b); m.box('stripped_oak_wood', (.36, 1.6, .24), (.06, 3, .06), (4, 0, 0), on=b); f = m.j('flag', (.36, 2.85, .3), 'y', swing=18, every=28, on=b); m.box('$cloth', (.36, 2.68, -.12), (.04, .7, .8), on=f); m.box('gold_block', (.36, 2.7, -.12), (.06, .22, .22), (45, 0, 0), on=f)
+def kn2(m, b): armour(m, b, False); shield(m, b); m.box('iron_block', (.36, 1.62, .42), (.07, 1.05, .12), (8, 0, 0), on=b); m.box('gold_block', (.36, 1.1, .36), (.08, .07, .34), (8, 0, 0), on=b); m.box('dark_oak_planks', (.36, .97, .34), (.07, .22, .08), (8, 0, 0), on=b)
+person('knight_banner', '拿旗子的騎士 Knight with a banner', kn1, cloth=KN); person('knight', '巡邏的騎士 Knight on patrol', kn2, cloth=KN)
+
+def beard(m, b, c): m.box(c, (0, 1.36, .24), (.36, .5, .16), on=b); m.box(c, (0, 1.12, .28), (.22, .3, .1), on=b)
+def helm(m, b): m.box('iron_block', (0, 1.92, .02), (.48, .22, .48), on=b); [m.box('bone_block', (s*.32, 2.06, .02), (.1, .32, .1), (0, 0, -s*24), on=b) for s in S]
+def dw1(m, b): beard(m, b, 'orange_terracotta'); helm(m, b); m.box('stripped_oak_wood', (.3, 1.5, -.12), (.07, 1.5, .07), (-24, 0, 0), on=b); m.box('iron_block', (.3, 2.08, -.4), (.08, .12, .8), (-24, 0, 0), on=b)
+def dw2(m, b): beard(m, b, 'white_wool'); helm(m, b); lamp(m, b)
+def dw3(m, b):
+    beard(m, b, 'brown_wool'); helm(m, b); m.box('spruce_planks', (0, .72, 1.15), (.8, .42, 1)); m.box('dark_oak_planks', (0, .3, 1.5), (.12, .56, .56)); [m.box('stripped_oak_wood', (s*.36, .82, .55), (.07, .07, 1.1)) for s in S]
+    for x, y, z, c in ((-.18, 1, 1, 'amethyst_block'), (.18, 1, 1.3, 'gold_block'), (.12, 1.02, .92, 'raw_gold_block'), (-.14, 1.02, 1.36, 'emerald_block')): m.box(c, (x, y, z), (.3, .3, .3), (20, 40*x*5, 12), glow=c == 'amethyst_block')
+DW = ['brown_terracotta', 'green_terracotta', 'red_terracotta']
+person('dwarf_pick', '扛鎬子的矮人 Dwarf with a pickaxe', dw1, cloth=DW); person('dwarf_lamp', '提燈的矮人 Dwarf with a lantern', dw2, cloth=DW); person('dwarf_cart', '推寶石車的矮人 Dwarf with a barrow of gems', dw3, cloth=DW)
+
+def wiz(m, b):
+    m.box('$cloth', (0, .55, 0), (.62, .95, .46), on=b); m.box('$cloth', (0, .14, 0), (.72, .2, .56), on=b); m.box('gold_block', (0, .74, .24), (.5, .07, .03), on=b); m.box('white_wool', (0, 1.3, .25), (.36, .62, .14), on=b); m.box('white_wool', (0, .95, .28), (.22, .34, .09), on=b); m.box('white_wool', (0, 1.72, -.14), (.46, .42, .2), on=b)
+    m.box('$cloth', (0, 1.92, .02), (.94, .07, .94), on=b); m.box('$cloth', (0, 2.14, 0), (.46, .4, .46), on=b); m.box('$cloth', (0, 2.48, -.06), (.3, .4, .3), (-12, 0, 0), on=b); m.box('$cloth', (0, 2.78, -.18), (.15, .36, .15), (-34, 0, 0), on=b); m.box('gold_block', (.08, 2.2, .235), (.12, .12, .02), (0, 0, 45), on=b); m.box('gold_block', (-.12, 2.08, .235), (.08, .08, .02), (0, 0, 45), on=b)
+    m.box('stripped_dark_oak_wood', (.42, 1.2, .3), (.07, 2.4, .07), on=b); [m.box('stripped_dark_oak_wood', (.42+s*.12, 2.48, .3), (.06, .34, .06), (0, 0, -s*22), on=b) for s in S]; m.box('amethyst_block', (.42, 2.56, .3), (.2, .28, .2), (0, 45, 0), on=b, glow=True)
+    for i, (x, y, z, c) in enumerate(((-.95, 1.7, .2, 'red_terracotta'), (.2, 2.2, -.95, 'green_terracotta'), (-.7, 1.2, -.7, 'blue_terracotta'))): q = m.j(f'book{i}', (0, y, 0), 'y', swing=38, every=90+i*22, phase=i*.3); r3 = m.j(f'tilt{i}', (x, y, z), 'z', swing=14, every=50, phase=i*.4, on=q); m.box(c, (x, y, z), (.42, .1, .32), on=r3); m.box('white_concrete', (x, y+.01, z+.02), (.38, .07, .31), on=r3)
+person('wizard', '帶著飛書的法師 Wizard with books in tow', wiz, cloth=['blue_terracotta', 'purple_terracotta', 'cyan_terracotta'])
+
+m = M('fairy', 4, '小精靈 Fairy', glow=['ochre_froglight', 'verdant_froglight', 'pearlescent_froglight']); m.box('$glow', (0, 0, 0), (.09, .2, .08), glow=True); m.box('smooth_sandstone', (0, .15, 0), (.1, .1, .1), glow=True); m.box('$glow', (0, .22, -.01), (.11, .05, .11), glow=True)
+for s in S: q = m.j('wing'+'LR'[s < 0], (s*.03, .06, -.05), 'y', swing=s*44, rest=s*18, every=6); m.kite('white_stained_glass', (s*.17, .13, -.06), (.32, .012, .24), (90, 0, s*24), on=q, glow=True); m.kite('white_stained_glass', (s*.13, -.04, -.06), (.22, .012, .16), (90, 0, -s*24), on=q, glow=True)
+m = M('wisp', 6, '鬼火 Will-o-the-wisp', fire=['sea_lantern', 'verdant_froglight', 'light_blue_concrete_powder']); f = m.j('lick', (0, 0, 0), 'z', swing=16, every=18); m.box('$fire', (0, 0, 0), (.24, .24, .24), (0, 45, 0), glow=True); m.box('$fire', (0, .18, 0), (.17, .24, .17), (0, 20, 0), on=f, glow=True); g = m.j('lick2', (0, .28, 0), 'x', swing=22, every=14, on=f); m.box('$fire', (0, .38, 0), (.1, .24, .1), on=g, glow=True)
+
 # 原版遊戲裡已經有的動物不用
 for id in 'dog sheep llama_pack fox rabbit_run horse_run foal_run bat salmon_leap cat cat_sit wolf_howl rooster frog chicken_fly muffled_dog'.split(): O.pop(id, None)
 
@@ -649,10 +766,10 @@ HEAD = '''# 每個東西長什麼樣子，用方塊拼的  What things look like
 '''
 # 一個檔案一類，跟 events 資料夾同名：先看是哪個檔案的事件在用。樂手在 players
 import os, io, yaml as _y
-RES = 'src/main/resources/'; NAMES = ('sky', 'weather', 'wildlife', 'small', 'road', 'traces', 'days', 'stage', 'sounds', 'moods', 'nether', 'end')
+RES = 'src/main/resources/'; NAMES = ('sky', 'weather', 'wildlife', 'small', 'road', 'traces', 'days', 'stage', 'sounds', 'moods', 'nether', 'end', 'fantasy')
 WORDS = {f: set(_re.findall(r'[\w]+', open(f'{RES}events/{f}.yml').read())) for f in NAMES}; PLAYERS = set(_y.safe_load(open(RES+'advanced.yml'))['players'])
 TITLES = dict(sky='天上的  In the sky', weather='天氣  Weather', wildlife='大一點的動物  Larger animals', small='小動物  Small animals', road='路上的人和動物  On the road', traces='留下來的東西  Things left behind', days='節日  Special days',
- stage='舞台  The stage', sounds='聲音的來源  Where sounds come from', moods='氣氛  Moods', nether='地獄  The Nether', end='終界  The End', players='樂手  Musicians', other='其他  Others')
+ stage='舞台  The stage', sounds='聲音的來源  Where sounds come from', moods='氣氛  Moods', fantasy='奇幻世界  Fantasy', nether='地獄  The Nether', end='終界  The End', players='樂手  Musicians', other='其他  Others')
 def group(id): return 'players' if id in PLAYERS or any(id == 'sit_'+p for p in PLAYERS) else next((f for f in NAMES if id in WORDS[f]), 'other')
 FILES = {}
 for id, m in O.items():

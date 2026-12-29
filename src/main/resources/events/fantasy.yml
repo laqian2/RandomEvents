@@ -1,8 +1,11 @@
-# 奇幻世界的東西。不想要的話整個檔案刪掉再打 /event reload，刪掉的不會再長回來
-# Things from a fantasy world. Do not want them? Delete this file and type /event reload. It stays deleted
+# 奇幻世界的東西。預設不會自己出現，打 /event fantasy 就會開，再打一次就關（config.yml 的 fantasy）
+# 沒開的時候，管理員一樣可以用 /event come 叫來看。自己的事件寫 theme: fantasy，就會跟著一起開關
+# Things from a fantasy world. They stay away until you type /event fantasy, and leave when you type it again (fantasy in config.yml)
+# Admins can still call them with /event come. Give your own events theme: fantasy to switch them along
 
 red_dragon:
   name: "紅龍過境 | A red dragon passing"
+  theme: fantasy
   type: fly
   size: big
   weight: 9
@@ -29,6 +32,7 @@ red_dragon:
 
 green_dragon:
   name: "森林的綠龍 | The green dragon of the woods"
+  theme: fantasy
   type: fly
   size: big
   weight: 9
@@ -54,6 +58,7 @@ green_dragon:
 
 frost_dragon:
   name: "雪山的冰龍 | The frost dragon"
+  theme: fantasy
   type: fly
   size: big
   weight: 12
@@ -78,6 +83,7 @@ frost_dragon:
 
 black_dragon:
   name: "夜裡的黑龍 | The black dragon at night"
+  theme: fantasy
   type: fly
   size: big
   weight: 7
@@ -102,6 +108,7 @@ black_dragon:
 
 griffins:
   name: "獅鷲 | Griffins"
+  theme: fantasy
   type: fly
   size: big
   weight: 13
@@ -135,6 +142,7 @@ griffins:
 
 pegasus_flight:
   name: "天馬 | Pegasus"
+  theme: fantasy
   type: fly
   size: big
   weight: 10
@@ -159,6 +167,7 @@ pegasus_flight:
 
 phoenix_flight:
   name: "鳳凰 | The phoenix"
+  theme: fantasy
   type: fly
   size: big
   weight: 9
@@ -182,6 +191,7 @@ phoenix_flight:
 
 floating_castle:
   name: "浮空城 | The castle in the sky"
+  theme: fantasy
   type: fly
   size: big
   weight: 9
@@ -204,6 +214,7 @@ floating_castle:
 
 broom_ride:
   name: "騎掃帚的女巫 | A witch on her broom"
+  theme: fantasy
   type: fly
   size: big
   weight: 12
@@ -231,6 +242,7 @@ broom_ride:
 
 treant_walk:
   name: "散步的樹人 | A treant out for a walk"
+  theme: fantasy
   type: walk
   size: road
   weight: 10
@@ -254,6 +266,7 @@ treant_walk:
 
 giant_walk:
   name: "路過的石巨人 | A stone giant passing"
+  theme: fantasy
   type: walk
   size: road
   weight: 9
@@ -276,6 +289,7 @@ giant_walk:
 
 knight_patrol:
   name: "巡邏的騎士 | Knights on patrol"
+  theme: fantasy
   type: walk
   size: road
   weight: 10
@@ -294,6 +308,7 @@ knight_patrol:
 
 dwarves_home:
   name: "下工的矮人 | Dwarves going home"
+  theme: fantasy
   type: walk
   size: road
   weight: 11
@@ -312,6 +327,7 @@ dwarves_home:
 
 wizard_walk:
   name: "帶著書的法師 | A wizard and his books"
+  theme: fantasy
   type: walk
   size: road
   weight: 9
@@ -329,6 +345,7 @@ wizard_walk:
 
 fairies:
   name: "花叢裡的小精靈 | Fairies in the flowers"
+  theme: fantasy
   type: flutter
   size: small
   weight: 14
@@ -348,6 +365,7 @@ fairies:
 
 will_o_wisps:
   name: "沼澤的鬼火 | Will-o'-the-wisps"
+  theme: fantasy
   type: flutter
   size: small
   weight: 20

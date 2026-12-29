@@ -55,6 +55,7 @@ my_geese:
 | `notice` | 開始後幾刻，旁邊的人才會說 `see` | 160 |
 | `icon` | 測試箱子裡的圖示，寫物品代號 | 自動挑 |
 | `enabled` | `false` 就不會出現 | `true` |
+| `theme` | 寫 `fantasy` 就跟著 `/event fantasy` 一起開關 | 無 |
 
 數字都可以寫成 `3~7`，每次隨機。時間單位寫「刻」的，20 刻是 1 秒。
 

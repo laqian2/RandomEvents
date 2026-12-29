@@ -54,6 +54,8 @@ final class Kind {
     /** 測試箱子裡的圖示，沒寫是 null。 */
     final org.bukkit.Material icon;
     final double weight;
+    /** 奇幻世界的，預設不會自己出現。 */
+    final boolean fantasy;
     private final ConfigurationSection base;
     private final Map<String, ConfigurationSection> variants = new LinkedHashMap<>();
     private final Map<String, Double> odds = new LinkedHashMap<>();
@@ -71,6 +73,7 @@ final class Kind {
         // 在屋裡也聽得到的。沒寫就是：遠處的、走過去真的有東西的聲音
         indoors = (type.equals("sound") || c.contains("stops")) && c.getBoolean("indoors", size.equals("sound") && c.contains("units"));
         weight = c.getDouble("weight", 10);
+        fantasy = c.getString("theme", "").equals("fantasy");
         town = c.getBoolean("town");
         when = c.getStringList("when");
         for (String w : when) if (!TIMES.contains(w) && !WEATHERS.contains(w) && !PLACES.contains(w)) throw new IllegalArgumentException("when: " + w);

@@ -201,6 +201,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
             advanced = YamlConfiguration.loadConfiguration(new InputStreamReader(getResource("advanced.yml"), StandardCharsets.UTF_8));
         }
         Text.load(getConfig().getString("language"), advanced.getConfigurationSection("messages"));
+        fantasy = getConfig().getBoolean("fantasy", false);
         never = new java.util.HashSet<>(getConfig().getStringList("never"));
         library = new Library(this);
         library.load();
@@ -231,7 +232,27 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     }
 
     /** config.yml 的 never 清單可以關掉單一事件。 */
-    double weight(Kind k) { return never.contains(k.id) ? 0 : k.weight; }
+    double weight(Kind k) { return never.contains(k.id) || !fantasy && k.fantasy ? 0 : k.weight; }
+
+    /** 奇幻世界的事件會不會自己出現。關著也能用 come 叫。 */
+    private boolean fantasy;
+
+    /** 開關奇幻世界的事件，寫回 config.yml，只動那一行。 */
+    private void fantasy(CommandSender s) {
+        File f = new File(getDataFolder(), "config.yml");
+        boolean on = !fantasy;
+        try {
+            String t = java.nio.file.Files.readString(f.toPath());
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?m)^fantasy:[^\\r\\n]*").matcher(t);
+            java.nio.file.Files.writeString(f.toPath(), m.find() ? m.replaceFirst("fantasy: " + on) : t + (t.endsWith("\n") ? "" : "\n") + "fantasy: " + on + "\n");
+        } catch (java.io.IOException e) {
+            getLogger().warning("config.yml：" + e.getMessage());
+            Text.send(s, "fantasy-failed");
+            return;
+        }
+        reload();
+        Text.send(s, fantasy ? "fantasy-on" : "fantasy-off");
+    }
 
     private java.util.Set<String> never = java.util.Set.of();
 
@@ -423,7 +444,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     // ==================== 指令 ====================
 
     static final List<String> SIZES = List.of("big", "road", "small", "sound", "weather", "later");
-    private static final List<String> EVERYONE = List.of("help", "sound"), ADMIN = List.of("menu", "list", "come", "song", "stage", "tour", "today", "recent", "clear", "status", "reload", "update");
+    private static final List<String> EVERYONE = List.of("help", "sound"), ADMIN = List.of("menu", "list", "come", "song", "stage", "tour", "today", "recent", "clear", "status", "fantasy", "reload", "update");
 
     @Override
     public boolean onCommand(CommandSender s, Command c, String label, String[] a) {
@@ -481,6 +502,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
                 reload();
                 Text.send(s, "reloaded", library.kinds.size(), total());
             }
+            case "fantasy" -> fantasy(s);
             case "update" -> auto.all(s, a);
             default -> {
                 for (String k : EVERYONE) help(s, k);

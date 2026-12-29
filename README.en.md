@@ -17,7 +17,7 @@ Everything uses vanilla mechanics, so players install nothing.
 ## Features
 
 - **144 events, 237 variants**: in the sky, on the road, small creatures, distant sounds, strong winds and blowing snow, and traces of people who just left
-- **A touch of fantasy**: dragons, griffin riders, a castle in the sky, treants out for a walk, dwarves going home. Delete `events/fantasy.yml` for none of it
+- **A touch of fantasy**: dragons, griffin riders, a castle in the sky, treants out for a walk, dwarves going home. Off by default, `/event fantasy` turns it on
 - **The Nether and the End have their own**: a serpent in the lava, a stone ferry, a ship on the void, somebody fishing off a drifting rock
 - **Nothing pops out of sight**: nothing leaves while somebody is looking, and when it must, it fades
 - **Causes and effects**: wind rises before rain and takes somebody's washing, with somebody chasing it. After rain the trees keep dripping, and sometimes there is a rainbow. A meteorite may turn up the day after shooting stars
@@ -59,6 +59,7 @@ Admins (permission `event.admin`, given to operators):
 | `/event tour [sort]` | Show them one by one |
 | `/event today` | What is still planned today |
 | `/event recent` | What happened lately and who saw it |
+| `/event fantasy` | Switch fantasy events on or off. Off by default |
 | `/event status`, `clear`, `reload`, `update` | What is on now, remove it, reload settings, update every Random plugin (add `only` for just this one) |
 
 ## Files

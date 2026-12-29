@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
 version: '1.23.0'
 needs: '26.3'
-sha256: f80d27483aa686d1bed847bbf09bb063781435c92614e8b06e42252bc9a6fc5b
+sha256: f439444e7d47fdece6d279bf552dc861230e3ebfe019371585137db7ec4f13f4
 notes:
-  zh: ["16 種奇幻世界的事件：飛龍、獅鷲、浮空城、樹人、矮人……", "整體頻率不變，不想要就刪掉 events/fantasy.yml"]
-  en: ["16 fantasy events: dragons, griffins, a castle in the sky, treants, dwarves...", "As often as before. Delete events/fantasy.yml for none of it"]
+  zh: ["16 種奇幻世界的事件：飛龍、獅鷲、浮空城、樹人、矮人……", "奇幻事件預設關閉，打 /event fantasy 打開"]
+  en: ["16 fantasy events: dragons, griffins, a castle in the sky, treants, dwarves...", "Fantasy is off by default. /event fantasy turns it on"]

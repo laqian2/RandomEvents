@@ -56,6 +56,7 @@ The quickest way to learn is to copy: every built-in event is written this way.
 | `icon` | Item shown in the test chest | Picked for you |
 | `name` | The name in `/event song`. Can be "中文 \| English" | file name |
 | `enabled` | `false` turns it off | `true` |
+| `theme` | `fantasy` to go on and off with `/event fantasy` | None |
 
 Any number can be a range like `3~7`, rolled each time. 20 ticks are one second.
 

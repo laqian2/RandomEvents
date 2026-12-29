@@ -5,7 +5,8 @@
 ## 1.23.0
 
 - 16 fantasy events, all in `events/fantasy.yml`: red, green, frost and black dragons, griffins and their riders, pegasus, the phoenix, a castle in the sky, witches on brooms, treants, stone giants, knights on patrol, dwarves going home, a wizard and his flying books, fairies in the flowers and will-o'-the-wisps
-- Things happen as often as before, with more to pick from. Prefer none of it? Delete `fantasy.yml` and type `/event reload`
+- Fantasy events are off by default. `/event fantasy` switches them on and off, and so does `fantasy` in `config.yml`. `/event come` works either way
+- Once on, things happen as often as before, with more to pick from
 - `walk` takes `tall`, so that very tall walkers keep to open ground instead of passing through leaves and eaves
 
 ## 1.22.0

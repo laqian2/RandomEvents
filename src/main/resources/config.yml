@@ -45,6 +45,10 @@ weather-minutes: 7
 # 離譜的有多常出現（%），0 就是不要  How often (%) something absurd turns up, 0 for never
 absurd: 5
 
+# 奇幻世界的事件要不要：飛龍、獅鷲、浮空城、樹人、矮人這些。也可以打 /event fantasy 開關
+# Fantasy events such as dragons, griffins, a castle in the sky, treants and dwarves. /event fantasy switches them too
+fantasy: false
+
 # 不想要的事件，寫 /event list 看到的英文名字  Events you do not want, by the names in /event list
 # 例 Example:  never: [snail, ducks]
 never: []

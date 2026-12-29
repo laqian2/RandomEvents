@@ -105,9 +105,10 @@ final class Stages {
 
     void finished(Place p) { done.put(p, day(p)); }
 
+    /** 第幾個晚上。中午才換日，演過半夜還算同一晚，隔天傍晚才會準時來。 */
     private static long day(Place p) {
         Location l = p.at();
-        return l == null ? -1 : (Kind.clock(l.getWorld()) + 6000) / 24000;
+        return l == null ? -1 : Math.floorDiv(Kind.clock(l.getWorld()) - 12000, 24000L);
     }
 
     /** 附近的舞台今晚有樂團，或正在奏。路上的樂手就不要來搶。 */

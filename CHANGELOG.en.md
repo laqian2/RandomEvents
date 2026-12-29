@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.23.1
+
+- Fixed the house band skipping the next evening. After playing past midnight they stayed away until the following midnight, or all night if everybody slept before that. Now they turn up every evening, still once a night
+
 ## 1.23.0
 
 - 16 fantasy events, all in `events/fantasy.yml`: red, green, frost and black dragons, griffins and their riders, pegasus, the phoenix, a castle in the sky, witches on brooms, treants, stone giants, knights on patrol, dwarves going home, a wizard and his flying books, fairies in the flowers and will-o'-the-wisps

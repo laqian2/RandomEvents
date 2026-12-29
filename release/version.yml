@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.23.0'
+version: '1.23.1'
 needs: '26.3'
-sha256: f439444e7d47fdece6d279bf552dc861230e3ebfe019371585137db7ec4f13f4
+sha256: 08ba61a6a2d4f5b73225d934bb56596723920b254e1f321d8c9a56c3946660f3
 notes:
-  zh: ["16 種奇幻世界的事件：飛龍、獅鷲、浮空城、樹人、矮人……", "奇幻事件預設關閉，打 /event fantasy 打開"]
-  en: ["16 fantasy events: dragons, griffins, a castle in the sky, treants, dwarves...", "Fantasy is off by default. /event fantasy turns it on"]
+  zh: ["修正駐唱樂團隔天晚上不來，現在每天傍晚都會準時來"]
+  en: ["Fixed the house band skipping the next evening. They now turn up every evening"]

@@ -412,7 +412,7 @@ Models face +z and y 0 is the ground. `item:apple` uses an item instead of a blo
 
 | File | What is in it |
 | --- | --- |
-| `config.yml` | Language, how often things happen, absurd chance, events you do not want (`never`), worlds (`worlds`), Nether and End (`nether-and-end`), sounds indoors (`indoors-sounds`), breath and dripping (`cold-breath`, `dripping`), people talking (`npc-talk`), the pick-up hint (`hints`), updates (`updates`) |
+| `config.yml` | Language, how often things happen, absurd chance, events you do not want (`never`, which `/event off` writes to), worlds (`worlds`), Nether and End (`nether-and-end`), sounds indoors (`indoors-sounds`), breath and dripping (`cold-breath`, `dripping`), people talking (`npc-talk`), the pick-up hint (`hints`), updates (`updates`) |
 | `advanced.yml` | Most events and pieces at once (`most-at-once`, `most-pieces`), idle players (`idle-minutes`), loudness (`sound`), how often people talk (`talk`), natural ground (`ground`, `ground-nether-end`), what counts as lived in (`built`, `built-count`), every text (`messages`) |
 | `talk.yml` | General lines for people from other plugins: `seen`, `missed` and `replies`, and `hit` for people on the road, and `passing` for when they are right-clicked |
 

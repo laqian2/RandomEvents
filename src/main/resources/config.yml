@@ -50,6 +50,7 @@ absurd: 5
 fantasy: false
 
 # 不想要的事件，寫 /event list 看到的英文名字  Events you do not want, by the names in /event list
+# 也可以在遊戲裡打 /event off 和 /event on，會自己寫在這裡  /event off and /event on write to this list for you
 # 例 Example:  never: [snail, ducks]
 never: []
 

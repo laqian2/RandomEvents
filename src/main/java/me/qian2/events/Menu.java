@@ -68,7 +68,7 @@ final class Menu {
         else list(p, what, l, how(), this::open);
     }
 
-    private static List<String> how() { return List.of(Text.say("menu-left"), Text.say("menu-right")); }
+    private static List<String> how() { return List.of(Text.say("menu-left"), Text.say("menu-right"), Text.say("menu-shift")); }
 
     private void list(Player p, String name, List<Chest.Slot> l, List<String> how, Consumer<Player> back) {
         Chest.open(owner, p, Text.say("menu-title") + (name.isEmpty() ? "" : " - " + name), l, how, back);
@@ -116,11 +116,18 @@ final class Menu {
     /** 左鍵馬上發生，有好幾種變化的可以右鍵挑。 */
     private Chest.Slot kind(Player p, Kind k) {
         List<String> all = List.copyOf(k.variants());
-        return Chest.act(owner, () -> look(k, Text.pick(k.name), k.absurd ? Text.say("menu-absurd") : "", k.needs("nether") ? Text.say("menu-nether") : k.needs("end") ? Text.say("menu-end") : "", all.size() > 1 ? Text.say("menu-variants", all.size()) : "", "§8" + k.id), () -> plugin.come(p, new String[]{"come", k.id}),
+        Chest.Slot s = Chest.act(owner, () -> look(k, (plugin.off(k) ? "§8§m" : "") + Text.pick(k.name), plugin.off(k) ? Text.say("menu-off") : plugin.asleep(k) ? Text.say("menu-asleep") : "", k.absurd ? Text.say("menu-absurd") : "", k.needs("nether") ? Text.say("menu-nether") : k.needs("end") ? Text.say("menu-end") : "", all.size() > 1 ? Text.say("menu-variants", all.size()) : "", "§8" + k.id), () -> plugin.come(p, new String[]{"come", k.id}),
                 all.size() < 2 ? null : x -> {
                     List<Chest.Slot> l = new ArrayList<>();
                     for (String v : all) l.add(Chest.act(owner, () -> look(k, v, "§8" + k.id + " " + v), () -> plugin.come(x, new String[]{"come", k.id, v}), null));
                     list(x, Text.pick(k.name), l, List.of(Text.say("menu-left")), this::open);
                 });
+        // Shift 點是開關，箱子不關，那一格當場換樣子
+        return new Chest.Slot(s.look(), (x, i, how) -> {
+            if (!how.isShiftClick()) return s.click().on(x, i, how);
+            if (!plugin.turn(k, plugin.off(k))) Text.send(x, "fantasy-failed");
+            else x.playSound(x.getLocation(), "minecraft:ui.button.click", 0.4f, plugin.off(k) ? 0.8f : 1.2f);
+            return true;
+        });
     }
 }

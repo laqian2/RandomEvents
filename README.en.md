@@ -59,6 +59,7 @@ Admins (permission `event.admin`, given to operators):
 | `/event tour [sort]` | Show them one by one |
 | `/event today` | What is still planned today |
 | `/event recent` | What happened lately and who saw it |
+| `/event off <event>`, `on <event>` | Switch one event off or back on. `off` alone lists what is off. Shift-click in the test chest does the same |
 | `/event fantasy` | Switch fantasy events on or off. Off by default |
 | `/event status`, `clear`, `reload`, `update` | What is on now, remove it, reload settings, update every Random plugin (add `only` for just this one) |
 

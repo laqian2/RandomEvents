@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.23.1'
+version: '1.24.0'
 needs: '26.3'
-sha256: 08ba61a6a2d4f5b73225d934bb56596723920b254e1f321d8c9a56c3946660f3
+sha256: 0c861dab6208750045264f430a6eb6e1cdf5fee07fb8f355f7cce2262a034c8f
 notes:
-  zh: ["修正駐唱樂團隔天晚上不來，現在每天傍晚都會準時來"]
-  en: ["Fixed the house band skipping the next evening. They now turn up every evening"]
+  zh: ["不想看到哪一種就打 /event off <事件>，/event on 再打開", "測試箱子裡 Shift 加點一下也能開關"]
+  en: ["/event off <event> switches one off, /event on brings it back", "Shift-click in the test chest does the same"]

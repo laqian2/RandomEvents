@@ -52,6 +52,9 @@ final class Director {
 
     void replan() { days.clear(); }
 
+    /** 剛被關掉的，今天排好的也拿掉。 */
+    void drop(Kind k) { for (Day d : days.values()) d.dues.removeIf(x -> x.kind.id.equals(k.id)); }
+
     private double often(String k, double or) { return Math.max(0, plugin.getConfig().getDouble(k, or)); }
 
     void check() {
@@ -138,7 +141,7 @@ final class Director {
             if (!l.world().equals(w.getName()) || l.day() > day || out.isEmpty() || plugin.rng.nextInt(12) != 0) continue;
             String[] k = l.what().split("\\.");
             Kind kind = plugin.library.kinds.get(k[0]);
-            if (kind == null || day - l.day() > 4) plugin.memory.remove(l);
+            if (kind == null || plugin.off(kind) || day - l.day() > 4) plugin.memory.remove(l);
             else for (Player p : shuffled(out)) if (kind.at(Kind.time(w)) && kind.fits(p.getLocation(), sky(w)) && plugin.begin(kind.pick(k.length > 1 ? k[1] : null, plugin.rng), p, false) != null) {
                 plugin.memory.remove(l);
                 break;

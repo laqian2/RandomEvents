@@ -2,6 +2,13 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.24.0
+
+- `/event off <event>` switches one event off and `/event on <event>` brings it back. Ids, names and parts of names all work. Whoever is there at the time walks off
+- `/event off` alone lists what is off
+- Shift-click in the test chest does the same, and events that are off are struck through
+- Fixed events listed in `never` still turning up as a follow-up to another, such as the man looking for his chair. The house band can be switched off too
+
 ## 1.23.1
 
 - Fixed the house band skipping the next evening. After playing past midnight they stayed away until the following midnight, or all night if everybody slept before that. Now they turn up every evening, still once a night

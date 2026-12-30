@@ -60,6 +60,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | `/event tour [類別]` | 一個一個演一遍 |
 | `/event today` | 今天還會發生什麼 |
 | `/event recent` | 最近發生過什麼、誰看到了 |
+| `/event off <事件>`、`on <事件>` | 關掉或打開一種事件，中文名字也可以。`off` 後面不寫就看關掉了哪些。測試箱子裡 Shift 加點一下也行 |
 | `/event fantasy` | 開關奇幻世界的事件，預設關閉 |
 | `/event status`、`clear`、`reload`、`update` | 看現在的、收掉、重讀設定、更新（其他 Random 系列一起，加 `only` 就只更新這個） |
 

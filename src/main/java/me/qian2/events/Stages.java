@@ -113,11 +113,13 @@ final class Stages {
 
     /** 附近的舞台今晚有樂團，或正在奏。路上的樂手就不要來搶。 */
     boolean tonight(Location l, double r) {
+        Kind k = plugin.library.kinds.get(KIND);
+        boolean off = k == null || plugin.off(k);
         for (Place p : all) {
             Location a = p.at();
             if (a == null || a.getWorld() != l.getWorld() || Show.flat(a, l) > r) continue;
             long t = Kind.clock(a.getWorld()) % 24000;
-            if (on(p) != null || t > 12000 && t <= 20500 && done.getOrDefault(p, -1L) != day(p)) return true;
+            if (on(p) != null || !off && t > 12000 && t <= 20500 && done.getOrDefault(p, -1L) != day(p)) return true;
         }
         return false;
     }
@@ -126,7 +128,7 @@ final class Stages {
     void check() {
         if (all.isEmpty()) return;
         Kind k = plugin.library.kinds.get(KIND);
-        if (k == null) return;
+        if (k == null || plugin.off(k)) return;
         long now = System.currentTimeMillis();
         for (Place p : all) {
             Location l = p.at();

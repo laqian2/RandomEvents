@@ -232,7 +232,91 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     }
 
     /** config.yml 的 never 清單可以關掉單一事件。 */
-    double weight(Kind k) { return never.contains(k.id) || !fantasy && k.fantasy ? 0 : k.weight; }
+    double weight(Kind k) { return off(k) || !fantasy && k.fantasy ? 0 : k.weight; }
+
+    /** 被關掉的。只是不會自己出現，指令和箱子還是叫得出來。 */
+    boolean off(Kind k) { return never.contains(k.id); }
+
+    /** 整個奇幻沒打開，所以不會出現。 */
+    boolean asleep(Kind k) { return k.fantasy && !fantasy; }
+
+    /** config.yml 裡 never 那一段，寫成一行或一項一行都認得。 */
+    private static final java.util.regex.Pattern NEVER = java.util.regex.Pattern.compile("(?m)^never:[ \\t]*(?:\\[[^\\]]*\\][^\\r\\n]*|[^\\r\\n]*)(?:\\r?\\n[ \\t]*-[ \\t][^\\r\\n]*)*");
+
+    /** 開或關一種事件，寫回 config.yml，只動 never。寫不進去就什麼都不變。 */
+    boolean turn(Kind k, boolean on) {
+        File f = new File(getDataFolder(), "config.yml");
+        List<String> l;
+        try {
+            String t = java.nio.file.Files.readString(f.toPath());
+            YamlConfiguration y = new YamlConfiguration();
+            y.loadFromString(t);
+            l = new ArrayList<>(new java.util.LinkedHashSet<>(y.getStringList("never")));
+            boolean there = l.contains(k.id);
+            if (on) l.remove(k.id);
+            else if (!there) l.add(k.id);
+            String line = "never: [" + String.join(", ", l) + "]";
+            java.util.regex.Matcher m = NEVER.matcher(t);
+            if (there == on) t = m.find() ? m.replaceFirst(java.util.regex.Matcher.quoteReplacement(line)) : t + (t.endsWith("\n") ? "" : "\n") + line + "\n";
+            // 寫之前先讀讀看，免得把別人的寫法弄壞
+            y.loadFromString(t);
+            if (!y.getStringList("never").equals(l)) throw new java.io.IOException("never");
+            if (there == on) java.nio.file.Files.writeString(f.toPath(), t);
+        } catch (java.io.IOException | org.bukkit.configuration.InvalidConfigurationException e) {
+            getLogger().warning("config.yml：" + e.getMessage());
+            return false;
+        }
+        getConfig().set("never", l);
+        never = new java.util.HashSet<>(l);
+        if (!on) {
+            director.drop(k);
+            for (Show s : shows) if (s.pick.kind().id.equals(k.id)) s.leave();
+        }
+        return true;
+    }
+
+    /** /event off、/event on。代號或中文名字都可以，只寫一部分也行。 */
+    private void turn(CommandSender s, String[] a, boolean on) {
+        if (a.length < 2) {
+            List<Kind> l = library.kinds.values().stream().filter(this::off).toList();
+            Text.send(s, l.isEmpty() ? "off-none" : "off-list", l.size());
+            for (Kind k : l) pick(s, k, true);
+            return;
+        }
+        String w = String.join(" ", java.util.Arrays.copyOfRange(a, 1, a.length)).toLowerCase(Locale.ROOT);
+        Kind k = library.kinds.get(w);
+        if (k == null) {
+            List<Kind> l = library.kinds.values().stream().filter(x -> x.id.contains(w) || Text.pick(x.name).toLowerCase(Locale.ROOT).contains(w)).toList();
+            List<Kind> same = l.stream().filter(x -> Text.pick(x.name).equalsIgnoreCase(w)).toList();
+            if (same.size() == 1) l = same;
+            if (l.isEmpty()) {
+                Text.send(s, "menu-none", w);
+                return;
+            }
+            if (l.size() > 1) {
+                Text.send(s, "off-many", l.size());
+                for (Kind x : l.subList(0, Math.min(8, l.size()))) pick(s, x, on);
+                return;
+            }
+            k = l.get(0);
+        }
+        String name = Text.pick(k.name);
+        boolean same = off(k) != on;
+        // 本來就是也寫一次，檔案可能被手動改過還沒重讀
+        if (!turn(k, on)) Text.send(s, "fantasy-failed");
+        else if (same) Text.send(s, on ? "on-already" : "off-already", name);
+        else Text.send(s, on ? "on-done" : "off-done", name, k.id);
+        if (on && asleep(k)) Text.send(s, "on-fantasy");
+    }
+
+    /** 一行一種，點了就把指令填好。 */
+    private static void pick(CommandSender s, Kind k, boolean on) {
+        String c = "/event " + (on ? "on " : "off ") + k.id;
+        TextComponent t = new TextComponent(TextComponent.fromLegacyText("§b" + c + "§7　" + Text.pick(k.name)));
+        t.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, c));
+        if (s instanceof Player p) p.spigot().sendMessage(t);
+        else s.sendMessage(t.toLegacyText());
+    }
 
     /** 奇幻世界的事件會不會自己出現。關著也能用 come 叫。 */
     private boolean fantasy;
@@ -444,7 +528,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
     // ==================== 指令 ====================
 
     static final List<String> SIZES = List.of("big", "road", "small", "sound", "weather", "later");
-    private static final List<String> EVERYONE = List.of("help", "sound"), ADMIN = List.of("menu", "list", "come", "song", "stage", "tour", "today", "recent", "clear", "status", "fantasy", "reload", "update");
+    private static final List<String> EVERYONE = List.of("help", "sound"), ADMIN = List.of("menu", "list", "come", "song", "stage", "tour", "today", "recent", "clear", "status", "off", "on", "fantasy", "reload", "update");
 
     @Override
     public boolean onCommand(CommandSender s, Command c, String label, String[] a) {
@@ -465,7 +549,7 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
                 Text.send(s, "list", library.kinds.size(), total());
                 for (String size : SIZES) {
                     List<String> l = new ArrayList<>();
-                    for (Kind k : library.kinds.values()) if (k.size.equals(size)) l.add((k.absurd ? "§d" : "§f") + Text.pick(k.name) + "§8 " + k.id);
+                    for (Kind k : library.kinds.values()) if (k.size.equals(size)) l.add((off(k) ? "§8§m" : k.absurd ? "§d" : "§f") + Text.pick(k.name) + "§r§8 " + k.id);
                     if (!l.isEmpty()) s.sendMessage("§e" + Text.say("size-" + size) + "§7" + Text.colon() + String.join("§7" + Text.comma(), l));
                 }
             }
@@ -502,6 +586,8 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
                 reload();
                 Text.send(s, "reloaded", library.kinds.size(), total());
             }
+            case "off" -> turn(s, a, false);
+            case "on" -> turn(s, a, true);
             case "fantasy" -> fantasy(s);
             case "update" -> auto.all(s, a);
             default -> {
@@ -587,6 +673,8 @@ public final class EventsPlugin extends JavaPlugin implements Listener {
         } else if (admin && a[0].equalsIgnoreCase("come")) {
             if (a.length == 2) out.addAll(library.kinds.keySet());
             else if (a.length == 3 && library.kinds.containsKey(a[1].toLowerCase(Locale.ROOT))) out.addAll(library.kinds.get(a[1].toLowerCase(Locale.ROOT)).variants());
+        } else if (admin && a.length == 2 && (a[0].equalsIgnoreCase("off") || a[0].equalsIgnoreCase("on"))) {
+            for (Kind k : library.kinds.values()) if (off(k) == a[0].equalsIgnoreCase("on")) out.add(k.id);
         } else if (admin && a[0].equalsIgnoreCase("song")) out.addAll(jukebox.complete(a));
         else if (admin && a[0].equalsIgnoreCase("stage") && a.length == 2) out.addAll(List.of("pick", "come", "skip", "remove"));
         else if (admin && a[0].equalsIgnoreCase("tour") && a.length == 2) out.addAll(List.of("big", "road", "small", "sound", "weather", "later"));
